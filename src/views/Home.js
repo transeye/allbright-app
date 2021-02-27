@@ -6,8 +6,10 @@
 import React from 'react';
 import styled from 'styled-components/native';
 
+import firebase from '../../firebase.client';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
+import Input from '../components/Input';
 
 
 /**
@@ -20,11 +22,21 @@ export default function Home(props) {
   return (
     <S.Container>
       <T.H1>Home</T.H1>
-      <Button onPress={() => props.navigation.push('Foo')}>
+      <Button onPress={onPress}>
         FOO
       </Button>
+      <Input animatedLabel={'Input'} />
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function onPress() {
+    props.navigation.push('Foo');
+  }
 }
 
 

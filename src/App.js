@@ -6,7 +6,7 @@
 import React from 'react';
 import { SafeAreaView, StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
-import StackNavigator from './src/views/_index';
+import StackNavigator from './views/_index';
 
 
 /**

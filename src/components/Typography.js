@@ -43,3 +43,16 @@ export const B4 = styled.Text`
   font-size: 16px;
   line-height: 20px;
 `;
+
+
+/**
+ *
+ *
+ *
+ */
+export const I = styled.Text`
+  font-style: normal;
+  font-weight: bold;
+  font-size: 24px;
+  line-height: 20px;
+`;
