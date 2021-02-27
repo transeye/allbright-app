@@ -16,25 +16,52 @@ import * as T from './Typography';
  */
 export default function Input(props) {
 
-  const [ value, setValue ] = React.useState('Placeholder');
+  const [ isActive, setIsActive ] = React.useState(false);
+  const [ value, setValue ] = React.useState('');
 
   return (
     <React.Fragment>
-      <S.Container>
-        <TextInput
-          style={{height: 40, borderColor: 'gray', borderWidth: 1}}
-          value={value}
-          onChangeText={txt => setValue(txt)}
-        />
-        {/*
-        <S.Input
-          value={value}
-          onChangeText={txt => setValue(txt)}
-        />
-        */}
+      <S.Container onPress={onPress}>
+        {getInner()}
       </S.Container>
     </React.Fragment>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getInner() {
+
+    if (isActive || value) {
+      return (
+        <S.Input
+          value={value}
+          onChangeText={txt => setValue(txt)}
+          autoFocus={true}
+          onBlur={() => setIsActive(false)}
+          {...props}
+        />
+      );
+    }
+
+    return (
+      <T.CL>
+        {props.holder}
+      </T.CL>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onPress() {
+    if (isActive) return;
+    setIsActive(true);
+  }
 }
 
 
@@ -45,12 +72,22 @@ export default function Input(props) {
  */
 const S = {};
 
-S.Container = styled.View`
+S.Container = styled.TouchableOpacity`
+  display: flex;
+  justify-content: center;
   width: 100%;
+  height: 59px;
+  padding-left: 16px;
+  background: rgb(255, 255, 255);
+  border: 1px solid rgb(242, 231, 223);
+  border-radius: 4px;
 `;
 
 S.Input = styled.TextInput`
-  height: 40px;
-  border-color: gray;
-  border-width: 1px;
+  height: 59px;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 16px;
+  line-height: 22px;
+  color: rgb(65, 65, 67);
 `;
