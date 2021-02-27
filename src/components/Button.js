@@ -19,7 +19,6 @@ export default function Button(props) {
 
   const subProps = {
     onPress: props.onPress,
-    disabled: props.disabled,
     ...props
   };
 
@@ -27,6 +26,74 @@ export default function Button(props) {
     <S.Container {...subProps}>
       {getChildren()}
     </S.Container>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getChildren() {
+
+    if (props.isLoading) {
+      return <ActivityIndicator size={'small'} />;
+    }
+
+    if (React.isValidElement(props.children)) {
+      return props.children;
+    }
+
+    if (props.isWhite) {
+      return (
+        <T.C color={'rgb(65, 65, 67)'}>
+          {props.children}
+        </T.C>
+      );
+    }
+
+    return null;
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+const S = {};
+
+S.Container = styled.TouchableOpacity`
+  width: 100%;
+  height: 45px;
+  border-radius: 50px;
+  align-items: center;
+  justify-content: center;
+  background: ${props => {
+    if (props.isSecondary) return 'rgb(40, 83, 107)';
+    if (props.isTertiary) return 'rgb(243, 233, 226)';
+    if (props.isWhite) return 'rgb(255, 255, 255)';
+    return 'rgb(6, 189, 182)';
+  }};
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+export function TinyButton(props) {
+
+  const subProps = {
+    onPress: props.onPress,
+    ...props
+  };
+
+  return (
+    <SS.Container {...subProps}>
+      {getChildren()}
+    </SS.Container>
   );
 
   /**
@@ -50,17 +117,13 @@ export default function Button(props) {
  *
  *
  */
-const S = {};
+const SS = {};
 
-S.Container = styled.TouchableOpacity`
-  height: 44px;
-  border-radius: 50px;
+SS.Container = styled.TouchableOpacity`
+  width: 155px;
+  height: 25px;
+  border-radius: 24px;
+  background: rgb(243, 233, 226);
   align-items: center;
   justify-content: center;
-  background: ${props => {
-    if (props.isSecondary) return 'rgb(40, 83, 107)';
-    if (props.isTertiary) return 'rgb(243, 233, 226)';
-    if (props.isWhite) return 'rgb(255, 255, 255)';
-    return 'rgb(6, 189, 182)';
-  }};
 `;

@@ -1,12 +1,6 @@
-/**
- *
- *
- *
- */
 import React from 'react';
 import styled from 'styled-components/native';
 
-import firebase from '../../firebase.client';
 import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
 import Button from '../components/Button';

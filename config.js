@@ -1,0 +1,63 @@
+/**
+ *
+ *
+ *
+ */
+'use strict';
+
+
+/**
+ *
+ *
+ *
+ */
+export default {
+
+  /**
+   *
+   *
+   *
+   */
+  BASE_PATH: process.env.NODE_ENV === 'production' ? '' : 'http://localhost:3000',
+
+  /**
+   *
+   *
+   *  Resources:
+   *  - https://dashboard.stripe.com/test/apikeys
+   */
+  // STRIPE_PUBLIC: '***REMOVED***',
+  // STRIPE_SECRET: '***REMOVED***',
+  STRIPE_PUBLIC: '***REMOVED***',
+  STRIPE_SECRET: '***REMOVED***',
+  CLUB_PRODUCT_ID: 'prod_IrqMyyfUgWRpD2',
+  DIGIAL_PRODUCT_ID: 'prod_IrqSF0cmCS7dEI',
+
+
+  /**
+   *
+   *
+   *
+   */
+  STREAM_PUBLIC: 'vwxd5tj745bn',
+  STREAM_SECRET: '9n4g34prmeya8qanpq2xcq9hu2n5duvuh3ubnh3gjngm929ssar8hae5r3c83qj4',
+  STREAM_APP_ID: '104079',
+
+
+  /**
+   *
+   *
+   *
+   */
+  SENDBIRD_SECRET: '252fa106e4b7b000a0f9b15b218655311cd4e251',
+  SENDBIRD_APP_ID: 'D416874B-088C-4410-9E75-350055B60CBA',
+
+
+  /**
+   *
+   *
+   *
+   */
+  CONTENTFUL_SPACE: '85g588t6vqjb',
+  CONTENTFUL_TOKEN: 'wIB7hN1Um5LAjnEHcikfEYCjbmaqYJ2B_DaPqirgbCE',
+};

@@ -1,8 +1,3 @@
-/**
- *
- *
- *
- */
 import React from 'react';
 import styled from 'styled-components/native';
 import { TextInput } from 'react-native';
@@ -16,8 +11,8 @@ import * as T from './Typography';
  */
 export default function Input(props) {
 
-  const [ isActive, setIsActive ] = React.useState(false);
-  const [ value, setValue ] = React.useState('');
+  const [ isActive, setIsActive ] = React.useState(!!props.value);
+  const [ value, setValue ] = React.useState(props.value);
 
   return (
     <React.Fragment>
@@ -38,9 +33,10 @@ export default function Input(props) {
       return (
         <S.Input
           value={value}
-          onChangeText={txt => setValue(txt)}
+          onChangeText={onChange}
           autoFocus={true}
           onBlur={() => setIsActive(false)}
+          autoCapitalize={'none'}
           {...props}
         />
       );
@@ -61,6 +57,16 @@ export default function Input(props) {
   function onPress() {
     if (isActive) return;
     setIsActive(true);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onChange(txt) {
+    props.txtRef.current = txt;
+    setValue(txt);
   }
 }
 

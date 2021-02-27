@@ -27,7 +27,7 @@ export default function CurrentStory() {
     const CurrIcon = Icons[name];
 
     return (
-      <S.SquareContainer>
+      <S.SquareContainer key={name}>
         <CurrIcon />
         <S.Name>{name}</S.Name>
       </S.SquareContainer>
@@ -43,9 +43,12 @@ export default function CurrentStory() {
  */
 const S = {};
 
-S.Container = styled.View`
+S.Container = styled.ScrollView.attrs(() => ({
+  contentContainerStyle: [{
+    justifyContent: 'center'
+  }]
+}))`
   flex: 1;
-  justify-content: center;
   margin-top: 50px;
 `;
 
@@ -58,7 +61,6 @@ S.InnerContainer = styled.View`
 S.SquareContainer = styled.View`
   position: relative;
   flex-shrink: 0;
-  width: 150px;
   height: 150px;
   display: flex;
   justify-content: center;

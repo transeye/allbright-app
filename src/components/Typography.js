@@ -26,6 +26,21 @@ export const H1 = styled.Text`
  *
  *
  */
+export const H3 = styled.Text`
+  /* font-family: 'HK Grotesk'; */
+  font-style: normal;
+  font-weight: bold;
+  font-size: 20px;
+  line-height: 25px;
+  color: rgb(65, 65, 67);
+`;
+
+
+/**
+ *
+ *
+ *
+ */
 export const B1 = styled.Text`
   /* font-family: 'HK Grotesk'; */
   font-style: normal;
@@ -59,7 +74,22 @@ export const C = styled.Text`
   font-weight: bold;
   font-size: 12px;
   line-height: 15px;
-  color: rgb(255, 255, 255);
+  color: ${p => p?.color ?? 'rgb(255, 255, 255)'};
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+export const CM = styled.Text`
+  /* font-family: 'HK Grotesk'; */
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 21px;
+  color: rgb(65, 65, 67);
 `;
 
 
@@ -74,6 +104,22 @@ export const CL = styled.Text`
   font-weight: normal;
   font-size: 16px;
   line-height: 22px;
+  color: rgb(65, 65, 67);
+  opacity: ${p => p?.opacity ?? 0.5};
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+export const XS = styled.Text`
+  /* font-family: 'HK Grotesk'; */
+  font-style: normal;
+  font-weight: normal;
+  font-size: 10px;
+  line-height: 13px;
   color: rgb(65, 65, 67);
   opacity: ${p => p?.opacity ?? 0.5};
 `;
