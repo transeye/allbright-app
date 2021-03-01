@@ -1,0 +1,90 @@
+import React from 'react';
+import styled from 'styled-components';
+import * as T from './Typography';
+
+/**
+ *
+ *
+ *
+ *
+ */
+export default function ImageInitials(props) {
+
+  const [ isError, setIsError ] = React.useState(false);
+  const maybeSrc = (props.imageSrc ?? props.imgSrc ?? props.plainProfileUrl);
+  const maybeInit = getMaybeInit();
+
+  if (maybeSrc && !isError) {
+    return (
+      <S.Container onPress={props.onPress}>
+        <S.Image
+          size={props.size}
+          source={{uri: maybeSrc}}
+        />
+      </S.Container>
+    );
+  }
+
+  return (
+    <S.Container size={props.size} onPress={props.onPress}>
+      <T.CM>{maybeInit}</T.CM>
+    </S.Container>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getMaybeInit() {
+
+    if (props.icon) return props.icon;
+    if (props.inits) return props.inits;
+    if (!props.firstName && !props.lastName) return '';
+    if (!props.firstName) return props.lastName?.charAt(0);
+    if (!props.lastName) return props.firstName?.charAt(0);
+    return props.firstName?.charAt(0) + props.lastName?.charAt(0);
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+const S = {};
+
+S.Container = styled.TouchableOpacity`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(242, 231, 223);
+  width: 32px;
+  height: 32px;
+  border-radius: 100px;
+  ${props => {
+    if (!props.size) return '';
+    if (props.size === 'sml') return `width: 25px; height: 25px`;
+    if (props.size === 'mid') return `width: 40px; height: 40px`;
+    if (props.size === 'big') return `width: 50px; height: 50px`;
+    if (props.size === 'xl') return `width: 55px; height: 55px`;
+    if (props.size === 'xxl') return `width: 75px; height: 75px`;
+  }}
+`;
+
+S.Image = styled.Image`
+  resize-mode: cover;
+  width: 32px;
+  height: 32px;
+  border-radius: 100px;
+  background: rgb(243, 196, 150);
+  ${props => {
+    if (!props.size) return '';
+    if (props.size === 'sml') return `width: 25px; height: 25px`;
+    if (props.size === 'mid') return `width: 40px; height: 40px`;
+    if (props.size === 'big') return `width: 50px; height: 50px`;
+    if (props.size === 'xl') return `width: 55px; height: 55px`;
+    if (props.size === 'xxl') return `width: 75px; height: 75px`;
+  }}
+`;

@@ -24,7 +24,7 @@ function Example() {
 
   return (
     <S.Container>
-      <T.H1>Example</T.H1>
+      <Header />
     </S.Container>
   );
 }

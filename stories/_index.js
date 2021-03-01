@@ -3,11 +3,15 @@
  *
  *
  */
-// export default require('./00.App.js').default;
+export default require('./00.App.js').default;
 // export default require('./01.Icons.js').default;
 // export default require('./02.Button.js').default;
 // export default require('./03.Input.js').default;
 // export default require('./04.Reset.js').default;
 // export default require('./05.ScrollView.js').default;
 // export default require('./06.KeyboardAvoidingView.js').default;
-export default require('./07.Header.js').default;
+// export default require('./07.Header.js').default;
+// export default require('./08.ImageInitials.js').default;
+// export default require('./09.Activity.js').default;
+// export default require('./10.Connect.js').default;
+// export default require('./11.TabNavigator.js').default;
