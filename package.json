@@ -16,6 +16,7 @@
     "@react-navigation/native": "^5.9.3",
     "@react-navigation/stack": "^5.14.3",
     "firebase": "^8.2.9",
+    "getstream": "^7.2.1",
     "ramda": "^0.27.1",
     "react": "16.13.1",
     "react-native": "0.63.4",
