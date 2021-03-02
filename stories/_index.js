@@ -15,3 +15,5 @@ export default require('./00.App.js').default;
 // export default require('./09.Activity.js').default;
 // export default require('./10.Connect.js').default;
 // export default require('./11.TabNavigator.js').default;
+// export default require('./12.Messages.js').default;
+// export default require('./13.ChatPane.js').default;

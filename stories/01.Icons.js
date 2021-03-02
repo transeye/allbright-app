@@ -27,7 +27,7 @@ export default function CurrentStory() {
     const CurrIcon = Icons[name];
 
     return (
-      <S.SquareContainer key={name}>
+      <S.SquareContainer key={name} background={'rgb(220, 220, 200)'}>
         <CurrIcon />
         <S.Name>{name}</S.Name>
       </S.SquareContainer>
@@ -52,12 +52,6 @@ S.Container = styled.ScrollView.attrs(() => ({
   margin-top: 50px;
 `;
 
-S.InnerContainer = styled.View`
-  display: flex;
-  flex-wrap: wrap;
-  width: 800px;
-`;
-
 S.SquareContainer = styled.View`
   position: relative;
   flex-shrink: 0;
@@ -65,6 +59,7 @@ S.SquareContainer = styled.View`
   display: flex;
   justify-content: center;
   align-items: center;
+  background: ${props => props.background ?? ''};
 `;
 
 S.Name = styled.Text`

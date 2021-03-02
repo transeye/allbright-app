@@ -10,6 +10,7 @@
  */
 import SendBird from 'sendbird';
 import * as R from 'ramda';
+import config from '../../config';
 
 
 /**
@@ -22,7 +23,7 @@ export const getInstance = () => {
   let sendbirdInstance = SendBird.getInstance();
 
   if (!sendbirdInstance) {
-    const APP_ID = 'D416874B-088C-4410-9E75-350055B60CBA';
+    const APP_ID = config.SENDBIRD_APP_ID;
     sendbirdInstance = new SendBird({appId: APP_ID});
   }
 

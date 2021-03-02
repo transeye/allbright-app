@@ -16,11 +16,8 @@ export default function ImageInitials(props) {
 
   if (maybeSrc && !isError) {
     return (
-      <S.Container onPress={props.onPress}>
-        <S.Image
-          size={props.size}
-          source={{uri: maybeSrc}}
-        />
+      <S.Container size={props.size} onPress={props.onPress}>
+        <S.Image size={props.size} source={{uri: maybeSrc}} />
       </S.Container>
     );
   }

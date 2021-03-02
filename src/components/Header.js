@@ -77,6 +77,7 @@ S.Container = styled.View`
   padding-bottom: 16px;
   width: 100%;
   background: rgb(255, 255, 255);
+  /* background: rgb(250, 125, 0); */
   border-color: rgb(242, 231, 223);
   border-bottom-width: 1px;
 `;

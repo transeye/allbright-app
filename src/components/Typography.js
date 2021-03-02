@@ -98,6 +98,21 @@ export const CM = styled.Text`
  *
  *
  */
+export const CS = styled.Text`
+  /* font-family: 'HK Grotesk'; */
+  font-style: normal;
+  font-weight: ${p => p?.weight ?? 'normal'};
+  font-size: 12px;
+  line-height: 15px;
+  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+`;
+
+
+/**
+ *
+ *
+ *
+ */
 export const CL = styled.Text`
   /* font-family: 'HK Grotesk'; */
   font-style: normal;
@@ -117,10 +132,10 @@ export const CL = styled.Text`
 export const XS = styled.Text`
   /* font-family: 'HK Grotesk'; */
   font-style: normal;
-  font-weight: normal;
+  font-weight: ${p => p?.weight ?? 'normal'};
   font-size: 10px;
   line-height: 13px;
-  color: rgb(65, 65, 67);
+  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
   opacity: ${p => p?.opacity ?? 0.5};
 `;
 

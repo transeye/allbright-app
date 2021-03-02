@@ -33,6 +33,7 @@ import Academy from './Academy';
 import Events from './Events';
 import Edit from './Edit';
 import Messages from './Messages';
+import ChatPane from './ChatPane';
 import Notifications from './Notifications';
 import Settings from './Settings';
 
@@ -56,7 +57,7 @@ const Stack = createStackNavigator();
 export default function StackNavigator() {
 
   return (
-    <Stack.Navigator initialRouteName="TabNavigator">
+    <Stack.Navigator initialRouteName="TabNavigator" headerMode="screen">
       <Stack.Screen name="AppStart" component={AppStart} options={{headerShown: false}} />
       <Stack.Screen name="Register" component={Register} />
       <Stack.Screen name="Welcome" component={Welcome} />
@@ -65,6 +66,7 @@ export default function StackNavigator() {
       <Stack.Screen name="Reset" component={Reset} />
       <Stack.Screen name="TabNavigator" component={TabNavigator} options={getHeader} />
       <Stack.Screen name="Messages" component={Messages} />
+      <Stack.Screen name="ChatPane" component={ChatPane} options={{headerShown: false}} />
       <Stack.Screen name="Notifications" component={Notifications} />
       <Stack.Screen name="Settings" component={Settings} />
     </Stack.Navigator>
