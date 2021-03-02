@@ -54,7 +54,7 @@ export default function Feed(props) {
       const client = stream.connect(feedKey, feedToken, app);
       const params = { limit: 30, reactions: { recent: true, counts: true } };
       const data = await client.feed('public', 'base').get(params);
-      setFeed(data?.results);
+      // setFeed(data?.results);
     } catch(error) {
       console.log(`error`, error);
     }
@@ -85,7 +85,7 @@ export default function Feed(props) {
  */
 const S = {};
 
-S.Container = styled.View`
+S.Container = styled.ScrollView`
   flex: 1;
   /* display: flex;
   justify-content: center;

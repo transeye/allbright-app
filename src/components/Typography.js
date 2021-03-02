@@ -41,6 +41,21 @@ export const H3 = styled.Text`
  *
  *
  */
+export const H4 = styled.Text`
+  /* font-family: 'HK Grotesk'; */
+  font-style: normal;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 20px;
+  color: rgb(65, 65, 67);
+`;
+
+
+/**
+ *
+ *
+ *
+ */
 export const B1 = styled.Text`
   /* font-family: 'HK Grotesk'; */
   font-style: normal;

@@ -1,7 +1,9 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import dayjs from 'dayjs';
 
 import * as T from './Typography';
+import * as Icons from './Icons';
 import ImageInitials from './ImageInitials';
 
 
@@ -11,12 +13,29 @@ import ImageInitials from './ImageInitials';
  *
  */
 export default function ActivityHeader(props) {
+  // console.log(`ActivityHeader:props`, props);
+  const maybeActor = props.actor?.data;
+  const time = dayjs(props.time).format('ddd DD MMMM HH:mm');
 
   return (
     <S.Container>
-
+      <ImageInitials size={'mid'} {...maybeActor} />
+      <S.InfoContainer>
+        <T.H4>{maybeActor.name}</T.H4>
+        <T.CS>{time}</T.CS>
+      </S.InfoContainer>
+      <S.IconWrapper onPress={onPress}>
+        <Icons.ThreeDots />
+      </S.IconWrapper>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function onPress() {}
 }
 
 
@@ -28,5 +47,21 @@ export default function ActivityHeader(props) {
 const S = {};
 
 S.Container = styled.View`
+  width: 100%;
   display: flex;
+  flex-direction: row;
+  padding: 5px 15px;
+  background: red;
+`;
+
+S.InfoContainer = styled.View`
+  margin-left: 10px;
+
+`;
+
+S.IconWrapper = styled.TouchableOpacity`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
 `;
