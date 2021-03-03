@@ -130,6 +130,17 @@ export const CS = styled.Text`
   font-size: 12px;
   line-height: 15px;
   color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+  opacity: ${p => p.opacity ?? 1};
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+export const CSB = styled(CS)`
+  font-weight: bold;
 `;
 
 

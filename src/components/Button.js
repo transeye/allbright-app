@@ -38,7 +38,7 @@ export default function Button(props) {
       return props.children;
     }
 
-    if (props.isWhite) {
+    if (props.isWhite || props.isTertiary) {
       return (
         <T.C color={'rgb(65, 65, 67)'}>
           {props.children}
@@ -46,7 +46,9 @@ export default function Button(props) {
       );
     }
 
-    return null;
+    return (
+      <T.C>{props.children}</T.C>
+    );
   }
 }
 

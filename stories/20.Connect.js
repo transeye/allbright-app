@@ -16,9 +16,11 @@ export default function CurrentStory() {
   const subProps = Utils.getActivityPost();
 
   return (
-    <NavigationContainer>
-      <Connect {...subProps} />
-    </NavigationContainer>
+    <S.Container>
+      <NavigationContainer>
+        <Connect {...subProps} />
+      </NavigationContainer>
+    </S.Container>
   );
 }
 
@@ -30,7 +32,7 @@ export default function CurrentStory() {
  */
 const S = {};
 
-S.Container = styled.ScrollView`
+S.Container = styled.View`
   flex: 1;
   background: rgba(250, 125, 0, 0.5);
   padding-top: 100px;

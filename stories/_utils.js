@@ -3,7 +3,31 @@
  *
  *
  */
+import React from 'react';
 import { Chance } from 'chance';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+
+/**
+ *
+ *
+ *
+ */
+export function Navigator(props) {
+
+  return null;
+  // console.log(`Navigator:props`, props);
+  // const Stack = createStackNavigator();
+  // const Child = props.children;
+  //
+  // return (
+  //   <NavigationContainer>
+  //     <Stack.Navigator initialRouteName="Story">
+  //       <Stack.Screen name="Story" component={Child} />
+  //     </Stack.Navigator>
+  //   </NavigationContainer>
+  // );
+}
 
 
 /**

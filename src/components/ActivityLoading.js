@@ -19,7 +19,7 @@ export default function ActivityLoading() {
         </S.HeaderInner>
       </S.HeaderContainer>
       <S.InnerContainer>
-        <S.Line width={'95%'} />
+        <S.Line width={'85%'} />
         <S.Line />
         <S.Line width={'50%'} />
       </S.InnerContainer>
@@ -54,12 +54,12 @@ export function Placeholders(props) {
 const S = {};
 
 S.Container = styled.View`
-  height: 250px;
+  height: 200px;
   background: rgb(255, 255, 255);
   border: 1px solid rgb(242, 231, 223);
-  padding: 40px;
+  padding: 15px;
   border-radius: 4px;
-  margin-top: 20px;
+  margin-bottom: 20px;
 `;
 
 S.HeaderContainer = styled.View`
@@ -77,8 +77,8 @@ S.InnerContainer = styled.View`
 `;
 
 S.Circle = styled.View`
-  width: 80px;
-  height: 80px;
+  width: 60px;
+  height: 60px;
   border-radius: 40px;
   background: rgb(243, 233, 226);
   margin-right: 20px;
@@ -90,5 +90,4 @@ S.Line = styled.View`
   width: ${p => p.width ?? '100%'};
   border-radius: 4px;
   margin-bottom: 20px;
-  :last-child { margin-bottom: 0px; }
 `;

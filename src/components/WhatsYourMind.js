@@ -1,8 +1,10 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { useNavigation } from '@react-navigation/native';
 
 import * as U from './Utils';
 import * as T from './Typography';
+import * as Icons from  './Icons';
 import ImageInitials from './ImageInitials';
 
 /**
@@ -12,13 +14,25 @@ import ImageInitials from './ImageInitials';
  */
 export default function WhatsYourMind(props) {
 
+  // const navigation = useNavigation();
+
   return (
-    <S.Container>
+    <S.Container onPress={onPress}>
       <ImageInitials size={'mid'} />
       <U.Space width={10} />
       <T.CL>What's on your mind?</T.CL>
+      <S.IconWrapper>
+        <Icons.Plus color={'rgb(6, 189, 182)'} />
+      </S.IconWrapper>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function onPress() {}
 }
 
 
@@ -29,7 +43,7 @@ export default function WhatsYourMind(props) {
  */
 const S = {};
 
-S.Container = styled.View`
+S.Container = styled.TouchableOpacity`
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -40,4 +54,8 @@ S.Container = styled.View`
   border-color: rgb(242, 231, 223);
   border-top-width: 0.5px;
   border-bottom-width: 0.5px;
+`;
+
+S.IconWrapper = styled.View`
+  margin-left: auto;
 `;

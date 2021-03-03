@@ -46,7 +46,7 @@ export default function Header(props) {
     if (myTabName === 'Connect') return <T.H3>Connect</T.H3>;
     if (myTabName === 'Academy') return <T.H3>Academy</T.H3>;
     if (myTabName === 'Events') return <T.H3>Events</T.H3>;
-    if (myTabName === 'Edit') return <Icons.Edit />
+    if (myTabName === 'Edit') return <Icons.EditLogo />
     return <Icons.Logo width={136} />;
   }
 }

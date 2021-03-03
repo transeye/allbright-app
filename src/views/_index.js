@@ -13,6 +13,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
  *
  *
  */
+import * as Icons from '../components/Icons';
 import Header, { getHeader } from '../components/Header';
 import TabsHeader from '../components/TabsHeader';
 
@@ -29,7 +30,6 @@ import Goals from './On.Goals';
 import Login from './Login';
 import Reset from './Reset';
 import Home from './Home';
-import Academy from './Academy';
 import Events from './Events';
 import Edit from './Edit';
 import Messages from './Messages';
@@ -38,9 +38,12 @@ import Notifications from './Notifications';
 import Settings from './Settings';
 import Feed from './Feed';
 import Groups from './Groups';
+import Group from './Group';
 import Members from './Members';
 import Labs from './Labs';
 import Activity from './Activity';
+import Courses from './Courses';
+import MyCourses from './MyCourses';
 
 
 /**
@@ -62,7 +65,7 @@ const Stack = createStackNavigator();
 export default function StackNavigator() {
 
   return (
-    <Stack.Navigator initialRouteName="TabNavigator" headerMode="screen">
+    <Stack.Navigator {...getSubProps()}>
       <Stack.Screen name="AppStart" component={AppStart} options={{headerShown: false}} />
       <Stack.Screen name="Register" component={Register} />
       <Stack.Screen name="Welcome" component={Welcome} />
@@ -75,8 +78,30 @@ export default function StackNavigator() {
       <Stack.Screen name="Notifications" component={Notifications} />
       <Stack.Screen name="Settings" component={Settings} />
       <Stack.Screen name="Activity" component={Activity} />
+      <Stack.Screen name="Group" component={Group} options={{headerShown: false}} />
     </Stack.Navigator>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSubProps() {
+
+    // const open = {
+    //   animation: 'timing',
+    //   config: { duration: 100 }
+    // };
+
+    // const close = {};
+
+    return {
+      initialRouteName: 'TabNavigator',
+      headerMode: 'screen',
+      // options: { transitionSpec: { open, close } },
+    };
+  }
 }
 
 
@@ -88,7 +113,7 @@ export default function StackNavigator() {
 export function TabNavigator(props) {
 
   return (
-    <Tab.Navigator>
+    <Tab.Navigator {...subProps()}>
       <Tab.Screen name="Home" component={Home} />
       <Tab.Screen name="Connect" component={Connect} />
       <Tab.Screen name="Academy" component={Academy} />
@@ -96,6 +121,29 @@ export function TabNavigator(props) {
       <Tab.Screen name="Edit" component={Edit} />
     </Tab.Navigator>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function subProps() {
+
+    return {
+      tabBarOptions: {
+        activeTintColor: '#414143',
+        inactiveTintColor: '#DADADA',
+      },
+      screenOptions: opts => ({
+        tabBarIcon: subOpts => {
+          const subProps = {color: '#DADADA'};
+          if (subOpts.focused) subProps.color = '#06BDB6';
+          const CurrIcon = Icons[opts.route.name];
+          return <CurrIcon {...subProps} />
+        }
+      })
+    };
+  }
 }
 
 
@@ -106,19 +154,12 @@ export function TabNavigator(props) {
  */
 export function Connect() {
 
-  const TABS = [
-    { name: 'Feed' },
-    { name: 'Groups' },
-    { name: 'Members' },
-    { name: 'Labs' },
-  ];
-
   return (
     <Stack.Navigator {...getSubProps()}>
-      <Tab.Screen name="Feed" component={Feed} />
-      <Tab.Screen name="Groups" component={Groups} />
-      <Tab.Screen name="Members" component={Members} />
-      <Tab.Screen name="Labs" component={Labs} />
+      <Stack.Screen name="Feed" component={Feed} />
+      <Stack.Screen name="Groups" component={Groups} />
+      <Stack.Screen name="Members" component={Members} />
+      <Stack.Screen name="Labs" component={Labs} />
     </Stack.Navigator>
   );
 
@@ -129,20 +170,58 @@ export function Connect() {
    */
   function getSubProps() {
 
-    const opts = {
-      animationEnabled: false,
-      header: subProps => (
-        <TabsHeader
-          {...subProps}
-          tabs={TABS}
-        />
-      ),
-    };
+    const TABS = [
+      'Feed',
+      'Groups',
+      'Members',
+      'Labs'
+    ];
 
     return {
       initialRouteName: 'Feed',
       headerMode: 'screen',
-      screenOptions: opts,
+      screenOptions: {
+        animationEnabled: false,
+        header: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
+      },
+    };
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function Academy() {
+
+  return (
+    <Stack.Navigator {...getSubProps()}>
+      <Stack.Screen name="All Courses" component={Courses} />
+      <Stack.Screen name="My Courses" component={MyCourses} />
+    </Stack.Navigator>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSubProps() {
+
+    const TABS = [
+      'All Courses',
+      'My Courses'
+    ];
+
+    return {
+      initialRouteName: 'All Courses',
+      headerMode: 'screen',
+      screenOptions: {
+        animationEnabled: false,
+        header: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
+      },
     };
   }
 }

@@ -3,6 +3,7 @@ import styled from 'styled-components/native';
 
 import * as T from '../components/Typography';
 import Button from '../components/Button';
+import ImageInitials from '../components/ImageInitials';
 
 /**
  *
@@ -11,11 +12,32 @@ import Button from '../components/Button';
  */
 export default function Members(props) {
 
+  const [ users, setUsers ] = React.useState([1, 2, 3, 4, 5]);
+  React.useEffect(() => {}, []);
+
   return (
     <S.Container>
-      <T.H1>Members</T.H1>
+      <S.SearchInput
+        placeholder={'Search members...'}
+        placeholderTextColor={'rgba(25, 25, 26, 0.5)'}
+      />
+      {users?.map(getUser)}
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getUser() {
+
+    return (
+      <S.InnerContainer>
+        <ImageInitials size={'mid'} />
+      </S.InnerContainer>
+    );
+  }
 }
 
 
@@ -26,9 +48,21 @@ export default function Members(props) {
  */
 const S = {};
 
-S.Container = styled.View`
+S.Container = styled.ScrollView`
   flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+`;
+
+S.SearchInput = styled.TextInput`
+  height: 40px;
+  margin: 10px 15px;
+  padding-left: 10px;
+  background: rgb(255, 255, 255);
+  border-radius: 4px;
+  border-color: rgb(242, 231, 223);
+  border-width: 1px;
+`;
+
+S.InnerContainer = styled.View`
+  padding: 5px 15px;
+  margin-bottom: 10px;
 `;

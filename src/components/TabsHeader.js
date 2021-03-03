@@ -27,12 +27,12 @@ export default function TabsHeader(props) {
   function getTab(elm) {
 
     const name = props.scene.route.name;
-    const isActive = (elm.name === name);
-    const num = elm.name.length;
+    const isActive = (elm === name);
+    const num = elm.length;
 
     return (
-      <S.InnerContainer num={num} isActive={isActive} onPress={onPress}>
-        {isActive ? <T.H4>{elm.name}</T.H4> : <T.CL>{elm.name}</T.CL>}
+      <S.InnerContainer key={elm} num={num} isActive={isActive} onPress={onPress}>
+        {isActive ? <T.H4>{elm}</T.H4> : <T.CL>{elm}</T.CL>}
       </S.InnerContainer>
     );
 
@@ -42,7 +42,7 @@ export default function TabsHeader(props) {
      *
      */
     function onPress() {
-      props.navigation.navigate(elm.name);
+      props.navigation.navigate(elm);
     }
   }
 }
@@ -72,7 +72,7 @@ S.InnerContainer = styled.TouchableOpacity`
   width: ${props => props.num * 12}px;
   height: 25px;
   ${props => props.isActive && `
-    border-bottom-width: 1px;
+    border-bottom-width: 2px;
     border-color: rgb(65, 65, 67);
   `}
 `;
