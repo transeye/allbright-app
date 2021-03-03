@@ -6,7 +6,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 
 import * as T from './Typography';
 import ImageInitials from './ImageInitials';
-
+import { TinyButton } from './Button';
 
 /**
  *
@@ -80,6 +80,13 @@ export default function ActivityComment(props) {
               REPLY
             </T.C>
           </S.SubInnerInfo>
+          <S.ViewContainer>
+
+              <T.C color={'rgb(65, 65, 67)'}>
+                VIEW REPLIES (3)
+              </T.C>
+
+          </S.ViewContainer>
         </S.InnerInfo>
       </S.InnerContainer>
     );
@@ -121,7 +128,7 @@ S.InnerContainer = styled.View`
 S.InnerInfo = styled.View`
   flex-shrink: 1;
   margin-left: 10px;
-  /* background: rgba(0, 250, 0, 0.5); */
+  background: rgba(0, 250, 0, 0.5);
 `;
 
 S.SubInnerInfo = styled.View`
@@ -129,3 +136,16 @@ S.SubInnerInfo = styled.View`
   flex-direction: row;
   margin-top: 5px;
 `;
+
+S.ViewContainer = styled.View`
+  margin-top: 10px;
+  padding: 6px 10px;
+  background: rgb(243, 233, 226);
+  border-radius: 4px;
+`;
+
+// S.ViewButton = styled.TouchableOpacity`
+//   padding: 6px 10px;
+//   background: rgb(243, 233, 226);
+//   border-radius: 4px;
+// `;

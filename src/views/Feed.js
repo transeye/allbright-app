@@ -4,6 +4,7 @@ import * as stream from 'getstream';
 
 import config from '../../config';
 import * as T from '../components/Typography';
+import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import Activity from '../components/Activity';
 
@@ -31,6 +32,7 @@ export default function Feed(props) {
 
   return (
     <S.Container>
+      <WhatsYourMind />
       {feed?.reduce(getSingleFeed, []) ?? <Placeholders />}
     </S.Container>
   );

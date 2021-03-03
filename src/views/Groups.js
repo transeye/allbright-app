@@ -9,11 +9,11 @@ import Button from '../components/Button';
  *
  *
  */
-export default function Connect(props) {
+export default function Groups(props) {
 
   return (
     <S.Container>
-      <T.H1>Connect</T.H1>
+      <T.H1>Groups</T.H1>
     </S.Container>
   );
 }

@@ -14,6 +14,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
  *
  */
 import Header, { getHeader } from '../components/Header';
+import TabsHeader from '../components/TabsHeader';
 
 
 /**
@@ -28,7 +29,6 @@ import Goals from './On.Goals';
 import Login from './Login';
 import Reset from './Reset';
 import Home from './Home';
-import Connect from './Connect';
 import Academy from './Academy';
 import Events from './Events';
 import Edit from './Edit';
@@ -36,6 +36,10 @@ import Messages from './Messages';
 import ChatPane from './ChatPane';
 import Notifications from './Notifications';
 import Settings from './Settings';
+import Feed from './Feed';
+import Groups from './Groups';
+import Members from './Members';
+import Labs from './Labs';
 import Activity from './Activity';
 
 
@@ -92,4 +96,53 @@ export function TabNavigator(props) {
       <Tab.Screen name="Edit" component={Edit} />
     </Tab.Navigator>
   );
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function Connect() {
+
+  const TABS = [
+    { name: 'Feed' },
+    { name: 'Groups' },
+    { name: 'Members' },
+    { name: 'Labs' },
+  ];
+
+  return (
+    <Stack.Navigator {...getSubProps()}>
+      <Tab.Screen name="Feed" component={Feed} />
+      <Tab.Screen name="Groups" component={Groups} />
+      <Tab.Screen name="Members" component={Members} />
+      <Tab.Screen name="Labs" component={Labs} />
+    </Stack.Navigator>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSubProps() {
+
+    const opts = {
+      animationEnabled: false,
+      header: subProps => (
+        <TabsHeader
+          {...subProps}
+          tabs={TABS}
+        />
+      ),
+    };
+
+    return {
+      initialRouteName: 'Feed',
+      headerMode: 'screen',
+      screenOptions: opts,
+    };
+  }
 }
