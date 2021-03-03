@@ -36,6 +36,7 @@ import Messages from './Messages';
 import ChatPane from './ChatPane';
 import Notifications from './Notifications';
 import Settings from './Settings';
+import Activity from './Activity';
 
 
 /**
@@ -69,6 +70,7 @@ export default function StackNavigator() {
       <Stack.Screen name="ChatPane" component={ChatPane} options={{headerShown: false}} />
       <Stack.Screen name="Notifications" component={Notifications} />
       <Stack.Screen name="Settings" component={Settings} />
+      <Stack.Screen name="Activity" component={Activity} />
     </Stack.Navigator>
   );
 }

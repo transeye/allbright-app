@@ -28,7 +28,6 @@ export default function Feed(props) {
 
   const [ feed, setFeed ] = React.useState();
   React.useEffect(() => { getFeed(); }, []);
-  console.log(`feed`, feed);
 
   return (
     <S.Container>
@@ -47,14 +46,10 @@ export default function Feed(props) {
       const PATH_URL = config.BASE_PATH + '/api/stream';
       const opts = { headers: { JWT } };
       const { feedToken, feedKey, app } = await (await fetch(PATH_URL, opts)).json();
-      console.log(`feedToken`, feedToken);
-      console.log(`feedKey`, feedKey);
-      console.log(`app`, app);
-      console.log(`stream`, stream);
       const client = stream.connect(feedKey, feedToken, app);
       const params = { limit: 30, reactions: { recent: true, counts: true } };
       const data = await client.feed('public', 'base').get(params);
-      // setFeed(data?.results);
+      setFeed(data?.results);
     } catch(error) {
       console.log(`error`, error);
     }
@@ -71,7 +66,7 @@ export default function Feed(props) {
     //   acc.push(<FeedCarousel key={idx} />);
     // }
 
-    const subProps = { key: elm.id, ...elm };
+    const subProps = { key: elm.id, isShort: true, ...elm };
     acc.push(<Activity {...subProps} />);
     return acc;
   }

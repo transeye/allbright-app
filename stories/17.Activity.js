@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 
 import * as Utils from './_utils';
-import Activity from '../src/components/Activity';
+import Activity from '../src/views/Activity';
 
 
 /**

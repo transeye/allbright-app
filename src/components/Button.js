@@ -115,7 +115,7 @@ export function TinyButton(props) {
 const SS = {};
 
 SS.Container = styled.TouchableOpacity`
-  width: 155px;
+  width: ${p => p.width ?? 155}px;
   height: 25px;
   border-radius: 24px;
   background: rgb(243, 233, 226);

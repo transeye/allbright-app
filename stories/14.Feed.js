@@ -1,6 +1,18 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+
 import Feed from '../src/views/Feed';
+import Activity from '../src/views/Activity';
+
+
+/**
+ *
+ *
+ *
+ */
+const Stack = createStackNavigator();
 
 
 /**
@@ -11,9 +23,12 @@ import Feed from '../src/views/Feed';
 export default function CurrentStory() {
 
   return (
-    <S.Container>
-      <Feed />
-    </S.Container>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Story">
+        <Stack.Screen name="Story" component={Feed} />
+        <Stack.Screen name="Activity" component={Activity} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
@@ -27,5 +42,6 @@ const S = {};
 
 S.Container = styled.View`
   flex: 1;
-  background: rgba(250, 125, 0, 0.5);
+  background: rgb(249, 244, 241);
+  padding-top: 150px;
 `;

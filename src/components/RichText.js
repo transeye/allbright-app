@@ -1,157 +1,10 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import * as R from 'ramda';
+import * as D from 'draft-js';
 
-/**
- *
- *
- *
- */
-const FAKE_TEXT = {
-  "blocks": [
-    {
-      "data": {},
-      "depth": 0,
-      "entityRanges": [],
-      "inlineStyleRanges": [],
-      "key": "5lr6m",
-      "text": "Just text example",
-      "type": "unstyled"
-    }
-  ],
-  "entityMap": {}
-};
-
-
-/**
- *
- *
- *
- */
-const FAKE_MENTION = {
-  "blocks": [
-    {
-      "data": {},
-      "depth": 0,
-      "entityRanges": [{"key": 0, "length": 13, "offset": 4}],
-      "inlineStyleRanges": [],
-      "key": "bo8iq",
-      "text": "007 Louisa Holmes",
-      "type": "unstyled"
-    }
-  ],
-  "entityMap": {
-    "0": {
-      "data": {
-        "email": "louisa.holmes@example.com",
-        "firstName": "Louisa",
-        "isFemale": false,
-        "isPaid": true,
-        "lastName": "Holmes",
-        "location": "United Kingdom",
-        "name": "Louisa Holmes",
-        "stripe": "cus_J0YW6hERd5yCmQ",
-        "uid": "dWHIDNL6qUe0w2bOXwIbIH3cf673",
-        "wantsNews": false
-      },
-      "mutability": "SEGMENTED",
-      "type": "MENTION"
-    }
-  }
-};
-
-
-const FAKE_COMPLEX = {
-  "blocks": [
-    {
-      "data": {},
-      "depth": 0,
-      "entityRanges": [],
-      "inlineStyleRanges": [],
-      "key": "4ptkd",
-      "text": "Testy test with",
-      "type": "unstyled"
-    },
-    {
-      "data": {},
-      "depth": 0,
-      "entityRanges": [],
-      "inlineStyleRanges": [],
-      "key": "3auvf",
-      "text": "",
-      "type": "unstyled"
-    },
-    {
-      "data": {},
-      "depth": 0,
-      "entityRanges": [],
-      "inlineStyleRanges": [],
-      "key": "d50oi",
-      "text": "2 blocks but also",
-      "type": "unstyled"
-    },
-    {
-      "data": {},
-      "depth": 0,
-      "entityRanges": [],
-      "inlineStyleRanges": [],
-      "key": "9fl5i",
-      "text": "",
-      "type": "unstyled"
-    },
-    {
-      "data": {},
-      "depth": 0,
-      "entityRanges": [],
-      "inlineStyleRanges": [],
-      "key": "e9jun",
-      "text": "one more block just in case",
-      "type": "unstyled"
-    },
-    {
-      "data": {},
-      "depth": 0,
-      "entityRanges": [],
-      "inlineStyleRanges": [],
-      "key": "789ca",
-      "text": "",
-      "type": "unstyled"
-    },
-    {
-      "data": {},
-      "depth": 0,
-      "entityRanges": [
-        {
-          "key": 0,
-          "length": 13,
-          "offset": 21
-        }
-      ],
-      "inlineStyleRanges": [],
-      "key": "8ni5e",
-      "text": "what about a mention Louisa Holmes",
-      "type": "unstyled"
-    }
-  ],
-  "entityMap": {
-    "0": {
-      "data": {
-        "email": "louisa.holmes@example.com",
-        "firstName": "Louisa",
-        "isFemale": false,
-        "isPaid": true,
-        "lastName": "Holmes",
-        "location": "United Kingdom",
-        "name": "Louisa Holmes",
-        "stripe": "cus_J0YW6hERd5yCmQ",
-        "uid": "dWHIDNL6qUe0w2bOXwIbIH3cf673",
-        "wantsNews": false
-      },
-      "mutability": "SEGMENTED",
-      "type": "MENTION"
-    }
-  }
-};
+import * as utils from '../utils';
+import * as T from './Typography';
 
 
 /**
@@ -160,18 +13,58 @@ const FAKE_COMPLEX = {
  *
  */
 export default function RichText(props) {
-  console.log(`RichText:props`, props);
-  const hasNoEntity = R.isEmpty(props.entityMap);
-  const text =
-
-  if (hasNoEntity) return <T.CM>
+  // console.log(`RichText:props`, props);
+  const state = React.useMemo(getEditorState, []);
+  if (!props.editorContent) return getVersionPrev();
 
   return (
-    <S.Container />
+    <S.Container>
+      {state.blocks.map(getBlock)}
+    </S.Container>
   );
 
-  function hasEntity() {
+  /**
+   *
+   *
+   *
+   */
+  function getVersionPrev() {
 
+    return (
+      <S.Container>
+        <T.CM>{props[props.verb]}</T.CM>
+      </S.Container>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getEditorState() {
+
+    if (!props.editorContent) return;
+    const content = D.convertFromRaw(props.editorContent);
+    const rawBlocks = content.getBlockMap();
+    const blocks = utils.mapObjectAsArray(rawBlocks.toJS());
+    return { content, blocks };
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getBlock(block) {
+    // console.log(`block`, block);
+    const hasEntity = block.characterList.some(elm => !!elm.entity);
+    // if (hasEntity) return <T.CM />;
+    return (
+      <T.CM key={block.key}>
+        {block.text}
+      </T.CM>
+    );
   }
 }
 
@@ -195,5 +88,5 @@ export function Mention(props) {
 const S = {};
 
 S.Container = styled.View`
-
+  padding: 5px 15px;
 `;

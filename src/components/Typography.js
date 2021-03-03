@@ -113,6 +113,16 @@ export const CM = styled.Text`
  *
  *
  */
+export const CMB = styled(CM)`
+  font-weight: bold;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
 export const CS = styled.Text`
   /* font-family: 'HK Grotesk'; */
   font-style: normal;

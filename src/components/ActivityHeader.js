@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import * as Navi from '@react-navigation/native';
 import dayjs from 'dayjs';
 
 import * as T from './Typography';
@@ -14,8 +15,10 @@ import ImageInitials from './ImageInitials';
  */
 export default function ActivityHeader(props) {
   // console.log(`ActivityHeader:props`, props);
+  const route = Navi.useRoute();
   const maybeActor = props.actor?.data;
   const time = dayjs(props.time).format('ddd DD MMMM HH:mm');
+  const isPageActivity = (route.name === 'Activity');
 
   return (
     <S.Container>
@@ -24,9 +27,11 @@ export default function ActivityHeader(props) {
         <T.H4>{maybeActor.name}</T.H4>
         <T.CS>{time}</T.CS>
       </S.InfoContainer>
-      <S.IconWrapper onPress={onPress}>
-        <Icons.ThreeDots />
-      </S.IconWrapper>
+      {isPageActivity || (
+        <S.IconWrapper onPress={onPress}>
+          <Icons.ThreeDots />
+        </S.IconWrapper>
+      )}
     </S.Container>
   );
 
@@ -51,7 +56,8 @@ S.Container = styled.View`
   display: flex;
   flex-direction: row;
   padding: 5px 15px;
-  background: red;
+  padding-top: 15px;
+  /* background: red; */
 `;
 
 S.InfoContainer = styled.View`

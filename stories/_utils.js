@@ -111,6 +111,7 @@ export function getReaction(type='like') {
   const inst = Chance();
   const user = getUser();
   const reply = [ getReply(), getReply() ];
+  const words = Math.floor(Math.random() * 25) + 1;
 
   return {
     "id": inst.guid(),
@@ -120,7 +121,7 @@ export function getReaction(type='like') {
     "user": user,
     "kind": type,
     "activity_id": "160ed880-5e7f-11eb-8bac-128a130028af",
-    "data": { "text": inst.sentence({ words: 5 }) },
+    "data": { "text": inst.sentence({ words: words }) },
     "parent": "",
     "latest_children": { reply },
     "children_counts": { reply: 2 }
@@ -175,6 +176,7 @@ export function getActivityPost() {
     "verb": "post",
     "post": inst.sentence({words}),
     "object": "{}",
+    "editorContent": getEditorContent(),
     "origin": null,
     "target": "",
     "latest_reactions": { comment, like },

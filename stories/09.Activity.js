@@ -1,6 +1,35 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+
+import * as Utils from './_utils';
 import Activity from '../src/components/Activity';
+
+
+/**
+ *
+ *
+ *
+ */
+const Stack = createStackNavigator();
+
+
+/**
+ *
+ *
+ *
+ */
+function Wrapper(props) {
+
+  const subProps = Utils.getActivityPost();
+
+  return (
+    <S.Container>
+      <Activity {...subProps} />
+    </S.Container>
+  );
+}
 
 
 /**
@@ -11,9 +40,11 @@ import Activity from '../src/components/Activity';
 export default function CurrentStory() {
 
   return (
-    <S.Container>
-      <Activity />
-    </S.Container>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Story">
+        <Stack.Screen name="Story" component={Wrapper} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
@@ -29,5 +60,5 @@ S.Container = styled.View`
   flex: 1;
   justify-content: center;
   padding: 0px 20px;
-  background: rgba(250, 125, 0, 0.5);
+  background: red;
 `;
