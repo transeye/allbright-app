@@ -30,9 +30,10 @@ export default function AppStart(props) {
 
   return (
     <S.Container>
+      <U.Space height={20} />
+      <Icons.Logo />
+      <U.Space height={40} />
       <S.Carousel>
-        <Icons.Logo />
-        <U.Space height={40} />
         <S.BoxView />
         <U.Space height={20} />
         <T.H3>Welcome to AllBright Digital</T.H3>

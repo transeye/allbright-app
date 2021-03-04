@@ -13,7 +13,7 @@ import styled from 'styled-components/native';
  *
  */
 export const H1 = styled.Text`
-  /* font-family: 'HK Grotesk'; */
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: bold;
   font-size: 48px;
@@ -27,12 +27,12 @@ export const H1 = styled.Text`
  *
  */
 export const H3 = styled.Text`
-  /* font-family: 'HK Grotesk'; */
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: bold;
   font-size: 20px;
   line-height: 25px;
-  color: rgb(65, 65, 67);
+  /* color: rgb(65, 65, 67); */
 `;
 
 
@@ -42,7 +42,7 @@ export const H3 = styled.Text`
  *
  */
 export const H4 = styled.Text`
-  /* font-family: 'HK Grotesk'; */
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: bold;
   font-size: 16px;
@@ -57,7 +57,7 @@ export const H4 = styled.Text`
  *
  */
 export const B1 = styled.Text`
-  /* font-family: 'HK Grotesk'; */
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: bold;
   font-size: 20px;
@@ -70,7 +70,7 @@ export const B1 = styled.Text`
  *
  */
 export const B4 = styled.Text`
-  /* font-family: 'HK Grotesk'; */
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: bold;
   font-size: 16px;
@@ -84,11 +84,12 @@ export const B4 = styled.Text`
  *
  */
 export const C = styled.Text`
-  /* font-family: 'HK Grotesk'; */
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: bold;
   font-size: 12px;
   line-height: 15px;
+  letter-spacing: 1px;
   color: ${p => p?.color ?? 'rgb(255, 255, 255)'};
 `;
 
@@ -99,7 +100,7 @@ export const C = styled.Text`
  *
  */
 export const CM = styled.Text`
-  /* font-family: 'HK Grotesk'; */
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: normal;
   font-size: 14px;
@@ -124,7 +125,7 @@ export const CMB = styled(CM)`
  *
  */
 export const CS = styled.Text`
-  /* font-family: 'HK Grotesk'; */
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: ${p => p?.weight ?? 'normal'};
   font-size: 12px;
@@ -150,7 +151,7 @@ export const CSB = styled(CS)`
  *
  */
 export const CL = styled.Text`
-  /* font-family: 'HK Grotesk'; */
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: normal;
   font-size: 16px;
@@ -166,7 +167,7 @@ export const CL = styled.Text`
  *
  */
 export const XS = styled.Text`
-  /* font-family: 'HK Grotesk'; */
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: ${p => p?.weight ?? 'normal'};
   font-size: 10px;

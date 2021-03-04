@@ -4,7 +4,6 @@ import { Platform, Keyboard, StatusBar } from 'react-native';
 
 
 import config from '../../config';
-import firebase from '../../firebase.client';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
@@ -68,8 +67,7 @@ export default function Login(props) {
    *
    */
   function onForgotPass() {
-    console.log('onForgotPass');
-    props.navigation.push('ResetPassword');
+    props.navigation.push('Reset');
   }
 
   /**
@@ -79,10 +77,11 @@ export default function Login(props) {
    */
   async function onLogin() {
 
-    console.log('HELLO');
-    // const execFun = firebase.auth().signInWithEmailAndPassword;
-    // const authRes = await execFun(email.current, password.current);
-    // console.log(`authRes`, authRes);
+    const PATH_URL = config.BASE_PATH + '/api/auth';
+    const body = { email: email.current, password: password.current };
+    const opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+    const data = await (await fetch(PATH_URL, opts)).json();
+    console.log(`data`, data);
   }
 }
 

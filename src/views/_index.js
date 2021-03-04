@@ -14,7 +14,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
  *
  */
 import * as Icons from '../components/Icons';
-import Header, { getHeader } from '../components/Header';
+import Header, { BasicHeader, getHeader } from '../components/Header';
 import TabsHeader from '../components/TabsHeader';
 
 
@@ -70,7 +70,7 @@ export default function StackNavigator() {
       <Stack.Screen name="Register" component={Register} />
       <Stack.Screen name="Welcome" component={Welcome} />
       <Stack.Screen name="Goals" component={Goals} />
-      <Stack.Screen name="Login" component={Login} />
+      <Stack.Screen name="Login" component={Login} options={{header: BasicHeader}} />
       <Stack.Screen name="Reset" component={Reset} />
       <Stack.Screen name="TabNavigator" component={TabNavigator} options={getHeader} />
       <Stack.Screen name="Messages" component={Messages} />
@@ -97,7 +97,7 @@ export default function StackNavigator() {
     // const close = {};
 
     return {
-      initialRouteName: 'TabNavigator',
+      initialRouteName: 'AppStart',
       headerMode: 'screen',
       // options: { transitionSpec: { open, close } },
     };

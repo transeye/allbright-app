@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 
-import LogoImage from '../assets/allbright-a.png';
+import LogoImage from '../assets/images/allbright-a.png';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';

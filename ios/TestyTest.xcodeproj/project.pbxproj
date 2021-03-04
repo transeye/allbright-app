@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* TestyTestTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* TestyTestTests.m */; };
+		0ECFE76A882B4A348A62E9A8 /* HK-Grotesk-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D584CF16866D460B8C037903 /* HK-Grotesk-Bold.ttf */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -17,9 +18,12 @@
 		2D02E4BF1E0B4AB3006451C7 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		2DCD954D1E0B4F2C00145EB5 /* TestyTestTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* TestyTestTests.m */; };
 		5023AF545129FDC1A54FF62D /* libPods-TestyTest.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5408550598FAB80754589FFB /* libPods-TestyTest.a */; };
+		6DBAE96F3CB249E5ADD828B7 /* Gotham-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D531EEC65DC449568FB875E3 /* Gotham-Medium.ttf */; };
 		7924E5A3796DCF63C6C81FD0 /* libPods-TestyTest-TestyTestTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FC5AF0620FC023AC9125B858 /* libPods-TestyTest-TestyTestTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		B0D5D51AF648EB419C208E33 /* libPods-TestyTest-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E5EACCA6FF29E6AD8A2C43CB /* libPods-TestyTest-tvOS.a */; };
+		C8D38928DE704FE785FF2F44 /* HK-Grotesk-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5D566088194C4A098C851D6E /* HK-Grotesk-Medium.ttf */; };
+		E9303473A8214599A0EB4456 /* Gotham-Book.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AD904759BE4F4809883A7DCA /* Gotham-Book.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -57,11 +61,15 @@
 		2D02E4901E0B4A5D006451C7 /* TestyTest-tvOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "TestyTest-tvOSTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2DD213BC542688643C05CD55 /* Pods-TestyTest-tvOSTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest-tvOSTests.release.xcconfig"; path = "Target Support Files/Pods-TestyTest-tvOSTests/Pods-TestyTest-tvOSTests.release.xcconfig"; sourceTree = "<group>"; };
 		5408550598FAB80754589FFB /* libPods-TestyTest.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-TestyTest.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5D566088194C4A098C851D6E /* HK-Grotesk-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "HK-Grotesk-Medium.ttf"; path = "../src/assets/fonts/HK-Grotesk-Medium.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = TestyTest/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		8C6E13E6E3894765E674E26F /* Pods-TestyTest-tvOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest-tvOS.debug.xcconfig"; path = "Target Support Files/Pods-TestyTest-tvOS/Pods-TestyTest-tvOS.debug.xcconfig"; sourceTree = "<group>"; };
 		99B93E73677603F88F7D49C1 /* Pods-TestyTest-tvOSTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest-tvOSTests.debug.xcconfig"; path = "Target Support Files/Pods-TestyTest-tvOSTests/Pods-TestyTest-tvOSTests.debug.xcconfig"; sourceTree = "<group>"; };
+		AD904759BE4F4809883A7DCA /* Gotham-Book.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Gotham-Book.ttf"; path = "../src/assets/fonts/Gotham-Book.ttf"; sourceTree = "<group>"; };
 		AFF0F2A0161C097E04D099D7 /* Pods-TestyTest-TestyTestTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest-TestyTestTests.debug.xcconfig"; path = "Target Support Files/Pods-TestyTest-TestyTestTests/Pods-TestyTest-TestyTestTests.debug.xcconfig"; sourceTree = "<group>"; };
 		BCD0615F3B55C12D0F9F3A26 /* Pods-TestyTest.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest.debug.xcconfig"; path = "Target Support Files/Pods-TestyTest/Pods-TestyTest.debug.xcconfig"; sourceTree = "<group>"; };
+		D531EEC65DC449568FB875E3 /* Gotham-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Gotham-Medium.ttf"; path = "../src/assets/fonts/Gotham-Medium.ttf"; sourceTree = "<group>"; };
+		D584CF16866D460B8C037903 /* HK-Grotesk-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "HK-Grotesk-Bold.ttf"; path = "../src/assets/fonts/HK-Grotesk-Bold.ttf"; sourceTree = "<group>"; };
 		DA9CC648E2E0E1E165B31C36 /* Pods-TestyTest-TestyTestTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest-TestyTestTests.release.xcconfig"; path = "Target Support Files/Pods-TestyTest-TestyTestTests/Pods-TestyTest-TestyTestTests.release.xcconfig"; sourceTree = "<group>"; };
 		E5EACCA6FF29E6AD8A2C43CB /* libPods-TestyTest-tvOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-TestyTest-tvOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -149,6 +157,17 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		2D1C1E5A47EB45C2B4B19B9C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AD904759BE4F4809883A7DCA /* Gotham-Book.ttf */,
+				D531EEC65DC449568FB875E3 /* Gotham-Medium.ttf */,
+				D584CF16866D460B8C037903 /* HK-Grotesk-Bold.ttf */,
+				5D566088194C4A098C851D6E /* HK-Grotesk-Medium.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
 		341E3FC67DBDA96B257E0155 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -161,7 +180,6 @@
 				99B93E73677603F88F7D49C1 /* Pods-TestyTest-tvOSTests.debug.xcconfig */,
 				2DD213BC542688643C05CD55 /* Pods-TestyTest-tvOSTests.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -181,6 +199,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				341E3FC67DBDA96B257E0155 /* Pods */,
+				2D1C1E5A47EB45C2B4B19B9C /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -294,6 +313,7 @@
 						TestTargetID = 13B07F861A680F5B00A75B9A;
 					};
 					13B07F861A680F5B00A75B9A = {
+						DevelopmentTeam = 37976B27YL;
 						LastSwiftMigration = 1120;
 					};
 					2D02E47A1E0B4A5D006451C7 = {
@@ -342,6 +362,10 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				E9303473A8214599A0EB4456 /* Gotham-Book.ttf in Resources */,
+				6DBAE96F3CB249E5ADD828B7 /* Gotham-Medium.ttf in Resources */,
+				0ECFE76A882B4A348A62E9A8 /* HK-Grotesk-Bold.ttf in Resources */,
+				C8D38928DE704FE785FF2F44 /* HK-Grotesk-Medium.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -656,6 +680,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 37976B27YL;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = TestyTest/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -679,6 +704,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 37976B27YL;
 				INFOPLIST_FILE = TestyTest/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				OTHER_LDFLAGS = (

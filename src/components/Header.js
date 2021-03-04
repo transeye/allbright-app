@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 
+import * as U from './Utils';
 import * as T from './Typography';
 import * as Icons from './Icons';
 import ImageInitials from './ImageInitials';
@@ -55,6 +56,39 @@ export default function Header(props) {
 /**
  *
  *
+ *
+ */
+export function BasicHeader(props) {
+  // console.log(`BasicHeader:props`, props);
+  const name = props.scene.route.name;
+
+  return (
+    <S.Container bg={'rgb(249, 244, 241)'} noBorder={true}>
+      <S.BasicContainer>
+        <S.Absolute>
+          <S.IconWrapper bg={'transparent'} onPress={onPress}>
+            <Icons.ArrowLeft />
+          </S.IconWrapper>
+        </S.Absolute>
+        <T.H4>{name}</T.H4>
+      </S.BasicContainer>
+    </S.Container>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function onPress() {
+    props.navigation.goBack();
+  }
+}
+
+
+/**
+ *
+ *
  *  Resources:
  *  - https://reactnavigation.org/docs/screen-options-resolution
  */
@@ -76,10 +110,11 @@ S.Container = styled.View`
   padding-top: 50px;
   padding-bottom: 16px;
   width: 100%;
-  background: rgb(255, 255, 255);
-  /* background: rgb(250, 125, 0); */
-  border-color: rgb(242, 231, 223);
-  border-bottom-width: 1px;
+  background: ${props => props.bg ?? 'rgb(255, 255, 255)'};
+  ${props => props.noBorder || `
+    border-color: rgb(242, 231, 223);
+    border-bottom-width: 1px;
+  `}
 `;
 
 S.InnerContainer = styled.View`
@@ -88,6 +123,21 @@ S.InnerContainer = styled.View`
   justify-content: space-between;
   align-items: center;
   padding: 0px 16px;
+`;
+
+S.BasicContainer = styled.View`
+  height: 50px;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+`;
+
+S.Absolute = styled.View`
+  padding-left: 15px;
+  position: absolute;
+  left: 0px;
 `;
 
 S.MenuContainer = styled.View`
@@ -100,7 +150,7 @@ S.IconWrapper = styled.TouchableOpacity`
   width: 32px;
   height: 32px;
   border-radius: 16px;
-  background: rgb(243, 233, 226);
+  background: ${props => props.bg ?? 'rgb(243, 233, 226)'};
   display: flex;
   flex-direction: row;
   justify-content: center;
