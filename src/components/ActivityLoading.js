@@ -56,7 +56,6 @@ const S = {};
 S.Container = styled.View`
   height: 200px;
   background: rgb(255, 255, 255);
-  border: 1px solid rgb(242, 231, 223);
   padding: 15px;
   border-radius: 4px;
   margin-bottom: 20px;

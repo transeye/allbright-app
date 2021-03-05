@@ -6,6 +6,7 @@ import * as utils from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
+import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -15,6 +16,7 @@ import Button from '../components/Button';
  */
 export default function Groups(props) {
 
+  const auth = React.useContext(AuthContext.Context);
   const [ groups, setGroups ] = React.useState();
   const [ myGroups, setMyGroups ] = React.useState();
   React.useEffect(() => { onGetGroups(); }, []);
@@ -48,7 +50,7 @@ export default function Groups(props) {
   async function onGetGroups() {
 
     const PATH_URL = config.BASE_PATH + '/api/group';
-    const opts = { headers: { JWT: config.JWT } };
+    const opts = { headers: { JWT: auth.info.JWT } };
     const data = await (await fetch(PATH_URL, opts)).json();
     setGroups(data);
   }
@@ -62,7 +64,7 @@ export default function Groups(props) {
 
     if (!groups) return;
     const PATH_URL = config.BASE_PATH + '/api/user';
-    const opts = { headers: { JWT: config.JWT } };
+    const opts = { headers: { JWT: auth.info.JWT } };
     const user = await (await fetch(PATH_URL, opts)).json();
     const store = utils.mapToObjectByKey(groups, 'id');
     const currMyGroups = user.groups?.map(id => store[id]);

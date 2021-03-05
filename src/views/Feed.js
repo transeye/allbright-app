@@ -7,6 +7,7 @@ import * as T from '../components/Typography';
 import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import Activity from '../components/Activity';
+import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -16,11 +17,12 @@ import Activity from '../components/Activity';
  */
 export default function Feed(props) {
 
+  const auth = React.useContext(AuthContext.Context);
   const [ feed, setFeed ] = React.useState();
   React.useEffect(() => { getFeed(); }, []);
 
   return (
-    <S.Container>
+    <S.Container showsVerticalScrollIndicator={false}>
       <WhatsYourMind />
       {feed?.reduce(getSingleFeed, []) ?? <Placeholders />}
     </S.Container>
@@ -35,7 +37,7 @@ export default function Feed(props) {
 
     try {
       const PATH_URL = config.BASE_PATH + '/api/stream';
-      const opts = { headers: { JWT: config.JWT } };
+      const opts = { headers: { JWT: auth.info.JWT } };
       const { feedToken, feedKey, app } = await (await fetch(PATH_URL, opts)).json();
       const client = stream.connect(feedKey, feedToken, app);
       const params = { limit: 30, reactions: { recent: true, counts: true } };
@@ -73,7 +75,4 @@ const S = {};
 
 S.Container = styled.ScrollView`
   flex: 1;
-  /* display: flex;
-  justify-content: center;
-  align-items: center; */
 `;

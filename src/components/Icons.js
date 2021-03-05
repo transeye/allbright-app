@@ -1,5 +1,5 @@
 import React from 'react';
-import Svg, { Polygon, Path } from 'react-native-svg';
+import Svg, { G, Polygon, Path, Polyline } from 'react-native-svg';
 
 
 /**
@@ -331,6 +331,28 @@ export function Plus(props) {
         d="M19 12a1 1 0 01-1 1h-5v5a1 1 0 11-2 0v-5H6a1 1 0 110-2h5V6a1 1 0 112 0v5h5a1 1 0 011 1z"
         fill="currentColor"
       />
+    </Svg>
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function ShortArrow(props) {
+
+  return (
+    <Svg viewBox="0 0 24 24" width="24" height="24" fill={'rgb(0, 0, 0)'} {...props}>
+      <G x="5" y="2">
+        <Polyline
+          points="11.31 18.39 2.83 9.9 11.31 1.41"
+          fill={'none'}
+          stroke={'rgb(0, 0, 0)'}
+          strokeWidth={'3'}
+        />
+      </G>
     </Svg>
   );
 }

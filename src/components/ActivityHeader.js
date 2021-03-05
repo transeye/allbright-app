@@ -24,7 +24,7 @@ export default function ActivityHeader(props) {
     <S.Container>
       <ImageInitials size={'mid'} {...maybeActor} />
       <S.InfoContainer>
-        <T.H4>{maybeActor.name}</T.H4>
+        <T.H4 color={'rgb(0, 0, 0)'}>{maybeActor.name}</T.H4>
         <T.CS>{time}</T.CS>
       </S.InfoContainer>
       {isPageActivity || (

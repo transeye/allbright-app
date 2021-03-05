@@ -6,6 +6,8 @@ import * as U from './Utils';
 import * as T from './Typography';
 import * as Icons from './Icons';
 import ImageInitials from './ImageInitials';
+import Badge from './Badge';
+
 
 /**
  *  Header
@@ -25,13 +27,16 @@ export default function Header(props) {
       <S.InnerContainer>
         {getCurrentName()}
         <S.MenuContainer>
-          <S.IconWrapper onPress={() => navigation.push('Messages')}>
-            <Icons.Inbox />
-          </S.IconWrapper>
-          <S.IconWrapper onPress={() => navigation.push('Notifications')}>
-            <Icons.Bell />
-          </S.IconWrapper>
-          <ImageInitials size="mid" onPress={() => navigation.push('Settings')} />
+          <Badge>
+            <S.IconWrapper onPress={() => navigation.push('Messages')}>
+              <Icons.Inbox width={25} height={25} />
+            </S.IconWrapper>
+          </Badge>
+          <Badge>
+            <S.IconWrapper onPress={() => navigation.push('Notifications')}>
+              <Icons.Bell width={25} height={25} />
+            </S.IconWrapper>
+          </Badge>
         </S.MenuContainer>
       </S.InnerContainer>
     </S.Container>
@@ -44,9 +49,9 @@ export default function Header(props) {
    */
   function getCurrentName() {
 
-    if (myTabName === 'Connect') return <T.H3>Connect</T.H3>;
-    if (myTabName === 'Academy') return <T.H3>Academy</T.H3>;
-    if (myTabName === 'Events') return <T.H3>Events</T.H3>;
+    if (myTabName === 'Connect') return <T.H2>Connect</T.H2>;
+    if (myTabName === 'Academy') return <T.H2>Academy</T.H2>;
+    if (myTabName === 'Events') return <T.H2>Events</T.H2>;
     if (myTabName === 'Edit') return <Icons.EditLogo />
     return <Icons.Logo width={136} />;
   }
@@ -107,13 +112,13 @@ export function getHeader(opts) {
 const S = {};
 
 S.Container = styled.View`
-  padding-top: 50px;
-  padding-bottom: 16px;
+  padding-top: 60px;
+  padding-bottom: 10px;
   width: 100%;
   background: ${props => props.bg ?? 'rgb(255, 255, 255)'};
   ${props => props.noBorder || `
     border-color: rgb(242, 231, 223);
-    border-bottom-width: 1px;
+    border-bottom-width: 0.5px;
   `}
 `;
 
@@ -147,13 +152,13 @@ S.MenuContainer = styled.View`
 `;
 
 S.IconWrapper = styled.TouchableOpacity`
-  width: 32px;
-  height: 32px;
-  border-radius: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 20px;
   background: ${props => props.bg ?? 'rgb(243, 233, 226)'};
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  margin-right: 10px;
+  margin-left: 10px;
 `;

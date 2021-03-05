@@ -17,7 +17,35 @@ export const H1 = styled.Text`
   font-style: normal;
   font-weight: bold;
   font-size: 48px;
-  line-height: 63px;
+  line-height: 62px;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+export const H1B = styled.Text`
+  font-family: 'HK Grotesk';
+  font-style: normal;
+  font-weight: bold;
+  font-size: 32px;
+  line-height: 42px;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+export const H2 = styled.Text`
+  font-family: 'HK Grotesk';
+  font-style: normal;
+  font-weight: bold;
+  font-size: 24px;
+  line-height: 30px;
 `;
 
 
@@ -46,8 +74,8 @@ export const H4 = styled.Text`
   font-style: normal;
   font-weight: bold;
   font-size: 16px;
-  line-height: 20px;
-  color: rgb(65, 65, 67);
+  line-height: 22px;
+  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
 `;
 
 
@@ -99,13 +127,28 @@ export const C = styled.Text`
  *
  *
  */
+export const CMX = styled.Text`
+  font-family: 'HK Grotesk';
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  line-height: 21px;
+  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+`;
+
+
+/**
+ *
+ *
+ *
+ */
 export const CM = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: normal;
   font-size: 14px;
   line-height: 21px;
-  color: rgb(65, 65, 67);
+  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
 `;
 
 
@@ -187,4 +230,19 @@ export const I = styled.Text`
   font-weight: bold;
   font-size: 24px;
   line-height: 20px;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+export const Y = styled.Text`
+  font-family: 'HK Grotesk';
+  font-weight: ${p => p?.weight ?? 'normal'};
+  font-size: ${p => p?.size ?? 13}px;
+  line-height: ${p => p.height ?? 15}px;
+  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+  opacity: ${p => p?.opacity ?? 0.5};
 `;

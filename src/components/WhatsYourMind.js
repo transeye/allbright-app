@@ -6,19 +6,24 @@ import * as U from './Utils';
 import * as T from './Typography';
 import * as Icons from  './Icons';
 import ImageInitials from './ImageInitials';
+import * as AuthContext from '../components/AuthContext';
+
 
 /**
+ *
+ *
  *
  *
  *
  */
 export default function WhatsYourMind(props) {
 
+  const auth = React.useContext(AuthContext.Context);
   // const navigation = useNavigation();
 
   return (
     <S.Container onPress={onPress}>
-      <ImageInitials size={'mid'} />
+      <ImageInitials size={'mid'} {...auth.info.USER} />
       <U.Space width={10} />
       <T.CL>What's on your mind?</T.CL>
       <S.IconWrapper>

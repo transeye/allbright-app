@@ -31,8 +31,10 @@ export default function TabsHeader(props) {
     const num = elm.length;
 
     return (
-      <S.InnerContainer key={elm} num={num} isActive={isActive} onPress={onPress}>
-        {isActive ? <T.H4>{elm}</T.H4> : <T.CL>{elm}</T.CL>}
+      <S.InnerContainer key={elm} num={num} onPress={onPress}>
+        <S.InnerWrapper isActive={isActive}>
+          {isActive ? <T.H4>{elm}</T.H4> : <T.CL>{elm}</T.CL>}
+        </S.InnerWrapper>
       </S.InnerContainer>
     );
 
@@ -65,14 +67,22 @@ S.Container = styled.View`
 
 S.InnerContainer = styled.TouchableOpacity`
   display: flex;
-  justify-content: center;
+  flex-direction: row;
+  justify-content: flex-start;
   align-items: center;
   margin-right: 5px;
-  /* background: red; */
-  width: ${props => props.num * 12}px;
+  width: ${props => props.num * 10}px;
   height: 25px;
+`;
+
+S.InnerWrapper = styled.View`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
   ${props => props.isActive && `
     border-bottom-width: 2px;
     border-color: rgb(65, 65, 67);
+    margin-bottom: -2px;
   `}
 `;

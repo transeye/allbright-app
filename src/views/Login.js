@@ -2,13 +2,13 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { Platform, Keyboard, StatusBar } from 'react-native';
 
-
 import config from '../../config';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
 import Button, { TinyButton } from '../components/Button';
 import Input from '../components/Input';
+import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -19,6 +19,7 @@ import Input from '../components/Input';
  */
 export default function Login(props) {
 
+  const auth = React.useContext(AuthContext.Context);
   const [ isLoading, setIsLoading ] = React.useState();
   const email = React.useRef('besartshyti@gmail.com');
   const password = React.useRef('Correct123');
@@ -74,6 +75,8 @@ export default function Login(props) {
    *
    *
    *
+   *
+   *
    */
   async function onLogin() {
 
@@ -81,7 +84,7 @@ export default function Login(props) {
     const body = { email: email.current, password: password.current };
     const opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
     const data = await (await fetch(PATH_URL, opts)).json();
-    console.log(`data`, data);
+    auth.onLogin(data);
   }
 }
 

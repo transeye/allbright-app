@@ -32,7 +32,9 @@ export default function RichText(props) {
 
     return (
       <S.Container>
-        <T.CM>{props[props.verb]}</T.CM>
+        <T.CMX color={'rgb(0, 0, 0)'}>
+          {props[props.verb]}
+        </T.CMX>
       </S.Container>
     );
   }
@@ -61,9 +63,9 @@ export default function RichText(props) {
     const hasEntity = block.characterList.some(elm => !!elm.entity);
     // if (hasEntity) return <T.CM />;
     return (
-      <T.CM key={block.key}>
+      <T.CMX key={block.key} color={'rgb(0, 0, 0)'}>
         {block.text}
-      </T.CM>
+      </T.CMX>
     );
   }
 }

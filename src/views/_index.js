@@ -13,6 +13,14 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
  *
  *
  */
+import * as AuthContext from '../components/AuthContext';
+
+
+/**
+ *
+ *
+ *
+ */
 import * as Icons from '../components/Icons';
 import Header, { BasicHeader, getHeader } from '../components/Header';
 import TabsHeader from '../components/TabsHeader';
@@ -30,7 +38,9 @@ import Goals from './On.Goals';
 import Login from './Login';
 import Reset from './Reset';
 import Home from './Home';
-import Events from './Events';
+import EventsInner from './Events';
+import OnDemand from './OnDemand';
+import MyEvents from './MyEvents';
 import Edit from './Edit';
 import Messages from './Messages';
 import ChatPane from './ChatPane';
@@ -40,6 +50,7 @@ import Feed from './Feed';
 import Groups from './Groups';
 import Group from './Group';
 import Members from './Members';
+import Profile from './Profile';
 import Labs from './Labs';
 import Activity from './Activity';
 import Courses from './Courses';
@@ -62,7 +73,20 @@ const Stack = createStackNavigator();
  *
  *
  */
-export default function StackNavigator() {
+export default function AppNavigator() {
+
+  const auth = React.useContext(AuthContext.Context);
+  return auth.info ? <PostAuthStack /> : <PreAuthStack />
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function PreAuthStack() {
+
 
   return (
     <Stack.Navigator {...getSubProps()}>
@@ -72,7 +96,35 @@ export default function StackNavigator() {
       <Stack.Screen name="Goals" component={Goals} />
       <Stack.Screen name="Login" component={Login} options={{header: BasicHeader}} />
       <Stack.Screen name="Reset" component={Reset} />
+    </Stack.Navigator>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSubProps() {
+
+    return {
+      initialRouteName: 'AppStart',
+      headerMode: 'screen',
+    };
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function PostAuthStack() {
+
+  return (
+    <Stack.Navigator {...getSubProps()}>
       <Stack.Screen name="TabNavigator" component={TabNavigator} options={getHeader} />
+      <Stack.Screen name="Profile" component={Profile} />
       <Stack.Screen name="Messages" component={Messages} />
       <Stack.Screen name="ChatPane" component={ChatPane} options={{headerShown: false}} />
       <Stack.Screen name="Notifications" component={Notifications} />
@@ -89,17 +141,9 @@ export default function StackNavigator() {
    */
   function getSubProps() {
 
-    // const open = {
-    //   animation: 'timing',
-    //   config: { duration: 100 }
-    // };
-
-    // const close = {};
-
     return {
-      initialRouteName: 'AppStart',
+      initialRouteName: 'TabNavigator',
       headerMode: 'screen',
-      // options: { transitionSpec: { open, close } },
     };
   }
 }
@@ -130,14 +174,16 @@ export function TabNavigator(props) {
   function subProps() {
 
     return {
+      initialRouteName: 'Connect',
       tabBarOptions: {
-        activeTintColor: '#414143',
-        inactiveTintColor: '#DADADA',
+        showLabel: false,
       },
       screenOptions: opts => ({
         tabBarIcon: subOpts => {
-          const subProps = {color: '#DADADA'};
-          if (subOpts.focused) subProps.color = '#06BDB6';
+          const subProps = {width: 30, height: 30, color: 'rgb(158, 158, 158)'};
+          if (subOpts.focused) subProps.color = 'rgb(6, 189, 182)';
+          if (opts.route.name === 'Home') { subProps.width = 32; subProps.height = 32; }
+          if (opts.route.name === 'Connect') { subProps.width = 35; subProps.height = 35; }
           const CurrIcon = Icons[opts.route.name];
           return <CurrIcon {...subProps} />
         }
@@ -217,6 +263,46 @@ export function Academy() {
 
     return {
       initialRouteName: 'All Courses',
+      headerMode: 'screen',
+      screenOptions: {
+        animationEnabled: false,
+        header: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
+      },
+    };
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function Events() {
+
+  return (
+    <Stack.Navigator {...getSubProps()}>
+      <Stack.Screen name="All Events" component={EventsInner} />
+      <Stack.Screen name="On-demand" component={OnDemand} />
+      <Stack.Screen name="My Events" component={MyEvents} />
+    </Stack.Navigator>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSubProps() {
+
+    const TABS = [
+      'All Events',
+      'On-demand',
+      'My Events',
+    ];
+
+    return {
+      initialRouteName: 'All Events',
       headerMode: 'screen',
       screenOptions: {
         animationEnabled: false,
