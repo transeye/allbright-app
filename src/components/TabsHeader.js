@@ -10,8 +10,6 @@ import * as T from './Typography';
  *
  */
 export default function TabsHeader(props) {
-  // console.log(`TabsHeader:props`, props);
-  const name = props.scene.route.name;
 
   return (
     <S.Container>
@@ -26,12 +24,14 @@ export default function TabsHeader(props) {
    */
   function getTab(elm) {
 
-    const name = props.scene.route.name;
-    const isActive = (elm === name);
     const num = elm.length;
+    const name = props.tabs[props.state.index];
+    const isActive = (elm === name);
+    const isLabs = (elm === 'Labs');
+    const subProps = { key: elm, num, onPress, isLabs };
 
     return (
-      <S.InnerContainer key={elm} num={num} onPress={onPress}>
+      <S.InnerContainer {...subProps}>
         <S.InnerWrapper isActive={isActive}>
           {isActive ? <T.H4>{elm}</T.H4> : <T.CL>{elm}</T.CL>}
         </S.InnerWrapper>
@@ -73,6 +73,7 @@ S.InnerContainer = styled.TouchableOpacity`
   margin-right: 5px;
   width: ${props => props.num * 10}px;
   height: 25px;
+  ${props => props.isLabs && `margin-left: auto;`}
 `;
 
 S.InnerWrapper = styled.View`

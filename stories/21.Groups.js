@@ -4,6 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 
 import * as Utils from './_utils';
 import Groups from '../src/views/Groups';
+import * as AuthContext from '../src/components/AuthContext';
 
 
 /**
@@ -14,9 +15,11 @@ import Groups from '../src/views/Groups';
 export default function CurrentStory() {
 
   return (
-    <S.Container>
-      <Groups />
-    </S.Container>
+    <AuthContext.Provider>
+      <S.Container>
+        <Groups />
+      </S.Container>
+    </AuthContext.Provider>
   );
 }
 

@@ -78,12 +78,12 @@ export default function CurrentStory() {
  */
 const S = {};
 
-S.Container = styled.ScrollView`
+S.SuperContainer = styled.ScrollView`
   flex: 1;
   background: rgb(250, 125, 0);
 `;
 
-S.SubContainer = styled.View`
+S.Container = styled.View`
   position: absolute;
   bottom: 0px;
   height: 100px;

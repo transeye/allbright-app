@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { StyleSheet } from 'react-native';
 import { GiftedChat } from 'react-native-gifted-chat';
+import FastImage from 'react-native-fast-image';
 import dayjs from 'dayjs';
 
 import * as sb from '../utils/sendbird';
@@ -9,6 +11,8 @@ import * as Icons from '../components/Icons';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 import * as AuthContext from '../components/AuthContext';
+import ImageWhite from '../assets/images/chat-pane.bright.png';
+import ImageDark from '../assets/images/chat-pane.dark.png';
 
 
 /**
@@ -41,6 +45,7 @@ export default function ChatPane(props) {
 
   return (
     <S.Container>
+      <FastImage source={ImageDark} style={SS.background} />
       <S.HeaderContainer>
         <S.BackWrapper onPress={() => props.navigation.pop()}>
           <Icons.ShortArrow />
@@ -182,10 +187,30 @@ export default function ChatPane(props) {
  *
  *
  */
+const SS = StyleSheet.create({
+  background: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    opacity: 0.2
+  }
+});
+
+
+/**
+ *
+ *
+ *
+ */
 const S = {};
 
 S.Container = styled.View`
   flex: 1;
+  position: relative;
+  /* background-color: rgb(230, 221, 213); */
+  background-color: rgb(13, 20, 24);
 `;
 
 S.HeaderContainer = styled.View`

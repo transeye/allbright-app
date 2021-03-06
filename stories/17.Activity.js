@@ -1,5 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
 
 import * as Utils from './_utils';
 import Activity from '../src/views/Activity';
@@ -10,14 +12,40 @@ import Activity from '../src/views/Activity';
  *
  *
  */
-export default function CurrentStory() {
+const Stack = createStackNavigator();
 
-  const subProps = Utils.getActivityPost();
+
+/**
+ *
+ *
+ *
+ */
+function Wrapper() {
+
+  const activity = Utils.getActivityPost();
+  const subProps = { route: { params: activity } };
 
   return (
     <S.Container>
       <Activity {...subProps} />
     </S.Container>
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export default function CurrentStory() {
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Story">
+        <Stack.Screen name="Story" component={Wrapper} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 

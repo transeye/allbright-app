@@ -9,6 +9,7 @@ import Button from '../components/Button';
 import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import Activity from '../components/Activity';
+import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -19,6 +20,7 @@ import Activity from '../components/Activity';
 export default function Group(props) {
   // console.log(`Group:props`, props);
   const info = props.route.params;
+  const auth = React.useContext(AuthContext.Context);
   const [ feed, setFeed ] = React.useState();
   React.useEffect(() => { onGetGroupFeed(); }, []);
 
@@ -68,7 +70,7 @@ export default function Group(props) {
   async function onGetGroupFeed() {
 
     const PATH_URL = `${config.BASE_PATH}/api/stream/group?id=${info.id}`;
-    const opts = { headers: { JWT: config.JWT } };
+    const opts = { headers: { JWT: auth.info.JWT } };
     const data = await (await fetch(PATH_URL, opts)).json();
     setFeed(data);
   }

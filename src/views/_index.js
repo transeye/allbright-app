@@ -6,6 +6,7 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 
 
 /**
@@ -65,6 +66,7 @@ import MyCourses from './MyCourses';
  *  - https://reactnavigation.org/docs/nesting-navigators
  */
 const Tab = createBottomTabNavigator();
+const Top = createMaterialTopTabNavigator();
 const Stack = createStackNavigator();
 
 
@@ -201,12 +203,12 @@ export function TabNavigator(props) {
 export function Connect() {
 
   return (
-    <Stack.Navigator {...getSubProps()}>
-      <Stack.Screen name="Feed" component={Feed} />
-      <Stack.Screen name="Groups" component={Groups} />
-      <Stack.Screen name="Members" component={Members} />
-      <Stack.Screen name="Labs" component={Labs} />
-    </Stack.Navigator>
+    <Top.Navigator {...getSubProps()}>
+      <Top.Screen name="Feed" component={Feed} />
+      <Top.Screen name="Groups" component={Groups} />
+      <Top.Screen name="Members" component={Members} />
+      <Top.Screen name="Labs" component={Labs} />
+    </Top.Navigator>
   );
 
   /**
@@ -225,11 +227,7 @@ export function Connect() {
 
     return {
       initialRouteName: 'Feed',
-      headerMode: 'screen',
-      screenOptions: {
-        animationEnabled: false,
-        header: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
-      },
+      tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
     };
   }
 }
@@ -243,10 +241,10 @@ export function Connect() {
 export function Academy() {
 
   return (
-    <Stack.Navigator {...getSubProps()}>
-      <Stack.Screen name="All Courses" component={Courses} />
-      <Stack.Screen name="My Courses" component={MyCourses} />
-    </Stack.Navigator>
+    <Top.Navigator {...getSubProps()}>
+      <Top.Screen name="All Courses" component={Courses} />
+      <Top.Screen name="My Courses" component={MyCourses} />
+    </Top.Navigator>
   );
 
   /**
@@ -263,11 +261,7 @@ export function Academy() {
 
     return {
       initialRouteName: 'All Courses',
-      headerMode: 'screen',
-      screenOptions: {
-        animationEnabled: false,
-        header: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
-      },
+      tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
     };
   }
 }
@@ -281,11 +275,11 @@ export function Academy() {
 export function Events() {
 
   return (
-    <Stack.Navigator {...getSubProps()}>
-      <Stack.Screen name="All Events" component={EventsInner} />
-      <Stack.Screen name="On-demand" component={OnDemand} />
-      <Stack.Screen name="My Events" component={MyEvents} />
-    </Stack.Navigator>
+    <Top.Navigator {...getSubProps()}>
+      <Top.Screen name="All Events" component={EventsInner} />
+      <Top.Screen name="On-demand" component={OnDemand} />
+      <Top.Screen name="My Events" component={MyEvents} />
+    </Top.Navigator>
   );
 
   /**
@@ -303,11 +297,7 @@ export function Events() {
 
     return {
       initialRouteName: 'All Events',
-      headerMode: 'screen',
-      screenOptions: {
-        animationEnabled: false,
-        header: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
-      },
+      tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
     };
   }
 }

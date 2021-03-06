@@ -24,6 +24,7 @@ export default require('./00.App.js').default;
 // export default require('./17.Activity.js').default;
 // export default require('./18.RichText.js').default;
 // export default require('./19.ActivityComment.js').default;
-// export default require('./20.Connect.js').default;
+// export default require('./20.ImageBackground.js').default;
 // export default require('./21.Groups.js').default;
 // export default require('./22.Group.js').default;
+// export default require('./23.On.Welcome.js').default;

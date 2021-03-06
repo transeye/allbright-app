@@ -6,6 +6,7 @@ import { Chance } from 'chance';
 
 import * as Utils from './_utils';
 import Group from '../src/views/Group';
+import * as AuthContext from '../src/components/AuthContext';
 
 
 /**
@@ -43,10 +44,12 @@ export default function CurrentStory() {
   };
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator initialRouteName="Story">
-        <Stack.Screen name="Story" component={() => <Group {...subProps} />} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <AuthContext.Provider>
+      <NavigationContainer>
+        <Stack.Navigator initialRouteName="Story">
+          <Stack.Screen name="Story" component={() => <Group {...subProps} />} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </AuthContext.Provider>
   );
 }

@@ -30,10 +30,10 @@ export default function Members(props) {
    *
    *
    */
-  function getUser() {
+  function getUser(elm, idx) {
 
     return (
-      <S.InnerContainer>
+      <S.InnerContainer key={idx}>
         <ImageInitials size={'mid'} />
       </S.InnerContainer>
     );

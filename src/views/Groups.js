@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import config from '../../config';
 import * as utils from '../utils';
@@ -142,6 +143,7 @@ const S = {};
 
 S.Container = styled.ScrollView`
   flex: 1;
+  background: rgb(255, 255, 255);
 `;
 
 S.MyGroupsContainer = styled.ScrollView`

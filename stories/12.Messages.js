@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components/native';
+
 import Messages from '../src/views/Messages';
+import * as AuthContext from '../src/components/AuthContext';
 
 
 /**
@@ -12,7 +14,9 @@ export default function CurrentStory() {
 
   return (
     <S.Container>
-      <Messages />
+      <AuthContext.Provider>
+        <Messages />
+      </AuthContext.Provider>
     </S.Container>
   );
 }

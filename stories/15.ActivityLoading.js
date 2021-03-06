@@ -28,4 +28,5 @@ const S = {};
 S.Container = styled.View`
   flex: 1;
   background: rgba(250, 125, 0, 0.5);
+  padding-top: 200px;
 `;

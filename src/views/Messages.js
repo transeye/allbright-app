@@ -8,6 +8,7 @@ import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
+import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -36,17 +37,9 @@ const TIME_OPTS = {
  *
  *
  */
-const TOKEN = '2ccdd8da2dd642eb21302e76051c4c0b081c12b5';
-const USER_ID = 'ZqJxVrDuX1hTSWxldOA5cqAnNOl1';
-
-
-/**
- *
- *
- *
- */
 export default function Messages(props) {
 
+  const auth = React.useContext(AuthContext.Context);
   const [ channels, setChannels ] = React.useState();
   React.useEffect(() => { getChannels(); }, []);
 
@@ -64,7 +57,7 @@ export default function Messages(props) {
   async function getChannels() {
 
     try {
-      const opts = {userId: USER_ID, userToken: TOKEN};
+      const opts = {userId: auth.info.USER.id, userToken: auth.info.SB_TOKEN};
       const currUser = await sb.connect(opts);
       const channels = await sb.getChannels();
       setChannels(channels);
@@ -81,7 +74,7 @@ export default function Messages(props) {
    */
   function getConvo(elm) {
 
-    const isFromMe = (elm.lastMessage._sender.userId === USER_ID);
+    const isFromMe = (elm.lastMessage._sender.userId === auth.info.USER.id);
     const currOthers = getOthersInfo(elm);
     const isRead = currOthers.every(other => elm.cachedReadReceiptStatus[other.userId] >= elm.lastMessage.createdAt);
     const initials = currOthers.map(other => ([other?.firstName?.charAt(0), other?.lastName?.charAt(0)].join('')));
@@ -180,7 +173,7 @@ export default function Messages(props) {
   function getOthersInfo(channel) {
 
     if (!channel) return;
-    const byNotMyId = elm => elm.userId !== USER_ID;
+    const byNotMyId = elm => elm.userId !== auth.info.USER.id;
     const others = channel.members.filter(byNotMyId);
     return others.map(elm => ({...elm, ...elm.metaData}));
   }
@@ -206,6 +199,7 @@ const S = {};
 
 S.Container = styled.ScrollView`
   flex: 1;
+  background: rgb(255, 255, 255);
 `;
 
 S.ItemContainer = styled.TouchableOpacity`
@@ -249,7 +243,7 @@ S.MessageWrapper = styled.View`
 `;
 
 S.CountContainer = styled.View`
-  width: 40px;
+  width: 60px;
   display: flex;
   justify-content: center;
   align-items: center;
