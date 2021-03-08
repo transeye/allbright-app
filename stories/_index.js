@@ -29,4 +29,5 @@
 // export default require('./22.Group.js').default;
 // export default require('./23.On.Welcome.js').default;
 // export default require('./24.Profile.js').default;
-export default require('./25.CreatePost.js').default;
+// export default require('./25.CreatePost.js').default;
+export default require('./26.CameraRoll.js').default;

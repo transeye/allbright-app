@@ -17,6 +17,7 @@
     "@react-navigation/native": "^5.9.3",
     "@react-navigation/stack": "^5.14.3",
     "draft-js": "^0.11.7",
+    "expo-media-library": "^11.0.0",
     "firebase": "^8.2.9",
     "getstream": "^7.2.1",
     "ramda": "^0.27.1",

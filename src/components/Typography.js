@@ -72,7 +72,7 @@ export const H3 = styled.Text`
 export const H4 = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
-  font-weight: bold;
+  font-weight: ${p => p?.weight ?? 'bold'};
   font-size: 16px;
   line-height: 22px;
   color: ${p => p?.color ?? 'rgb(65, 65, 67)'};

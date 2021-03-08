@@ -1,6 +1,9 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { KeyboardAvoidingView } from 'react-native';
+import { KeyboardAvoidingView, Dimensions, Image } from 'react-native';
+import * as MediaLibrary from 'expo-media-library';
+import { Constants } from 'react-native-unimodules';
+import FastImage from 'react-native-fast-image';
 
 import * as U from './Utils';
 import * as Icons from './Icons';
@@ -8,20 +11,23 @@ import * as T from './Typography';
 import Button from './Button';
 import * as AuthContext from './AuthContext';
 import ImageInitials from './ImageInitials';
-import { Constants } from 'react-native-unimodules';
 
 
 /**
  *
  *
  *
- *
+ *  Resources:
+ *  - https://docs.expo.io/bare/installing-unimodules
+ *  - https://docs.expo.io/versions/latest/sdk/media-library
  */
 export default function CreatePost() {
 
   const auth = React.useContext(AuthContext.Context);
   const [ text, setText ] = React.useState();
-  console.log(`Constants.systemFonts`, Constants.systemFonts);
+  const [ hasPermission, setHasPermission ] = React.useState();
+  const [ photos, setPhotos ] = React.useState();
+  React.useEffect(() => { onCameraAssets(); }, []);
   // <Modal animationType={'slide'}></Modal>
 
   return (
@@ -33,7 +39,7 @@ export default function CreatePost() {
               <Icons.Close />
             </S.CloseWrapper>
             <T.H3>Create post</T.H3>
-            <Button onPress={onPress} style={{width: 60, borderRadius: 4, height: 35}}>
+            <Button onPress={onPress} style={{width: 80, borderRadius: 4, height: 35}}>
               <TT.H3>Post</TT.H3>
             </Button>
           </U.ThreeColumns>
@@ -53,16 +59,20 @@ export default function CreatePost() {
             placeholder={'What\'s on your mind?'}
             autoFocus={true}
           />
-          <U.SpaceBetween>
-            <T.H3>Choose photos</T.H3>
-            <T.H4 color={'rgb(0, 100, 250)'}>See All</T.H4>
-          </U.SpaceBetween>
+          <S.CameraContainer>
+            <U.SpaceBetween>
+              <T.H3>Choose photos</T.H3>
+              <T.H4 color={'rgb(0, 100, 250)'}>See All</T.H4>
+            </U.SpaceBetween>
+            <U.Space height={10} />
+            {hasPermission ? <Preview photos={photos} /> : <Permission />}
+          </S.CameraContainer>
+          <S.Option>
+            <Icons.Poll color={'rgb(50, 250, 0)'} width={35} height={35} />
+            <U.Space width={10} />
+            <T.H4 weight={'normal'} color={'black'}>Create Poll</T.H4>
+          </S.Option>
         </S.ScrollView>
-        <S.MediaContainer>
-          <S.CameraWrapper>
-            <Icons.Camera />
-          </S.CameraWrapper>
-        </S.MediaContainer>
       </S.Container>
     </S.SafeContainer>
   );
@@ -75,7 +85,100 @@ export default function CreatePost() {
   function onPress() {
     console.log(`onPress`, onPress);
   }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onCameraAssets() {
+
+    const perm = await MediaLibrary.getPermissionsAsync();
+    if (!perm.granted) return;
+    // TODO
+
+    const opts = {first: 3, mediaType: ['photo']};
+    const list = await MediaLibrary.getAssetsAsync(opts);
+
+    setHasPermission(true);
+    setPhotos(list.assets);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function Permission() {
+
+    return (
+      <SS.Container>
+        <T.H3>No permission</T.H3>
+        <U.Space height={10} />
+        <Button onPress={onPress} style={{width: 150, height: 40}}>
+          Access Library
+        </Button>
+      </SS.Container>
+    );
+
+    /**
+     *
+     *
+     *
+     */
+    async function onPress() {
+
+      const res = await MediaLibrary.requestPermissionsAsync();
+      if (res.granted) return setHasPermission(true);
+      // TODO
+    }
+  }
 }
+
+
+/**
+ *
+ *
+ *
+ */
+export function Preview(props) {
+
+  return (
+    <React.Fragment>
+      <S.PreviewContainer>
+        {props.photos?.map(getPreview)}
+      </S.PreviewContainer>
+    </React.Fragment>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getPreview(elm, idx) {
+
+    const isLast = (idx === 2);
+    const style = {height: 150, borderRadius: 10, borderColor: 'rgb(220, 220, 220)', borderWidth: .5};
+    const winWidth = Dimensions.get('window').width;
+    const currWidth = winWidth - 30 - 10;
+    style.width = (currWidth / 3);
+
+    return (
+      <S.PreviewOne key={elm.id} isLast={isLast} onPress={onPress}>
+        <Image style={style} source={{uri: elm.uri}} />
+      </S.PreviewOne>
+    );
+
+    /**
+     *
+     *
+     *
+     */
+    function onPress() {}
+  }
+}
+
 
 
 /**
@@ -135,12 +238,12 @@ S.PreviewInfo = styled.View`
 
 S.TextArea = styled.TextInput`
   margin-top: 10px;
-  min-height: 100px;
+  min-height: 90px;
   border-width: 0.5px;
   border-color: rgb(202, 201, 203);
   border-radius: 4px;
-  padding: 5px;
-  margin-bottom: 10
+  padding: 10px;
+  margin-bottom: 10px;
 `;
 
 S.MediaContainer = styled.View`
@@ -150,12 +253,34 @@ S.MediaContainer = styled.View`
   height: 40px;
 `;
 
+S.CameraContainer = styled.View`
+  margin-top: 10px;
+  margin-bottom: 15px;
+`;
+
 S.CameraWrapper = styled.TouchableOpacity`
   width: 35px;
   height: 35px;
   display: flex;
   flex-direction: row;
   justify-content: center;
+  align-items: center;
+`;
+
+S.PreviewContainer = styled.View`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+`;
+
+S.PreviewOne = styled.TouchableOpacity`
+  margin-right: ${props => props.isLast ? 0 : 5}px;
+`;
+
+S.Option = styled.TouchableOpacity`
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
   align-items: center;
 `;
 
@@ -168,4 +293,21 @@ const TT = {};
 
 TT.H3 = styled(T.H3)`
   color: rgb(255, 255, 255);
+`;
+
+/**
+ *
+ *
+ *
+ */
+const SS = {};
+
+SS.Container = styled.View`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgb(210, 210, 210);
+  height: 130px;
+  border-radius: 4px;
+  width: 100%;
 `;
