@@ -1,9 +1,24 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { StyleSheet } from 'react-native';
+import FastImage from 'react-native-fast-image';
 
-import * as Icons from '../components/Icons';
+import * as U from '../components/Utils';
 import * as T from '../components/Typography';
+import * as Icons from '../components/Icons';
+import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
+import Example from '../assets/images/41.png';
+
+
+/**
+ *
+ *
+ *
+ */
+const RANDOM = [
+
+];
 
 
 /**
@@ -21,14 +36,29 @@ export default function Profile(props) {
         <S.IconWrapper bg={'transparent'} onPress={onPress}>
           <Icons.ShortArrow />
         </S.IconWrapper>
-        <T.H2>{params.name}</T.H2>
+        <T.H1B>{params.name}</T.H1B>
       </S.Header>
       <S.ScrollView>
         <S.InfoContainer>
+          <FastImage resizeMode={'cover'} source={Example} style={SS.image} />
           <S.ImageWrapper>
             <ImageInitials size={'tx'} {...params} />
           </S.ImageWrapper>
         </S.InfoContainer>
+        <U.Space height={120} />
+        <T.H2 style={{textAlign: 'center'}}>
+          {params.name}
+        </T.H2>
+        <U.Space height={10} />
+        <S.ActionContainer>
+          <Button isTertiary={true} style={{flex: 1}}>
+            CONNECT
+          </Button>
+          <U.Space width={10} />
+          <Button style={{flex: 1}}>
+            MESSAGE
+          </Button>
+        </S.ActionContainer>
       </S.ScrollView>
     </S.Container>
   );
@@ -42,6 +72,22 @@ export default function Profile(props) {
     props.navigation.goBack();
   }
 }
+
+
+/**
+ *
+ *
+ *
+ */
+const SS = StyleSheet.create({
+  image: {
+    width: '100%',
+    height: 220,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10
+  }
+});
+
 
 
 /**
@@ -76,14 +122,19 @@ S.ScrollView = styled.ScrollView`
 `;
 
 S.InfoContainer = styled.View`
+  position: relative;
   display: flex;
   align-items: center;
-  padding-top: 40px;
+  justify-content: center;
+  height: 220px;
   background: rgb(0, 200, 0);
-  border-radius: 10px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
 `;
 
 S.ImageWrapper = styled.View`
+  position: absolute;
+  bottom: -100px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -91,7 +142,6 @@ S.ImageWrapper = styled.View`
   height: 200px;
   border-radius: 100px;
   background: white;
-  margin-bottom: -100px;
 `;
 
 S.IconWrapper = styled.TouchableOpacity`
@@ -105,4 +155,9 @@ S.IconWrapper = styled.TouchableOpacity`
   align-items: center;
   margin-left: 5px;
   padding-right: 10px;
+`;
+
+S.ActionContainer = styled.View`
+  display: flex;
+  flex-direction: row;
 `;

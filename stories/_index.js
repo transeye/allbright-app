@@ -18,7 +18,7 @@
 // export default require('./11.TabNavigator.js').default;
 // export default require('./12.Messages.js').default;
 // export default require('./13.ChatPane.js').default;
-export default require('./14.Feed.js').default;
+// export default require('./14.Feed.js').default;
 // export default require('./15.ActivityLoading.js').default;
 // export default require('./16.ActivityHeader.js').default;
 // export default require('./17.Activity.js').default;
@@ -29,3 +29,4 @@ export default require('./14.Feed.js').default;
 // export default require('./22.Group.js').default;
 // export default require('./23.On.Welcome.js').default;
 // export default require('./24.Profile.js').default;
+export default require('./25.CreatePost.js').default;

@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
+
 import * as T from './Typography';
+import * as AuthContext from './AuthContext';
 
 
 /**
@@ -11,9 +13,16 @@ import * as T from './Typography';
  */
 export default function ImageInitials(props) {
 
+  const auth = React.useContext(AuthContext.Context);
   const [ isError, setIsError ] = React.useState(false);
   const maybeSrc = (props.imageSrc ?? props.imgSrc ?? props.plainProfileUrl);
   const maybeInit = getMaybeInit();
+
+  if (props.isMe) {
+    return (
+      <ImageInitials size={props.size} {...auth.info.USER} />
+    );
+  }
 
   if (maybeSrc && !isError) {
     return (

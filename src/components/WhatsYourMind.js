@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 import * as U from './Utils';
@@ -7,6 +8,7 @@ import * as T from './Typography';
 import * as Icons from  './Icons';
 import ImageInitials from './ImageInitials';
 import * as AuthContext from './AuthContext';
+import CreatePost from './CreatePost';
 
 
 /**
@@ -19,17 +21,18 @@ import * as AuthContext from './AuthContext';
 export default function WhatsYourMind(props) {
 
   const auth = React.useContext(AuthContext.Context);
-  // const navigation = useNavigation();
 
   return (
-    <S.Container onPress={onPress}>
-      <ImageInitials size={'mid'} {...auth.info.USER} />
-      <U.Space width={10} />
-      <T.CL>What's on your mind?</T.CL>
-      <S.IconWrapper>
-        <Icons.Plus color={'rgb(6, 189, 182)'} />
-      </S.IconWrapper>
-    </S.Container>
+    <React.Fragment>
+      <S.Container onPress={onPress}>
+        <ImageInitials size={'mid'} {...auth.info.USER} />
+        <U.Space width={10} />
+        <T.CL>What's on your mind?</T.CL>
+        <S.IconWrapper>
+          <Icons.Plus color={'rgb(6, 189, 182)'} />
+        </S.IconWrapper>
+      </S.Container>
+    </React.Fragment>
   );
 
   /**
@@ -37,7 +40,9 @@ export default function WhatsYourMind(props) {
    *
    *
    */
-  function onPress() {}
+  function onPress() {
+    setIsOpen(true);
+  }
 }
 
 
