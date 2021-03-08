@@ -6,7 +6,7 @@ import * as U from './Utils';
 import * as T from './Typography';
 import * as Icons from  './Icons';
 import ImageInitials from './ImageInitials';
-import * as AuthContext from '../components/AuthContext';
+import * as AuthContext from './AuthContext';
 
 
 /**

@@ -126,13 +126,13 @@ export function PostAuthStack() {
   return (
     <Stack.Navigator {...getSubProps()}>
       <Stack.Screen name="TabNavigator" component={TabNavigator} options={getHeader} />
-      <Stack.Screen name="Profile" component={Profile} />
       <Stack.Screen name="Messages" component={Messages} />
       <Stack.Screen name="ChatPane" component={ChatPane} options={{headerShown: false}} />
       <Stack.Screen name="Notifications" component={Notifications} />
       <Stack.Screen name="Settings" component={Settings} />
       <Stack.Screen name="Activity" component={Activity} />
       <Stack.Screen name="Group" component={Group} options={{headerShown: false}} />
+      <Stack.Screen name="Profile" component={Profile} options={{headerShown: false}} />
     </Stack.Navigator>
   );
 

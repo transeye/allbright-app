@@ -5,6 +5,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 
 import Feed from '../src/views/Feed';
 import Activity from '../src/views/Activity';
+import Profile from '../src/views/Profile';
 import * as AuthContext from '../src/components/AuthContext';
 
 
@@ -26,9 +27,10 @@ export default function CurrentStory() {
   return (
     <AuthContext.Provider>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName="Story">
-          <Stack.Screen name="Story" component={Feed} />
+        <Stack.Navigator initialRouteName="Feed">
+          <Stack.Screen name="Feed" component={Feed} />
           <Stack.Screen name="Activity" component={Activity} />
+          <Stack.Screen name="Profile" component={Profile} options={{headerShown: false}} />
         </Stack.Navigator>
       </NavigationContainer>
     </AuthContext.Provider>

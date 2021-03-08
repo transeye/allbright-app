@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { useNavigation } from '@react-navigation/native';
 import * as R from 'ramda';
 import * as D from 'draft-js';
 
@@ -13,14 +14,14 @@ import * as T from './Typography';
  *
  */
 export default function RichText(props) {
-  console.log(`RichText:props`, props);
-  const state = React.useMemo(getEditorState, []);
+
+  const navigation = useNavigation();
   if (!props.editorContent) return getVersionPrev();
 
   return (
-    <S.Container>
-      {state.blocks.map(getBlock)}
-    </S.Container>
+    <S.InlineContainer>
+      {props.editorContent.blocks.map(getBlock)}
+    </S.InlineContainer>
   );
 
   /**
@@ -31,11 +32,9 @@ export default function RichText(props) {
   function getVersionPrev() {
 
     return (
-      <S.Container>
-        <T.CMX color={'rgb(0, 0, 0)'}>
-          {props[props.verb]}
-        </T.CMX>
-      </S.Container>
+      <T.CMX color={'rgb(0, 0, 0)'}>
+        {props[props.verb]}
+      </T.CMX>
     );
   }
 
@@ -44,24 +43,10 @@ export default function RichText(props) {
    *
    *
    */
-  function getEditorState() {
-
-    if (!props.editorContent) return;
-    const content = D.convertFromRaw(props.editorContent);
-    const rawBlocks = content.getBlockMap();
-    const blocks = utils.mapObjectAsArray(rawBlocks.toJS());
-    return { content, blocks };
-  }
-
-  /**
-   *
-   *
-   *
-   */
   function getBlock(block) {
-    // console.log(`block`, block);
-    const hasEntity = block.characterList.some(elm => !!elm.entity);
-    if (hasEntity) return getMaybeEntities(block.key);
+
+    const hasEntity = !R.isEmpty(block.entityRanges);
+    if (hasEntity) return getMaybeEntities(block);
 
     return (
       <T.CMX key={block.key} color={'rgb(0, 0, 0)'}>
@@ -75,11 +60,11 @@ export default function RichText(props) {
    *
    *
    */
-  function getMaybeEntities(currKey) {
+  function getMaybeEntities(block) {
 
-    const block = props.editorContent.blocks.find(elm => elm.key === currKey);
+    const currKey = block.key;
     const chars = block.text.split('');
-    const store = { stack: block.entityRanges, arr: [] };
+    const store = { stack: [...block.entityRanges], arr: [] };
 
     /**
      *
@@ -104,8 +89,8 @@ export default function RichText(props) {
 
         return acc;
       } catch(error) {
-        console.log('error', error);
-        console.log(`currKey`, currKey, block, block.entityRanges);
+        // console.log('error', error);
+        // console.log(`currKey`, currKey, block, block.entityRanges);
         return acc;
       }
     }, store);
@@ -115,10 +100,17 @@ export default function RichText(props) {
      *
      *
      */
+    const innerText = entities.arr.map(toEntity);
+
+    /**
+     *
+     *
+     *
+     */
     return (
-      <S.InlineContainer key={props.id + currKey}>
-        {entities.arr.map(toEntity)}
-      </S.InlineContainer>
+      <React.Fragment key={props.id + currKey}>
+        {innerText}
+      </React.Fragment>
     );
 
     /**
@@ -128,9 +120,18 @@ export default function RichText(props) {
      */
     function toEntity(elm, idx) {
 
-      const myKey = props.id + currKey + idx;
+      const myKey = props.id + '_' + currKey + '_' + idx;
       if (elm.type === 'plain') return <T.CMX key={myKey} color={'rgb(0, 0, 0)'}>{elm.text}</T.CMX>
-      if (elm.type === 'mention') return <T.CMX key={myKey} color={'rgb(0, 0, 220)'}>{elm.text}</T.CMX>
+      if (elm.type === 'mention') return <T.CMX key={myKey} onPress={onPress} color={'rgb(0, 0, 220)'}>{elm.text}</T.CMX>
+
+      /**
+       *
+       *
+       *
+       */
+      function onPress() {
+        navigation.push('Profile', elm.data);
+      }
     };
   }
 }
@@ -154,14 +155,6 @@ export function Mention(props) {
  */
 const S = {};
 
-S.Container = styled.View`
-  flex: 1;
+S.InlineContainer = styled.Text`
   padding: 5px 15px;
-  background: rgb(255, 255, 255);
-`;
-
-S.InlineContainer = styled.View`
-  flex: 1;
-  flex-direction: row;
-  flex-wrap: wrap;
 `;

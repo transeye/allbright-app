@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import * as T from './Typography';
 
+
 /**
  *
  *
@@ -24,7 +25,7 @@ export default function ImageInitials(props) {
 
   return (
     <S.Container size={props.size} onPress={props.onPress}>
-      <T.CM>{maybeInit}</T.CM>
+      <S.CM size={props.size}>{maybeInit}</S.CM>
     </S.Container>
   );
 
@@ -59,7 +60,7 @@ S.Container = styled.TouchableOpacity`
   background: rgb(242, 231, 223);
   width: 32px;
   height: 32px;
-  border-radius: 100px;
+  border-radius: 200px;
   ${props => {
     if (!props.size) return '';
     if (props.size === 'sml') return `width: 25px; height: 25px`;
@@ -67,6 +68,7 @@ S.Container = styled.TouchableOpacity`
     if (props.size === 'big') return `width: 50px; height: 50px`;
     if (props.size === 'xl') return `width: 55px; height: 55px`;
     if (props.size === 'xxl') return `width: 75px; height: 75px`;
+    if (props.size === 'tx') return `width: 190px; height: 190px`;
   }}
 `;
 
@@ -74,7 +76,7 @@ S.Image = styled.Image`
   resize-mode: cover;
   width: 32px;
   height: 32px;
-  border-radius: 100px;
+  border-radius: 200px;
   background: rgb(243, 196, 150);
   ${props => {
     if (!props.size) return '';
@@ -83,5 +85,19 @@ S.Image = styled.Image`
     if (props.size === 'big') return `width: 50px; height: 50px`;
     if (props.size === 'xl') return `width: 55px; height: 55px`;
     if (props.size === 'xxl') return `width: 75px; height: 75px`;
+    if (props.size === 'tx') return `width: 190px; height: 190px`;
+  }}
+`;
+
+S.CM = styled(T.CM)`
+  color: rgb(0, 0, 0);
+  ${props => {
+    if (!props.size) return '';
+    if (props.size === 'sml') return `font-size: 14px;`;
+    if (props.size === 'mid') return `font-size: 14px;`;
+    if (props.size === 'big') return `font-size: 14px;`;
+    if (props.size === 'xl') return `font-size: 14px;`;
+    if (props.size === 'xxl') return `font-size: 14px;`;
+    if (props.size === 'tx') return `font-size: 50px; line-height: 60px;`;
   }}
 `;

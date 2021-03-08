@@ -9,15 +9,7 @@ import Image from  './Image';
 import ActivityHeader from './ActivityHeader';
 import ActivityComment from './ActivityComment';
 import RichText from './RichText';
-
-
-/**
- *
- *
- *
- */
-const TOKEN = '2ccdd8da2dd642eb21302e76051c4c0b081c12b5';
-const USER_ID = 'ZqJxVrDuX1hTSWxldOA5cqAnNOl1';
+import * as AuthContext from './AuthContext';
 
 
 /**
@@ -28,6 +20,7 @@ const USER_ID = 'ZqJxVrDuX1hTSWxldOA5cqAnNOl1';
  */
 export default function Activity(props) {
 
+  const auth = React.useContext(AuthContext.Context);
   const navigation = useNavigation();
   const count = React.useMemo(getSummary, [props]);
   const hasMe = React.useMemo(checkHasMe, [props]);
@@ -136,7 +129,7 @@ export default function Activity(props) {
     const likes = props.latest_reactions?.like;
     if (!likes) return false;
     const ids = likes.map(elm => elm.user.id);
-    return ids.includes(USER_ID);
+    return ids.includes(auth.info.USER.id);
   }
 
   /**
@@ -182,11 +175,8 @@ export default function Activity(props) {
 const S = {};
 
 S.Container = styled.TouchableOpacity`
-  display: flex;
   background: rgb(255, 255, 255);
   border-color: rgb(242, 231, 223);
-  /* border-bottom-width: 0.5px; */
-  /* border-top-width: 0.5px; */
   margin-bottom: 10px;
 `;
 

@@ -50,10 +50,23 @@ export function getEditorContent() {
       {
         "data": {},
         "depth": 0,
-        "entityRanges": [{"key": 0, "length": 13, "offset": 4}],
+        "entityRanges": [],
         "inlineStyleRanges": [],
-        "key": "bo8iq",
-        "text": "007 Louisa Holmes",
+        "key": "99rn6",
+        "text": "Two blocks with text",
+        "type": "unstyled"
+      },
+      {
+        "data": {},
+        "depth": 0,
+        "entityRanges": [
+          {"key": 0, "length": 13, "offset": 22 },
+          {"key": 1, "length": 16, "offset": 40},
+          {"key": 2, "length": 14, "offset": 59}
+        ],
+        "inlineStyleRanges": [],
+        "key": "aekcf",
+        "text": "but also two mentions Louisa Holmes and Lottie Carpenter + Mabel Robinson",
         "type": "unstyled"
       }
     ],
@@ -70,6 +83,48 @@ export function getEditorContent() {
           "stripe": "cus_J0YW6hERd5yCmQ",
           "uid": "dWHIDNL6qUe0w2bOXwIbIH3cf673",
           "wantsNews": false
+        },
+        "mutability": "SEGMENTED",
+        "type": "MENTION"
+      },
+      "1": {
+        "data": {
+          "email": "lottie.carpenter@example.com",
+          "firstName": "Lottie",
+          "isFemale": false,
+          "isPaid": true,
+          "lastName": "Carpenter",
+          "location": "United Kingdom",
+          "name": "Lottie Carpenter",
+          "uid": "2BX0aBoi1COi7iVaSw4rDWVAuSR2",
+          "wantsNews": false
+        },
+        "mutability": "SEGMENTED",
+        "type": "MENTION"
+      },
+      "2": {
+        "data": {
+          "aboutMe": "I'm here to connect",
+          "city": "London",
+          "company": "AllBright",
+          "email": "9@t.co",
+          "firstName": "Mabel",
+          "goals": "",
+          "imageSrc": "https://firebasestorage.googleapis.com/v0/b/delete-14bd8.appspot.com/o/c32a10f8-5345-a6c4-86f7-39f56c4a564b?alt=media&token=d7d7e9a8-72ed-4cea-8341-b1bb5e05c46c",
+          "industry": "",
+          "instagram": "",
+          "isFemale": false,
+          "isPaid": true,
+          "jobLevel": "Lead",
+          "jobTitle": "Developer",
+          "lastName": "Robinson",
+          "linkedin": "",
+          "location": "United Kingdom",
+          "name": "Mabel Robinson",
+          "talkAbout": "",
+          "uid": "oTx0TuCR7eXldjL4jHhKw2H8myj2",
+          "wantsNews": false,
+          "website": ""
         },
         "mutability": "SEGMENTED",
         "type": "MENTION"

@@ -28,3 +28,4 @@ export default require('./14.Feed.js').default;
 // export default require('./21.Groups.js').default;
 // export default require('./22.Group.js').default;
 // export default require('./23.On.Welcome.js').default;
+// export default require('./24.Profile.js').default;

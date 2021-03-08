@@ -22,7 +22,10 @@ const Stack = createStackNavigator();
  */
 function Wrapper(props) {
 
-  const subProps = Utils.getActivityPost();
+  const subProps = {
+    isShort: true,
+    ...Utils.getActivityPost(),
+  };
 
   return (
     <S.Container>
@@ -58,7 +61,8 @@ const S = {};
 
 S.Container = styled.View`
   flex: 1;
-  justify-content: center;
+  flex-direction: row;
+  align-items: center;
   padding: 0px 20px;
-  background: red;
+  background: rgb(250, 125, 0);
 `;

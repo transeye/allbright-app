@@ -1,5 +1,8 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { Chance } from 'chance';
 
 import * as Utils from './_utils';
 import RichText from '../src/components/RichText';
@@ -249,14 +252,68 @@ const FAKE_MULTI = {
  *
  *
  */
-export default function CurrentStory() {
+const Stack = createStackNavigator();
+
+
+/**
+ *
+ *
+ *
+ */
+function Wrapper() {
 
   const subProps = { editorContent: FAKE_MULTI };
+  const inst = Chance();
+  const para = inst.sentence({words: 50});
 
   return (
     <S.Container>
-      <RichText {...subProps} />
+      <S.InnerContainer>
+        <RichText {...subProps} />
+        <S.MyText>
+          <S.MyText>Hello, World!</S.MyText>
+          <S.MyText>{para}</S.MyText>
+        </S.MyText>
+        <S.SubContainer />
+      </S.InnerContainer>
     </S.Container>
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
+function Profile(props) {
+
+  const params = props.route.params;
+
+  return (
+    <S.InfoContainer>
+      <S.MyText>
+        {JSON.stringify(params, null, 2)}
+      </S.MyText>
+    </S.InfoContainer>
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export default function CurrentStory() {
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Story">
+        <Stack.Screen name="Story" component={Wrapper} />
+        <Stack.Screen name="Profile" component={Profile} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
@@ -272,5 +329,23 @@ S.Container = styled.View`
   flex: 1;
   flex-direction: row;
   align-items: center;
-  background: rgba(125, 125, 125, 0.5);
+`;
+
+S.InnerContainer = styled.View`
+
+`;
+
+S.SubContainer = styled.View`
+  height: 100px;
+  width: 100%;
+`;
+
+S.MyText = styled.Text`
+
+`;
+
+S.InfoContainer = styled.View`
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
 `;
