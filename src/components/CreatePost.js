@@ -8,6 +8,7 @@ import * as T from './Typography';
 import Button from './Button';
 import * as AuthContext from './AuthContext';
 import ImageInitials from './ImageInitials';
+import { Constants } from 'react-native-unimodules';
 
 
 /**
@@ -20,6 +21,7 @@ export default function CreatePost() {
 
   const auth = React.useContext(AuthContext.Context);
   const [ text, setText ] = React.useState();
+  console.log(`Constants.systemFonts`, Constants.systemFonts);
   // <Modal animationType={'slide'}></Modal>
 
   return (
