@@ -19,8 +19,15 @@ export default function ImageInitials(props) {
   const maybeInit = getMaybeInit();
 
   if (props.isMe) {
+
+    const { isMe, ...rest } = props;
+
     return (
-      <ImageInitials size={props.size} {...auth.info.USER} />
+      <ImageInitials
+        size={props.size}
+        {...auth.info.USER}
+        {...rest}
+      />
     );
   }
 

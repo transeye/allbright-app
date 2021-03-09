@@ -28,7 +28,7 @@ function Provider(props) {
   const [ info, setInfo ] = React.useState(false);
   React.useEffect(() => { onMountUpdate(); }, []);
   if (info === false) return null;
-  const value = { info, onLogin, onRegister };
+  const value = { info, onLogin, onRegister, onLogout };
 
   return (
     <Context.Provider value={value}>
@@ -65,6 +65,17 @@ function Provider(props) {
    *
    */
   async function onRegister() {}
+
+  /**
+   *
+   *
+   *
+   */
+  async function onLogout() {
+
+    await AsyncStorage.clear();
+    return setInfo(undefined);
+  }
 }
 
 

@@ -129,7 +129,7 @@ export function PostAuthStack() {
       <Stack.Screen name="Messages" component={Messages} />
       <Stack.Screen name="ChatPane" component={ChatPane} options={{headerShown: false}} />
       <Stack.Screen name="Notifications" component={Notifications} />
-      <Stack.Screen name="Settings" component={Settings} />
+      <Stack.Screen name="Settings" component={Settings} options={{headerShown: false}} />
       <Stack.Screen name="Activity" component={Activity} />
       <Stack.Screen name="Group" component={Group} options={{headerShown: false}} />
       <Stack.Screen name="Profile" component={Profile} options={{headerShown: false}} />
@@ -177,9 +177,7 @@ export function TabNavigator(props) {
 
     return {
       initialRouteName: 'Connect',
-      tabBarOptions: {
-        showLabel: false,
-      },
+      tabBarOptions: { showLabel: false },
       screenOptions: opts => ({
         tabBarIcon: subOpts => {
           const subProps = {width: 30, height: 30, color: 'rgb(158, 158, 158)'};

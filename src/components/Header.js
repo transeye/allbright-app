@@ -37,6 +37,12 @@ export default function Header(props) {
               <Icons.Bell width={25} height={25} />
             </S.IconWrapper>
           </Badge>
+          <U.Space width={10} />
+          <ImageInitials
+            size={'big'}
+            onPress={() => navigation.push('Settings')}
+            isMe={true}
+          />
         </S.MenuContainer>
       </S.InnerContainer>
     </S.Container>
@@ -160,5 +166,9 @@ S.IconWrapper = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  margin-left: 10px;
+`;
+
+S.ImageWrapper = styled.TouchableOpacity`
   margin-left: 10px;
 `;

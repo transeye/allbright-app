@@ -35,17 +35,11 @@ export default function Feed(props) {
    */
   async function getFeed() {
 
-    try {
-      const PATH_URL = config.BASE_PATH + '/api/stream';
-      const opts = { headers: { JWT: auth.info.JWT } };
-      const { feedToken, feedKey, app } = await (await fetch(PATH_URL, opts)).json();
-      const client = stream.connect(feedKey, feedToken, app);
-      const params = { limit: 30, reactions: { recent: true, counts: true } };
-      const data = await client.feed('public', 'base').get(params);
-      setFeed(data?.results);
-    } catch(error) {
-      console.log(`error`, error);
-    }
+    const { STREAM_TOKEN, STREAM_KEY, STREAM_APP } = auth.info;
+    const client = stream.connect(STREAM_KEY, STREAM_TOKEN, STREAM_APP);
+    const params = { limit: 30, reactions: { recent: true, counts: true } };
+    const data = await client.feed('public', 'base').get(params);
+    setFeed(data?.results);
   }
 
   /**

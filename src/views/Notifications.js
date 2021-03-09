@@ -1,6 +1,37 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import * as T from '../components/Typography';
+import { useNavigation } from '@react-navigation/native';
+import * as stream from 'getstream';
+import * as R from 'ramda';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+
+import config from '../../config';
+import * as T from '../components/Typography'
+import * as Icons from '../components/Icons';
+import * as AuthContext from '../components/AuthContext';
+import ImageInitials from '../components/ImageInitials';
+
+
+/**
+ *
+ *
+ *
+ */
+dayjs.extend(relativeTime);
+
+
+/**
+ *
+ *
+ *
+ */
+const COLORS = {
+  'like': 'rgba(230, 0, 70, 0.95)',
+  'comment': 'rgba(45, 210, 82, 0.95)',
+  'reply': 'rgba(90, 90, 90, 0.95)',
+};
+
 
 /**
  *
@@ -9,11 +40,114 @@ import * as T from '../components/Typography';
  */
 export default function Notifications(props) {
 
+  const auth = React.useContext(AuthContext.Context);
+  const [ store, setStore ] = React.useState([]);
+  React.useEffect(() => { onMountUpdate(); }, []);
+
   return (
-    <S.Container>
-      <T.H1>Notifications</T.H1>
+    <S.ScrollView showsVerticalScrollIndicator={false}>
+      {store?.map(elm => <Notification key={elm.id} {...elm} />)}
+    </S.ScrollView>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  async function onMountUpdate() {
+
+    const { STREAM_TOKEN, STREAM_KEY, STREAM_APP, USER } = auth.info;
+    const client = stream.connect(STREAM_KEY, STREAM_TOKEN, STREAM_APP);
+    const params = { limit: 20, mark_seen: true };
+    const data = await client.feed('notification', USER.id).get(params);
+    setStore(data?.results);
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function Notification(props) {
+
+  const navigation = useNavigation();
+  const auth = React.useContext(AuthContext.Context);
+  const [ isRead, setIsRead ] = React.useState(props.is_read);
+  const ago = dayjs(props.updated_at).fromNow();
+  const actor = R.head(props.activities)?.actor.data;
+
+  return (
+    <S.Container key={props.id}>
+      <S.ImageContainer>
+        <ImageInitials size={'xl'} {...actor} />
+        <S.Cirlce background={COLORS[props.verb]} />
+      </S.ImageContainer>
+      <S.InfoContainer>
+        <TT.T numberOfLines={3}>
+          {getSummary()}
+        </TT.T>
+        <TT.Time isRead={isRead}>
+          {ago}
+        </TT.Time>
+      </S.InfoContainer>
+      <S.UnreadContainer>
+        {!isRead && <S.Unread />}
+      </S.UnreadContainer>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSummary() {
+
+    const { activity_count, actor_count } = props;
+    const { object } = R.head(props.activities);
+    const preview = object[object.verb].replace(/\n/g, ' ');
+    const actors = props.activities.map(elm => elm.actor.data);
+    const [ name, ...others ] = R.pluck('name', actors);
+
+    const isLike = (props.verb === 'like');
+    const isComment = (props.verb === 'comment');
+    const isReply = (props.verb === 'reply');
+    const isMention = (props.verb === 'mention');
+    const isOne = (activity_count === 1);
+    const isTwo = (activity_count === 2);
+
+    if (isLike) {
+      // verb "like" notifications
+      if (isOne) return <><TT.TB>{name}</TT.TB> likes your post: "{preview}"</>;
+      if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> liked your post: "{preview}"</>;
+      return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} liked your post: "{preview}"</>;
+    }
+
+    if (isComment) {
+      // verb "comment" notifications
+      if (isOne) return <><TT.TB>{name}</TT.TB> commented on your post: "{preview}"</>;
+      if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> commented on your post: "{preview}"</>;
+      return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} commented your post: "{preview}"</>;
+    }
+
+    if (isReply) {
+      if (isOne) return <><TT.TB>{name}</TT.TB> replied to your comment: "{preview}"</>;
+      if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> replied to your comment: "{preview}"</>;
+      return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} commented your post: "{preview}"</>;
+    }
+
+    if (isMention) {
+      if (isOne) return <><TT.TB>{name}</TT.TB> mentioned you in their post: "{preview}"</>;
+      if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> mentioned you: "{preview}"</>;
+    }
+
+    if (isOne) return <><TT.TB>{name}</TT.TB> did {props.verb}.</>;
+    if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> did {props.verb}.</>
+    return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} {props.verb}.</>;
+  }
 }
 
 
@@ -24,9 +158,86 @@ export default function Notifications(props) {
  */
 const S = {};
 
+S.ScrollView = styled.ScrollView`
+  flex: 1;
+  background: rgb(255, 255, 255);
+`;
+
 S.Container = styled.View`
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 10px 10px;
+  width: 100%;
+`;
+
+S.ImageContainer = styled.View`
+  position: relative;
+  margin-right: 10px;
+`;
+
+S.Cirlce = styled.View`
+  position: absolute;
+  top: 35px;
+  right: -5px;
+  width: 26px;
+  height: 26px;
+  border-radius: 14px;
+  z-index: 1;
+  background: ${props => props.background};
+`;
+
+S.InfoContainer = styled.View`
   flex: 1;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  padding-right: 10px;
+`;
+
+S.UnreadContainer = styled.View`
+  display: flex;
   align-items: center;
+  justify-content: center;
+  width: 20px;
+`;
+
+S.Unread = styled.View`
+  width: 16px;
+  height: 16px;
+  border-radius: 9px;
+  background: rgb(250, 125, 0);
+`;
+
+S.B = styled.Text`
+  color: black;
+`;
+
+/**
+ *
+ *
+ *
+ */
+const TT = {};
+
+TT.Time = styled.Text`
+  font-family: 'HK Grotesk';
+  font-weight: normal;
+  font-size: 12px;
+  color: rgb(0, 0, 0);
+`;
+
+TT.T = styled.Text`
+  font-family: 'HK Grotesk';
+  font-weight: normal;
+  font-size: 15px;
+  color: rgb(0, 0, 0);
+`;
+
+TT.TB = styled.Text`
+  font-family: 'HK Grotesk';
+  font-weight: bold;
+  font-size: 15px;
+  color: rgb(0, 0, 0);
 `;
