@@ -103,7 +103,7 @@ S.Header = styled.View`
 `;
 
 S.ScrollView = styled.ScrollView`
-  padding-top: 120px;
+  padding-top: 90px;
 `;
 
 S.IconWrapper = styled.TouchableOpacity`

@@ -22,7 +22,14 @@ export default function ActivityPage(props) {
   const [ store, setStore ] = React.useState(params);
   const auth = React.useContext(AuthContext.Context);
   React.useEffect(() => { onMountUpdate(); }, []);
-  if (getIsDataOnlyId()) return <ActivityLoading />;
+
+  if (getIsDataOnlyId()) {
+    return (
+      <S.WaitContainer>
+        <ActivityLoading />
+      </S.WaitContainer>
+    );
+  }
 
   return (
     <S.Container>
@@ -113,6 +120,11 @@ export default function ActivityPage(props) {
  *
  */
 const S = {};
+
+S.WaitContainer = styled.View`
+  flex: 1
+  background: rgb(255, 255, 255);
+`;
 
 S.Container = styled.KeyboardAvoidingView.attrs(props => ({
   keyboardVerticalOffset: 70,
