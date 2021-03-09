@@ -1,10 +1,14 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { Platform, Keyboard } from 'react-native';
+import * as R from 'ramda';
+import * as stream from 'getstream';
 
 import * as T from '../components/Typography';
 import { TinyButton } from '../components/Button';
 import Activity from '../components/Activity';
+import ActivityLoading from '../components/ActivityLoading';
+import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -13,17 +17,32 @@ import Activity from '../components/Activity';
  *
  */
 export default function ActivityPage(props) {
-  console.log(`Activity:props`, props);
+
   const params = props.route.params;
+  const [ store, setStore ] = React.useState(params);
+  const auth = React.useContext(AuthContext.Context);
+  React.useEffect(() => { onMountUpdate(); }, []);
+  if (getIsDataOnlyId()) return <ActivityLoading />;
 
   return (
     <S.Container>
       <S.InnerContainer onPress={Keyboard.dismiss} activeOpacity={1}>
-        <Activity {...params} noLink={true} isShort={false} />
+        <Activity {...store} noLink={true} isShort={false} />
         <SubTextArea />
       </S.InnerContainer>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getIsDataOnlyId() {
+
+    const { id, ...info } = store;
+    return R.isEmpty(info);
+  }
 
   /**
    *
@@ -54,7 +73,30 @@ export default function ActivityPage(props) {
    *
    *
    */
-  async function getActivity() {}
+  async function onMountUpdate() {
+
+    const { id, ...info } = store;
+    if (!R.isEmpty(info)) return;
+
+    const reactions = {
+      own: true,
+      counts: true,
+      recent: true
+    };
+
+    const opts = {
+      enrich: true,
+      id_gte: id,
+      id_lte: id,
+      reactions,
+    };
+
+    const { STREAM_TOKEN, STREAM_KEY, STREAM_APP, USER } = auth.info;
+    const client = stream.connect(STREAM_KEY, STREAM_TOKEN, STREAM_APP);
+    const ref = client.feed('public', USER.id);
+    const [ data = {} ] = (await ref.get(opts)).results;
+    setStore(data);
+  }
 
   /**
    *

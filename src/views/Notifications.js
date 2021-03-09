@@ -80,7 +80,7 @@ export function Notification(props) {
   const actor = R.head(props.activities)?.actor.data;
 
   return (
-    <S.Container key={props.id}>
+    <S.Container key={props.id} onPress={onPress}>
       <S.ImageContainer>
         <ImageInitials size={'xl'} {...actor} />
         <S.Cirlce background={COLORS[props.verb]} />
@@ -98,6 +98,22 @@ export function Notification(props) {
       </S.UnreadContainer>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  async function onPress() {
+
+    const currId = props.id.split(':').pop();
+    navigation.push('Activity', {id: currId});
+    const { STREAM_TOKEN, STREAM_KEY, STREAM_APP, USER } = auth.info;
+    const client = stream.connect(STREAM_KEY, STREAM_TOKEN, STREAM_APP);
+    const ref = client.feed('notification', USER.id);
+    const res = await ref.get({mark_read: [props.id]});
+    setIsRead(true);
+  }
 
   /**
    *
@@ -163,7 +179,7 @@ S.ScrollView = styled.ScrollView`
   background: rgb(255, 255, 255);
 `;
 
-S.Container = styled.View`
+S.Container = styled.TouchableOpacity`
   position: relative;
   display: flex;
   flex-direction: row;
