@@ -2,6 +2,8 @@
 
 
 ```sh
+$ yarn install
+$ npx pod-install
 $ npx react-native start
 $ npx react-native run-ios
 ```

@@ -21,18 +21,18 @@ import CreatePost from './CreatePost';
 export default function WhatsYourMind(props) {
 
   const auth = React.useContext(AuthContext.Context);
+  const [ isOpen, setIsOpen ] = React.useState();
 
   return (
-    <React.Fragment>
-      <S.Container onPress={onPress}>
-        <ImageInitials size={'mid'} {...auth.info.USER} />
-        <U.Space width={10} />
-        <T.CL>What's on your mind?</T.CL>
-        <S.IconWrapper>
-          <Icons.Plus color={'rgb(6, 189, 182)'} />
-        </S.IconWrapper>
-      </S.Container>
-    </React.Fragment>
+    <S.Container onPress={onOpenPost}>
+      {isOpen && <CreatePost onClose={() => setIsOpen(false)} />}
+      <ImageInitials size={'mid'} {...auth.info.USER} />
+      <U.Space width={10} />
+      <T.CL>What's on your mind?</T.CL>
+      <S.IconWrapper>
+        <Icons.Plus color={'rgb(6, 189, 182)'} />
+      </S.IconWrapper>
+    </S.Container>
   );
 
   /**
@@ -40,7 +40,7 @@ export default function WhatsYourMind(props) {
    *
    *
    */
-  function onPress() {
+  function onOpenPost() {
     setIsOpen(true);
   }
 }
@@ -58,6 +58,7 @@ S.Container = styled.TouchableOpacity`
   flex-direction: row;
   align-items: center;
   height: 60px;
+  width: 100%;
   padding: 10px 10px;
   background: rgb(255, 255, 255);
   margin: 10px 0px;

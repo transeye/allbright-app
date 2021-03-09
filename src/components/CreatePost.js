@@ -11,6 +11,7 @@ import * as T from './Typography';
 import Button from './Button';
 import * as AuthContext from './AuthContext';
 import ImageInitials from './ImageInitials';
+import CameraRoll from './CameraRoll';
 
 
 /**
@@ -21,60 +22,64 @@ import ImageInitials from './ImageInitials';
  *  - https://docs.expo.io/bare/installing-unimodules
  *  - https://docs.expo.io/versions/latest/sdk/media-library
  */
-export default function CreatePost() {
+export default function CreatePost(props) {
 
   const auth = React.useContext(AuthContext.Context);
   const [ text, setText ] = React.useState();
   const [ hasPermission, setHasPermission ] = React.useState();
   const [ photos, setPhotos ] = React.useState();
+  const [ isPreviewOpen, setIsPreviewOpen ] = React.useState();
   React.useEffect(() => { onCameraAssets(); }, []);
   // <Modal animationType={'slide'}></Modal>
 
   return (
-    <S.SafeContainer>
-      <S.Container behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-        <S.HeaderContainer>
-          <U.ThreeColumns>
-            <S.CloseWrapper>
-              <Icons.Close />
-            </S.CloseWrapper>
-            <T.H3>Create post</T.H3>
-            <Button onPress={onPress} style={{width: 80, borderRadius: 4, height: 35}}>
-              <TT.H3>Post</TT.H3>
-            </Button>
-          </U.ThreeColumns>
-        </S.HeaderContainer>
-        <S.ScrollView>
-          <S.PreviewTop>
-            <ImageInitials size={'mid'} isMe={true} />
-            <S.PreviewInfo>
-              <T.CMB color={'black'}>{auth.info.USER.name}</T.CMB>
-              <T.CS>Posting to Feed</T.CS>
-            </S.PreviewInfo>
-          </S.PreviewTop>
-          <S.TextArea
-            multiline={true}
-            onChangeText={txt => setText(txt)}
-            value={text}
-            placeholder={'What\'s on your mind?'}
-            autoFocus={true}
-          />
-          <S.CameraContainer>
-            <U.SpaceBetween>
-              <T.H3>Choose photos</T.H3>
-              <T.H4 color={'rgb(0, 100, 250)'}>See All</T.H4>
-            </U.SpaceBetween>
-            <U.Space height={10} />
-            {hasPermission ? <Preview photos={photos} /> : <Permission />}
-          </S.CameraContainer>
-          <S.Option>
-            <Icons.Poll color={'rgb(50, 250, 0)'} width={35} height={35} />
-            <U.Space width={10} />
-            <T.H4 weight={'normal'} color={'black'}>Create Poll</T.H4>
-          </S.Option>
-        </S.ScrollView>
-      </S.Container>
-    </S.SafeContainer>
+    <S.SuperContainer animationType={'slide'} onRequestClose={() => {}}>
+      <S.SafeContainer>
+        <S.Container behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+          <S.HeaderContainer>
+            <U.ThreeColumns>
+              <S.CloseWrapper onPress={props.onClose}>
+                <Icons.Close />
+              </S.CloseWrapper>
+              <T.H3>Create post</T.H3>
+              <Button onPress={onPost} style={{width: 80, borderRadius: 4, height: 35}}>
+                <TT.H3>Post</TT.H3>
+              </Button>
+            </U.ThreeColumns>
+          </S.HeaderContainer>
+          <S.ScrollView>
+            <S.PreviewTop>
+              <ImageInitials size={'mid'} isMe={true} />
+              <S.PreviewInfo>
+                <T.CMB color={'black'}>{auth.info.USER.name}</T.CMB>
+                <T.CS>Posting to Feed</T.CS>
+              </S.PreviewInfo>
+            </S.PreviewTop>
+            <S.TextArea
+              multiline={true}
+              onChangeText={txt => setText(txt)}
+              value={text}
+              placeholder={'What\'s on your mind?'}
+              // autoFocus={true}
+            />
+            <S.CameraContainer>
+              <U.SpaceBetween>
+                <T.H3>Choose photos</T.H3>
+                <T.H4 color={'rgb(0, 100, 250)'}>See All</T.H4>
+              </U.SpaceBetween>
+              <U.Space height={10} />
+              {hasPermission ? <Preview onPress={() => setIsPreviewOpen(true)} photos={photos} /> : <Permission />}
+              {isPreviewOpen && <CameraRoll onClose={() => setIsPreviewOpen(false)} />}
+            </S.CameraContainer>
+            <S.Option>
+              <Icons.Poll color={'rgb(50, 250, 0)'} width={35} height={35} />
+              <U.Space width={10} />
+              <T.H4 weight={'normal'} color={'black'}>Create Poll</T.H4>
+            </S.Option>
+          </S.ScrollView>
+        </S.Container>
+      </S.SafeContainer>
+    </S.SuperContainer>
   );
 
   /**
@@ -82,8 +87,17 @@ export default function CreatePost() {
    *
    *
    */
-  function onPress() {
-    console.log(`onPress`, onPress);
+  function onClose() {
+    props.onClose();
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onPost() {
+
   }
 
   /**
@@ -163,19 +177,13 @@ export function Preview(props) {
     const winWidth = Dimensions.get('window').width;
     const currWidth = winWidth - 30 - 10;
     style.width = (currWidth / 3);
+    const subProps = { key: elm.id, onPress: () => props.onPress(), isLast };
 
     return (
-      <S.PreviewOne key={elm.id} isLast={isLast} onPress={onPress}>
+      <S.PreviewOne {...subProps}>
         <Image style={style} source={{uri: elm.uri}} />
       </S.PreviewOne>
     );
-
-    /**
-     *
-     *
-     *
-     */
-    function onPress() {}
   }
 }
 
@@ -187,6 +195,10 @@ export function Preview(props) {
  *
  */
 const S = {};
+
+S.SuperContainer = styled.Modal`
+
+`;
 
 S.SafeContainer = styled.SafeAreaView`
   flex: 1;

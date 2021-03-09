@@ -4,7 +4,7 @@
  *
  *
  */
-// export default require('./00.App.js').default;
+export default require('./00.App.js').default;
 // export default require('./01.Icons.js').default;
 // export default require('./02.Button.js').default;
 // export default require('./03.Input.js').default;
@@ -30,4 +30,5 @@
 // export default require('./23.On.Welcome.js').default;
 // export default require('./24.Profile.js').default;
 // export default require('./25.CreatePost.js').default;
-export default require('./26.CameraRoll.js').default;
+// export default require('./26.CameraRoll.js').default;
+// export default require('./27.WhatsYourMind.js').default;

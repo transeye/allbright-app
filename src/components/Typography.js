@@ -60,7 +60,7 @@ export const H3 = styled.Text`
   font-weight: bold;
   font-size: 20px;
   line-height: 25px;
-  /* color: rgb(65, 65, 67); */
+  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
 `;
 
 

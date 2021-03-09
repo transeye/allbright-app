@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { Dimensions, Image } from 'react-native';
 import * as MediaLibrary from 'expo-media-library';
+import * as Haptic from 'expo-haptics';
 
 import * as U from './Utils';
 import * as T from './Typography';
@@ -13,8 +14,8 @@ import * as Icons from './Icons';
  *
  *
  *
- *
- *
+ *  Resources:
+ *  - https://github.com/expo/expo/tree/sdk-40/packages/expo-haptics
  */
 export default function CameraRoll(props) {
 
@@ -23,14 +24,14 @@ export default function CameraRoll(props) {
   React.useEffect(() => { onMountUpdate(); }, []);
 
   return (
-    <S.Container>
+    <S.Container animationType={'slide'}>
       <S.Header>
         <U.ThreeColumns>
-          <S.CloseWrapper>
+          <S.CloseWrapper onPress={() => props.onClose()}>
             <Icons.Close />
           </S.CloseWrapper>
           <T.H3>Camera roll</T.H3>
-          <TT.H3>Done</TT.H3>
+          <TT.H3 onPress={onPressDone}>Done</TT.H3>
         </U.ThreeColumns>
       </S.Header>
       <S.ScrollView>
@@ -56,7 +57,7 @@ export default function CameraRoll(props) {
    *
    *
    */
-  function onPress() {}
+  function onPressDone() {}
 
   /**
    *
@@ -71,7 +72,7 @@ export default function CameraRoll(props) {
     const currWidth = winWidth - 6;
     style.width = (currWidth / 3);
     const isSelect = store.includes(elm.id);
-    const subProps = { key: elm.id, style, isLast, onPress, isSelect };
+    const subProps = {key: elm.id, style, isLast, onPress, isSelect};
 
     return (
       <S.PreviewTouch {...subProps}>
@@ -87,7 +88,9 @@ export default function CameraRoll(props) {
      *
      */
     function onPress() {
+
       setStore(prev => {
+        Haptic.impactAsync('light');
         if (prev.includes(elm.id)) return prev.filter(sub => sub !== elm.id);
         return prev.concat(elm.id);
       });
@@ -103,7 +106,7 @@ export default function CameraRoll(props) {
  */
 const S = {};
 
-S.Container = styled.View`
+S.Container = styled.Modal`
   flex: 1;
 `;
 
@@ -113,9 +116,10 @@ S.Header = styled.View`
   align-items: flex-end;
   width: 100%;
   height: 100px;
-  background: red;
   padding: 0px 15px;
   padding-bottom: 5px;
+  border-bottom-width: 0.5px;
+  border-color: rgb(242, 231, 223);
 `;
 
 S.CloseWrapper = styled.TouchableOpacity`
@@ -134,7 +138,7 @@ S.ScrollView = styled.ScrollView.attrs(() => ({
     flexWrap: 'wrap',
   }]
 }))`
-  padding-top: 3px;
+
 `;
 
 S.PreviewTouch = styled.TouchableOpacity`
@@ -180,5 +184,5 @@ S.PreviewTick = styled.View`
 const TT = {};
 
 TT.H3 = styled(T.H3)`
-  color: rgb(255, 255, 255);
+  color: rgb(250, 125, 0);
 `;
