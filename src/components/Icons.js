@@ -7,6 +7,26 @@ import Svg, { G, Polygon, Path, Polyline } from 'react-native-svg';
  *
  *
  */
+export function Location(props) {
+
+  return (
+    <Svg width="18" height="18" color={'rgb(6, 189, 182)'} viewBox="0 0 18 18" fill="none" {...props}>
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M3.75 6.75C3.75 3.8475 6.0975 1.5 9 1.5C11.9025 1.5 14.25 3.8475 14.25 6.75C14.25 10.6875 9 16.5 9 16.5C9 16.5 3.75 10.6875 3.75 6.75ZM7.125 6.75C7.125 7.785 7.965 8.625 9 8.625C10.035 8.625 10.875 7.785 10.875 6.75C10.875 5.715 10.035 4.875 9 4.875C7.965 4.875 7.125 5.715 7.125 6.75Z"
+        fill="currentColor"
+      />
+    </Svg>
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
 export function Poll(props) {
 
   return (

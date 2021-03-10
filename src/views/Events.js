@@ -7,6 +7,7 @@ import * as R from 'ramda';
 
 import config from '../../config';
 import * as T from '../components/Typography';
+import * as Icons from '../components/Icons';
 import * as AuthContext from '../components/AuthContext';
 
 
@@ -24,7 +25,7 @@ export default function Events(props) {
 
   return (
     <S.ScrollView>
-      {next?.map(getEvent)}
+      {next?.slice(0, 4)?.map(getEvent)}
     </S.ScrollView>
   );
 
@@ -39,7 +40,18 @@ export default function Events(props) {
       <S.Container key={elm.sys.id}>
         <FastImage style={SS.img} source={{uri: elm.cardImage.url}} />
         <S.InfoContainer>
-          <T.CMB>{dayjs(elm.startTime).format('ddd D MMM | h:mmA')} GMT</T.CMB>
+          <T.C color={'rgb(6, 189, 182)'}>
+            {dayjs(elm.startTime).format('ddd D MMM | h:mmA')} GMT
+          </T.C>
+          <T.CMB numberOfLines={3}>
+            {elm.title}
+          </T.CMB>
+          <S.SubInfo>
+            <Icons.Location />
+            <T.CS opacity={1} color={'rgb(6, 189, 182)'}>
+              {elm.location}
+            </T.CS>
+          </S.SubInfo>
         </S.InfoContainer>
       </S.Container>
     );
@@ -116,7 +128,7 @@ S.ScrollView = styled.ScrollView`
 S.Container = styled.TouchableOpacity`
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: stretch;
   border-width: 1px;
   border-color: rgb(242, 231, 223);
   margin: 0px 15px;
@@ -126,5 +138,18 @@ S.Container = styled.TouchableOpacity`
 `;
 
 S.InfoContainer = styled.View`
+  width: 100%;
   margin-left: 10px;
+  padding-top: 10px;
+  flex-grow: 1;
+  flex-shrink: 1;
+`;
+
+S.SubInfo = styled.View`
+  margin-top: auto;
+  margin-bottom: 10px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 `;

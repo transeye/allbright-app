@@ -20,7 +20,7 @@ const CurrTheme = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    background: 'rgb(219, 214, 211)'
+    background: 'rgb(249, 244, 241)'
   }
 };
 
