@@ -35,3 +35,4 @@ export default require('./00.App.js').default;
 // export default require('./28.Notifications.js').default;
 // export default require('./29.Settings.js').default;
 // export default require('./30.Events.js').default;
+// export default require('./31.Event.js').default;

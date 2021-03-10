@@ -40,6 +40,7 @@ import Login from './Login';
 import Reset from './Reset';
 import Home from './Home';
 import EventsInner from './Events';
+import Event from './Event';
 import OnDemand from './OnDemand';
 import MyEvents from './MyEvents';
 import Edit from './Edit';
@@ -131,6 +132,7 @@ export function PostAuthStack() {
       <Stack.Screen name="Notifications" component={Notifications} />
       <Stack.Screen name="Settings" component={Settings} options={{headerShown: false}} />
       <Stack.Screen name="Activity" component={Activity} />
+      <Stack.Screen name="Event" component={Event} options={{headerShown: false}} />
       <Stack.Screen name="Group" component={Group} options={{headerShown: false}} />
       <Stack.Screen name="Profile" component={Profile} options={{headerShown: false}} />
     </Stack.Navigator>

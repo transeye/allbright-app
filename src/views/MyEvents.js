@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
 
+
 /**
  *
  *
@@ -11,11 +12,21 @@ import Button from '../components/Button';
  */
 export default function MyEvents(props) {
 
+  const [ store, setStore ] = React.useState();
+  React.useEffect(() => { getMyEvents(); }, []);
+
   return (
     <S.Container>
       <T.H1>MyEvents</T.H1>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  async function getMyEvents() {}
 }
 
 

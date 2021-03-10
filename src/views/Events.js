@@ -1,11 +1,13 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
 
 import config from '../../config';
+import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
 import * as AuthContext from '../components/AuthContext';
@@ -18,6 +20,7 @@ import * as AuthContext from '../components/AuthContext';
  */
 export default function Events(props) {
 
+  const navigation = useNavigation();
   const auth = React.useContext(AuthContext.Context);
   const [ events, setEvents ] = React.useState();
   const next = React.useMemo(getUpcomingEvents, [events]);
@@ -37,12 +40,13 @@ export default function Events(props) {
   function getEvent(elm) {
 
     return (
-      <S.Container key={elm.sys.id}>
+      <S.Container key={elm.sys.id} onPress={() => navigation.push('Event', elm)}>
         <FastImage style={SS.img} source={{uri: elm.cardImage.url}} />
         <S.InfoContainer>
           <T.C color={'rgb(6, 189, 182)'}>
             {dayjs(elm.startTime).format('ddd D MMM | h:mmA')} GMT
           </T.C>
+          <U.Space height={5} />
           <T.CMB numberOfLines={3}>
             {elm.title}
           </T.CMB>
@@ -50,6 +54,9 @@ export default function Events(props) {
             <Icons.Location />
             <T.CS opacity={1} color={'rgb(6, 189, 182)'}>
               {elm.location}
+            </T.CS>
+            <T.CS opacity={1} style={{marginLeft: 'auto', color: 'black'}}>
+              {Math.floor(Math.random() * 100)} going
             </T.CS>
           </S.SubInfo>
         </S.InfoContainer>
@@ -140,6 +147,7 @@ S.Container = styled.TouchableOpacity`
 S.InfoContainer = styled.View`
   width: 100%;
   margin-left: 10px;
+  padding-right: 10px;
   padding-top: 10px;
   flex-grow: 1;
   flex-shrink: 1;

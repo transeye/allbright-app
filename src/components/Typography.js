@@ -199,7 +199,7 @@ export const CL = styled.Text`
   font-weight: normal;
   font-size: 16px;
   line-height: 22px;
-  color: rgb(65, 65, 67);
+  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
   opacity: ${p => p?.opacity ?? 0.5};
 `;
 
