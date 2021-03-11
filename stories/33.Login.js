@@ -25,7 +25,7 @@ export default function CurrentStory() {
   return (
     <AuthContext.Provider>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName="Story">
+        <Stack.Navigator screenOptions={{headerShown: false}}>
           <Stack.Screen name="Story" component={Login} />
         </Stack.Navigator>
       </NavigationContainer>

@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { Platform, Keyboard, StatusBar } from 'react-native';
+import { Platform, Keyboard, ActivityIndicator } from 'react-native';
 
 import config from '../../config';
 import * as U from '../components/Utils';
@@ -57,7 +57,7 @@ export default function Login(props) {
         </S.InnerContainer>
         <S.SubContainer>
           <Button onPress={onLogin}>
-            <T.C>LOGIN</T.C>
+            {isLoading ? <ActivityIndicator color={'rgb(255, 255, 255)'} /> : <T.C>LOGIN</T.C>}
           </Button>
         </S.SubContainer>
       </S.Container>
@@ -82,6 +82,8 @@ export default function Login(props) {
    */
   async function onLogin() {
 
+    if (isLoading) return;
+    setIsLoading(true);
     const PATH_URL = config.BASE_PATH + '/api/auth';
     const body = { email: email.current, password: password.current };
     const opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
