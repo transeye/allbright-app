@@ -1,7 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { ActivityIndicator } from 'react-native';
-
 import * as T from './Typography';
 
 
@@ -58,28 +57,6 @@ export default function Button(props) {
  *
  *
  */
-const S = {};
-
-S.Container = styled.TouchableOpacity`
-  width: 100%;
-  height: 45px;
-  border-radius: 50px;
-  align-items: center;
-  justify-content: center;
-  background: ${props => {
-    if (props.isSecondary) return 'rgb(40, 83, 107)';
-    if (props.isTertiary) return 'rgb(243, 233, 226)';
-    if (props.isWhite) return 'rgb(255, 255, 255)';
-    return 'rgb(6, 189, 182)';
-  }};
-`;
-
-
-/**
- *
- *
- *
- */
 export function TinyButton(props) {
 
   const subProps = {
@@ -115,6 +92,28 @@ export function TinyButton(props) {
     );
   }
 }
+
+
+/**
+ *
+ *
+ *
+ */
+const S = {};
+
+S.Container = styled.TouchableOpacity`
+  width: 100%;
+  height: 45px;
+  border-radius: 50px;
+  align-items: center;
+  justify-content: center;
+  background: ${props => {
+    if (props.isSecondary) return 'rgb(40, 83, 107)';
+    if (props.isTertiary) return 'rgb(243, 233, 226)';
+    if (props.isWhite) return 'rgb(255, 255, 255)';
+    return 'rgb(6, 189, 182)';
+  }};
+`;
 
 
 /**

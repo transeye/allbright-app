@@ -6,6 +6,7 @@ import * as stream from 'getstream';
 
 import * as T from '../components/Typography';
 import { TinyButton } from '../components/Button';
+import { BasicHeader } from '../components/Header';
 import Activity from '../components/Activity';
 import ActivityLoading from '../components/ActivityLoading';
 import * as AuthContext from '../components/AuthContext';
@@ -23,21 +24,22 @@ export default function ActivityPage(props) {
   const auth = React.useContext(AuthContext.Context);
   React.useEffect(() => { onMountUpdate(); }, []);
 
-  if (getIsDataOnlyId()) {
-    return (
-      <S.WaitContainer>
-        <ActivityLoading />
-      </S.WaitContainer>
-    );
-  }
-
   return (
-    <S.Container>
-      <S.InnerContainer onPress={Keyboard.dismiss} activeOpacity={1}>
-        <Activity {...store} noLink={true} isShort={false} />
-        <SubTextArea />
-      </S.InnerContainer>
-    </S.Container>
+    <S.SuperContainer>
+      <BasicHeader {...props} name={'Post'} />
+      <S.ScrollView>
+        {getIsDataOnlyId() ? (
+          <ActivityLoading />
+        ) : (
+          <Activity
+            {...store}
+            noLink={true}
+            isShort={false}
+          />
+        )}
+      </S.ScrollView>
+      <SubTextArea />
+    </S.SuperContainer>
   );
 
   /**
@@ -126,6 +128,13 @@ S.WaitContainer = styled.View`
   background: rgb(255, 255, 255);
 `;
 
+S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
+  keyboardVerticalOffset: -30,
+  behavior: Platform.OS === 'ios' ? 'padding' : 'height',
+}))`
+  flex: 1;
+`;
+
 S.Container = styled.KeyboardAvoidingView.attrs(props => ({
   keyboardVerticalOffset: 70,
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
@@ -136,6 +145,10 @@ S.Container = styled.KeyboardAvoidingView.attrs(props => ({
 
 S.InnerContainer = styled.TouchableOpacity`
   flex: 1;
+`;
+
+S.ScrollView = styled.ScrollView`
+
 `;
 
 S.TextAreaContainer = styled.View`

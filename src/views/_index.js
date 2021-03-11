@@ -4,6 +4,7 @@
  *
  */
 import React from 'react';
+import { Easing } from 'react-native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
@@ -95,10 +96,10 @@ export function PreAuthStack() {
     <Stack.Navigator {...getSubProps()}>
       <Stack.Screen name="AppStart" component={AppStart} options={{headerShown: false}} />
       <Stack.Screen name="Register" component={Register} />
-      <Stack.Screen name="Welcome" component={Welcome} />
-      <Stack.Screen name="Goals" component={Goals} />
-      <Stack.Screen name="Login" component={Login} options={{headerShown: false}} />
-      <Stack.Screen name="Reset" component={Reset} />
+      <Stack.Screen name="Welcome"  component={Welcome} />
+      <Stack.Screen name="Goals"    component={Goals} />
+      <Stack.Screen name="Login"    component={Login} options={{headerShown: false}} />
+      <Stack.Screen name="Reset"    component={Reset} />
     </Stack.Navigator>
   );
 
@@ -126,16 +127,16 @@ export function PostAuthStack() {
 
   return (
     <Stack.Navigator {...getSubProps()}>
-      <Stack.Screen name="TabNavigator" component={TabNavigator} options={getHeader} />
-      <Stack.Screen name="Messages" component={Messages} />
-      <Stack.Screen name="ChatPane" component={ChatPane} options={{headerShown: false}} />
-      <Stack.Screen name="Notifications" component={Notifications} />
-      <Stack.Screen name="Settings" component={Settings} options={{headerShown: false}} />
-      <Stack.Screen name="Activity" component={Activity} />
-      <Stack.Screen name="Event" component={Event} options={{headerShown: false}} />
-      <Stack.Screen name="Course" component={Course} options={{headerShown: false}} />
-      <Stack.Screen name="Group" component={Group} options={{headerShown: false}} />
-      <Stack.Screen name="Profile" component={Profile} options={{headerShown: false}} />
+      <Stack.Screen name="TabNavigator"  component={TabNavigator}  options={getHeader} />
+      <Stack.Screen name="Messages"      component={Messages}      options={{headerShown: false}} />
+      <Stack.Screen name="ChatPane"      component={ChatPane}      options={{headerShown: false}} />
+      <Stack.Screen name="Notifications" component={Notifications} options={{headerShown: false}} />
+      <Stack.Screen name="Settings"      component={Settings}      options={{headerShown: false}} />
+      <Stack.Screen name="Activity"      component={Activity}      options={{headerShown: false}} />
+      <Stack.Screen name="Event"         component={Event}         options={{headerShown: false}} />
+      <Stack.Screen name="Course"        component={Course}        options={{headerShown: false}} />
+      <Stack.Screen name="Group"         component={Group}         options={{headerShown: false}} />
+      <Stack.Screen name="Profile"       component={Profile}       options={{headerShown: false}} />
     </Stack.Navigator>
   );
 
@@ -149,6 +150,12 @@ export function PostAuthStack() {
     return {
       initialRouteName: 'TabNavigator',
       headerMode: 'screen',
+      screenOptions: {
+        transitionSpec: {
+          open:  { animation: 'timing', config: { duration: 200, easing: Easing.out(Easing.poly(4)) } },
+          close: { animation: 'timing', config: { duration: 500, easing: Easing.out(Easing.poly(4)) } }
+        }
+      }
     };
   }
 }
@@ -163,11 +170,11 @@ export function TabNavigator(props) {
 
   return (
     <Tab.Navigator {...subProps()}>
-      <Tab.Screen name="Home" component={Home} />
+      <Tab.Screen name="Home"    component={Home} />
       <Tab.Screen name="Connect" component={Connect} />
       <Tab.Screen name="Academy" component={Academy} />
-      <Tab.Screen name="Events" component={Events} />
-      <Tab.Screen name="Edit" component={Edit} />
+      <Tab.Screen name="Events"  component={Events} />
+      <Tab.Screen name="Edit"    component={Edit} />
     </Tab.Navigator>
   );
 
@@ -205,10 +212,10 @@ export function Connect() {
 
   return (
     <Top.Navigator {...getSubProps()}>
-      <Top.Screen name="Feed" component={Feed} />
-      <Top.Screen name="Groups" component={Groups} />
+      <Top.Screen name="Feed"    component={Feed} />
+      <Top.Screen name="Groups"  component={Groups} />
       <Top.Screen name="Members" component={Members} />
-      <Top.Screen name="Labs" component={Labs} />
+      <Top.Screen name="Labs"    component={Labs} />
     </Top.Navigator>
   );
 
@@ -244,7 +251,7 @@ export function Academy() {
   return (
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="All Courses" component={Courses} />
-      <Top.Screen name="My Courses" component={MyCourses} />
+      <Top.Screen name="My Courses"  component={MyCourses} />
     </Top.Navigator>
   );
 
@@ -278,8 +285,8 @@ export function Events() {
   return (
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="All Events" component={EventsInner} />
-      <Top.Screen name="On-demand" component={OnDemand} />
-      <Top.Screen name="My Events" component={MyEvents} />
+      <Top.Screen name="On-demand"  component={OnDemand} />
+      <Top.Screen name="My Events"  component={MyEvents} />
     </Top.Navigator>
   );
 

@@ -18,8 +18,8 @@ export default {
    *
    *
    */
-  BASE_PATH: process.env.NODE_ENV === 'production' ? 'https://allbright-web.vercel.app' : 'http://192.168.1.33:3000',
-  // BASE_PATH: 'https://allbright-web.vercel.app',
+  // BASE_PATH: process.env.NODE_ENV === 'production' ? 'https://allbright-web.vercel.app' : 'http://192.168.1.33:3000',
+  BASE_PATH: 'https://allbright-web.vercel.app',
 
   /**
    *

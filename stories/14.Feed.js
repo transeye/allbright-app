@@ -29,7 +29,7 @@ export default function CurrentStory() {
       <NavigationContainer>
         <Stack.Navigator initialRouteName="Feed">
           <Stack.Screen name="Feed" component={Feed} />
-          <Stack.Screen name="Activity" component={Activity} />
+          <Stack.Screen name="Activity" component={Activity} options={{headerShown: false}} />
           <Stack.Screen name="Profile" component={Profile} options={{headerShown: false}} />
         </Stack.Navigator>
       </NavigationContainer>

@@ -58,7 +58,7 @@ export default function Header(props) {
     if (myTabName === 'Connect') return <T.H2>Connect</T.H2>;
     if (myTabName === 'Academy') return <T.H2>Academy</T.H2>;
     if (myTabName === 'Events') return <T.H2>Events</T.H2>;
-    if (myTabName === 'Edit') return <Icons.EditLogo />
+    if (myTabName === 'Edit') return <I.EditLogo />
     return <I.Logo width={136} />;
   }
 }
@@ -71,13 +71,15 @@ export default function Header(props) {
  */
 export function BasicHeader(props) {
   // console.log(`BasicHeader:props`, props);
-  const name = props?.scene?.route?.name ?? props.name;
+  const name = props.name ?? props?.scene?.route?.name;
+  const navigation = useNavigation();
+  const goBack = props.navigation?.goBack ?? navigation.goBack;
 
   return (
-    <S.Container bg={'rgb(249, 244, 241)'} noBorder={true}>
+    <S.Container bg={'rgb(249, 244, 241)'}>
       <S.BasicContainer>
         <S.Absolute>
-          <S.BackWrapper>
+          <S.BackWrapper onPress={goBack}>
             <I.ShortArrow />
           </S.BackWrapper>
         </S.Absolute>
@@ -87,19 +89,11 @@ export function BasicHeader(props) {
       </S.BasicContainer>
     </S.Container>
   );
-
-  /**
-   *
-   *
-   *
-   */
-  function onPress() {
-    props.navigation.goBack();
-  }
 }
 
 
 /**
+ *
  *
  *
  *  Resources:
@@ -139,7 +133,7 @@ S.InnerContainer = styled.View`
 `;
 
 S.BasicContainer = styled.View`
-  height: 50px;
+  height: 30px;
   position: relative;
   display: flex;
   flex-direction: row;

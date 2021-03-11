@@ -8,6 +8,7 @@ import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
+import { BasicHeader } from '../components/Header';
 import * as AuthContext from '../components/AuthContext';
 
 
@@ -45,7 +46,10 @@ export default function Messages(props) {
 
   return (
     <S.Container>
-      {channels?.map(getConvo)}
+      <BasicHeader {...props} name={'Messages'} />
+      <S.ScrollView showsVerticalScrollIndicator={false}>
+        {channels?.map(getConvo)}
+      </S.ScrollView>
     </S.Container>
   );
 
@@ -197,7 +201,11 @@ export default function Messages(props) {
  */
 const S = {};
 
-S.Container = styled.ScrollView`
+S.Container = styled.View`
+  flex: 1;
+`;
+
+S.ScrollView = styled.ScrollView`
   flex: 1;
   background: rgb(255, 255, 255);
 `;

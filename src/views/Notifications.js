@@ -10,6 +10,7 @@ import config from '../../config';
 import * as T from '../components/Typography'
 import * as Icons from '../components/Icons';
 import * as AuthContext from '../components/AuthContext';
+import { BasicHeader } from '../components/Header';
 import ImageInitials from '../components/ImageInitials';
 
 
@@ -45,9 +46,12 @@ export default function Notifications(props) {
   React.useEffect(() => { onMountUpdate(); }, []);
 
   return (
-    <S.ScrollView showsVerticalScrollIndicator={false}>
-      {store?.map(elm => <Notification key={elm.id} {...elm} />)}
-    </S.ScrollView>
+    <S.Container>
+      <BasicHeader {...props} name={'Notifications'} />
+      <S.ScrollView showsVerticalScrollIndicator={false}>
+        {store?.map(elm => <Notification key={elm.id} {...elm} />)}
+      </S.ScrollView>
+    </S.Container>
   );
 
   /**
@@ -80,7 +84,7 @@ export function Notification(props) {
   const actor = R.head(props.activities)?.actor.data;
 
   return (
-    <S.Container key={props.id} onPress={onPress}>
+    <S.InnerContainer key={props.id} onPress={onPress}>
       <S.ImageContainer>
         <ImageInitials size={'xl'} {...actor} />
         <S.Cirlce background={COLORS[props.verb]} />
@@ -96,7 +100,7 @@ export function Notification(props) {
       <S.UnreadContainer>
         {!isRead && <S.Unread />}
       </S.UnreadContainer>
-    </S.Container>
+    </S.InnerContainer>
   );
 
   /**
@@ -174,12 +178,16 @@ export function Notification(props) {
  */
 const S = {};
 
+S.Container = styled.View`
+  flex: 1;
+`;
+
 S.ScrollView = styled.ScrollView`
   flex: 1;
   background: rgb(255, 255, 255);
 `;
 
-S.Container = styled.TouchableOpacity`
+S.InnerContainer = styled.TouchableOpacity`
   position: relative;
   display: flex;
   flex-direction: row;

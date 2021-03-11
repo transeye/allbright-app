@@ -4,6 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 
 import * as Utils from './_utils';
+import * as AuthContext from '../src/components/AuthContext';
 import Activity from '../src/views/Activity';
 
 
@@ -41,11 +42,13 @@ function Wrapper() {
 export default function CurrentStory() {
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator initialRouteName="Story">
-        <Stack.Screen name="Story" component={Wrapper} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <AuthContext.Provider>
+      <NavigationContainer>
+        <Stack.Navigator screenOptions={{headerShown: false}}>
+          <Stack.Screen name="Story" component={Wrapper} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </AuthContext.Provider>
   );
 }
 

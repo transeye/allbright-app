@@ -4,9 +4,11 @@ import dayjs from 'dayjs';
 import updateLocale from 'dayjs/plugin/updateLocale';
 import relativeTime from 'dayjs/plugin/relativeTime';
 
+import * as U from './Utils';
 import * as T from './Typography';
 import ImageInitials from './ImageInitials';
 import { TinyButton } from './Button';
+
 
 /**
  *
@@ -18,6 +20,7 @@ dayjs.extend(relativeTime);
 
 
 /**
+ *
  *
  *
  *  Resources:
@@ -48,13 +51,13 @@ dayjs.updateLocale('en', {
  */
 export default function ActivityComment(props) {
 
-  // console.log(`ActivityComment:props`, props);
-  const [ comments, setComments ] = React.useState(props.latest_reactions.comment);
+  const comm = props.latest_reactions.comment;
+  const [ comments, setComments ] = React.useState(comm);
   if (!comments) return null;
 
   return (
     <S.Container>
-      {comments?.map(elm => <Comment key={elm.id} {...elm} />)}
+      {comments?.map(getComment)}
     </S.Container>
   );
 
@@ -63,41 +66,104 @@ export default function ActivityComment(props) {
    *
    *
    */
-  function Comment(subProps) {
-    console.log(`Comment:subProps`, subProps);
-    const actor = subProps.user.data;
-    const time = dayjs(subProps.created_at).fromNow(true);
+  function getComment(elm) {
+
+    const subProps = {key: elm.id, ...elm};
+    return <Comment {...subProps} />;
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function Comment(props) {
+
+  const [ replies, setReplies ] = React.useState(props.latest_children?.reply);
+  const [ likes, setLikes ] = React.useState(props.latest_children?.like);
+  const [ isView, setIsView ] = React.useState(false);
+  const time = dayjs(props.created_at).fromNow(true);
+  const actor = props.user.data;
+  const numReplies = replies?.length;
+  const numLikes = likes?.length;
+
+  return (
+    <S.InnerContainer>
+      <ImageInitials {...actor} />
+      <S.InnerInfo>
+        <T.CMB>{actor.name}</T.CMB>
+        <T.CM>{props.data.text}</T.CM>
+        <S.SubInnerInfo>
+          <T.CS>{time}</T.CS>
+          <T.C style={{marginLeft: 20, color: 'rgb(65, 65, 67)'}} onPress={onPressReply}>
+            REPLY
+          </T.C>
+        </S.SubInnerInfo>
+        {getMaybeMore()}
+      </S.InnerInfo>
+    </S.InnerContainer>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getMaybeMore() {
+
+    if (isView) return replies?.map(getReply);
+    if (!numReplies) return null;
+
+    const subProps = {
+
+      onPress: () => setIsView(true),
+    };
 
     return (
-      <S.InnerContainer>
-        <ImageInitials {...actor} />
-        <S.InnerInfo>
-          <T.CMB>{actor.name}</T.CMB>
-          <T.CM>{subProps.data.text}</T.CM>
-          <S.SubInnerInfo>
-            <T.CS>{time}</T.CS>
-            <T.C style={{marginLeft: 20, color: 'rgb(65, 65, 67)'}} onPress={onPressReply}>
-              REPLY
-            </T.C>
-          </S.SubInnerInfo>
-          <S.ViewContainer>
-
-              <T.C color={'rgb(65, 65, 67)'}>
-                VIEW REPLIES (3)
-              </T.C>
-
-          </S.ViewContainer>
-        </S.InnerInfo>
-      </S.InnerContainer>
+      <S.TinyButton {...subProps}>
+        VIEW REPLIES ({numReplies})
+      </S.TinyButton>
     );
-
-    /**
-     *
-     *
-     *
-     */
-    function onPressReply() {}
   }
+
+  /**
+   *
+   *
+   *
+   */
+  function getReply(elm) {
+
+    const subProps = {key: elm.id, ...elm};
+    return <Reply {...subProps} />;
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onPressReply() {}
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function Reply(props) {
+
+  return (
+    <SR.Container>
+      <ImageInitials {...props.user.data} size={'sml'} />
+      <SR.InnerInfo>
+        <T.CMB>{props.user.data.name}</T.CMB>
+        <T.CM>{props.data.text}</T.CM>
+      </SR.InnerInfo>
+    </SR.Container>
+  );
 }
 
 
@@ -113,7 +179,6 @@ S.Container = styled.View`
   flex-direction: column;
   padding: 0px 15px;
   padding-top: 20px;
-  /* background: yellow; */
 `;
 
 S.InnerContainer = styled.View`
@@ -122,30 +187,49 @@ S.InnerContainer = styled.View`
   flex-direction: row;
   align-items: flex-start;
   margin-bottom: 20px;
-  /* background: red; */
 `;
 
 S.InnerInfo = styled.View`
   flex-shrink: 1;
   margin-left: 10px;
-  background: rgba(0, 250, 0, 0.5);
 `;
 
 S.SubInnerInfo = styled.View`
   display: flex;
   flex-direction: row;
   margin-top: 5px;
+  margin-bottom: 5px;
 `;
 
-S.ViewContainer = styled.View`
+S.ViewContainer = styled.TouchableOpacity`
   margin-top: 10px;
   padding: 6px 10px;
   background: rgb(243, 233, 226);
   border-radius: 4px;
+  width: 150px;
 `;
 
-// S.ViewButton = styled.TouchableOpacity`
-//   padding: 6px 10px;
-//   background: rgb(243, 233, 226);
-//   border-radius: 4px;
-// `;
+S.TinyButton = styled(TinyButton)`
+  border-radius: 10px;
+  padding: 6px 12px;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const SR = {};
+
+SR.Container = styled.View`
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  margin-top: 5px;
+`;
+
+SR.InnerInfo = styled.View`
+  flex-shrink: 1;
+  margin-left: 10px;
+`;
