@@ -32,6 +32,8 @@ const TIME_OPTS = {
  *
  *
  *
+ *
+ *
  */
 export default function ChatPane(props) {
 
@@ -148,7 +150,7 @@ export default function ChatPane(props) {
       _id: rawMessage.messageId,
       text: rawMessage.message,
       createdAt: new Date(rawMessage.createdAt),
-      user: {_id: userGiftChatId, name}
+      user: { _id: userGiftChatId, name: userName }
     };
   }
 
