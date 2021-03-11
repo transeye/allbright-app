@@ -71,7 +71,7 @@ export default function Events(props) {
    */
   async function onGetEvents() {
 
-    const PATH_URL = config.BASE_PATH + '/api/content';
+    const PATH_URL = config.BASE_PATH + '/api/content?events=true';
     const opts = { headers: { JWT: auth.info.JWT } };
     const data = await (await fetch(PATH_URL, opts)).json();
     setEvents(data);

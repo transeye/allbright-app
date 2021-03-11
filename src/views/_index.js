@@ -56,6 +56,7 @@ import Profile from './Profile';
 import Labs from './Labs';
 import Activity from './Activity';
 import Courses from './Courses';
+import Course from './Course';
 import MyCourses from './MyCourses';
 
 
@@ -89,7 +90,6 @@ export default function AppNavigator() {
  *
  */
 export function PreAuthStack() {
-
 
   return (
     <Stack.Navigator {...getSubProps()}>
@@ -133,6 +133,7 @@ export function PostAuthStack() {
       <Stack.Screen name="Settings" component={Settings} options={{headerShown: false}} />
       <Stack.Screen name="Activity" component={Activity} />
       <Stack.Screen name="Event" component={Event} options={{headerShown: false}} />
+      <Stack.Screen name="Course" component={Course} options={{headerShown: false}} />
       <Stack.Screen name="Group" component={Group} options={{headerShown: false}} />
       <Stack.Screen name="Profile" component={Profile} options={{headerShown: false}} />
     </Stack.Navigator>

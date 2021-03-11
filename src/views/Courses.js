@@ -1,8 +1,14 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import FastImage from 'react-native-fast-image';
 
+import config from '../../config';
+import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
+import * as AuthContext from '../components/AuthContext';
 
 /**
  *
@@ -11,12 +17,68 @@ import Button from '../components/Button';
  */
 export default function Courses(props) {
 
+  const navigation = useNavigation();
+  const auth = React.useContext(AuthContext.Context);
+  const [ courses, setCourses ] = React.useState();
+  React.useEffect(() => { onGetCourses(); }, []);
+
   return (
-    <S.Container>
-      <T.H1>Courses</T.H1>
-    </S.Container>
+    <S.ScrollView>
+      {courses?.lessonCollection?.items?.slice(0, 10)?.map(getCourse)}
+    </S.ScrollView>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  async function onGetCourses() {
+
+    const PATH_URL = config.BASE_PATH + '/api/content?courses=true';
+    const opts = { headers: { JWT: auth.info.JWT } };
+    const data = await (await fetch(PATH_URL, opts)).json();
+    setCourses(data);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getCourse(elm) {
+
+    const subProps = {
+      key: elm.sys.id,
+      onPress: () => navigation.push('Course', elm),
+    };
+
+    return (
+      <S.Container {...subProps}>
+        <S.TagContainer>
+          <T.C>{elm.courseTags[0].toUpperCase()}</T.C>
+        </S.TagContainer>
+        <FastImage style={SS.img} source={{uri: elm.coverImage.url}} />
+        <S.InfoContainer>
+          <T.H3>{elm.lessonName}</T.H3>
+          <U.Space height={5} />
+          <T.CS numberOfLines={3}>
+            {elm.lessonIntroductionText}
+          </T.CS>
+        </S.InfoContainer>
+      </S.Container>
+    );
+  }
 }
+
+/**
+ *
+ *
+ *
+ */
+const SS = StyleSheet.create({
+  img: { width: '100%', height: 190 }
+});
 
 
 /**
@@ -26,9 +88,30 @@ export default function Courses(props) {
  */
 const S = {};
 
-S.Container = styled.View`
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+S.ScrollView = styled.ScrollView`
+  padding-top: 10px;
+`;
+
+S.Container = styled.TouchableOpacity`
+  position: relative;
+  border-width: 1px;
+  border-color: rgb(242, 231, 223);
+  margin: 0px 15px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background: rgb(255, 255, 255);
+`;
+
+S.InfoContainer = styled.View`
+  padding: 20px;
+`;
+
+S.TagContainer = styled.View`
+  z-index: 1;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
 `;

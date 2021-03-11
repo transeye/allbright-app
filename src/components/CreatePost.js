@@ -42,7 +42,7 @@ export default function CreatePost(props) {
                 <Icons.Close />
               </S.CloseWrapper>
               <T.H3>Create post</T.H3>
-              <Button onPress={onPost} style={{width: 80, borderRadius: 4, height: 35}}>
+              <Button onPress={onPost} style={{width: 80, borderRadius: 4, height: 32}}>
                 <TT.H3>Post</TT.H3>
               </Button>
             </U.ThreeColumns>
