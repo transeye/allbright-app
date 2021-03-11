@@ -97,7 +97,7 @@ export function PreAuthStack() {
       <Stack.Screen name="Register" component={Register} />
       <Stack.Screen name="Welcome" component={Welcome} />
       <Stack.Screen name="Goals" component={Goals} />
-      <Stack.Screen name="Login" component={Login} options={{header: BasicHeader}} />
+      <Stack.Screen name="Login" component={Login} options={{headerShown: false}} />
       <Stack.Screen name="Reset" component={Reset} />
     </Stack.Navigator>
   );

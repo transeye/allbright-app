@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
+import { getFocusedRouteNameFromRoute, useNavigation } from '@react-navigation/native';
 
 import * as U from './Utils';
 import * as T from './Typography';
@@ -71,7 +71,7 @@ export default function Header(props) {
  */
 export function BasicHeader(props) {
   // console.log(`BasicHeader:props`, props);
-  const name = props.scene.route.name;
+  const name = props?.scene?.route?.name ?? props.name;
 
   return (
     <S.Container bg={'rgb(249, 244, 241)'} noBorder={true}>

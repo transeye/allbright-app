@@ -9,6 +9,7 @@ import * as Icons from '../components/Icons';
 import Button, { TinyButton } from '../components/Button';
 import Input from '../components/Input';
 import * as AuthContext from '../components/AuthContext';
+import { BasicHeader } from '../components/Header';
 
 
 /**
@@ -27,6 +28,7 @@ export default function Login(props) {
   return (
     <S.SuperContainer>
       <S.Container onPress={Keyboard.dismiss} activeOpacity={1}>
+        <BasicHeader {...props} name={'Login'} />
         <S.InnerContainer>
           <U.Space height={20} />
           <Input
@@ -97,9 +99,13 @@ export default function Login(props) {
 const S = {};
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
-  keyboardVerticalOffset: 70,
+  keyboardVerticalOffset: -30,
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
 }))`
+  flex: 1;
+`;
+
+S.SafeArea = styled.SafeAreaView`
   flex: 1;
 `;
 
@@ -127,8 +133,7 @@ S.SubContainer = styled.View`
   align-items: center;
   width: 100%;
   height: 100px;
-  padding: 0px 16px;
-  padding-top: 10px;
+  padding: 10px 15px;
   border-color: rgb(242, 231, 223);
   border-top-width: 1px;
   background: rgb(255, 255, 255);

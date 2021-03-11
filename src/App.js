@@ -33,10 +33,13 @@ const CurrTheme = {
 export default function() {
 
   return (
-    <AuthContext.Provider>
-      <NavigationContainer theme={CurrTheme}>
-        <StackNavigator />
-      </NavigationContainer>
-    </AuthContext.Provider>
+    <React.Fragment>
+      <StatusBar barStyle="dark-content" />
+      <AuthContext.Provider>
+        <NavigationContainer theme={CurrTheme}>
+          <StackNavigator />
+        </NavigationContainer>
+      </AuthContext.Provider>
+    </React.Fragment>
   );
 };

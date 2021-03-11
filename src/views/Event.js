@@ -33,7 +33,6 @@ export default function Event(props) {
 
   return (
     <S.SafeArea>
-      <StatusBar barStyle="dark-content" />
       <S.Header>
         <U.ThreeColumns>
           <S.IconWrapper bg={'transparent'} onPress={() => navigation.goBack()}>
