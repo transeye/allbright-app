@@ -1,8 +1,9 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { StyleSheet } from 'react-native';
-import { GiftedChat } from 'react-native-gifted-chat';
+import { GiftedChat, Bubble } from 'react-native-gifted-chat';
 import FastImage from 'react-native-fast-image';
+import { BlurView } from 'expo-blur';
 import dayjs from 'dayjs';
 
 import * as sb from '../utils/sendbird';
@@ -28,6 +29,11 @@ const TIME_OPTS = {
 };
 
 
+const COLORS = [
+  ''
+];
+
+
 /**
  *
  *
@@ -48,26 +54,31 @@ export default function ChatPane(props) {
   return (
     <S.Container>
       <FastImage source={ImageDark} style={SS.background} />
-      <S.HeaderContainer>
-        <S.BackWrapper onPress={() => props.navigation.pop()}>
-          <Icons.ShortArrow />
-        </S.BackWrapper>
-        <S.ImageWrapper>
-          {maybeImageGroup()}
-        </S.ImageWrapper>
-        <S.InfoContainer>
-          <T.B4>{others?.reduce(getOthersName, []).join(', ')}</T.B4>
-          <T.CS>{getSeenTimeOrMembers()}</T.CS>
-        </S.InfoContainer>
-      </S.HeaderContainer>
-      <GiftedChat
-        showUserAvatar={false}
-        messages={messGift}
-        user={{_id: 1}}
-        onSend={onSendMessage}
-        renderAvatar={null}
-        textInputProps={{onFocus, onEndEditing}}
-      />
+      <S.BlurWrapper tint="dark" intensity={70}>
+        <S.HeaderContainer>
+          <S.BackWrapper onPress={() => props.navigation.pop()}>
+            <Icons.ShortArrow />
+          </S.BackWrapper>
+          <S.ImageWrapper>
+            {maybeImageGroup()}
+          </S.ImageWrapper>
+          <S.InfoContainer>
+            <T.B4>{others?.reduce(getOthersName, []).join(', ')}</T.B4>
+            <T.CS>{getSeenTimeOrMembers()}</T.CS>
+          </S.InfoContainer>
+        </S.HeaderContainer>
+        <GiftedChat
+          showUserAvatar={false}
+          messages={messGift}
+          user={{_id: 1}}
+          onSend={onSendMessage}
+          renderAvatar={null}
+          textInputProps={{onFocus, onEndEditing}}
+          renderBubble={renderBubble}
+          renderUsernameOnMessage={isGroup}
+        />
+        <S.White />
+      </S.BlurWrapper>
     </S.Container>
   );
 
@@ -83,6 +94,16 @@ export default function ChatPane(props) {
     const query = channel.createPreviousMessageListQuery();
     const responseQuery = await sb.getMessages(query);
     setMessages(responseQuery);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function renderBubble(subProps) {
+    // console.log(`renderBubble:subProps`, subProps);
+    return <Bubble {...subProps} />;
   }
 
   /**
@@ -143,7 +164,7 @@ export default function ChatPane(props) {
 
     const [ other ] = others;
     const isOther = (auth.info.USER.id !== rawMessage._sender.userId);
-    const userGiftChatId = isOther ? 2 : 1;
+    const userGiftChatId = isOther ? rawMessage._sender.userId : 1;
     const userName = isOther ? other.name : 'Bes';
 
     return {
@@ -208,6 +229,10 @@ const SS = StyleSheet.create({
  */
 const S = {};
 
+S.BlurWrapper = styled(BlurView)`
+  flex: 1;
+`;
+
 S.Container = styled.View`
   flex: 1;
   position: relative;
@@ -248,4 +273,12 @@ S.ImageWrapper = styled.TouchableOpacity`
 
 S.InfoContainer = styled.TouchableOpacity`
   margin-left: 10px;
+`;
+
+S.White = styled.View`
+  position: absolute;
+  bottom: 0;
+  height: 40px;
+  width: 100%;
+  background: rgb(255, 255, 255);
 `;
