@@ -4,7 +4,7 @@ import { getFocusedRouteNameFromRoute, useNavigation } from '@react-navigation/n
 
 import * as U from './Utils';
 import * as T from './Typography';
-import * as Icons from './Icons';
+import * as I from './Icons';
 import ImageInitials from './ImageInitials';
 import Badge from './Badge';
 
@@ -29,12 +29,12 @@ export default function Header(props) {
         <S.MenuContainer>
           <Badge>
             <S.IconWrapper onPress={() => navigation.push('Messages')}>
-              <Icons.Inbox width={25} height={25} />
+              <I.Inbox width={25} height={25} />
             </S.IconWrapper>
           </Badge>
           <Badge>
             <S.IconWrapper onPress={() => navigation.push('Notifications')}>
-              <Icons.Bell width={25} height={25} />
+              <I.Bell width={25} height={25} />
             </S.IconWrapper>
           </Badge>
           <U.Space width={10} />
@@ -59,7 +59,7 @@ export default function Header(props) {
     if (myTabName === 'Academy') return <T.H2>Academy</T.H2>;
     if (myTabName === 'Events') return <T.H2>Events</T.H2>;
     if (myTabName === 'Edit') return <Icons.EditLogo />
-    return <Icons.Logo width={136} />;
+    return <I.Logo width={136} />;
   }
 }
 
@@ -77,11 +77,13 @@ export function BasicHeader(props) {
     <S.Container bg={'rgb(249, 244, 241)'} noBorder={true}>
       <S.BasicContainer>
         <S.Absolute>
-          <S.IconWrapper bg={'transparent'} onPress={onPress}>
-            <Icons.ArrowLeft />
-          </S.IconWrapper>
+          <S.BackWrapper>
+            <I.ShortArrow />
+          </S.BackWrapper>
         </S.Absolute>
-        <T.H4>{name}</T.H4>
+        <T.H3 color={'rgb(0, 0, 0)'}>
+          {name}
+        </T.H3>
       </S.BasicContainer>
     </S.Container>
   );
@@ -146,7 +148,6 @@ S.BasicContainer = styled.View`
 `;
 
 S.Absolute = styled.View`
-  padding-left: 15px;
   position: absolute;
   left: 0px;
 `;
@@ -164,9 +165,20 @@ S.IconWrapper = styled.TouchableOpacity`
   background: ${props => props.bg ?? 'rgb(243, 233, 226)'};
   display: flex;
   flex-direction: row;
-  justify-content: center;
+  justify-content: ${props => props.side ?? 'center'};
   align-items: center;
   margin-left: 10px;
+`;
+
+S.BackWrapper = styled.TouchableOpacity`
+  width: 50px;
+  height: 45px;
+  background: transparent;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  margin-left: 8px;
 `;
 
 S.ImageWrapper = styled.TouchableOpacity`

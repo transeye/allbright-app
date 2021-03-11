@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
+import FastImage from 'react-native-fast-image';
 
 import * as T from './Typography';
 import * as AuthContext from './AuthContext';
@@ -88,7 +89,7 @@ S.Container = styled.TouchableOpacity`
   }}
 `;
 
-S.Image = styled.Image`
+S.Image = styled(FastImage)`
   resize-mode: cover;
   width: 32px;
   height: 32px;

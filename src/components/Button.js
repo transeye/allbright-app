@@ -104,7 +104,15 @@ export function TinyButton(props) {
       return <ActivityIndicator size={'small'} />;
     }
 
-    return props.children;
+    if (React.isValidElement(props.children)) {
+      return props.children;
+    }
+
+    return (
+      <T.C color={'rgb(0, 0, 0)'}>
+        {props.children}
+      </T.C>
+    );
   }
 }
 
@@ -117,10 +125,9 @@ export function TinyButton(props) {
 const SS = {};
 
 SS.Container = styled.TouchableOpacity`
-  width: ${p => p.width ?? 155}px;
-  height: 25px;
   border-radius: 24px;
   background: rgb(243, 233, 226);
   align-items: center;
   justify-content: center;
+  padding: 10px 15px;
 `;

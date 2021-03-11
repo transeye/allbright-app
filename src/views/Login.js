@@ -46,10 +46,8 @@ export default function Login(props) {
             txtRef={password}
           />
           <U.Space height={20} />
-          <TinyButton>
-            <T.C onPress={onForgotPass} color={'rgb(65, 65, 67)'}>
-              FORGOT PASSWORD?
-            </T.C>
+          <TinyButton onPress={onForgotPass}>
+            FORGOT PASSWORD?
           </TinyButton>
           <S.InnerBottom>
             <T.XS>App version: [APP VERSION]</T.XS>
@@ -120,7 +118,7 @@ S.InnerContainer = styled.View`
   position: relative;
   flex: 1;
   display: flex;
-  padding: 0px 16px;
+  padding: 0px 10px;
   align-items: center;
 `;
 

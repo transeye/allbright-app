@@ -34,7 +34,7 @@ export default function Input(props) {
         <S.Input
           value={value}
           onChangeText={onChange}
-          autoFocus={true}
+          autoFocus={false}
           onBlur={() => setIsActive(false)}
           autoCapitalize={'none'}
           {...props}

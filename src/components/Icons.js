@@ -424,13 +424,13 @@ export function Plus(props) {
 export function ShortArrow(props) {
 
   return (
-    <Svg viewBox="0 0 24 24" width="24" height="24" fill={'rgb(0, 0, 0)'} {...props}>
+    <Svg viewBox="0 0 24 24" width="28" height="28" fill={'rgb(0, 0, 0)'} {...props}>
       <G x="5" y="2">
         <Polyline
           points="11.31 18.39 2.83 9.9 11.31 1.41"
           fill={'none'}
           stroke={'rgb(0, 0, 0)'}
-          strokeWidth={'3'}
+          strokeWidth={'2.5'}
         />
       </G>
     </Svg>

@@ -18,7 +18,7 @@ export default function Register(props) {
 
   return (
     <S.Container>
-      <S.InnerScroll>
+      <S.ScrollView>
         <U.Space height={10} />
         <T.H3>Account set-up</T.H3>
         <U.Space height={10} />
@@ -38,7 +38,7 @@ export default function Register(props) {
         <Input holder={'Phone number (optional)'} />
         <U.Space height={10} />
         <Input holder={'Set password'} />
-      </S.InnerScroll>
+      </S.ScrollView>
       <S.SubContainer>
         <Button onPress={onPress}>
           <T.C>SIGN UP</T.C>
@@ -73,7 +73,7 @@ S.Container = styled.TouchableOpacity.attrs(props => ({
   background: rgb(249, 244, 241);
 `;
 
-S.InnerScroll = styled.ScrollView`
+S.ScrollView = styled.ScrollView`
   padding: 0px 15px;
   flex: 1;
 `;
