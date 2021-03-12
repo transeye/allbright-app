@@ -39,8 +39,13 @@ export default function Events(props) {
    */
   function getEvent(elm) {
 
+    const subProps = {
+      key: elm.sys.id,
+      onPress: () => navigation.push('Event', elm),
+    };
+
     return (
-      <S.Container key={elm.sys.id} onPress={() => navigation.push('Event', elm)}>
+      <S.Container {...subProps}>
         <FastImage style={SS.img} source={{uri: elm.cardImage.url}} />
         <S.InfoContainer>
           <T.C color={'rgb(6, 189, 182)'}>

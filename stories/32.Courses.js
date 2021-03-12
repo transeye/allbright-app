@@ -5,6 +5,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 
 import * as AuthContext from '../src/components/AuthContext';
 import Courses from '../src/views/Courses';
+import Course from '../src/views/Course';
 
 
 /**
@@ -25,8 +26,9 @@ export default function CurrentStory() {
   return (
     <AuthContext.Provider>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName="Story">
-          <Stack.Screen name="Story" component={Courses} />
+        <Stack.Navigator>
+          <Stack.Screen name="Story"  component={Courses} />
+          <Stack.Screen name="Course" component={Course}  options={{headerShown: false}} />
         </Stack.Navigator>
       </NavigationContainer>
     </AuthContext.Provider>

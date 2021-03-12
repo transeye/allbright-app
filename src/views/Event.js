@@ -24,9 +24,10 @@ import * as AuthContext from '../components/AuthContext';
  */
 export default function Event(props) {
 
+  const params = props.route.params;
   const navigation = useNavigation();
   const auth = React.useContext(AuthContext.Context);
-  const [ info, setInfo ] = React.useState();
+  const [ info, setInfo ] = React.useState({event: params});
   React.useEffect(() => { getGetInfo(); }, []);
   const img = { uri: info?.event?.cardImage?.url };
   const time = getParseTime();
@@ -113,15 +114,15 @@ export default function Event(props) {
    */
   function getInnerContent() {
 
-    const blocks = info.event.description.json.content;
-    return blocks.reduce(byParagraph, []);
+    const blocks = info.event.description?.json?.content;
+    return blocks?.reduce(byParagraph, []);
 
     /**
      *
      *
      */
     function byParagraph(acc, elm, idx) {
-      const curr = elm.content.reduce(byText, '');
+      const curr = elm.content?.reduce(byText, '');
       acc.push(<T.CL opacity={1} color={'rgb(0, 0, 0)'} key={idx}>{curr}</T.CL>);
       return acc;
     }

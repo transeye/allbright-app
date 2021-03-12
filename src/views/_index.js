@@ -143,7 +143,9 @@ export function PostAuthStack() {
   /**
    *
    *
-   *
+   *  Resources:
+   *  - https://javascript.plainenglish.io/personalised-navigation-transition-effects-with-react-native-fc1493a4b7a9
+   *  - https://reactnavigation.org/docs/stack-navigator/#animations
    */
   function getSubProps() {
 

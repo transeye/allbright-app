@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { useNavigation } from '@react-navigation/native';
 import { Video, AVPlaybackStatus } from 'expo-av';
+import * as R from 'ramda';
 
 import config from '../../config';
 import * as utils from '../utils';
@@ -13,17 +14,12 @@ import * as AuthContext from '../components/AuthContext';
 
 
 /**
+ *  Course
  *
  *
- *
- */
-const URL = 'http://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4';
-
-
-/**
- *
- *
- *
+ *  Resources:
+ *  - https://stackoverflow.com/q/53220524
+ *  - https://developer.apple.com/streaming
  */
 export default function Course(props) {
 
@@ -32,7 +28,11 @@ export default function Course(props) {
   const navigation = useNavigation();
   const auth = React.useContext(AuthContext.Context);
   const [ info, setInfo ] = React.useState(params);
+  const [ currLesson, setCurrLesson ] = React.useState();
+  const [ videoUrl, setVideoUrl ] = React.useState();
   React.useEffect(() => { getGetInfo(); }, []);
+  React.useEffect(() => { getVideoRaw(); }, [currLesson]);
+  const title = currLesson?.activityTitle ?? info?.activityTitle;
 
   return (
     <S.Container>
@@ -40,13 +40,13 @@ export default function Course(props) {
       <Video
         ref={videoRef}
         style={{height: 200, width: '100%'}}
-        source={{uri: URL}}
+        source={{uri: videoUrl}}
         useNativeControls
         resizeMode="contain"
         isLooping={true}
       />
       <S.ScrollView showsVerticalScrollIndicator={false}>
-        <T.H3>{info.lessonName}</T.H3>
+        <T.H3>{title}</T.H3>
         <U.Space height={10} />
         <T.CL>{info.lessonIntroductionText}</T.CL>
         <S.Activities>
@@ -67,7 +67,25 @@ export default function Course(props) {
     const PATH_URL = config.BASE_PATH + '/api/content?course=' + id;
     const opts = { headers: { JWT: auth.info.JWT } };
     const data = await (await fetch(PATH_URL, opts)).json();
+    const lesson = R.head(data.lesson.lessonActivitiesCollection.items);
+
     setInfo(data.lesson);
+    setCurrLesson(lesson);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function getVideoRaw() {
+
+    if (!currLesson) return;
+    const [ , VIMEO_ID ] = currLesson.vimeoUrl.match(/https:\/\/vimeo.com\/(\d*)\//);
+    const PATH_URL = `https://player.vimeo.com/video/${VIMEO_ID}/config`;
+    const data = await (await fetch(PATH_URL)).json();
+    const HLS = data.request.files.hls;
+    setVideoUrl(HLS.cdns[HLS.default_cdn].url);
   }
 
   /**
@@ -77,8 +95,13 @@ export default function Course(props) {
    */
   function getActivity(elm) {
 
+    const subProps = {
+      key: elm.sys.id,
+      onPress: () => setCurrLesson(elm),
+    };
+
     return (
-      <S.Activity key={elm.sys.id}>
+      <S.Activity {...subProps}>
         <I.Play />
         <U.Space width={5} />
         <T.CMB>{elm.activityTitle}</T.CMB>
