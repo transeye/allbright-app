@@ -13,13 +13,14 @@ import Badge from './Badge';
  *  Header
  *
  *
+ *
  *  Resources:
  *  - https://reactnavigation.org/docs/headers
  *  - https://reactnavigation.org/docs/screen-options
  *  - https://reactnavigation.org/docs/screen
  */
 export default function Header(props) {
-  // console.log(`Header:props`, props);
+
   const { myTabName, navigation } = props;
 
   return (
@@ -65,12 +66,13 @@ export default function Header(props) {
 
 
 /**
+ *  BasicHeader
  *
  *
  *
  */
 export function BasicHeader(props) {
-  // console.log(`BasicHeader:props`, props);
+
   const name = props.name ?? props?.scene?.route?.name;
   const navigation = useNavigation();
   const goBack = props.navigation?.goBack ?? navigation.goBack;
@@ -93,14 +95,14 @@ export function BasicHeader(props) {
 
 
 /**
- *
+ *  getHeader
  *
  *
  *  Resources:
  *  - https://reactnavigation.org/docs/screen-options-resolution
  */
 export function getHeader(opts) {
-  // console.log(`getHeader:opts`, opts);
+
   const name = getFocusedRouteNameFromRoute(opts.route) ?? 'Home';
   return {header: (props) => <Header myTabName={name} {...props} />};
 }

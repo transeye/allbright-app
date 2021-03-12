@@ -1,12 +1,23 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { useNavigation } from '@react-navigation/native';
+import { Video, AVPlaybackStatus } from 'expo-av';
 
 import config from '../../config';
+import * as utils from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Icons from '../components/Icons';
+import * as I from '../components/Icons';
+import { BasicHeader } from '../components/Header';
 import * as AuthContext from '../components/AuthContext';
+
+
+/**
+ *
+ *
+ *
+ */
+const URL = 'http://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4';
 
 
 /**
@@ -16,15 +27,24 @@ import * as AuthContext from '../components/AuthContext';
  */
 export default function Course(props) {
 
+  const params = props.route.params;
+  const videoRef = React.useRef(null);
   const navigation = useNavigation();
   const auth = React.useContext(AuthContext.Context);
-  const [ info, setInfo ] = React.useState();
+  const [ info, setInfo ] = React.useState(params);
   React.useEffect(() => { getGetInfo(); }, []);
-  if (!info) return null;
 
   return (
     <S.Container>
-      <U.Space height={200} />
+      <BasicHeader name={utils.trimStr(info.lessonName, 30)} />
+      <Video
+        ref={videoRef}
+        style={{height: 200, width: '100%'}}
+        source={{uri: URL}}
+        useNativeControls
+        resizeMode="contain"
+        isLooping={true}
+      />
       <S.ScrollView showsVerticalScrollIndicator={false}>
         <T.H3>{info.lessonName}</T.H3>
         <U.Space height={10} />
@@ -58,8 +78,8 @@ export default function Course(props) {
   function getActivity(elm) {
 
     return (
-      <S.Activity>
-        <Icons.Play />
+      <S.Activity key={elm.sys.id}>
+        <I.Play />
         <U.Space width={5} />
         <T.CMB>{elm.activityTitle}</T.CMB>
         <T.CM style={{marginLeft: 'auto'}}>{elm.runtime}</T.CM>

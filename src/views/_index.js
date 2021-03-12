@@ -44,7 +44,7 @@ import EventsInner from './Events';
 import Event from './Event';
 import OnDemand from './OnDemand';
 import MyEvents from './MyEvents';
-import Edit from './Edit';
+import * as Edit from './Edit';
 import Messages from './Messages';
 import ChatPane from './ChatPane';
 import Notifications from './Notifications';
@@ -170,11 +170,11 @@ export function TabNavigator(props) {
 
   return (
     <Tab.Navigator {...subProps()}>
-      <Tab.Screen name="Home"    component={Home} />
-      <Tab.Screen name="Connect" component={Connect} />
-      <Tab.Screen name="Academy" component={Academy} />
-      <Tab.Screen name="Events"  component={Events} />
-      <Tab.Screen name="Edit"    component={Edit} />
+      <Tab.Screen name="Home"    component={Home}     />
+      <Tab.Screen name="Connect" component={Connect}  />
+      <Tab.Screen name="Academy" component={Academy}  />
+      <Tab.Screen name="Events"  component={Events}   />
+      <Tab.Screen name="Edit"    component={EditPart} />
     </Tab.Navigator>
   );
 
@@ -305,6 +305,44 @@ export function Events() {
 
     return {
       initialRouteName: 'All Events',
+      tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
+    };
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function EditPart() {
+
+  return (
+    <Top.Navigator {...getSubProps()}>
+      <Top.Screen name="All"     component={Edit.All}     />
+      <Top.Screen name="Believe" component={Edit.Believe} />
+      <Top.Screen name="Build"   component={Edit.Build}   />
+      <Top.Screen name="Become"  component={Edit.Become}  />
+    </Top.Navigator>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSubProps() {
+
+    const TABS = [
+      'All',
+      'Believe',
+      'Build',
+      'Become',
+    ];
+
+    return {
+      initialRouteName: 'All',
       tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
     };
   }
