@@ -15,7 +15,7 @@ import CameraRoll from './CameraRoll';
 
 
 /**
- *
+ *  CreatePost
  *
  *
  *  Resources:
@@ -30,7 +30,6 @@ export default function CreatePost(props) {
   const [ photos, setPhotos ] = React.useState();
   const [ isPreviewOpen, setIsPreviewOpen ] = React.useState();
   React.useEffect(() => { onCameraAssets(); }, []);
-  // <Modal animationType={'slide'}></Modal>
 
   return (
     <S.SuperContainer animationType={'slide'} onRequestClose={() => {}}>
@@ -81,15 +80,6 @@ export default function CreatePost(props) {
       </S.SafeContainer>
     </S.SuperContainer>
   );
-
-  /**
-   *
-   *
-   *
-   */
-  function onClose() {
-    props.onClose();
-  }
 
   /**
    *

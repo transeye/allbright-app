@@ -95,11 +95,11 @@ export function PreAuthStack() {
   return (
     <Stack.Navigator {...getSubProps()}>
       <Stack.Screen name="AppStart" component={AppStart} options={{headerShown: false}} />
-      <Stack.Screen name="Register" component={Register} />
-      <Stack.Screen name="Welcome"  component={Welcome} />
-      <Stack.Screen name="Goals"    component={Goals} />
-      <Stack.Screen name="Login"    component={Login} options={{headerShown: false}} />
-      <Stack.Screen name="Reset"    component={Reset} />
+      <Stack.Screen name="Register" component={Register} options={{headerShown: false}} />
+      <Stack.Screen name="Welcome"  component={Welcome}  options={{headerShown: false}} />
+      <Stack.Screen name="Goals"    component={Goals}    options={{headerShown: false}} />
+      <Stack.Screen name="Login"    component={Login}    options={{headerShown: false}} />
+      <Stack.Screen name="Reset"    component={Reset}    options={{headerShown: false}} />
     </Stack.Navigator>
   );
 

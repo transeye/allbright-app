@@ -4,12 +4,13 @@ import { Keyboard } from 'react-native';
 
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Icons from '../components/Icons';
 import Button from '../components/Button';
 import Input from '../components/Input';
+import { BasicHeader } from '../components/Header';
 
 
 /**
+ *  Register
  *
  *
  *
@@ -18,6 +19,7 @@ export default function Register(props) {
 
   return (
     <S.Container>
+      <BasicHeader name={'Register'} />
       <S.ScrollView>
         <U.Space height={10} />
         <T.H3>Account set-up</T.H3>

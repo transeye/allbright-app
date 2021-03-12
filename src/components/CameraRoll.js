@@ -11,7 +11,7 @@ import * as Icons from './Icons';
 
 
 /**
- *
+ *  CameraRoll
  *
  *
  *  Resources:
