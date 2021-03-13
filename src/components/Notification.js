@@ -21,9 +21,15 @@ Notifications.setNotificationHandler({
 
 
 /**
+ *  Notification
  *
  *
- *
+ *  Resources:
+ *  - https://docs.expo.io/push-notifications/receiving-notifications
+ *  - https://github.com/expo/expo/tree/master/packages/expo-notifications
+ *  - https://docs.expo.io/push-notifications/sending-notifications-custom
+ *  - https://github.com/expo/fyi/blob/master/sendNotificationToAPNS.js
+ *  - https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/APNSOverview.html#//apple_ref/doc/uid/TP40008194-CH8-SW1
  */
 export default function Notification(props) {
 
@@ -45,6 +51,7 @@ export default function Notification(props) {
 
     Notifications.addNotificationReceivedListener(onReceive);
     Notifications.addNotificationResponseReceivedListener(onResponse);
+    console.log(`Notifications`, Notifications);
 
     /**
      *

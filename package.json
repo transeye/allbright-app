@@ -24,6 +24,8 @@
     "expo-notifications": "^0.9.0",
     "firebase": "^8.2.9",
     "getstream": "^7.2.1",
+    "http2": "^3.3.7",
+    "jsonwebtoken": "^8.5.1",
     "ramda": "^0.27.1",
     "react": "16.13.1",
     "react-dom": "^17.0.1",
