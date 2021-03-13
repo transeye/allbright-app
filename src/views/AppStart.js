@@ -34,7 +34,7 @@ export default function AppStart(props) {
       <Icons.Logo />
       <U.Space height={40} />
       <S.Carousel>
-        <S.BoxView />
+        {/* <S.BoxView /> */}
         <U.Space height={20} />
         <T.H3>Welcome to AllBright Digital</T.H3>
         <U.Space height={5} />
@@ -69,7 +69,6 @@ S.Container = styled.SafeAreaView`
   flex: 1;
   width: 100%;
   align-items: center;
-  background: rgb(249, 244, 241);
 `;
 
 S.Carousel = styled.View`

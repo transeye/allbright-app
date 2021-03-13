@@ -1,4 +1,5 @@
 import React from 'react';
+import { SafeAreaView, Appearance, StatusBar } from 'react-native';
 import styled from 'styled-components/native';
 import * as Notifications from 'expo-notifications';
 import * as Nav from '@react-navigation/native';
@@ -26,6 +27,7 @@ export default function Test(props) {
   const [ deviceToken, setDeviceToken ] = React.useState();
   const [ expoToken, setExpoToken ] = React.useState();
   const [ schedule, setSchedule ] = React.useState();
+  const [ colorScheme, setColorScheme ] = React.useState();
 
   return (
     <S.Container>
@@ -54,10 +56,25 @@ export default function Test(props) {
           <Button name={'Get Schedule'} onPress={onGetScheduleAsync} />
         </U.Box>
         <Button name={'Schedule'} onPress={onSchedule} />
+        <U.Space height={20} />
+        <U.Box isOpen={!!colorScheme} onClose={() => setColorScheme()}>
+          {colorScheme && <S.TextArea value={JSON.stringify(colorScheme, null, 2)} />}
+          <Button name={'Get Color Scheme'} onPress={onGetColorScheme} />
+        </U.Box>
         <U.Space height={100} />
       </S.ScrollView>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function onGetColorScheme() {
+    const currScheme = Appearance.getColorScheme();
+    setColorScheme(currScheme);
+  }
 
   /**
    *
@@ -145,7 +162,6 @@ S.Container = styled.View`
 
 S.ScrollView = styled.ScrollView`
   flex: 1;
-  background: rgb(255, 255, 255);
   padding: 20px 15px 0px 15px;
 `;
 

@@ -34,7 +34,9 @@ export default function Input(props) {
         <S.Input
           value={value}
           onChangeText={onChange}
-          autoFocus={false}
+          autoFocus={true}
+          autoCorrect={false}
+          autoCompleteType={'email'}
           onBlur={() => setIsActive(false)}
           autoCapitalize={'none'}
           {...props}
@@ -84,8 +86,8 @@ S.Container = styled.TouchableOpacity`
   width: 100%;
   height: 59px;
   padding-left: 16px;
-  background: rgb(255, 255, 255);
-  border: 1px solid rgb(242, 231, 223);
+  background: ${p => p.theme.bg.due};
+  /* border: 1px solid rgb(242, 231, 223); */
   border-radius: 4px;
 `;
 
@@ -95,5 +97,5 @@ S.Input = styled.TextInput`
   font-weight: normal;
   font-size: 16px;
   line-height: 22px;
-  color: rgb(65, 65, 67);
+  color: ${p => p.theme.txt.primo};
 `;

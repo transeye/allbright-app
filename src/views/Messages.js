@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import calendar from 'dayjs/plugin/calendar';
 import dayjs from 'dayjs';
 
@@ -38,6 +39,14 @@ const TIME_OPTS = {
  *
  *
  */
+const KEY = '@CHANNELS';
+
+
+/**
+ *
+ *
+ *
+ */
 export default function Messages(props) {
 
   const auth = React.useContext(AuthContext.Context);
@@ -60,15 +69,16 @@ export default function Messages(props) {
    */
   async function getChannels() {
 
-    try {
-      const opts = {userId: auth.info.USER.id, userToken: auth.info.SB_TOKEN};
-      const currUser = await sb.connect(opts);
-      const channels = await sb.getChannels();
-      setChannels(channels);
-    } catch(error) {
-      const msg = 'ChatConversations:getChannels:error';
-      console.log(msg, error);
-    }
+    const maybeCache = await AsyncStorage.getItem(KEY);
+    if (maybeCache) setChannels(JSON.parse(maybeCache));
+
+    const opts = {userId: auth.info.USER.id, userToken: auth.info.SB_TOKEN};
+    const currUser = await sb.connect(opts);
+    const channels = await sb.getChannels();
+    setChannels(channels);
+
+    const writeCache = JSON.stringify(channels);
+    await AsyncStorage.setItem(KEY, writeCache);
   }
 
   /**
@@ -150,7 +160,7 @@ export default function Messages(props) {
 
       return (
         <S.CountWrapper count={count}>
-          <T.CS weight={'bold'} opacity={1} color={'rgb(255, 255, 255)'}>
+          <T.CS weight={'bold'} opacity={1}>
             {count}
           </T.CS>
         </S.CountWrapper>
@@ -207,7 +217,6 @@ S.Container = styled.View`
 
 S.ScrollView = styled.ScrollView`
   flex: 1;
-  background: rgb(255, 255, 255);
 `;
 
 S.ItemContainer = styled.TouchableOpacity`
@@ -226,7 +235,7 @@ S.ItemInnerMain = styled.View`
   height: 100%;
   margin-left: 10px;
   padding: 15px 0px;
-  border-color: rgba(230, 230, 230, 0.8);
+  border-color: ${p => p.theme.bg.due};
   border-bottom-width: 0.5px;
 `;
 

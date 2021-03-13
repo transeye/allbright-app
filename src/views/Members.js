@@ -56,8 +56,8 @@ S.SearchInput = styled.TextInput`
   height: 40px;
   margin: 10px 15px;
   padding-left: 10px;
-  background: rgb(255, 255, 255);
   border-radius: 4px;
+  background: rgb(255, 255, 255);
   border-color: rgb(242, 231, 223);
   border-width: 1px;
 `;

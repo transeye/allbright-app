@@ -112,7 +112,6 @@ const S = {};
 
 S.Container = styled.View`
   flex: 1;
-  background: rgb(249, 244, 241);
 `;
 
 S.HeaderContainer = styled.View`
@@ -122,8 +121,8 @@ S.HeaderContainer = styled.View`
   padding-bottom: 16px;
   padding-left: 10px;
   width: 100%;
-  background: rgb(242, 231, 223);
-  border-color: rgb(242, 231, 223);
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
   border-bottom-width: 1px;
 `;
 
@@ -140,7 +139,7 @@ S.InnerInfo = styled.View`
   align-items: center;
   padding: 0px 15px;
   padding-bottom: 20px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
 `;
 
 S.ButtonContainer = styled.View`

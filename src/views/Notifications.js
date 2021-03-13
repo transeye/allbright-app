@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Nav from '@react-navigation/native';
 import * as stream from 'getstream';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
@@ -39,6 +40,14 @@ const COLORS = {
  *
  *
  */
+const KEY = '@NOTIFICATIONS';
+
+
+/**
+ *
+ *
+ *
+ */
 export default function Notifications(props) {
 
   const auth = React.useContext(AuthContext.Context);
@@ -61,11 +70,17 @@ export default function Notifications(props) {
    */
   async function onMountUpdate() {
 
+    const maybeCache = await AsyncStorage.getItem(KEY);
+    if (maybeCache) setStore(JSON.parse(maybeCache));
+
     const { STREAM_TOKEN, STREAM_KEY, STREAM_APP, USER } = auth.info;
     const client = stream.connect(STREAM_KEY, STREAM_TOKEN, STREAM_APP);
     const params = { limit: 20, mark_seen: true };
     const data = await client.feed('notification', USER.id).get(params);
     setStore(data?.results);
+
+    const writeCache = JSON.stringify(data?.results);
+    await AsyncStorage.setItem(KEY, writeCache);
   }
 }
 
@@ -77,7 +92,7 @@ export default function Notifications(props) {
  */
 export function Notification(props) {
 
-  const navigation = useNavigation();
+  const navigation = Nav.useNavigation();
   const auth = React.useContext(AuthContext.Context);
   const [ isRead, setIsRead ] = React.useState(props.is_read);
   const ago = dayjs(props.updated_at).fromNow();

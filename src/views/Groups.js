@@ -15,6 +15,14 @@ import * as AuthContext from '../components/AuthContext';
  *
  *
  */
+const KEY = '@GROUPS';
+
+
+/**
+ *
+ *
+ *
+ */
 export default function Groups(props) {
 
   const auth = React.useContext(AuthContext.Context);
@@ -50,10 +58,16 @@ export default function Groups(props) {
    */
   async function onGetGroups() {
 
+    const maybeCache = await AsyncStorage.getItem(KEY);
+    if (maybeCache) setGroups(JSON.parse(maybeCache));
+
     const PATH_URL = config.BASE_PATH + '/api/group';
     const opts = { headers: { JWT: auth.info.JWT } };
     const data = await (await fetch(PATH_URL, opts)).json();
     setGroups(data);
+
+    const writeCache = JSON.stringify(data);
+    await AsyncStorage.setItem(KEY, writeCache);
   }
 
   /**
@@ -143,7 +157,6 @@ const S = {};
 
 S.Container = styled.ScrollView`
   flex: 1;
-  background: rgb(255, 255, 255);
 `;
 
 S.MyGroupsContainer = styled.ScrollView`

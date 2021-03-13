@@ -50,7 +50,7 @@ export default function Settings(props) {
 
     return (
       <S.Option key={elm.name} onPress={elm.onPress}>
-        <T.C color={'rgb(0, 0, 0)'}>{elm.name}</T.C>
+        <T.C>{elm.name}</T.C>
         <Icons.ShortArrow transform={[{rotate: '180deg'}]} />
       </S.Option>
     );
@@ -85,7 +85,6 @@ export default function Settings(props) {
 const S = {};
 
 S.Container = styled.View`
-  background: rgb(249, 244, 241);
   position: relative;
   flex: 1;
 `;
@@ -132,13 +131,13 @@ S.Option = styled.TouchableOpacity`
   height: 55px;
   width: 100%;
   padding: 0px 15px;
-  background: rgb(255, 255, 255);
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  border-color: rgb(242, 231, 223);
   border-bottom-width: 1px;
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
 `;
 
 S.InnerBottom = styled.View`

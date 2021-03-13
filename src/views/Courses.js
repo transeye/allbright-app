@@ -1,7 +1,8 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { StyleSheet } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Nav from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 
 import config from '../../config';
@@ -10,6 +11,15 @@ import * as T from '../components/Typography';
 import Button from '../components/Button';
 import * as AuthContext from '../components/AuthContext';
 
+
+/**
+ *
+ *
+ *
+ */
+const KEY = '@COURSES';
+
+
 /**
  *
  *
@@ -17,7 +27,7 @@ import * as AuthContext from '../components/AuthContext';
  */
 export default function Courses(props) {
 
-  const navigation = useNavigation();
+  const navigation = Nav.useNavigation();
   const auth = React.useContext(AuthContext.Context);
   const [ courses, setCourses ] = React.useState();
   React.useEffect(() => { onGetCourses(); }, []);
@@ -35,10 +45,16 @@ export default function Courses(props) {
    */
   async function onGetCourses() {
 
+    const maybeCache = await AsyncStorage.getItem(KEY);
+    if (maybeCache) setCourses(JSON.parse(maybeCache));
+
     const PATH_URL = config.BASE_PATH + '/api/content?courses=true';
     const opts = { headers: { JWT: auth.info.JWT } };
     const data = await (await fetch(PATH_URL, opts)).json();
     setCourses(data);
+
+    const writeCache = JSON.stringify(data);
+    await AsyncStorage.setItem(KEY, writeCache);
   }
 
   /**
@@ -95,11 +111,11 @@ S.ScrollView = styled.ScrollView`
 S.Container = styled.TouchableOpacity`
   position: relative;
   border-width: 1px;
-  border-color: rgb(242, 231, 223);
   margin: 0px 15px;
   margin-bottom: 10px;
   border-radius: 4px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
 `;
 
 S.InfoContainer = styled.View`

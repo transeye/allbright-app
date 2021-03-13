@@ -55,7 +55,7 @@ const S = {};
 
 S.Container = styled.View`
   height: 200px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
   padding: 15px;
   border-radius: 4px;
   margin-bottom: 20px;
@@ -79,13 +79,13 @@ S.Circle = styled.View`
   width: 60px;
   height: 60px;
   border-radius: 40px;
-  background: rgb(243, 233, 226);
+  background: ${p => p.theme.bg.due};
   margin-right: 20px;
 `;
 
 S.Line = styled.View`
   height: 10px;
-  background: rgb(243, 233, 226);
+  background: ${p => p.theme.bg.due};
   width: ${p => p.width ?? '100%'};
   border-radius: 4px;
   margin-bottom: 20px;

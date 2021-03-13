@@ -193,17 +193,17 @@ S.Header = styled.View`
   right: 0;
   height: 100px;
   padding-top: 55px;
-  background: rgb(255, 255, 255);
   display: flex;
   flex-direction: row;
   align-items: center;
+  background: ${p => p.theme.bg.primo};
 `;
 
 S.IconWrapper = styled.TouchableOpacity`
   width: 50px;
   height: 38px;
   border-radius: 20px;
-  background: ${props => props.bg ?? 'rgb(243, 233, 226)'};
+  background: ${p => p.theme.bg.primo};
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -251,6 +251,6 @@ S.SubContainer = styled.View`
   width: 100%;
   height: 100px;
   padding: 10px 15px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
   shadow-color: rgb(242, 231, 223);
 `;

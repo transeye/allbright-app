@@ -4,7 +4,20 @@
  *
  *
  */
-export default require('./00.App.js').default;
+import React from 'react';
+import { useColorScheme } from 'react-native';
+import { ThemeProvider } from 'styled-components/native';
+import * as Theme from '../src/components/Theme';
+
+
+/**
+ *
+ *
+ *
+ */
+import CurrStory from './00.App';
+// import CurrStory from './01.Icons';
+// export default require('./00.App.js').default;
 // export default require('./01.Icons.js').default;
 // export default require('./02.Button.js').default;
 // export default require('./03.Input.js').default;
@@ -19,7 +32,7 @@ export default require('./00.App.js').default;
 // export default require('./12.Messages.js').default;
 // export default require('./13.ChatPane.js').default;
 // export default require('./14.Feed.js').default;
-// export default require('./15.ActivityLoading.js').default;
+// import CurrStory from './15.ActivityLoading';
 // export default require('./16.ActivityHeader.js').default;
 // export default require('./17.Activity.js').default;
 // export default require('./18.RichText.js').default;
@@ -39,3 +52,22 @@ export default require('./00.App.js').default;
 // export default require('./32.Courses.js').default;
 // export default require('./33.Login.js').default;
 // export default require('./34.Register.js').default;
+
+
+/**
+ *
+ *
+ *
+ */
+export default function MainStory() {
+
+  const currScheme = useColorScheme();
+  const isDark = (currScheme === 'dark');
+  const currTheme = isDark ? Theme.dark : Theme.light;
+
+  return (
+    <ThemeProvider theme={currTheme}>
+      <CurrStory />
+    </ThemeProvider>
+  );
+}

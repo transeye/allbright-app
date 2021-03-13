@@ -117,7 +117,6 @@ S.Header = styled.View`
 `;
 
 S.ScrollView = styled.ScrollView`
-  background: rgb(255, 255, 255);
   padding: 0px 15px;
   padding-top: 120px;
 `;
@@ -142,7 +141,7 @@ S.ImageWrapper = styled.View`
   width: 200px;
   height: 200px;
   border-radius: 100px;
-  background: white;
+  background: ${p => p.theme.bg.due};
 `;
 
 S.IconWrapper = styled.TouchableOpacity`

@@ -13,6 +13,7 @@ export const H1 = styled.Text`
   font-weight: bold;
   font-size: 48px;
   line-height: 62px;
+  color: ${p => p.theme.txt.primo};
 `;
 
 
@@ -27,6 +28,7 @@ export const H1B = styled.Text`
   font-weight: bold;
   font-size: 32px;
   line-height: 42px;
+  color: ${p => p.theme.txt.primo};
 `;
 
 
@@ -41,6 +43,7 @@ export const H2 = styled.Text`
   font-weight: bold;
   font-size: 24px;
   line-height: 30px;
+  color: ${p => p.theme.txt.primo};
 `;
 
 
@@ -55,7 +58,7 @@ export const H3 = styled.Text`
   font-weight: bold;
   font-size: 20px;
   line-height: 25px;
-  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+  color: ${p => p.theme.txt.primo};
 `;
 
 
@@ -70,7 +73,7 @@ export const H4 = styled.Text`
   font-weight: ${p => p?.weight ?? 'bold'};
   font-size: 16px;
   line-height: 22px;
-  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+  color: ${p => p.theme.txt.primo};
 `;
 
 
@@ -98,6 +101,7 @@ export const B4 = styled.Text`
   font-weight: bold;
   font-size: 16px;
   line-height: 20px;
+  color: ${p => p.theme.txt.primo};
 `;
 
 
@@ -128,7 +132,7 @@ export const CMX = styled.Text`
   font-weight: normal;
   font-size: 15px;
   line-height: 21px;
-  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+  color: ${p => p.theme.txt.primo};
 `;
 
 
@@ -143,7 +147,7 @@ export const CM = styled.Text`
   font-weight: normal;
   font-size: 14px;
   line-height: 21px;
-  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+  color: ${p => p.theme.txt.primo};
 `;
 
 
@@ -168,7 +172,7 @@ export const CS = styled.Text`
   font-weight: ${p => p?.weight ?? 'normal'};
   font-size: 12px;
   line-height: 15px;
-  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+  color: ${p => p.theme.txt.primo};
   opacity: ${p => p.opacity ?? 1};
 `;
 
@@ -194,7 +198,7 @@ export const CL = styled.Text`
   font-weight: normal;
   font-size: 16px;
   line-height: 22px;
-  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+  color: ${p => p.theme.txt.primo};
   opacity: ${p => p?.opacity ?? 0.5};
 `;
 
@@ -210,7 +214,7 @@ export const XS = styled.Text`
   font-weight: ${p => p?.weight ?? 'normal'};
   font-size: 10px;
   line-height: 13px;
-  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+  color: ${p => p.theme.txt.primo};
   opacity: ${p => p?.opacity ?? 0.5};
 `;
 
@@ -238,6 +242,6 @@ export const Y = styled.Text`
   font-weight: ${p => p?.weight ?? 'normal'};
   font-size: ${p => p?.size ?? 13}px;
   line-height: ${p => p.height ?? 15}px;
-  color: ${p => p?.color ?? 'rgb(65, 65, 67)'};
+  color: ${p => p.theme.txt.primo};
   opacity: ${p => p?.opacity ?? 0.5};
 `;

@@ -78,14 +78,14 @@ export function BasicHeader(props) {
   const goBack = props.navigation?.goBack ?? navigation.goBack;
 
   return (
-    <S.Container bg={'rgb(249, 244, 241)'}>
+    <S.Container>
       <S.BasicContainer>
         <S.Absolute>
           <S.BackWrapper onPress={goBack}>
             <I.ShortArrow />
           </S.BackWrapper>
         </S.Absolute>
-        <T.H3 color={'rgb(0, 0, 0)'}>
+        <T.H3>
           {name}
         </T.H3>
       </S.BasicContainer>
@@ -119,9 +119,9 @@ S.Container = styled.View`
   padding-top: 60px;
   padding-bottom: 10px;
   width: 100%;
-  background: ${props => props.bg ?? 'rgb(255, 255, 255)'};
+  background: ${p => p.theme.bg.primo};
   ${props => props.noBorder || `
-    border-color: rgb(242, 231, 223);
+    border-color: ${props.theme.bg.due};
     border-bottom-width: 0.5px;
   `}
 `;
@@ -158,12 +158,12 @@ S.IconWrapper = styled.TouchableOpacity`
   width: 38px;
   height: 38px;
   border-radius: 20px;
-  background: ${props => props.bg ?? 'rgb(243, 233, 226)'};
   display: flex;
   flex-direction: row;
   justify-content: ${props => props.side ?? 'center'};
   align-items: center;
   margin-left: 10px;
+  background: ${p => p.theme.bg.due};
 `;
 
 S.BackWrapper = styled.TouchableOpacity`

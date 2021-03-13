@@ -135,9 +135,9 @@ S.ScrollView = styled.ScrollView`
 
 S.Activities = styled.View`
   border-width: 1px;
-  border-color: rgb(242, 231, 223);
   border-radius: 4px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
   margin-top: 30px;
 `;
 

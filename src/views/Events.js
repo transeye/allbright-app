@@ -1,7 +1,8 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { StyleSheet } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Nav from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
@@ -18,9 +19,17 @@ import * as AuthContext from '../components/AuthContext';
  *
  *
  */
+const KEY = '@EVENTS';
+
+
+/**
+ *
+ *
+ *
+ */
 export default function Events(props) {
 
-  const navigation = useNavigation();
+  const navigation = Nav.useNavigation();
   const auth = React.useContext(AuthContext.Context);
   const [ events, setEvents ] = React.useState();
   const next = React.useMemo(getUpcomingEvents, [events]);
@@ -31,6 +40,25 @@ export default function Events(props) {
       {next?.slice(0, 4)?.map(getEvent)}
     </S.ScrollView>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  async function onGetEvents() {
+
+    const maybeCache = await AsyncStorage.getItem(KEY);
+    if (maybeCache) setEvents(JSON.parse(maybeCache));
+
+    const PATH_URL = config.BASE_PATH + '/api/content?events=true';
+    const opts = { headers: { JWT: auth.info.JWT } };
+    const data = await (await fetch(PATH_URL, opts)).json();
+    setEvents(data);
+
+    const writeCache = JSON.stringify(data);
+    await AsyncStorage.setItem(KEY, writeCache);
+  }
 
   /**
    *
@@ -67,19 +95,6 @@ export default function Events(props) {
         </S.InfoContainer>
       </S.Container>
     );
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function onGetEvents() {
-
-    const PATH_URL = config.BASE_PATH + '/api/content?events=true';
-    const opts = { headers: { JWT: auth.info.JWT } };
-    const data = await (await fetch(PATH_URL, opts)).json();
-    setEvents(data);
   }
 
   /**
@@ -142,11 +157,11 @@ S.Container = styled.TouchableOpacity`
   flex-direction: row;
   align-items: stretch;
   border-width: 1px;
-  border-color: rgb(242, 231, 223);
   margin: 0px 15px;
   margin-bottom: 10px;
   border-radius: 4px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
 `;
 
 S.InfoContainer = styled.View`

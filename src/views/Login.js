@@ -22,8 +22,8 @@ export default function Login(props) {
 
   const auth = React.useContext(AuthContext.Context);
   const [ isLoading, setIsLoading ] = React.useState();
-  const email = React.useRef('besartshyti@gmail.com');
-  const password = React.useRef('Correct123');
+  const email = React.useRef();
+  const password = React.useRef();
 
   return (
     <S.SuperContainer>
@@ -111,7 +111,6 @@ S.SafeArea = styled.SafeAreaView`
 
 S.Container = styled.TouchableOpacity`
   flex: 1;
-  background: rgb(249, 244, 241);
 `;
 
 S.InnerContainer = styled.View`
@@ -134,7 +133,7 @@ S.SubContainer = styled.View`
   width: 100%;
   height: 100px;
   padding: 10px 15px;
-  border-color: rgb(242, 231, 223);
   border-top-width: 1px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
 `;

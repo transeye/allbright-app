@@ -1,7 +1,5 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { StyleSheet } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
 import * as U from './Utils';
 import * as T from './Typography';
@@ -60,9 +58,9 @@ S.Container = styled.TouchableOpacity`
   height: 60px;
   width: 100%;
   padding: 10px 10px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
   margin: 10px 0px;
-  border-color: rgb(242, 231, 223);
   border-top-width: 0.5px;
   border-bottom-width: 0.5px;
 `;

@@ -175,8 +175,7 @@ export default function Activity(props) {
 const S = {};
 
 S.Container = styled.TouchableOpacity`
-  background: rgb(255, 255, 255);
-  border-color: rgb(242, 231, 223);
+  background: ${p => p.theme.bg.primo};
   margin-bottom: 10px;
 `;
 
@@ -202,7 +201,7 @@ S.ActionContainer = styled.View`
   flex-direction: row;
   align-items: center;
   border-top-width: 0.5px;
-  border-color: rgb(242, 231, 223);
+  border-color: ${p => p.theme.bg.due};
   ${props => props.isShort || 'border-bottom-width: 0.5px;'}
 `;
 

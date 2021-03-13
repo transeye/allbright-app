@@ -15,7 +15,7 @@ const http2 = require('http2');
  *
  *
  */
-const TOKEN = '08ea9b5a8572359eae84c63fb04465df2c4ca1c003a6c444594754e9ec6c6840';
+const TOKEN = '5fbd8eccd33c0d18af01652b172450b58c55ff1f91cf0f25b3400dd496c0b290';
 
 
 /**
@@ -43,8 +43,9 @@ const authToken = jwt.sign(params, keyFile, algo);
  *  Resources:
  *  - https://nodejs.org/api/http2.html#http2_http2_connect_authority_options_listener
  */
-const path = 'https://api.sandbox.push.apple.com';
-const client = http2.connect(path);
+// const PATH = 'https://api.sandbox.push.apple.com';
+const PATH = 'https://api.push.apple.com';
+const client = http2.connect(PATH);
 
 
 /**

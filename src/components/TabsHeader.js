@@ -63,7 +63,7 @@ S.Container = styled.View`
   flex-direction: row;
   align-items: center;
   padding: 10px 15px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
 `;
 
 S.InnerContainer = styled.TouchableOpacity`
@@ -92,5 +92,5 @@ S.Line = styled.View`
   bottom: -2px;
   width: 100%;
   height: 2px;
-  background: rgb(65, 65, 67);
+  background: ${p => p.theme.bg.primo};
 `;
