@@ -40,7 +40,8 @@ const authToken = jwt.sign(params, keyFile, algo);
 /**
  *
  *
- *
+ *  Resources:
+ *  - https://nodejs.org/api/http2.html#http2_http2_connect_authority_options_listener
  */
 const path = 'https://api.sandbox.push.apple.com';
 const client = http2.connect(path);
@@ -81,3 +82,11 @@ const payload = {
  */
 request.write(JSON.stringify(payload));
 request.end();
+
+
+/**
+ *
+ *
+ *
+ */
+setTimeout(() => client.close(), 2000);
