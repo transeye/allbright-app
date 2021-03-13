@@ -68,7 +68,7 @@ export default function ActivityPage(props) {
         />
         <S.PostWrapper>
           <TinyButton width={55} onPress={onPressPost}>
-            <T.C color={'rgb(65, 65, 67)'}>
+            <T.C>
               POST
             </T.C>
           </TinyButton>
@@ -125,7 +125,6 @@ const S = {};
 
 S.WaitContainer = styled.View`
   flex: 1
-  background: rgb(255, 255, 255);
 `;
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
@@ -140,7 +139,6 @@ S.Container = styled.KeyboardAvoidingView.attrs(props => ({
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
 }))`
   flex: 1;
-  background: rgb(255, 255, 255);
 `;
 
 S.InnerContainer = styled.TouchableOpacity`
@@ -153,14 +151,16 @@ S.ScrollView = styled.ScrollView`
 
 S.TextAreaContainer = styled.View`
   margin-top: auto;
-  background: rgb(255, 255, 255);
-  border-color: rgb(242, 231, 223);
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
   border-top-width: 0.5px;
   display: flex;
   flex-direction: row;
 `;
 
-S.TextArea = styled.TextInput`
+S.TextArea = styled.TextInput.attrs(p => ({
+  placeholderTextColor: p.theme.txt.primo,
+}))`
   flex: 1;
   min-height: 30px;
   padding: 15px 15px;

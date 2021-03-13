@@ -45,7 +45,7 @@ export default function Button(props) {
 
     if (props.isWhite || props.isTertiary) {
       return (
-        <T.C color={'rgb(65, 65, 67)'}>
+        <T.C>
           {props.children}
         </T.C>
       );
@@ -92,7 +92,7 @@ export function TinyButton(props) {
     }
 
     return (
-      <T.C color={'rgb(0, 0, 0)'}>
+      <T.C>
         {props.children}
       </T.C>
     );
@@ -115,8 +115,8 @@ S.Container = styled.TouchableOpacity`
   justify-content: center;
   background: ${props => {
     if (props.isSecondary) return 'rgb(40, 83, 107)';
-    if (props.isTertiary) return 'rgb(243, 233, 226)';
-    if (props.isWhite) return 'rgb(255, 255, 255)';
+    if (props.isTertiary) return props.theme.bg.due;
+    if (props.isWhite) return props.theme.bg.primo;
     return 'rgb(6, 189, 182)';
   }};
 `;
@@ -131,7 +131,7 @@ const SS = {};
 
 SS.Container = styled.TouchableOpacity`
   border-radius: 24px;
-  background: rgb(243, 233, 226);
+  background: ${p => p.theme.bg.due};
   align-items: center;
   justify-content: center;
   padding: 10px 15px;
