@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components/native';
 
+import * as I from './Icons';
+
 
 /**
  *
@@ -72,4 +74,57 @@ TC.SubContainer = styled.View`
     if (p.content === 'center') return 'center';
     if (p.content === 'right') return 'flex-end';
   }}
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+export function Box(props) {
+
+  return (
+    <B.Container>
+      {props.isOpen && (
+        <B.CloseWrapper onPress={props.onClose}>
+          <I.Close />
+        </B.CloseWrapper>
+      )}
+      {props.children}
+    </B.Container>
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
+const B = {};
+
+B.Container = styled.View`
+  position: relative;
+  border-width: 1px;
+  border-color: rgb(200, 200, 200);
+  background: rgb(250, 125, 0);
+  padding: 10px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+`;
+
+B.CloseWrapper = styled.TouchableOpacity`
+  z-index: 1;
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  background: rgb(150, 150, 150);
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  top: 5px;
+  right: 5px;
 `;

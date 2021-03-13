@@ -8,6 +8,7 @@ import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
+import * as AuthContext from '../components/AuthContext';
 import Example from '../assets/images/41.png';
 
 
@@ -28,6 +29,7 @@ const RANDOM = [
  */
 export default function Profile(props) {
 
+  const auth = React.useContext(AuthContext.Context);
   const params = props.route.params;
 
   return (
@@ -36,7 +38,7 @@ export default function Profile(props) {
         <S.IconWrapper bg={'transparent'} onPress={onPress}>
           <Icons.ShortArrow />
         </S.IconWrapper>
-        <T.H1B>{params.name}</T.H1B>
+        <T.H1B>{params?.name}</T.H1B>
       </S.Header>
       <S.ScrollView>
         <S.InfoContainer>
@@ -47,7 +49,7 @@ export default function Profile(props) {
         </S.InfoContainer>
         <U.Space height={120} />
         <T.H2 style={{textAlign: 'center'}}>
-          {params.name}
+          {params?.name}
         </T.H2>
         <U.Space height={10} />
         <S.ActionContainer>

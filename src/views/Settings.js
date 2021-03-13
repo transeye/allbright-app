@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { useNavigation } from '@react-navigation/native';
+import * as Nav from '@react-navigation/native';
 
 import * as U from '../components/Utils';
 import * as Icons from '../components/Icons';
@@ -16,7 +16,7 @@ import ImageInitials from '../components/ImageInitials';
  */
 export default function Settings(props) {
 
-  const navigation = useNavigation();
+  const navigation = Nav.useNavigation();
   const auth = React.useContext(AuthContext.Context);
   const opts = getOptions();
 
@@ -64,13 +64,14 @@ export default function Settings(props) {
   function getOptions() {
 
     return [
-      { name: 'VIEW PROFILE',       onPress: () => navigation.push('Profile') },
-      { name: 'ACCOUNT DETAILS',    onPress: () => navigation.push('Account') },
-      { name: 'MEMBERSHIP',         onPress: () => navigation.push('Membership') },
-      { name: 'SUPPORT',            onPress: () => navigation.push('Support') },
-      { name: 'PRIVACY POLICY',     onPress: () => navigation.push('Policy') },
-      { name: 'TERMS & CONDITIONS', onPress: () => navigation.push('Terms') },
-      { name: 'LOG OUT',            onPress: () => auth.onLogout() },
+      { name: 'TEST',               onPress: () => navigation.push('Test')                    },
+      { name: 'VIEW PROFILE',       onPress: () => navigation.push('Profile', auth.info.USER) },
+      { name: 'ACCOUNT DETAILS',    onPress: () => navigation.push('Account')                 },
+      { name: 'MEMBERSHIP',         onPress: () => navigation.push('Membership')              },
+      { name: 'SUPPORT',            onPress: () => navigation.push('Support')                 },
+      { name: 'PRIVACY POLICY',     onPress: () => navigation.push('Policy')                  },
+      { name: 'TERMS & CONDITIONS', onPress: () => navigation.push('Terms')                   },
+      { name: 'LOG OUT',            onPress: () => auth.onLogout()                            },
     ];
   }
 }

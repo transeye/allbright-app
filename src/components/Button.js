@@ -33,6 +33,12 @@ export default function Button(props) {
       return <ActivityIndicator size={'small'} />;
     }
 
+    if (props.name) {
+      return (
+        <T.C>{props.name}</T.C>
+      );
+    }
+
     if (React.isValidElement(props.children)) {
       return props.children;
     }

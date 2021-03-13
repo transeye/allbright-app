@@ -59,6 +59,7 @@ import Activity from './Activity';
 import Courses from './Courses';
 import Course from './Course';
 import MyCourses from './MyCourses';
+import Test from './Test';
 
 
 /**
@@ -137,6 +138,7 @@ export function PostAuthStack() {
       <Stack.Screen name="Course"        component={Course}        options={{headerShown: false}} />
       <Stack.Screen name="Group"         component={Group}         options={{headerShown: false}} />
       <Stack.Screen name="Profile"       component={Profile}       options={{headerShown: false}} />
+      <Stack.Screen name="Test"          component={Test}          options={{headerShown: false}} />
     </Stack.Navigator>
   );
 
