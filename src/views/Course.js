@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { useNavigation } from '@react-navigation/native';
+import * as Nav from '@react-navigation/native';
 import { Video, AVPlaybackStatus } from 'expo-av';
 import * as R from 'ramda';
 
@@ -24,11 +24,12 @@ import * as AuthContext from '../components/AuthContext';
 export default function Course(props) {
 
   const params = props.route.params;
+  const paramsLesson = R.head(params.lessonActivitiesCollection.items);
   const videoRef = React.useRef(null);
-  const navigation = useNavigation();
+  const navigation = Nav.useNavigation();
   const auth = React.useContext(AuthContext.Context);
   const [ info, setInfo ] = React.useState(params);
-  const [ currLesson, setCurrLesson ] = React.useState();
+  const [ currLesson, setCurrLesson ] = React.useState(paramsLesson);
   const [ videoUrl, setVideoUrl ] = React.useState();
   React.useEffect(() => { getGetInfo(); }, []);
   React.useEffect(() => { getVideoRaw(); }, [currLesson]);
