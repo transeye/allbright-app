@@ -99,7 +99,7 @@ export default function Register(props) {
       password: password.current,
     };
 
-    props.navigation.push('Boarding');
+    props.navigation.push('Onboarding');
   }
 }
 

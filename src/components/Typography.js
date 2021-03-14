@@ -208,6 +208,21 @@ export const CL = styled.Text`
  *
  *
  */
+export const CXL = styled.Text`
+  font-family: 'HK Grotesk';
+  font-style: normal;
+  font-weight: normal;
+  font-size: 18px;
+  line-height: 23px;
+  color: ${p => p.theme.txt.primo};
+`;
+
+
+/**
+ *
+ *
+ *
+ */
 export const XS = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;

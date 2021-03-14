@@ -31,7 +31,7 @@ import CurrStory from './00.App';
 // export default require('./11.TabNavigator.js').default;
 // export default require('./12.Messages.js').default;
 // export default require('./13.ChatPane.js').default;
-// export default require('./14.Feed.js').default;
+// import CurrStory from './14.Feed';
 // import CurrStory from './15.ActivityLoading';
 // export default require('./16.ActivityHeader.js').default;
 // export default require('./17.Activity.js').default;
@@ -52,6 +52,8 @@ import CurrStory from './00.App';
 // export default require('./32.Courses.js').default;
 // export default require('./33.Login.js').default;
 // export default require('./34.Register.js').default;
+// import CurrStory from './35.Onboarding';
+// import CurrStory from './99.Bench';
 
 
 /**

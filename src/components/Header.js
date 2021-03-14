@@ -78,7 +78,7 @@ export function BasicHeader(props) {
   const goBack = props.navigation?.goBack ?? navigation.goBack;
 
   return (
-    <S.Container>
+    <S.Container bg={props.bg}>
       <S.BasicContainer>
         <S.Absolute>
           <S.BackWrapper onPress={goBack}>
@@ -119,9 +119,9 @@ S.Container = styled.View`
   padding-top: 60px;
   padding-bottom: 10px;
   width: 100%;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.bg ?? p.theme.bg.primo};
   ${props => props.noBorder || `
-    border-color: ${props.theme.bg.due};
+    border-color: ${props.bg ?? props.theme.bg.due};
     border-bottom-width: 0.5px;
   `}
 `;

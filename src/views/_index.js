@@ -5,6 +5,7 @@
  */
 import React from 'react';
 import { Easing } from 'react-native';
+import styled from 'styled-components/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
@@ -23,7 +24,9 @@ import * as AuthContext from '../components/AuthContext';
  *
  *
  */
-import * as Icons from '../components/Icons';
+import * as I from '../components/Icons';
+import * as T from '../components/Typography';
+import Button from '../components/Button';
 import Header, { BasicHeader, getHeader } from '../components/Header';
 import TabsHeader from '../components/TabsHeader';
 
@@ -35,12 +38,7 @@ import TabsHeader from '../components/TabsHeader';
  */
 import AppStart from './AppStart';
 import Register from './Register';
-import OnWelcome from './On.Welcome';
-import OnGoals from './On.Goals';
-import OnLocation from './On.Location';
-import OnUserBio from './On.UserBio';
-import OnIndustry from './On.Industry';
-import OnPicture from './On.Picture';
+import * as On from './Onboarding';
 import Login from './Login';
 import Reset from './Reset';
 import Home from './Home';
@@ -76,6 +74,7 @@ import Test from './Test';
 const Tab = createBottomTabNavigator();
 const Top = createMaterialTopTabNavigator();
 const Stack = createStackNavigator();
+const OnStack = createStackNavigator();
 
 
 /**
@@ -99,11 +98,11 @@ export function PreAuthStack() {
 
   return (
     <Stack.Navigator {...getSubProps()}>
-      <Stack.Screen name="AppStart" component={AppStart} options={{headerShown: false}} />
-      <Stack.Screen name="Login"    component={Login}    options={{headerShown: false}} />
-      <Stack.Screen name="Register" component={Register} options={{headerShown: false}} />
-      <Stack.Screen name="Boarding" component={Boarding} options={{headerShown: false}} />
-      <Stack.Screen name="Reset"    component={Reset}    options={{headerShown: false}} />
+      <Stack.Screen name="AppStart"   component={AppStart}   />
+      <Stack.Screen name="Login"      component={Login}      />
+      <Stack.Screen name="Reset"      component={Reset}      />
+      <Stack.Screen name="Register"   component={Register}   />
+      <Stack.Screen name="Onboarding" component={Onboarding} />
     </Stack.Navigator>
   );
 
@@ -117,6 +116,7 @@ export function PreAuthStack() {
     return {
       initialRouteName: 'AppStart',
       headerMode: 'screen',
+      screenOptions: { headerShown: false },
     };
   }
 }
@@ -173,17 +173,17 @@ export function PostAuthStack() {
  *
  *
  */
-function Boarding(props) {
+export function Onboarding(props) {
 
   return (
-    <Top.Navigator {...getSubProps()}>
-      <Top.Screen name="OnWelcome"  component={OnWelcome} />
-      <Top.Screen name="OnGoals"    component={OnGoals} />
-      <Top.Screen name="OnLocation" component={OnLocation} />
-      <Top.Screen name="OnUserBio"  component={OnUserBio} />
-      <Top.Screen name="OnIndustry" component={OnIndustry} />
-      <Top.Screen name="OnPicture"  component={OnPicture} />
-    </Top.Navigator>
+    <OnStack.Navigator {...getSubProps()}>
+      <OnStack.Screen name="On.Welcome"  component={On.Welcome}  />
+      <OnStack.Screen name="On.Goals"    component={On.Goals}    />
+      <OnStack.Screen name="On.Location" component={On.Location} />
+      <OnStack.Screen name="On.UserBio"  component={On.UserBio}  />
+      <OnStack.Screen name="On.Industry" component={On.Industry} />
+      <OnStack.Screen name="On.Picture"  component={On.Picture}  />
+    </OnStack.Navigator>
   );
 
   /**
@@ -194,7 +194,15 @@ function Boarding(props) {
   function getSubProps() {
 
     return {
-      tabBar: subProps => null,
+      screenOptions: {
+        headerShown: false,
+        cardOverlayEnabled: true,
+        cardOverlay: On.Background,
+        cardStyle: { backgroundColor: 'transparent' },
+        cardStyleInterpolator: opts => ({
+          cardStyle: { opacity: opts.current.progress }
+        })
+      }
     };
   }
 }
@@ -233,7 +241,7 @@ export function TabNavigator(props) {
           if (subOpts.focused) subProps.color = 'rgb(6, 189, 182)';
           if (opts.route.name === 'Home') { subProps.width = 32; subProps.height = 32; }
           if (opts.route.name === 'Connect') { subProps.width = 35; subProps.height = 35; }
-          const CurrIcon = Icons[opts.route.name];
+          const CurrIcon = I[opts.route.name];
           return <CurrIcon {...subProps} />
         }
       })
