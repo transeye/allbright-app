@@ -45,9 +45,7 @@ export default function Button(props) {
 
     if (props.isWhite || props.isTertiary) {
       return (
-        <T.C>
-          {props.children}
-        </T.C>
+        <T.C>{props.children}</T.C>
       );
     }
 

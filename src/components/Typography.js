@@ -117,7 +117,7 @@ export const C = styled.Text`
   font-size: 12px;
   line-height: 15px;
   letter-spacing: 1px;
-  color: ${p => p?.color ?? 'rgb(255, 255, 255)'};
+  color: ${p => p.theme.txt.primo};
 `;
 
 

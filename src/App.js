@@ -54,10 +54,11 @@ export default function App() {
   const currScheme = useColorScheme();
   const isDark = (currScheme === 'dark');
   const currTheme = isDark ? Theme.dark : Theme.light;
+  const currBar = isDark ? 'light-content' : 'dark-content';
 
   return (
     <ThemeProvider theme={currTheme}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle={currBar} />
       <AuthContext.Provider>
         <NavigationContainer {...getNavProps()}>
           <Notification {...getSubProps()} />

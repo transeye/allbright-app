@@ -7,6 +7,7 @@ import config from '../../config';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
+import { BasicHeader } from '../components/Header';
 import Button, { TinyButton } from '../components/Button';
 import Input from '../components/Input';
 
@@ -26,6 +27,7 @@ export default function ResetPassword() {
 
   return (
     <S.SuperContainer>
+      <BasicHeader name={'Reset Password'} />
       <S.Container onPress={Keyboard.dismiss} activeOpacity={1}>
         <S.InnerContainer>
           <U.Space height={30} />
@@ -45,7 +47,7 @@ export default function ResetPassword() {
         </S.InnerContainer>
         <S.SubContainer>
           <Button onPress={onSubmit}>
-            <T.C>SUBMIT</T.C>
+            SUBMIT
           </Button>
         </S.SubContainer>
       </S.Container>
@@ -80,7 +82,6 @@ S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
 
 S.Container = styled.TouchableOpacity`
   flex: 1;
-  background: rgb(249, 244, 241);
 `;
 
 S.InnerContainer = styled.View`
@@ -104,7 +105,7 @@ S.SubContainer = styled.View`
   height: 100px;
   padding: 0px 16px;
   padding-top: 10px;
-  border-color: rgb(242, 231, 223);
   border-top-width: 1px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
 `;

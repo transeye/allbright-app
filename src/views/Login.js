@@ -55,7 +55,7 @@ export default function Login(props) {
         </S.InnerContainer>
         <S.SubContainer>
           <Button onPress={onLogin}>
-            {isLoading ? <ActivityIndicator color={'rgb(255, 255, 255)'} /> : <T.C>LOGIN</T.C>}
+            {isLoading ? <ActivityIndicator color={'rgb(255, 255, 255)'} /> : 'LOGIN'}
           </Button>
         </S.SubContainer>
       </S.Container>

@@ -30,27 +30,16 @@ export default function AppStart(props) {
 
   return (
     <S.Container>
-      <U.Space height={20} />
-      <Icons.Logo />
-      <U.Space height={40} />
       <S.Carousel>
-        {/* <S.BoxView /> */}
-        <U.Space height={20} />
-        <T.H3>Welcome to AllBright Digital</T.H3>
-        <U.Space height={5} />
-        <T.CM style={{textAlign: 'center'}}>
-          {COPY_TEXT}
-        </T.CM>
+        <Icons.Logo />
       </S.Carousel>
       <S.SubContainer>
         <Button onPress={() => props.navigation.push('Register')}>
-          <T.C>JOIN ALLBRIGHT</T.C>
+          JOIN ALLBRIGHT
         </Button>
         <U.Space height={10} />
         <Button isTertiary={true} onPress={() => props.navigation.push('Login')}>
-          <T.C color={'rgb(65, 65, 67)'}>
-            LOGIN
-          </T.C>
+          LOGIN
         </Button>
       </S.SubContainer>
     </S.Container>
@@ -74,6 +63,7 @@ S.Container = styled.SafeAreaView`
 S.Carousel = styled.View`
   flex: 1;
   width: 100%;
+  justify-content: center;
   align-items: center;
   padding: 0px 15px;
 `;

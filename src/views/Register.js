@@ -7,6 +7,7 @@ import * as T from '../components/Typography';
 import Button from '../components/Button';
 import Input from '../components/Input';
 import { BasicHeader } from '../components/Header';
+import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -16,6 +17,15 @@ import { BasicHeader } from '../components/Header';
  *
  */
 export default function Register(props) {
+
+  const auth = React.useContext(AuthContext.Context);
+  const [ isLoading, setIsLoading ] = React.useState();
+  const firstName = React.useRef();
+  const lastName = React.useRef();
+  const email = React.useRef();
+  const location = React.useRef();
+  const phone = React.useRef();
+  const password = React.useRef();
 
   return (
     <S.Container>
@@ -29,17 +39,41 @@ export default function Register(props) {
           to set up your account
         </T.CM>
         <U.Space height={20} />
-        <Input holder={'First name'} />
+        <Input
+          value={firstName.current}
+          holder={'First name'}
+          txtRef={firstName}
+        />
         <U.Space height={10} />
-        <Input holder={'Last name'} />
+        <Input
+          value={lastName.current}
+          holder={'Last name'}
+          txtRef={lastName}
+        />
         <U.Space height={10} />
-        <Input holder={'Email address'} />
+        <Input
+          value={email.current}
+          holder={'Email address'}
+          txtRef={email}
+        />
         <U.Space height={10} />
-        <Input holder={'Location'} />
+        <Input
+          value={location.current}
+          holder={'Location'}
+          txtRef={location}
+        />
         <U.Space height={10} />
-        <Input holder={'Phone number (optional)'} />
+        <Input
+          value={phone.current}
+          holder={'Phone number (optional)'}
+          txtRef={phone}
+        />
         <U.Space height={10} />
-        <Input holder={'Set password'} />
+        <Input
+          value={password.current}
+          holder={'Set password'}
+          txtRef={password}
+        />
       </S.ScrollView>
       <S.SubContainer>
         <Button onPress={onPress}>
@@ -55,7 +89,18 @@ export default function Register(props) {
    *
    */
   function onPress() {
-    props.navigation.push('Welcome');
+
+    const body = {
+      firstName: firstName.current,
+      lastName: lastName.current,
+      email: email.current,
+      location: location.current,
+      phone: phone.current,
+      password: password.current,
+    };
+
+    console.log(`body`, body);
+    // props.navigation.push('Welcome');
   }
 }
 
@@ -72,7 +117,6 @@ S.Container = styled.TouchableOpacity.attrs(props => ({
   activeOpacity: 1,
 }))`
   flex: 1;
-  background: rgb(249, 244, 241);
 `;
 
 S.ScrollView = styled.ScrollView`
@@ -85,7 +129,7 @@ S.SubContainer = styled.View`
   background: white;
   padding: 0px 15px;
   padding-top: 10px;
-  border-color: rgb(242, 231, 223);
   border-top-width: 1px;
-  background: rgb(255, 255, 255);
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
 `;

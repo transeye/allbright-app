@@ -199,7 +199,6 @@ S.Container = styled.View`
 
 S.ScrollView = styled.ScrollView`
   flex: 1;
-  background: rgb(255, 255, 255);
 `;
 
 S.InnerContainer = styled.TouchableOpacity`
@@ -264,19 +263,19 @@ TT.Time = styled.Text`
   font-family: 'HK Grotesk';
   font-weight: normal;
   font-size: 12px;
-  color: rgb(0, 0, 0);
+  color: ${p => p.theme.txt.primo};
 `;
 
 TT.T = styled.Text`
   font-family: 'HK Grotesk';
   font-weight: normal;
   font-size: 15px;
-  color: rgb(0, 0, 0);
+  color: ${p => p.theme.txt.primo};
 `;
 
 TT.TB = styled.Text`
   font-family: 'HK Grotesk';
   font-weight: bold;
   font-size: 15px;
-  color: rgb(0, 0, 0);
+  color: ${p => p.theme.txt.primo};
 `;

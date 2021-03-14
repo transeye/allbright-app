@@ -116,13 +116,13 @@ export default function CreatePost(props) {
   function Permission() {
 
     return (
-      <SS.Container>
+      <SS.Permission>
         <T.H3>No permission</T.H3>
         <U.Space height={10} />
         <Button onPress={onPress} style={{width: 150, height: 40}}>
           Access Library
         </Button>
-      </SS.Container>
+      </SS.Permission>
     );
 
     /**
@@ -192,6 +192,7 @@ S.SuperContainer = styled.Modal`
 
 S.SafeContainer = styled.SafeAreaView`
   flex: 1;
+  background-color: ${p => p.theme.bg.zero};
 `;
 
 S.Container = styled.KeyboardAvoidingView`
@@ -238,7 +239,9 @@ S.PreviewInfo = styled.View`
   margin-top: -5px;
 `;
 
-S.TextArea = styled.TextInput`
+S.TextArea = styled.TextInput.attrs(p => ({
+  placeholderTextColor: p.theme.txt.primo,
+}))`
   margin-top: 10px;
   min-height: 90px;
   border-width: 0.5px;
@@ -304,12 +307,12 @@ TT.H3 = styled(T.H3)`
  */
 const SS = {};
 
-SS.Container = styled.View`
+SS.Permission = styled.View`
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgb(210, 210, 210);
-  height: 130px;
+  background: ${p => p.theme.bg.due};
+  height: 150px;
   border-radius: 4px;
   width: 100%;
 `;

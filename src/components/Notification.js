@@ -51,7 +51,6 @@ export default function Notification(props) {
 
     Notifications.addNotificationReceivedListener(onReceive);
     Notifications.addNotificationResponseReceivedListener(onResponse);
-    console.log(`Notifications`, Notifications);
 
     /**
      *

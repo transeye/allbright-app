@@ -1,8 +1,16 @@
 import React from 'react';
-import { Dimensions } from 'react-native';
 import styled from 'styled-components/native';
+import { Dimensions } from 'react-native';
 import FastImage from 'react-native-fast-image';
+import { BlurView } from 'expo-blur';
 
+
+/**
+ *
+ *
+ *
+ */
+const LIMIT = 350;
 
 /**
  *
@@ -13,13 +21,25 @@ export default function Image(props) {
 
   const [ size, setSize ] = React.useState();
   const { width, height } = React.useMemo(getFitSize, [size]);
+  const style = { width, height };
+  const imgUrl = {uri: props.uri};
 
   return (
-    <FastImage
-      onLoad={onFinish}
-      style={{width, height}}
-      source={{uri: props.uri}}
-    />
+    <S.Container>
+      <FastImage
+        style={style}
+        source={imgUrl}
+        resizeMode={'cover'}
+      />
+      <S.BlurWrapper tint="dark" intensity={95}>
+        <FastImage
+          onLoad={onFinish}
+          style={style}
+          source={imgUrl}
+          resizeMode={'contain'}
+        />
+      </S.BlurWrapper>
+    </S.Container>
   );
 
   /**
@@ -43,7 +63,8 @@ export default function Image(props) {
     if (!size) return {};
     const winWidth = Dimensions.get('window').width;
     const ratio = winWidth / size.width;
-    return { width: winWidth, height: size.height * ratio };
+    const maxHeight = Math.min(size.height * ratio, LIMIT);
+    return { width: winWidth, height: maxHeight };
   }
 }
 
@@ -55,7 +76,11 @@ export default function Image(props) {
  */
 const S = {};
 
-S.Image = styled.Image`
-  width: 100%;
-  height: 250px;
+S.Container = styled.View`
+  position: relative;
+
+`;
+
+S.BlurWrapper = styled(BlurView)`
+  position: absolute;
 `;
