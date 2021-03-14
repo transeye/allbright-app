@@ -35,8 +35,12 @@ import TabsHeader from '../components/TabsHeader';
  */
 import AppStart from './AppStart';
 import Register from './Register';
-import Welcome from './On.Welcome';
-import Goals from './On.Goals';
+import OnWelcome from './On.Welcome';
+import OnGoals from './On.Goals';
+import OnLocation from './On.Location';
+import OnUserBio from './On.UserBio';
+import OnIndustry from './On.Industry';
+import OnPicture from './On.Picture';
 import Login from './Login';
 import Reset from './Reset';
 import Home from './Home';
@@ -96,10 +100,9 @@ export function PreAuthStack() {
   return (
     <Stack.Navigator {...getSubProps()}>
       <Stack.Screen name="AppStart" component={AppStart} options={{headerShown: false}} />
-      <Stack.Screen name="Register" component={Register} options={{headerShown: false}} />
-      <Stack.Screen name="Welcome"  component={Welcome}  options={{headerShown: false}} />
-      <Stack.Screen name="Goals"    component={Goals}    options={{headerShown: false}} />
       <Stack.Screen name="Login"    component={Login}    options={{headerShown: false}} />
+      <Stack.Screen name="Register" component={Register} options={{headerShown: false}} />
+      <Stack.Screen name="Boarding" component={Boarding} options={{headerShown: false}} />
       <Stack.Screen name="Reset"    component={Reset}    options={{headerShown: false}} />
     </Stack.Navigator>
   );
@@ -160,6 +163,38 @@ export function PostAuthStack() {
           close: { animation: 'timing', config: { duration: 500, easing: Easing.out(Easing.poly(4)) } }
         }
       }
+    };
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+function Boarding(props) {
+
+  return (
+    <Top.Navigator {...getSubProps()}>
+      <Top.Screen name="OnWelcome"  component={OnWelcome} />
+      <Top.Screen name="OnGoals"    component={OnGoals} />
+      <Top.Screen name="OnLocation" component={OnLocation} />
+      <Top.Screen name="OnUserBio"  component={OnUserBio} />
+      <Top.Screen name="OnIndustry" component={OnIndustry} />
+      <Top.Screen name="OnPicture"  component={OnPicture} />
+    </Top.Navigator>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSubProps() {
+
+    return {
+      tabBar: subProps => null,
     };
   }
 }

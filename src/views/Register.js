@@ -99,8 +99,7 @@ export default function Register(props) {
       password: password.current,
     };
 
-    console.log(`body`, body);
-    // props.navigation.push('Welcome');
+    props.navigation.push('Boarding');
   }
 }
 
