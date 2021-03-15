@@ -15,38 +15,6 @@ import Notification from './components/Notification';
  *
  *
  */
-const LightTheme = {
-  ...DefaultTheme,
-  colors: {
-    ...DefaultTheme.colors,
-    background: 'rgb(249, 244, 241)',
-    card: 'rgb(255, 255, 255)',
-    border: 'rgb(242, 231, 223)',
-  }
-};
-
-
-/**
- *
- *
- *
- */
-const DarkTheme = {
-  ...DefaultTheme,
-  colors: {
-    ...DefaultTheme.colors,
-    background: 'rgb(24, 26, 27)',
-    card: 'rgb(36, 38, 39)',
-    border: 'rgb(58, 59, 61)',
-  }
-};
-
-
-/**
- *
- *
- *
- */
 export default function App() {
 
   const navRef = React.useRef();
@@ -78,7 +46,7 @@ export default function App() {
     return {
       ref: navRef,
       onReady: () => { isReadyRef.current = true; },
-      theme: isDark ? DarkTheme : LightTheme,
+      theme: isDark ? Theme.NavDark : Theme.NavLight,
     };
   }
 

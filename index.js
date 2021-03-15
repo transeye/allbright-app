@@ -8,9 +8,9 @@ import 'react-native-gesture-handler';
 import React from 'react';
 import { AppRegistry, View } from 'react-native';
 import globals from './globals';
-import App from './src/App';
 import { name as appName } from './app.json';
-import Story from './stories/_index';
+import App from './src/App';
+// import App from './stories/_index';
 
 
 /**
@@ -21,7 +21,10 @@ import Story from './stories/_index';
 function Test() {
 
   return (
-    <View style={{flex: 1, backgroundColor: 'rgb(150, 250, 0)'}} />
+    <View style={{
+      flex: 1,
+      backgroundColor: 'rgb(150, 250, 0)'
+    }} />
   );
 }
 
@@ -31,4 +34,4 @@ function Test() {
  *
  *
  */
-AppRegistry.registerComponent(appName, () => Story);
+AppRegistry.registerComponent(appName, () => App);
