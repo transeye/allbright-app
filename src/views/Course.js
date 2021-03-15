@@ -1,4 +1,5 @@
 import React from 'react';
+import { ActivityIndicator } from 'react-native';
 import styled from 'styled-components/native';
 import * as Nav from '@react-navigation/native';
 import { Video, AVPlaybackStatus } from 'expo-av';
@@ -15,6 +16,7 @@ import * as AuthContext from '../components/AuthContext';
 
 /**
  *  Course
+ *
  *
  *
  *  Resources:
@@ -38,14 +40,18 @@ export default function Course(props) {
   return (
     <S.Container>
       <BasicHeader name={utils.trimStr(info.lessonName, 30)} />
-      <Video
-        ref={videoRef}
-        style={{height: 200, width: '100%'}}
-        source={{uri: videoUrl}}
-        useNativeControls
-        resizeMode="contain"
-        isLooping={true}
-      />
+        <S.VideoContainer>
+          <ActivityIndicator />
+          {videoUrl && (
+            <S.Video
+              key={videoUrl}
+              ref={videoRef}
+              source={{uri: videoUrl}}
+              useNativeControls
+              resizeMode="contain"
+            />
+          )}
+        </S.VideoContainer>
       <S.ScrollView showsVerticalScrollIndicator={false}>
         <T.H3>{title}</T.H3>
         <U.Space height={10} />
@@ -147,4 +153,24 @@ S.Activity = styled.TouchableOpacity`
   flex-direction: row;
   align-items: center;
   padding: 10px;
+`;
+
+S.VideoContainer = styled.View`
+  position: relative;
+  height: 200px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background: ${p => p.theme.bg.primo};
+`;
+
+S.Video = styled(Video)`
+  position: absolute;
+  top: 0;
+  height: 200px;
+  width: 100%;
+  background: ${p => p.theme.bg.primo};
+  background: transparent;
 `;
