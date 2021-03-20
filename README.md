@@ -7,6 +7,10 @@ $ npx pod-install
 $ npx react-native start
 $ npx react-native run-ios
 $ npx react-native run-android
+
+# utils command
+$ xcrun simctl list devices
+$ npx react-native run-ios --simulator="iPhone 8"
 ```
 
 
