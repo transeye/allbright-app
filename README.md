@@ -13,8 +13,23 @@ $ npx react-native run-android
 ## Troubleshooting
 
 
+```sh
+# on Android check what version is installed
+$ /usr/libexec/java_home -V | grep jdk
+# Matching Java Virtual Machines (2):
+#   1.8.281.09 (x86_64) "Oracle Corporation" - "Java" /Library/Internet Plug-Ins/JavaAppletPlugin.plugin/Contents/Home
+#   1.8.0_282 (x86_64) "AdoptOpenJDK" - "AdoptOpenJDK 8" /Library/Java/JavaVirtualMachines/adoptopenjdk-8.jdk/Contents/Home
+```
+
+Make sure to use the version from AdoptOpenJDK. This will prevent errors with
+AsyncStorage. It can be done by setting `JAVA_HOME` env variable.
+
+```sh
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/adoptopenjdk-8.jdk/Contents/Home"
+```
 
 
 ## Resources
 - https://reactnative.dev
 - https://reactnative.dev/docs/environment-setup
+- https://github.com/google/android-emulator-m1-preview
