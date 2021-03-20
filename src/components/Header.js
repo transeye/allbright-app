@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { getFocusedRouteNameFromRoute, useNavigation } from '@react-navigation/native';
+import DeviceInfo from 'react-native-device-info';
 
 import * as U from './Utils';
 import * as T from './Typography';
@@ -116,7 +117,7 @@ export function getHeader(opts) {
 const S = {};
 
 S.Container = styled.View`
-  padding-top: 60px;
+  padding-top: ${p => DeviceInfo.hasNotch() ? 60 : 30}px;
   padding-bottom: 10px;
   width: 100%;
   background: ${p => p.bg ?? p.theme.bg.primo};

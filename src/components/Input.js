@@ -29,7 +29,7 @@ export default function Input(props) {
    */
   function getInner() {
 
-    if (isActive || value) {
+    if (isActive || value || true) {
       return (
         <S.Input
           value={value}
@@ -39,6 +39,7 @@ export default function Input(props) {
           autoCompleteType={'email'}
           onBlur={() => setIsActive(false)}
           autoCapitalize={'none'}
+          placeholder={props.holder}
           {...props}
         />
       );
@@ -84,7 +85,7 @@ S.Container = styled.TouchableOpacity`
   display: flex;
   justify-content: center;
   width: 100%;
-  height: 59px;
+  height: 50px;
   padding-left: 16px;
   background: ${p => p.theme.bg.due};
   /* border: 1px solid rgb(242, 231, 223); */
@@ -92,7 +93,7 @@ S.Container = styled.TouchableOpacity`
 `;
 
 S.Input = styled.TextInput`
-  height: 59px;
+  height: 50px;
   font-style: normal;
   font-weight: normal;
   font-size: 16px;

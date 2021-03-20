@@ -28,7 +28,7 @@ export const H1B = styled.Text`
   font-weight: bold;
   font-size: 32px;
   line-height: 42px;
-  color: ${p => p.theme.txt.primo};
+  color: ${p => p.color ?? p.theme.txt.primo};
 `;
 
 
@@ -117,7 +117,7 @@ export const C = styled.Text`
   font-size: 12px;
   line-height: 15px;
   letter-spacing: 1px;
-  color: ${p => p.theme.txt.primo};
+  color: ${p => p.color ?? p.theme.txt.primo};
 `;
 
 
@@ -214,7 +214,7 @@ export const CXL = styled.Text`
   font-weight: normal;
   font-size: 18px;
   line-height: 23px;
-  color: ${p => p.theme.txt.primo};
+  color: ${p => p.color ?? p.theme.txt.primo};
 `;
 
 

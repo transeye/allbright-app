@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, useColorScheme } from 'react-native';
 import * as T from './Typography';
 
 
@@ -11,13 +11,11 @@ import * as T from './Typography';
  */
 export default function Button(props) {
 
-  const subProps = {
-    onPress: props.onPress,
-    ...props
-  };
+  const currScheme = useColorScheme();
+  const isDark = (currScheme === 'dark');
 
   return (
-    <S.Container {...subProps}>
+    <S.Container {...props}>
       {getChildren()}
     </S.Container>
   );
@@ -33,12 +31,6 @@ export default function Button(props) {
       return <ActivityIndicator size={'small'} />;
     }
 
-    if (props.name) {
-      return (
-        <T.C>{props.name}</T.C>
-      );
-    }
-
     if (React.isValidElement(props.children)) {
       return props.children;
     }
@@ -50,7 +42,9 @@ export default function Button(props) {
     }
 
     return (
-      <T.C>{props.children}</T.C>
+      <T.C color={'rgb(228, 230, 235)'}>
+        {props.name || props.children}
+      </T.C>
     );
   }
 }

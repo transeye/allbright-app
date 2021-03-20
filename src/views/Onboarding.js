@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 import FastImage from 'react-native-fast-image';
 import { BlurView } from 'expo-blur';
+import DeviceInfo from 'react-native-device-info';
 
 import LogoImage from '../assets/images/allbright-a.png';
 import * as U from '../components/Utils';
@@ -51,14 +52,16 @@ export function Welcome(props) {
         <Progress steps={0} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B>Welcome to AllBright.</T.H1B>
+        <T.H1B color={'rgb(228, 230, 235)'}>
+          Welcome to AllBright.
+        </T.H1B>
         <U.Space height={10} />
-        <T.CXL>
+        <T.CXL color={'rgb(228, 230, 235)'}>
           Welcome Jane! You’ve just made the
           AllBright Sisterhood stronger.
         </T.CXL>
         <U.Space height={10} />
-        <T.CXL>
+        <T.CXL color={'rgb(228, 230, 235)'}>
           Let’s complete your profile to help
           you get the most out your experience.
         </T.CXL>
@@ -95,15 +98,17 @@ export function Goals(props) {
     <S.Container>
       <S.HeaderContainer>
         <S.IconWrapper onPress={() => nav.goBack()}>
-          <I.ShortArrow />
+          <I.ShortArrow stroke={'rgb(228, 230, 235)'} />
         </S.IconWrapper>
         <U.Space height={10} />
         <Progress steps={1} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B>Welcome are your goals?</T.H1B>
+        <T.H1B color={'rgb(228, 230, 235)'}>
+          Welcome are your goals?
+        </T.H1B>
         <U.Space height={10} />
-        <T.CXL>
+        <T.CXL color={'rgb(228, 230, 235)'}>
           Help us personalise your experience
           based on your goals.
         </T.CXL>
@@ -140,15 +145,17 @@ export function Location(props) {
     <S.Container>
       <S.HeaderContainer>
         <S.IconWrapper onPress={() => nav.goBack()}>
-          <I.ShortArrow />
+          <I.ShortArrow stroke={'rgb(228, 230, 235)'} />
         </S.IconWrapper>
         <U.Space height={10} />
         <Progress steps={2} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B>Where are you based?</T.H1B>
+        <T.H1B color={'rgb(228, 230, 235)'}>
+          Where are you based?
+        </T.H1B>
         <U.Space height={10} />
-        <T.CXL>
+        <T.CXL color={'rgb(228, 230, 235)'}>
           Set your location to help us
           find you tailored content and
           people to connect you with.
@@ -186,15 +193,17 @@ export function UserBio(props) {
     <S.Container>
       <S.HeaderContainer>
         <S.IconWrapper onPress={() => nav.goBack()}>
-          <I.ShortArrow />
+          <I.ShortArrow stroke={'rgb(228, 230, 235)'} />
         </S.IconWrapper>
         <U.Space height={10} />
         <Progress steps={3} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B>Tell us about yourself</T.H1B>
+        <T.H1B color={'rgb(228, 230, 235)'}>
+          Tell us about yourself
+        </T.H1B>
         <U.Space height={10} />
-        <T.CXL>
+        <T.CXL color={'rgb(228, 230, 235)'}>
           Your bio will appear to other
           users on your public profile.
         </T.CXL>
@@ -231,15 +240,17 @@ export function Industry(props) {
     <S.Container>
       <S.HeaderContainer>
         <S.IconWrapper onPress={() => nav.goBack()}>
-          <I.ShortArrow />
+          <I.ShortArrow stroke={'rgb(228, 230, 235)'} />
         </S.IconWrapper>
         <U.Space height={10} />
         <Progress steps={4} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B>Tell us about your work</T.H1B>
+        <T.H1B color={'rgb(228, 230, 235)'}>
+          Tell us about your work
+        </T.H1B>
         <U.Space height={10} />
-        <T.CXL>
+        <T.CXL color={'rgb(228, 230, 235)'}>
           Some copy here to ask users to input
           their industry and possibly job level
           if we want to include that too.
@@ -278,13 +289,15 @@ export function Picture(props) {
     <S.Container>
       <S.HeaderContainer>
         <S.IconWrapper onPress={() => nav.goBack()}>
-          <I.ShortArrow />
+          <I.ShortArrow stroke={'rgb(228, 230, 235)'} />
         </S.IconWrapper>
         <U.Space height={10} />
         <Progress steps={5} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B>Choose your profile picture</T.H1B>
+        <T.H1B color={'rgb(228, 230, 235)'}>
+          Choose your profile picture
+        </T.H1B>
       </S.InnerContainer>
       <S.SubContainer>
         <Button onPress={onContinue} isWhite={true}>
@@ -334,8 +347,8 @@ const S = {};
 
 S.SuperContainer = styled.View`
   position: relative;
+  background: rgb(6, 189, 182);
   flex: 1;
-  background-color: rgb(6, 189, 182);
 `;
 
 S.BlurWrapper = styled(BlurView)`
@@ -350,7 +363,7 @@ S.Container = styled.View`
 `;
 
 S.HeaderContainer = styled.View`
-  height: 100px;
+  height: ${p => DeviceInfo.hasNotch() ? 90 : 70}px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -367,6 +380,7 @@ S.InnerContainer = styled.View`
 
 S.SubContainer = styled.View`
   height: 130px;
+  height: ${p => DeviceInfo.hasNotch() ? 90 : 75}px;
   padding: 0px 15px;
 `;
 

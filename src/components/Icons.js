@@ -22,7 +22,7 @@ S.Path = styled(Path).attrs(p => ({
  *
  */
 S.Polyline = styled(Polyline).attrs(p => ({
-  stroke: p.theme.txt.primo,
+  stroke: p.stroke ?? p.theme.txt.primo,
 }))`
 `;
 
@@ -447,12 +447,12 @@ export function Plus(props) {
 export function ShortArrow(props) {
 
   return (
-    <Svg viewBox="0 0 24 24" width="28" height="28" fill={'rgb(0, 0, 0)'} {...props}>
+    <Svg viewBox="0 0 24 24" width="28" height="28" {...props}>
       <G x="5" y="2">
         <S.Polyline
           points="11.31 18.39 2.83 9.9 11.31 1.41"
           fill={'none'}
-          stroke={'rgb(0, 0, 0)'}
+          stroke={'rgb(228, 230, 235)'}
           strokeWidth={'2.5'}
         />
       </G>

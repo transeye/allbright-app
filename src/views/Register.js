@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { Keyboard } from 'react-native';
+import DeviceInfo from 'react-native-device-info';
 
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -77,7 +78,9 @@ export default function Register(props) {
       </S.ScrollView>
       <S.SubContainer>
         <Button onPress={onPress}>
-          <T.C>SIGN UP</T.C>
+          <T.C color={'rgb(228, 230, 235)'}>
+            SIGN UP
+          </T.C>
         </Button>
       </S.SubContainer>
     </S.Container>
@@ -124,7 +127,7 @@ S.ScrollView = styled.ScrollView`
 `;
 
 S.SubContainer = styled.View`
-  height: 100px;
+  height: ${() => DeviceInfo.hasNotch() ? 100 : 80}px;
   background: white;
   padding: 0px 15px;
   padding-top: 10px;

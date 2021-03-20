@@ -1,9 +1,3 @@
-/**
- *
- *
- *
- *
- */
 import React from 'react';
 import { useColorScheme } from 'react-native';
 import { ThemeProvider } from 'styled-components/native';
@@ -12,12 +6,6 @@ import * as Theme from '../src/components/Theme';
 import * as AuthContext from '../src/components/AuthContext';
 
 
-/**
- *
- *
- *
- *
- */
 // import CurrStory from './00.App';
 // import CurrStory from './01.Icons';
 // import CurrStory from './02.Button';
@@ -53,7 +41,7 @@ import * as AuthContext from '../src/components/AuthContext';
 // import CurrStory from './32.Courses';
 // import CurrStory from './33.Login';
 // import CurrStory from './34.Register';
-// import CurrStory from './35.Onboarding';
+import CurrStory from './35.Onboarding';
 // import CurrStory from './36.PreAuthStack';
 // import CurrStory from './37.Images';
 // import CurrStory from './38.AppStart';
