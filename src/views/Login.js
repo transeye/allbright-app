@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { Platform, Keyboard, ActivityIndicator } from 'react-native';
+import DeviceInfo from 'react-native-device-info';
 
 import config from '../../config';
 import * as U from '../components/Utils';
@@ -99,7 +100,7 @@ export default function Login(props) {
 const S = {};
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
-  keyboardVerticalOffset: -30,
+  keyboardVerticalOffset: DeviceInfo.hasNotch() ? -30 : -10,
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
 }))`
   flex: 1;
@@ -131,7 +132,7 @@ S.SubContainer = styled.View`
   justify-content: flex-start;
   align-items: center;
   width: 100%;
-  height: 100px;
+  height: ${() => DeviceInfo.hasNotch() ? 100 : 80}px;
   padding: 10px 15px;
   border-top-width: 1px;
   background: ${p => p.theme.bg.primo};

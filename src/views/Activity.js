@@ -16,6 +16,7 @@ import * as AuthContext from '../components/AuthContext';
  *
  *
  *
+ *
  */
 export default function ActivityPage(props) {
 

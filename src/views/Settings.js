@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import * as Nav from '@react-navigation/native';
+import DeviceInfo from 'react-native-device-info';
 
 import * as U from '../components/Utils';
 import * as Icons from '../components/Icons';
@@ -19,6 +20,7 @@ export default function Settings(props) {
   const navigation = Nav.useNavigation();
   const auth = React.useContext(AuthContext.Context);
   const opts = getOptions();
+  const imgSize = DeviceInfo.hasNotch() ? 'tx' : 'px';
 
   return (
     <S.Container>
@@ -27,9 +29,9 @@ export default function Settings(props) {
           <Icons.ShortArrow />
         </S.IconWrapper>
       </S.Header>
-      <S.ScrollView>
+      <S.ScrollView showsVerticalScrollIndicator={false}>
         <S.ImageWrapper>
-          <ImageInitials size={'tx'} isMe={true} />
+          <ImageInitials size={imgSize} isMe={true} />
           <U.Space height={20} />
           <T.H2>{auth.info.USER.name}</T.H2>
         </S.ImageWrapper>
@@ -95,7 +97,7 @@ S.Header = styled.View`
   top: 0;
   left: 0;
   right: 0;
-  height: 100px;
+  height: ${p => DeviceInfo.hasNotch() ? 90 : 60}px;
   padding-top: 55px;
   display: flex;
   flex-direction: row;
@@ -103,7 +105,7 @@ S.Header = styled.View`
 `;
 
 S.ScrollView = styled.ScrollView`
-  padding-top: 90px;
+  padding-top: ${p => DeviceInfo.hasNotch() ? 80 : 60}px;
 `;
 
 S.IconWrapper = styled.TouchableOpacity`
@@ -128,14 +130,14 @@ S.ImageWrapper = styled.View`
 `;
 
 S.Option = styled.TouchableOpacity`
-  height: 55px;
+  height: 50px;
   width: 100%;
   padding: 0px 15px;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  border-bottom-width: 1px;
+  border-bottom-width: 0.5px;
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};
 `;
@@ -143,6 +145,7 @@ S.Option = styled.TouchableOpacity`
 S.InnerBottom = styled.View`
   width: 100%;
   margin-top: 60px;
+  margin-bottom: ${p => DeviceInfo.hasNotch() ? 0 : 100}px;
   display: flex;
   flex-direction: row;
   justify-content: center;

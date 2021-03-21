@@ -1,7 +1,9 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { StyleSheet, Animated } from 'react-native';
+import { StyleSheet, Animated, Easing } from 'react-native';
 import FastImage from 'react-native-fast-image';
+import DeviceInfo from 'react-native-device-info';
+import { BlurView } from 'expo-blur';
 
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -17,6 +19,8 @@ import * as Imgs from '../assets/example/_index.js';
  *
  */
 const AnimFastImage = Animated.createAnimatedComponent(FastImage);
+const AnimBlurImage = Animated.createAnimatedComponent(BlurView);
+const SCALE = DeviceInfo.hasNotch() ? 1.4 : 1;
 
 
 /**
@@ -25,18 +29,21 @@ const AnimFastImage = Animated.createAnimatedComponent(FastImage);
  *
  */
 const STORE = [
-  { img: Imgs.EG, xy: [  50, 100 ] },
-  { img: Imgs.DJ, xy: [ 100, 100 ] },
-  { img: Imgs.DI, xy: [ 150, 100 ] },
-  { img: Imgs.AF, xy: [ 200, 100 ] },
-  { img: Imgs.DF, xy: [ 250, 100 ] },
-  { img: Imgs.ED, xy: [ 300, 100 ] },
-  { img: Imgs.CE, xy: [  50, 150 ] },
-  { img: Imgs.BD, xy: [ 150, 350 ] },
-  { img: Imgs.DD, xy: [  50, 350 ] },
-  { img: Imgs.BG, xy: [ 50,  200 ] },
-  { img: Imgs.AA, xy: [ '50%', '35%' ] },
-  { img: Imgs.AC, xy: [ '40%', '60%' ] },
+  { img: Imgs.AJ, xyc: [ '42%', '10%', 40 * SCALE ] },
+  { img: Imgs.BI, xyc: [ '10%', '10%', 50 * SCALE ] },
+  { img: Imgs.BA, xyc: [ '78%', '12%', 45 * SCALE ] },
+  { img: Imgs.EG, xyc: [ '50%', '20%', 50 * SCALE ] },
+  { img: Imgs.DJ, xyc: [ '81%', '56%', 30 * SCALE ] },
+  { img: Imgs.DI, xyc: [ '50%', '55%', 60 * SCALE ] },
+  { img: Imgs.AF, xyc: [ '75%', '65%', 40 * SCALE ] },
+  { img: Imgs.DF, xyc: [ '32%', '60%', 30 * SCALE ] },
+  { img: Imgs.ED, xyc: [ '20%', '23%', 50 * SCALE ] },
+  { img: Imgs.CE, xyc: [ ' 8%', '34%', 35 * SCALE ] },
+  { img: Imgs.BD, xyc: [ '10%', '68%', 60 * SCALE ] },
+  { img: Imgs.DD, xyc: [ '70%', '30%', 50 * SCALE ] },
+  { img: Imgs.BG, xyc: [ ' 3%', '55%', 45 * SCALE ] },
+  { img: Imgs.AA, xyc: [ '50%', '35%', 30 * SCALE ] },
+  { img: Imgs.AC, xyc: [ '40%', '75%', 50 * SCALE ] },
 ];
 
 
@@ -44,29 +51,41 @@ const STORE = [
  *
  *
  *
+ *
  */
 export default function AppStart(props) {
 
-  const sizeAnim = React.useRef(new Animated.Value(1)).current;
-  const nameAnim = React.useRef(new Animated.Value(1)).current;
+  const imgaAnim = React.useRef(new Animated.Value(0)).current;
+  const nameAnim = React.useRef(new Animated.Value(0)).current;
+  React.useEffect(() => onInit(), []);
   const { push } = props.navigation;
-  React.useEffect(() => onInit(true), []);
+  const size = DeviceInfo.hasNotch() ? {h: 50, w: 320} : {h: 35, w: 260};
+  const animY = nameAnim.interpolate({inputRange: [0, 1], outputRange: [5, -15]});
 
   return (
     <S.Container>
-      <S.Carousel>
-        <Icons.Logo />
-        {STORE.map(getImage)}
-      </S.Carousel>
-      <S.SubContainer>
-        <Button onPress={() => push('Register')}>
-          JOIN ALLBRIGHT
-        </Button>
-        <U.Space height={10} />
-        <Button isTertiary={true} onPress={() => push('Login')}>
-          LOGIN
-        </Button>
-      </S.SubContainer>
+      {STORE.map(getImage)}
+      <S.BlurWrapper>
+        {DeviceInfo.hasNotch() || <U.Space height={20} />}
+        <Animated.View style={{opacity: nameAnim, transform: [{translateY: animY}]}}>
+          <Icons.Logo fill={'rgb(228, 230, 235)'} height={size.h} width={size.w} />
+        </Animated.View>
+        <S.SubContainer>
+          <Button onPress={() => push('Register')}>
+            JOIN ALLBRIGHT
+          </Button>
+          <U.Space height={10} />
+          <Button
+            background={'rgb(58, 59, 61)'}
+            isTertiary={true}
+            onPress={() => push('Login')}
+          >
+            <T.C color={'rgb(228, 230, 235)'}>
+              LOGIN
+            </T.C>
+          </Button>
+        </S.SubContainer>
+      </S.BlurWrapper>
     </S.Container>
   );
 
@@ -77,12 +96,24 @@ export default function AppStart(props) {
    */
   function getImage(elm, idx) {
 
+    const [ x, y, c ] = elm.xyc;
+    const deltaY = DeviceInfo.hasNotch() ? 0 : -15;
+
+    const currStyle = [
+      SS.one,
+      { left: x, top: y },
+      { width: c, height: c },
+      { opacity: imgaAnim },
+      { transform: [{translateY: deltaY}] }
+    ];
+
     return (
       <AnimFastImage
         key={idx}
-        style={[SS.one, { left: elm.xy[0], top: elm.xy[1]}]}
+        style={currStyle}
         source={elm.img}
         resizeMode={'cover'}
+        blurRadius={10}
       />
     );
   }
@@ -92,13 +123,22 @@ export default function AppStart(props) {
    *
    *
    */
-  function onInit(isExp) {
+  function onInit() {
 
-    Animated.timing(sizeAnim, {
+    Animated.timing(imgaAnim, {
       useNativeDriver: true,
-      toValue: isExp ? 1.1 : 1,
+      toValue: 1,
+      delay: 500,
       duration: 1000,
-    }).start(() => onInit(!isExp));
+    }).start();
+
+    Animated.timing(nameAnim, {
+      useNativeDriver: true,
+      toValue: 1,
+      duration: 1000,
+      delay: 1500,
+      // easing: Easing.sin,
+    }).start();
   }
 }
 
@@ -109,14 +149,7 @@ export default function AppStart(props) {
  *
  */
 const SS = StyleSheet.create({
-  one: {
-    position: 'absolute',
-    top: 100,
-    left: 50,
-    height: 40,
-    width: 40,
-    borderRadius: 20
-  }
+  one: { position: 'absolute', borderRadius: 50 }
 });
 
 
@@ -129,30 +162,24 @@ const S = {};
 
 S.Container = styled.SafeAreaView`
   flex: 1;
-  width: 100%;
-  align-items: center;
-`;
-
-S.Carousel = styled.View`
-  position: relative;
-  flex: 1;
-  width: 100%;
-  justify-content: center;
-  align-items: center;
-  padding: 0px 15px;
-`;
-
-S.BoxView = styled.View`
-  background: rgb(242, 231, 223);
-  width: 100%;
-  height: 300px;
+  background: rgb(24, 26, 27);
 `;
 
 S.SubContainer = styled.View`
+  position: absolute;
+  bottom: 0px;
+  width: 100%;
   display: flex;
   justify-content: flex-start;
   align-items: center;
   padding: 0px 15px;
-  width: 100%;
   margin-bottom: 20px;
+`;
+
+S.BlurWrapper = styled.View`
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 100px;
 `;

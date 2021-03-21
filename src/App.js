@@ -18,6 +18,7 @@ import Notification from './components/Notification';
 export default function App() {
 
   const navRef = React.useRef();
+  const routeRef = React.useRef();
   const isReadyRef = React.useRef();
   const currScheme = useColorScheme();
   const isDark = (currScheme === 'dark');
@@ -45,9 +46,33 @@ export default function App() {
 
     return {
       ref: navRef,
-      onReady: () => { isReadyRef.current = true; },
+      onReady: onReady,
       theme: isDark ? Theme.NavDark : Theme.NavLight,
+      onStateChange: onStateChange,
     };
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onReady() {
+    isReadyRef.current = true;
+    routeRef.current = navRef.current.getCurrentRoute().name;
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onStateChange() {
+
+    const prevName = routeRef.current;
+    const currName = navRef.current.getCurrentRoute().name;
+    if (prevName !== currName) console.log('currName:', currName);
+    routeRef.current = currName;
   }
 
   /**

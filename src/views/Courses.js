@@ -72,7 +72,9 @@ export default function Courses(props) {
     return (
       <S.Container {...subProps}>
         <S.TagContainer>
-          <T.C>{elm.courseTags[0].toUpperCase()}</T.C>
+          <T.C color={'rgb(228, 230, 235)'}>
+            {elm.courseTags[0].toUpperCase()}
+          </T.C>
         </S.TagContainer>
         <FastImage style={SS.img} source={{uri: elm.coverImage.url}} />
         <S.InfoContainer>

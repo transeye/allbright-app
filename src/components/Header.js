@@ -79,7 +79,7 @@ export function BasicHeader(props) {
   const goBack = props.navigation?.goBack ?? navigation.goBack;
 
   return (
-    <S.Container bg={props.bg}>
+    <S.Container {...props}>
       <S.BasicContainer>
         <S.Absolute>
           <S.BackWrapper onPress={goBack}>
@@ -96,7 +96,7 @@ export function BasicHeader(props) {
 
 
 /**
- *  getHeader
+ *  getHeader()
  *
  *
  *  Resources:

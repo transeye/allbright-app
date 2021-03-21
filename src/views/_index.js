@@ -116,7 +116,13 @@ export function PreAuthStack() {
     return {
       initialRouteName: 'AppStart',
       headerMode: 'screen',
-      screenOptions: { headerShown: false },
+      screenOptions: {
+        headerShown: false,
+        transitionSpec: {
+          open:  { animation: 'timing', config: { duration: 200, easing: Easing.out(Easing.poly(4)) } },
+          close: { animation: 'timing', config: { duration: 500, easing: Easing.out(Easing.poly(4)) } }
+        }
+      },
     };
   }
 }

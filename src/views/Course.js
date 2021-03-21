@@ -2,6 +2,7 @@ import React from 'react';
 import { ActivityIndicator } from 'react-native';
 import styled from 'styled-components/native';
 import * as Nav from '@react-navigation/native';
+import DeviceInfo from 'react-native-device-info';
 import { Video, AVPlaybackStatus } from 'expo-av';
 import * as R from 'ramda';
 
@@ -36,22 +37,23 @@ export default function Course(props) {
   React.useEffect(() => { getGetInfo(); }, []);
   React.useEffect(() => { getVideoRaw(); }, [currLesson]);
   const title = currLesson?.activityTitle ?? info?.activityTitle;
+  const maxLetter = DeviceInfo.hasNotch() ? 30 : 25;
 
   return (
     <S.Container>
-      <BasicHeader name={utils.trimStr(info.lessonName, 30)} />
-        <S.VideoContainer>
-          <ActivityIndicator />
-          {videoUrl && (
-            <S.Video
-              key={videoUrl}
-              ref={videoRef}
-              source={{uri: videoUrl}}
-              useNativeControls
-              resizeMode="contain"
-            />
-          )}
-        </S.VideoContainer>
+      <BasicHeader name={utils.trimStr(info.lessonName, maxLetter)} />
+      <S.VideoContainer>
+        <ActivityIndicator />
+        {videoUrl && (
+          <S.Video
+            key={videoUrl}
+            ref={videoRef}
+            source={{uri: videoUrl}}
+            useNativeControls
+            resizeMode="contain"
+          />
+        )}
+      </S.VideoContainer>
       <S.ScrollView showsVerticalScrollIndicator={false}>
         <T.H3>{title}</T.H3>
         <U.Space height={10} />

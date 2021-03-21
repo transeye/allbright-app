@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { StyleSheet, Dimensions, StatusBar, ActivityIndicator } from 'react-native';
+import DeviceInfo from 'react-native-device-info';
 import { useNavigation } from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import { BlurView } from 'expo-blur';
@@ -8,11 +9,21 @@ import dayjs from 'dayjs';
 import * as R from 'ramda';
 
 import config from '../../config';
+import * as utils from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
 import Button from '../components/Button';
+import { BasicHeader } from '../components/Header';
 import * as AuthContext from '../components/AuthContext';
+
+
+/**
+ *
+ *
+ *
+ */
+const IMAGE_HEIGHT = DeviceInfo.hasNotch() ? 210 : 170;
 
 
 /**
@@ -31,17 +42,11 @@ export default function Event(props) {
   React.useEffect(() => { getGetInfo(); }, []);
   const img = { uri: info?.event?.cardImage?.url };
   const time = getParseTime();
+  const maxLetter = DeviceInfo.hasNotch() ? 30 : 25;
 
   return (
     <S.SafeArea>
-      <S.Header>
-        <U.ThreeColumns>
-          <S.IconWrapper bg={'transparent'} onPress={() => navigation.goBack()}>
-            <Icons.ShortArrow />
-          </S.IconWrapper>
-          <T.H3>Event Details</T.H3>
-        </U.ThreeColumns>
-      </S.Header>
+      <BasicHeader name={utils.trimStr(info.event.title, maxLetter)} />
       {!info ? <PlaceContainer /> : (
         <S.ScrollView onScroll={onScroll} showsVerticalScrollIndicator={false}>
           <S.ImageContainer>
@@ -168,7 +173,7 @@ function PlaceContainer(props) {
  *
  */
 const SS = StyleSheet.create({
-  img: { width: Dimensions.get('window').width, height: 210 },
+  img: { width: Dimensions.get('window').width, height: IMAGE_HEIGHT },
   shadow: { shadowOffset: { width: 0, height: 10 }, shadowOpacity: 1, shadowRadius: 10 },
 });
 
@@ -185,35 +190,7 @@ S.SafeArea = styled.View`
   flex: 1;
 `;
 
-S.Header = styled.View`
-  position: absolute;
-  zIndex: 1;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100px;
-  padding-top: 55px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  background: ${p => p.theme.bg.primo};
-`;
-
-S.IconWrapper = styled.TouchableOpacity`
-  width: 50px;
-  height: 38px;
-  border-radius: 20px;
-  background: ${p => p.theme.bg.primo};
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  margin-left: 5px;
-  padding-right: 10px;
-`;
-
 S.ScrollView = styled.ScrollView`
-  padding-top: 100px;
   margin-bottom: 50px;
 `;
 
@@ -232,13 +209,13 @@ S.ImageContainer = styled.View`
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 210px;
+  height: ${IMAGE_HEIGHT}px;
 `;
 
 S.BlurWrapper = styled(BlurView)`
   position: absolute;
   width: 100%;
-  height: 210px;
+  height: ${IMAGE_HEIGHT}px;
 `;
 
 S.InnerContainer = styled.View`
@@ -249,8 +226,8 @@ S.SubContainer = styled.View`
   position: absolute;
   bottom: 0;
   width: 100%;
-  height: 100px;
   padding: 10px 15px;
+  height: ${() => DeviceInfo.hasNotch() ? 100 : 80}px;
   background: ${p => p.theme.bg.primo};
   shadow-color: rgb(242, 231, 223);
 `;

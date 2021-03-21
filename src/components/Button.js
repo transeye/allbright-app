@@ -106,6 +106,7 @@ S.Container = styled.TouchableOpacity`
   align-items: center;
   justify-content: center;
   background: ${props => {
+    if (props.background) return props.background;
     if (props.isSecondary) return 'rgb(40, 83, 107)';
     if (props.isTertiary) return props.theme.bg.due;
     if (props.isWhite) return props.theme.bg.primo;

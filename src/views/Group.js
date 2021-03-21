@@ -10,9 +10,11 @@ import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import Activity from '../components/Activity';
 import * as AuthContext from '../components/AuthContext';
+import { BasicHeader } from '../components/Header';
 
 
 /**
+ *
  *
  *
  *
@@ -26,12 +28,8 @@ export default function Group(props) {
 
   return (
     <S.Container>
-      <S.HeaderContainer>
-        <S.BackWrapper onPress={() => props.navigation.pop()}>
-          <Icons.ArrowLeft color={'white'} />
-        </S.BackWrapper>
-      </S.HeaderContainer>
-      <S.InnerContainer>
+      <BasicHeader noBorder={true} name={info.name} />
+      <S.InnerContainer showsVerticalScrollIndicator={false}>
         <S.InnerInfo>
           <S.Image source={{uri: info.imageSrc}} />
           <T.H3>{info.name}</T.H3>
@@ -112,18 +110,6 @@ const S = {};
 
 S.Container = styled.View`
   flex: 1;
-`;
-
-S.HeaderContainer = styled.View`
-  display: flex;
-  flex-direction: row;
-  padding-top: 50px;
-  padding-bottom: 16px;
-  padding-left: 10px;
-  width: 100%;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
-  border-bottom-width: 1px;
 `;
 
 S.BackWrapper = styled.TouchableOpacity`
