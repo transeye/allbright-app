@@ -44,7 +44,8 @@ import * as AuthContext from '../src/components/AuthContext';
 // import CurrStory from './35.Onboarding';
 // import CurrStory from './36.PreAuthStack';
 // import CurrStory from './37.Images';
-import CurrStory from './38.AppStart';
+// import CurrStory from './38.AppStart';
+import CurrStory from './39.Linking';
 // import CurrStory from './99.Bench';
 
 
