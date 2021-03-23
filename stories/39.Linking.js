@@ -15,6 +15,7 @@ import Button from '../src/components/Button';
  *  - https://reactnavigation.org/docs/deep-linking
  *  - https://github.com/expo/expo-cli/tree/master/packages/uri-scheme
  *  - https://medium.com/react-native-training/deep-linking-your-react-native-app-d87c39a1ad5e
+ *  - https://rossbulat.medium.com/deep-linking-in-react-native-with-universal-links-and-url-schemes-7bc116e8ea8b
  */
 export default function CurrentStory() {
 

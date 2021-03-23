@@ -35,8 +35,6 @@ export default function Input(props) {
           value={value}
           onChangeText={onChange}
           autoFocus={props.autoFocus ?? false}
-          autoCorrect={false}
-          autoCompleteType={'email'}
           onBlur={() => setIsActive(false)}
           autoCapitalize={'none'}
           placeholder={props.holder}
@@ -79,6 +77,24 @@ export default function Input(props) {
  *
  *
  */
+export function Tick(props) {
+
+  return (
+    <ST.Container onClick={props.onChange}>
+      <ST.Tick isTrue={props.isTrue} />
+      <ST.Placeholder>
+        {props.children}
+      </ST.Placeholder>
+    </ST.Container>
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
 const S = {};
 
 S.Container = styled.TouchableOpacity`
@@ -99,4 +115,32 @@ S.Input = styled.TextInput`
   font-size: 16px;
   line-height: 22px;
   color: ${p => p.theme.txt.primo};
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const ST = {};
+
+ST.Container = styled.View`
+  display: flex;
+  align-items: center;
+`;
+
+ST.Tick = styled.View`
+  width: 20px;
+  height: 20px;
+  background: ${props => props.isTrue ? 'rgb(6, 189, 182)' : 'white'};
+  border-radius: 2px;
+  border: 1px solid rgb(200, 200, 200);
+  margin-right: 10px;
+`;
+
+ST.Placeholder = styled.View`
+  flex: 1;
+  font-size: 14px;
+  color: rgba(65, 65, 67, 0.6);
 `;

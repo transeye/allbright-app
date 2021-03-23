@@ -37,6 +37,7 @@ export default function Login(props) {
             holder={'Email'}
             textContentType={'username'}
             txtRef={email}
+            keyboardType={'email-address'}
           />
           <U.Space height={10} />
           <Input

@@ -74,6 +74,8 @@ static void InitializeFlipper(UIApplication *application) {
  *  - https://medium.com/react-native-training/deep-linking-your-react-native-app-d87c39a1ad5e
  *  - https://developer.apple.com/library/archive/documentation/General/Conceptual/AppSearch/UniversalLinks.html
  *  - https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1623072-application?language=objc
+ *  - https://rossbulat.medium.com/deep-linking-in-react-native-with-universal-links-and-url-schemes-7bc116e8ea8b
+ *  - https://developer.apple.com/documentation/safariservices/supporting_associated_domains
  */
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
   return [RCTLinkingManager application:application openURL:url options:options];

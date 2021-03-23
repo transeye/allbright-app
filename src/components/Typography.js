@@ -167,6 +167,7 @@ export const CMB = styled(CM)`
  *
  */
 export const CS = styled.Text`
+  flex-shrink: 1;
   font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: ${p => p?.weight ?? 'normal'};

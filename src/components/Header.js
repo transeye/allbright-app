@@ -117,7 +117,7 @@ export function getHeader(opts) {
 const S = {};
 
 S.Container = styled.View`
-  padding-top: ${p => DeviceInfo.hasNotch() ? 60 : 30}px;
+  padding-top: ${p => DeviceInfo.hasNotch() ? 55 : 25}px;
   padding-bottom: 10px;
   width: 100%;
   background: ${p => p.bg ?? p.theme.bg.primo};
