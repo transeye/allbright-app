@@ -43,6 +43,24 @@ S.Polygon = styled(Polygon).attrs(p => ({
  *
  *
  */
+export function Tick(props) {
+
+  return (
+    <Svg grow={props.grow} width="14" height="12" viewBox="0 0 14 12" fill="none" {...props}>
+      <Path
+        d="M4.91995 7.55559C4.63928 7.83597 4.18451 7.83585 3.90399 7.55533L2.30551 5.95686C2.02532 5.67667 1.57119 5.67618 1.29039 5.95576L0.455622 6.78693C0.173964 7.06738 0.173472 7.5232 0.454523 7.80425L3.90372 11.2535C4.18435 11.5341 4.63932 11.5341 4.91995 11.2535L13.492 2.68143C13.7726 2.40081 13.7726 1.94583 13.492 1.66521L12.6627 0.835974C12.3822 0.555454 11.9274 0.555337 11.6468 0.835712L4.91995 7.55559Z"
+        fill={props.color || "#06BDB6"}
+      />
+    </Svg>
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
 export function Play(props) {
 
   return (
@@ -454,7 +472,7 @@ export function ShortArrow(props) {
         <S.Polyline
           points="11.31 18.39 2.83 9.9 11.31 1.41"
           fill={'none'}
-          strokeWidth={'2.5'}
+          strokeWidth={'2'}
         />
       </G>
     </Svg>

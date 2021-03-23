@@ -1,16 +1,29 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { Keyboard, Modal, Platform } from 'react-native';
+import RN, { Keyboard, Modal, Platform, TouchableWithoutFeedback } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
+import * as Haptic from 'expo-haptics';
+import { Chance } from 'chance';
 
-import { default as countries } from '../utils/countries';
+import config from '../../config';
+import countries from '../utils/countries';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import Button from '../components/Button';
-import Input, { Tick } from '../components/Input';
+import { Tick } from '../components/Input';
 import { BasicHeader } from '../components/Header';
+import SubMode from '../components/SubMode';
 import * as AuthContext from '../components/AuthContext';
+
+
+/**
+ *
+ *
+ *
+ */
+const KEY = '@AUTH_INFO';
 
 
 /**
@@ -24,39 +37,40 @@ export default function Register(props) {
   const auth = React.useContext(AuthContext.Context);
   const [ isLoading, setIsLoading ] = React.useState();
   const [ isLocOpen, setIsLocOpen ] = React.useState(false);
-  const firstName = React.useRef();
-  const lastName = React.useRef();
-  const email = React.useRef();
-  const location = React.useRef();
-  const phone = React.useRef();
-  const password = React.useRef();
-  const [ isFemale, setIsFemale ] = React.useState(false);
-  const [ isNews, setIsNews ] = React.useState(false);
+  const [ firstName, setFirstName ] = React.useState();
+  const [ lastName, setLastName ] = React.useState();
+  const [ email, setEmail ] = React.useState();
+  const [ location, setLocation ] = React.useState();
+  const [ phone, setPhone ] = React.useState();
+  const [ password, setPassword ] = React.useState();
+  const [ communityRuleAgree, setCommunityRuleAgree ] = React.useState(false);
+  const [ registerMarketing, setRegisterMarketing ] = React.useState(false);
+  const [ errors, setErrors ] = React.useState();
 
   return (
     <S.Container isLocOpen={isLocOpen}>
       {isLocOpen && (
-        <React.Fragment>
-          <S.ContainerOpacity />
-          <Modal transparent={true} animationType={'slide'}>
-            <SM.TouchUpper onPress={() => setIsLocOpen(false)} />
-            <SM.Container>
-              <SM.InnerTop>
-                <T.B1>Location</T.B1>
-                <SM.TouchClose onPress={() => setIsLocOpen(false)}>
-                  <I.Close />
-                </SM.TouchClose>
-              </SM.InnerTop>
-              <SM.ScrollView>
-                {countries.map(getCountry)}
-              </SM.ScrollView>
-            </SM.Container>
-          </Modal>
-        </React.Fragment>
+        <SubMode onClose={() => setIsLocOpen(false)}>
+          <React.Fragment>
+            <SM.InnerTop>
+              <T.B1>Location</T.B1>
+              <SM.TouchClose onPress={() => setIsLocOpen(false)}>
+                <I.Close />
+              </SM.TouchClose>
+            </SM.InnerTop>
+            <SM.ScrollView>
+              {countries.map(getCountry)}
+            </SM.ScrollView>
+          </React.Fragment>
+        </SubMode>
       )}
       <BasicHeader name={'Register'} />
       <S.KeyboardAvoidingView>
         <S.ScrollView>
+          <U.Space height={10} />
+          <Button onPress={onSetRandom}>
+            Generate Random
+          </Button>
           <U.Space height={10} />
           <T.H3>Account set-up</T.H3>
           <U.Space height={10} />
@@ -65,43 +79,49 @@ export default function Register(props) {
             to set up your account
           </T.CM>
           <U.Space height={20} />
-          <Input
-            value={firstName.current}
-            holder={'First name'}
-            txtRef={firstName}
+          <S.Input
+            value={firstName}
+            onChangeText={txt => setFirstName(txt)}
+            placeholder={'First name'}
             autoCapitalize={'words'}
           />
           <U.Space height={10} />
-          <Input
-            value={lastName.current}
-            holder={'Last name'}
-            txtRef={lastName}
+          <S.Input
+            value={lastName}
+            onChangeText={txt => setLastName(txt)}
+            placeholder={'Last name'}
             autoCapitalize={'words'}
           />
           <U.Space height={10} />
-          <Input
-            value={email.current}
-            holder={'Email address'}
-            txtRef={email}
+          <S.Input
+            value={email}
+            onChangeText={txt => setEmail(txt)}
+            placeholder={'Email address'}
             keyboardType={'email-address'}
           />
-          <U.Space height={10} />
-          <S.RelativeContainer>
-            <S.TouchableOpacity onPressIn={onOpenLocation} />
-            <Input value={location.current?.Name} holder={'Location'} />
-          </S.RelativeContainer>
-          <U.Space height={10} />
-          <Input
-            value={phone.current}
-            holder={'Phone number (optional)'}
-            txtRef={phone}
+          <TouchableWithoutFeedback onPress={onOpenLocation}>
+            <S.InnerView>
+              <T.CXL opacity={location?.Name ? 1 : 0.3}>
+                {location?.Name || 'Location'}
+              </T.CXL>
+              <I.ShortArrow
+                width={20}
+                height={20}
+                transform={[{rotate: '-90deg'}]}
+              />
+            </S.InnerView>
+          </TouchableWithoutFeedback>
+          <S.Input
+            value={phone}
+            onChangeText={txt => setPhone(txt)}
+            placeholder={'Phone number (optional)'}
             keyboardType={'phone-pad'}
           />
           <U.Space height={10} />
-          <Input
-            value={password.current}
-            holder={'Set password'}
-            txtRef={password}
+          <S.Input
+            value={password}
+            onChangeText={txt => setPassword(txt)}
+            placeholder={'Set password'}
             secureTextEntry={true}
           />
           <U.Space height={10} />
@@ -109,25 +129,30 @@ export default function Register(props) {
             By creating an account with AllBright you agree to our Terms
             of Use and acknowledge that you’ve read our Privacy Policy.
           </T.CS>
-          <S.TickContainer onPress={() => setIsFemale(!isFemale)}>
-            <S.Tick isTrue={isFemale} />
-            <T.CS>I agree to the above and confirm that I identify as female on non-binary</T.CS>
+          <S.TickContainer onPress={() => { Haptic.impactAsync('light'); setCommunityRuleAgree(!communityRuleAgree); }}>
+            <S.TickWrapper>
+              {communityRuleAgree && <I.Tick />}
+            </S.TickWrapper>
+            <T.CS>
+              I agree to the above and confirm that I identify
+              as female or non-binary
+            </T.CS>
           </S.TickContainer>
           <T.CS>
             Keep me updated with the latest AllBright news and updates via
             email. It is possible to unsubscribe from these emails at any time.
           </T.CS>
-          <S.TickContainer onPress={() => setIsNews(!isNews)}>
-            <S.Tick isTrue={isNews} />
+          <S.TickContainer onPress={() => { Haptic.impactAsync('light'); setRegisterMarketing(!registerMarketing); }}>
+            <S.TickWrapper>
+              {registerMarketing && <I.Tick />}
+            </S.TickWrapper>
             <T.CS>Sign me up to receive news and updates via email</T.CS>
           </S.TickContainer>
         </S.ScrollView>
       </S.KeyboardAvoidingView>
       <S.SubContainer>
-        <Button onPress={onPress}>
-          <T.C color={'rgb(228, 230, 235)'}>
-            SIGN UP
-          </T.C>
+        <Button onPress={onRegister}>
+          SIGN UP
         </Button>
       </S.SubContainer>
     </S.Container>
@@ -138,17 +163,24 @@ export default function Register(props) {
    *
    *
    */
-  function onPress() {
+  async function onRegister() {
 
     const body = {
-      firstName: firstName.current,
-      lastName: lastName.current,
-      email: email.current,
-      location: location.current,
-      phone: phone.current,
-      password: password.current,
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      location: location?.Code,
+      phone: phone,
+      password: password,
+      communityRuleAgree,
+      registerMarketing,
     };
 
+    const PATH_URL = config.BASE_PATH + '/api/signup';
+    const headers = { 'Content-Type': 'application/json' };
+    const opts = { method: 'POST', headers , body: JSON.stringify(body) };
+    const data = await (await fetch(PATH_URL, opts)).json();
+    await AsyncStorage.setItem(KEY, JSON.stringify(data));
     props.navigation.push('Onboarding');
   }
 
@@ -158,8 +190,35 @@ export default function Register(props) {
    *
    */
   function onOpenLocation() {
-    console.log('onOpenLocation');
+    Haptic.impactAsync('light');
     setIsLocOpen(true);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onSetRandom() {
+
+    const inst = Chance();
+    const first = inst.first({gender: 'female'});
+    const last = inst.last({nationality: 'en'});
+    const email = `${first}.${last}@example.com`.toLowerCase();
+    const phone = inst.phone({country: 'uk', mobile: true});
+    const location = {Code: 'GB', Name: 'United Kingdom'};
+    const password = 'Correct123';
+
+    RN.unstable_batchedUpdates(() => {
+      setFirstName(first);
+      setLastName(last);
+      setEmail(email);
+      setLocation(location);
+      setPhone(phone);
+      setPassword(password);
+      setCommunityRuleAgree(true);
+      setRegisterMarketing(true);
+    });
   }
 
   /**
@@ -170,7 +229,7 @@ export default function Register(props) {
   function getCountry(elm) {
 
     const onPress = () => {
-      location.current = elm;
+      setLocation(elm);
       setIsLocOpen(false);
     };
 
@@ -203,7 +262,6 @@ S.Container = styled.TouchableOpacity.attrs(props => ({
   flex: 1;
 `;
 
-
 S.ContainerOpacity = styled.View`
   position: absolute;
   top: 0;
@@ -229,19 +287,29 @@ S.SubContainer = styled.View`
   border-color: ${p => p.theme.bg.due};
 `;
 
-S.TouchableOpacity = styled.TouchableOpacity`
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 1;
-  /* background: rgba(0, 0, 0, 0.1); */
-  background: transparent;
+S.Input = styled.TextInput`
+  height: 50px;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 18px;
+  color: ${p => p.theme.txt.primo};
+  background: ${p => p.theme.bg.primo};
+  border: 0.5px solid ${p => p.theme.bg.due};
+  border-radius: 4px;
+  padding-left: 15px;
 `;
 
-S.RelativeContainer = styled.View`
-  position: relative;
+S.InnerView = styled.View`
+  margin: 10px 0px;
+  height: 50px;
+  background: ${p => p.theme.bg.primo};
+  border: 0.5px solid ${p => p.theme.bg.due};
+  padding: 0px 15px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 `;
 
 S.TickContainer = styled.TouchableOpacity`
@@ -251,14 +319,19 @@ S.TickContainer = styled.TouchableOpacity`
   margin: 10px 0px;
 `;
 
-S.Tick = styled.View`
+S.TickWrapper = styled.View`
   width: 20px;
   height: 20px;
-  background: ${props => props.isTrue ? 'rgb(6, 189, 182)' : 'white'};
   border-radius: 2px;
-  border: 0.5px solid rgb(200, 200, 200);
+  background: ${p => p.theme.bg.primo};
+  border: 0.5px solid ${p => p.theme.bg.due};
   margin-right: 10px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 `;
+
 
 /**
  *
@@ -268,10 +341,7 @@ S.Tick = styled.View`
 const SM = {};
 
 SM.Container = styled.View`
-  flex: 1;
-  background: ${p => p.theme.bg.primo};
-  border-top-right-radius: 5px;
-  border-top-left-radius: 5px;
+
 `;
 
 SM.TouchUpper = styled.TouchableOpacity`

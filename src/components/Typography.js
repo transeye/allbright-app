@@ -87,6 +87,7 @@ export const B1 = styled.Text`
   font-style: normal;
   font-weight: bold;
   font-size: 20px;
+  color: ${p => p.theme.txt.primo};
 `;
 
 
@@ -216,6 +217,7 @@ export const CXL = styled.Text`
   font-size: 18px;
   line-height: 23px;
   color: ${p => p.color ?? p.theme.txt.primo};
+  opacity: ${p => p.opacity ?? 1};
 `;
 
 

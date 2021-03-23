@@ -42,7 +42,7 @@ export default function Button(props) {
     }
 
     return (
-      <T.C color={'rgb(228, 230, 235)'}>
+      <T.C color={'rgb(255, 255, 255)'}>
         {props.name || props.children}
       </T.C>
     );

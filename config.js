@@ -18,8 +18,8 @@ export default {
    *
    *
    */
-  // BASE_PATH: 'http://192.168.1.33:3000',
-  BASE_PATH: 'https://allbright-web.vercel.app',
+  BASE_PATH: 'http://192.168.1.33:3000',
+  // BASE_PATH: 'https://allbright-web.vercel.app',
 
   /**
    *

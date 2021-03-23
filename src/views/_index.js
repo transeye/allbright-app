@@ -85,7 +85,7 @@ const OnStack = createStackNavigator();
 export default function AppNavigator() {
 
   const auth = React.useContext(AuthContext.Context);
-  return auth.info ? <PostAuthStack /> : <PreAuthStack />
+  return auth.info ? <PostAuthStack /> : <PreAuthStack />;
 }
 
 

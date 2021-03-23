@@ -55,3 +55,4 @@ export const EG = require('./46.png');
 // export const EH = require('./47.png');
 // export const EI = require('./48.png');
 // export const EJ = require('./49.png');
+export const FA = require('./50.png');

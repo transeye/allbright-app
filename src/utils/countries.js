@@ -4,7 +4,7 @@
  *
  *
  */
-module.exports = [
+export default [
   {Code: 'GB', Name: 'United Kingdom'},
   {Code: 'US', Name: 'United States'},
   {Code: 'HK', Name: 'Hong Kong'},

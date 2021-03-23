@@ -64,9 +64,8 @@ function Provider(props) {
    *
    *
    */
-  async function onRegister() {
+  async function onRegister(data) {
 
-    const data = { USER: { name: 'Foo Bar' } };
     await AsyncStorage.setItem(KEY, JSON.stringify(data));
     setInfo(data);
   }

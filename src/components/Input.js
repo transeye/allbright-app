@@ -112,8 +112,7 @@ S.Input = styled.TextInput`
   height: 50px;
   font-style: normal;
   font-weight: normal;
-  font-size: 16px;
-  line-height: 22px;
+  font-size: 18px;
   color: ${p => p.theme.txt.primo};
 `;
 
