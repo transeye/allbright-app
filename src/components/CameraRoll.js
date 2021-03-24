@@ -31,7 +31,9 @@ export default function CameraRoll(props) {
             <Icons.Close />
           </S.CloseWrapper>
           <T.H3>Camera roll</T.H3>
-          <TT.H3 onPress={onPressDone}>Done</TT.H3>
+          <TT.H3 onPress={() => props.onDone(store)}>
+            Done
+          </TT.H3>
         </U.ThreeColumns>
       </S.Header>
       <S.ScrollView>
@@ -51,13 +53,6 @@ export default function CameraRoll(props) {
     const list = await MediaLibrary.getAssetsAsync(opts);
     setPhotos(list.assets);
   }
-
-  /**
-   *
-   *
-   *
-   */
-  function onPressDone() {}
 
   /**
    *
@@ -91,8 +86,8 @@ export default function CameraRoll(props) {
 
       setStore(prev => {
         Haptic.impactAsync('light');
-        if (prev.includes(elm.id)) return prev.filter(sub => sub !== elm.id);
-        return prev.concat(elm.id);
+        if (!prev.includes(elm.id)) return prev.concat(elm.id);
+        return prev.filter(sub => sub !== elm.id);
       });
     }
   }

@@ -39,6 +39,7 @@ import TabsHeader from '../components/TabsHeader';
 import AppStart from './AppStart';
 import Register from './Register';
 import * as On from './Onboarding';
+import OnShort from './Onboarding.Short';
 import Login from './Login';
 import Reset from './Reset';
 import Home from './Home';

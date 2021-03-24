@@ -2,7 +2,6 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { KeyboardAvoidingView, Dimensions, Image } from 'react-native';
 import * as MediaLibrary from 'expo-media-library';
-import { Constants } from 'react-native-unimodules';
 import FastImage from 'react-native-fast-image';
 
 import * as U from './Utils';
