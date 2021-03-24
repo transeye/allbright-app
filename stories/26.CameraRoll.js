@@ -14,7 +14,7 @@ export default function CurrentStory() {
 
   return (
     <S.Container>
-      <CameraRoll />
+      <CameraRoll isSingle={true} />
     </S.Container>
   );
 }

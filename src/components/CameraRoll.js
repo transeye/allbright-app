@@ -7,7 +7,7 @@ import * as Haptic from 'expo-haptics';
 import * as U from './Utils';
 import * as T from './Typography';
 import Button from './Button';
-import * as Icons from './Icons';
+import * as I from './Icons';
 
 
 /**
@@ -15,20 +15,22 @@ import * as Icons from './Icons';
  *
  *
  *  Resources:
+ *  - https://docs.expo.io/versions/latest/sdk/media-library
  *  - https://github.com/expo/expo/tree/sdk-40/packages/expo-haptics
  */
 export default function CameraRoll(props) {
 
   const [ store, setStore ] = React.useState([]);
   const [ photos, setPhotos ] = React.useState();
-  React.useEffect(() => { onMountUpdate(); }, []);
+  const [ hasPermission, setHasPermission ] = React.useState();
+  React.useEffect(() => { onMountUpdate(); }, [hasPermission]);
 
   return (
     <S.Container animationType={'slide'}>
       <S.Header>
         <U.ThreeColumns>
           <S.CloseWrapper onPress={() => props.onClose()}>
-            <Icons.Close />
+            <I.Close />
           </S.CloseWrapper>
           <T.H3>Camera roll</T.H3>
           <TT.H3 onPress={() => props.onDone(store)}>
@@ -36,9 +38,11 @@ export default function CameraRoll(props) {
           </TT.H3>
         </U.ThreeColumns>
       </S.Header>
-      <S.ScrollView>
-        {photos?.map(getPreview)}
-      </S.ScrollView>
+      {hasPermission ? (
+        <S.ScrollView>
+          {photos?.map(getPreview)}
+        </S.ScrollView>
+      ) : <Permission />}
     </S.Container>
   );
 
@@ -49,8 +53,14 @@ export default function CameraRoll(props) {
    */
   async function onMountUpdate() {
 
-    const opts = {first: 50, mediaType: ['photo']};
+    if (hasPermission === false) return;
+    const perm = await MediaLibrary.getPermissionsAsync();
+    if (!perm.granted) return setHasPermission(false);
+
+    const opts = {first: 20, mediaType: ['photo']};
     const list = await MediaLibrary.getAssetsAsync(opts);
+    // console.log(`list.assets`, list.assets);
+    // const imgs = list.assets.filter(elm => !elm.filename.includes('HEIC'));
     setPhotos(list.assets);
   }
 
@@ -73,7 +83,11 @@ export default function CameraRoll(props) {
       <S.PreviewTouch {...subProps}>
         <Image style={style} source={{uri: elm.uri}} />
         {isSelect && <S.PreviewInner />}
-        <S.PreviewTick isSelect={isSelect} />
+        {isSelect && (
+          <S.PreviewTick isSelect={isSelect}>
+            <I.Tick color={'rgb(255, 255, 255)'} />
+          </S.PreviewTick>
+        )}
       </S.PreviewTouch>
     );
 
@@ -86,9 +100,38 @@ export default function CameraRoll(props) {
 
       setStore(prev => {
         Haptic.impactAsync('light');
+        if (props.isSingle) return elm.id === prev ? [] : elm.id;
         if (!prev.includes(elm.id)) return prev.concat(elm.id);
         return prev.filter(sub => sub !== elm.id);
       });
+    }
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function Permission() {
+
+    return (
+      <SS.Permission>
+        <Button onPress={onPress} style={{width: 150, height: 40}}>
+          Access Library
+        </Button>
+      </SS.Permission>
+    );
+
+    /**
+     *
+     *
+     *
+     */
+    async function onPress() {
+
+      const res = await MediaLibrary.requestPermissionsAsync();
+      if (res.granted) return setHasPermission(true);
+      // TODO
     }
   }
 }
@@ -149,7 +192,7 @@ S.PreviewInner = styled.View`
   height: 100%;
   border-width: 4px;
   border-color: rgb(250, 125, 0);
-  background: rgba(200, 200, 200, .4);
+  background: rgba(200, 200, 200, .8);
 `;
 
 S.PreviewTick = styled.View`
@@ -180,4 +223,22 @@ const TT = {};
 
 TT.H3 = styled(T.H3)`
   color: rgb(250, 125, 0);
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const SS = {};
+
+SS.Permission = styled.View`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 150px;
+  border-radius: 4px;
+  width: 100%;
 `;

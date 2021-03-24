@@ -28,6 +28,20 @@ export const iPhoneX = Platform.OS === 'ios' && width === 375 && height === 812;
  *
  *
  */
+export const pause = (time, message) => {
+  return new Promise(ok => {
+    if (message) console.log(message);
+    setTimeout(ok, time);
+  });
+}
+
+
+
+/**
+ *
+ *
+ *
+ */
 export const mapToObjectByKey = (arr, key) => {
 
   return arr.reduce((acc, elm) => {

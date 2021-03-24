@@ -41,3 +41,4 @@ export JAVA_HOME="/Library/Java/JavaVirtualMachines/adoptopenjdk-8.jdk/Contents/
 - https://reactnative.dev
 - https://reactnative.dev/docs/environment-setup
 - https://github.com/google/android-emulator-m1-preview
+- https://firebase.google.com/docs/firestore/use-rest-api

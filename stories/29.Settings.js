@@ -23,13 +23,9 @@ const Stack = createStackNavigator();
 export default function CurrentStory() {
 
   return (
-    <AuthContext.Provider>
-      <NavigationContainer>
-        <Stack.Navigator initialRouteName="Story">
-          <Stack.Screen name="Story" component={Settings} options={{headerShown: false}} />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </AuthContext.Provider>
+    <Stack.Navigator initialRouteName="Story">
+      <Stack.Screen name="Story" component={Settings} options={{headerShown: false}} />
+    </Stack.Navigator>
   );
 }
 

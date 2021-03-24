@@ -49,7 +49,9 @@ export default function CreatePost(props) {
             <S.PreviewTop>
               <ImageInitials size={'mid'} isMe={true} />
               <S.PreviewInfo>
-                <T.CMB color={'black'}>{auth.info.USER.name}</T.CMB>
+                <T.CMB color={'black'}>
+                  {auth.info.USER.name}
+                </T.CMB>
                 <T.CS>Posting to Feed</T.CS>
               </S.PreviewInfo>
             </S.PreviewTop>
