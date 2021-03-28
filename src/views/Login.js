@@ -1,9 +1,11 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { Platform, Keyboard, ActivityIndicator } from 'react-native';
+import RN, { Platform, Keyboard, ActivityIndicator } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
 
 import config from '../../config';
+import * as c from '../constants';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
@@ -88,7 +90,26 @@ export default function Login(props) {
     const body = { email: email.current, password: password.current };
     const opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
     const data = await (await fetch(PATH_URL, opts)).json();
-    auth.onLogin(data);
+    /**
+     *
+     *  {
+     *    FIRE_TOKEN: '',
+     *    SB_TOKEN: '',
+     *    STREAM_APP: '',
+     *    STREAM_KEY: '',
+     *    STREAM_TOKEN: '',
+     *    USER: ''.
+     *    JWT: '',
+     *  }
+     *
+     */
+    await AsyncStorage.setItem(c.AUTH_INFO, JSON.stringify(data));
+    await AsyncStorage.setItem(c.IS_ONBOARDING_FINISH, JSON.stringify(true));
+    RN.unstable_batchedUpdates(() => {
+      setIsLoading(false);
+      auth.setInfo(data);
+      auth.setIsFinish(true);
+    });
   }
 }
 
