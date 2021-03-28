@@ -1,13 +1,7 @@
 import React from 'react';
+import RN from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
-
-/**
- *
- *
- *
- */
-const KEY = '@AUTH_INFO';
+import * as c from '../constants';
 
 
 /**
@@ -26,9 +20,10 @@ const Context = React.createContext({});
 function Provider(props) {
 
   const [ info, setInfo ] = React.useState(false);
+  const [ isFinish, setIsFinish ] = React.useState(false);
   React.useEffect(() => { onMountUpdate(); }, []);
   if (info === false) return null;
-  const value = { info, onLogin, onRegister, onLogout };
+  const value = { info, setInfo, isFinish, setIsFinish };
 
   return (
     <Context.Provider value={value}>
@@ -43,42 +38,27 @@ function Provider(props) {
    */
   async function onMountUpdate() {
 
-    const maybeInfo = await AsyncStorage.getItem(KEY);
-    if (!maybeInfo) return setInfo(undefined);
-    setInfo(JSON.parse(maybeInfo));
-  }
+    const maybeInfo = await AsyncStorage.getItem(c.AUTH_INFO);
+    const maybeFinish = await AsyncStorage.getItem(c.IS_ONBOARDING_FINISH);
 
-  /**
-   *
-   *
-   *
-   */
-  async function onLogin(data) {
+    /**
+     *  If there are no user info or no JWT session,
+     *  make sure everything is cleared for a new session.
+     *
+     */
+    if (!maybeInfo) {
+      await AsyncStorage.clear();
+      return RN.unstable_batchedUpdates(() => {
+        setIsFinish(false);
+        setInfo(undefined);
+      });
+    }
 
-    await AsyncStorage.setItem(KEY, JSON.stringify(data));
-    setInfo(data);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function onRegister(data) {
-
-    await AsyncStorage.setItem(KEY, JSON.stringify(data));
-    setInfo(data);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function onLogout() {
-
-    await AsyncStorage.clear();
-    return setInfo(undefined);
+    RN.unstable_batchedUpdates(() => {
+      const currInfo = JSON.parse(maybeInfo);
+      const currFinish = JSON.parse(maybeFinish);
+      setIsFinish(currFinish); setInfo(currInfo);
+    });
   }
 }
 

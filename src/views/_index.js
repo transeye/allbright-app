@@ -86,7 +86,10 @@ const OnStack = createStackNavigator();
 export default function AppNavigator() {
 
   const auth = React.useContext(AuthContext.Context);
-  return auth.info ? <PostAuthStack /> : <PreAuthStack />;
+  const isOnShort = (auth.info && !auth.isFinish);
+  if (auth.info && auth.isFinish) return <PostAuthStack />;
+  if (auth.info && !auth.isFinish) return <OnShortStack />;
+  return <PreAuthStack />;
 }
 
 
@@ -99,11 +102,10 @@ export function PreAuthStack() {
 
   return (
     <Stack.Navigator {...getSubProps()}>
-      <Stack.Screen name="AppStart"   component={AppStart}   />
-      <Stack.Screen name="Login"      component={Login}      />
-      <Stack.Screen name="Reset"      component={Reset}      />
-      <Stack.Screen name="Register"   component={Register}   />
-      <Stack.Screen name="Onboarding" component={Onboarding} />
+      <Stack.Screen name="AppStart"   component={AppStart} />
+      <Stack.Screen name="Login"      component={Login}    />
+      <Stack.Screen name="Reset"      component={Reset}    />
+      <Stack.Screen name="Register"   component={Register} />
     </Stack.Navigator>
   );
 
@@ -116,6 +118,41 @@ export function PreAuthStack() {
 
     return {
       initialRouteName: 'AppStart',
+      headerMode: 'screen',
+      screenOptions: {
+        headerShown: false,
+        transitionSpec: {
+          open:  { animation: 'timing', config: { duration: 200, easing: Easing.out(Easing.poly(4)) } },
+          close: { animation: 'timing', config: { duration: 500, easing: Easing.out(Easing.poly(4)) } }
+        }
+      },
+    };
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function OnShortStack() {
+
+  return (
+    <Stack.Navigator {...getSubProps()}>
+      <Stack.Screen name="Onboarding" component={OnShort} />
+    </Stack.Navigator>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSubProps() {
+
+    return {
+      initialRouteName: 'Onboarding',
       headerMode: 'screen',
       screenOptions: {
         headerShown: false,

@@ -1,7 +1,9 @@
 import React from 'react';
+import RN from 'react-native';
 import styled from 'styled-components/native';
 import * as Nav from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import * as U from '../components/Utils';
 import * as Icons from '../components/Icons';
@@ -73,8 +75,22 @@ export default function Settings(props) {
       { name: 'SUPPORT',            onPress: () => navigation.push('Support')                 },
       { name: 'PRIVACY POLICY',     onPress: () => navigation.push('Policy')                  },
       { name: 'TERMS & CONDITIONS', onPress: () => navigation.push('Terms')                   },
-      { name: 'LOG OUT',            onPress: () => auth.onLogout()                            },
+      { name: 'LOG OUT',            onPress: () => { onLogout(); }                            },
     ];
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onLogout() {
+
+    await AsyncStorage.clear();
+    RN.unstable_batchedUpdates(() => {
+      auth.setIsFinish(false);
+      auth.setInfo(undefined);
+    });
   }
 }
 

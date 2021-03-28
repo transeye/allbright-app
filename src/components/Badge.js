@@ -33,8 +33,8 @@ S.Container = styled.View`
 
 S.SubContainer = styled.View`
   position: absolute;
-  right: -3px;
-  top: -3px;
+  right: -5px;
+  top: -5px;
   width: 20px;
   height: 20px;
   justify-content: center;

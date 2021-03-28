@@ -1,14 +1,20 @@
 import React from 'react';
+import RN from 'react-native';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { StyleSheet, Animated, Easing, ActivityIndicator } from 'react-native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import * as Nav from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
 import FastImage from 'react-native-fast-image';
 import * as MediaLibrary from 'expo-media-library';
+import ImagePicker from 'react-native-image-crop-picker';
 
 import config from '../../config';
-import firebase from '../../firebase.client';
+import * as firebase from '../utils/firebase';
 import * as utils from '../utils';
+import * as c from '../constants';
 import * as AuthContext from '../components/AuthContext';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
@@ -16,7 +22,6 @@ import * as T from '../components/Typography';
 import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
 import * as Imgs from '../assets/example/_index.js';
-import CameraRoll from '../components/CameraRoll';
 
 
 /**
@@ -46,7 +51,7 @@ const GOALS = [
   'Navigate the work ecosystem',
   'Connect with other parents',
   'Raise my hand more',
-  'Fend a mentee',
+  'Find a mentee',
   'Pay it forward to the sisterhood',
   'Connect with other founders',
 ];
@@ -57,7 +62,30 @@ const GOALS = [
  *
  *
  */
-export default function OnShort(props) {
+const OPTS_PICKER = {
+  cropperCircleOverlay: true,
+  width: 600,
+  height: 600,
+  cropping: true,
+  forceJpg: true,
+};
+
+
+/**
+ *
+ *
+ *
+ */
+const currImageState = Recoil.atom({key: 'currImageState', default: false});
+const currGoalsState = Recoil.atom({key: 'currGoalsState', default: []});
+
+
+/**
+ *
+ *
+ *
+ */
+export default function OnShort() {
 
   return (
     <Tab.Navigator {...subProps()}>
@@ -75,9 +103,10 @@ export default function OnShort(props) {
   function subProps() {
 
     return {
-      initialRouteName: 'Photo',
+      swipeEnabled: false,
       tabBarPosition: 'bottom',
-      tabBar: CustomTabBar,
+      initialRouteName: 'Welcome',
+      tabBar: sub => <CustomTabBar {...sub} />,
     };
   }
 }
@@ -91,7 +120,14 @@ export default function OnShort(props) {
 export function CustomTabBar(props) {
 
   const idx = props.state.index;
-  const isLast = idx === 2;
+  const subKey = (Math.random() * 10000).toFixed(0);
+  const auth = React.useContext(AuthContext.Context);
+  const currImage = Recoil.useRecoilValue(currImageState);
+  const currGoals = Recoil.useRecoilValue(currGoalsState);
+  const [ isLoading, setIsLoading ] = React.useState(false);
+  const [ isOk, setIsOk ] = React.useState(idx === 0);
+  React.useEffect(getIsOk, [idx, currGoals, currImage]);
+  const isImageOk = (idx === 2) && currImage;
 
   return (
     <SS.Container>
@@ -99,8 +135,8 @@ export function CustomTabBar(props) {
         {Array(3).fill().map(getDot)}
       </SS.Progress>
       <SS.InnerContainer>
-        <Button onPress={onPressNext}>
-          {isLast ? 'FINISH' : 'NEXT'}
+        <Button {...subProps()}>
+          {props.state.index === 2 ? 'FINISH' : 'NEXT'}
         </Button>
       </SS.InnerContainer>
     </SS.Container>
@@ -111,11 +147,75 @@ export function CustomTabBar(props) {
    *
    *
    */
+  function subProps() {
+
+    return {
+      isLoading,
+      key: subKey,
+      onPress: onPressNext,
+      isDisable: !isOk,
+    };
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getIsOk() {
+
+    const timeIdx = setTimeout(() => {
+      if (idx === 0) setIsOk(true);
+      if (idx === 1) setIsOk(currGoals.length > 0);
+      if (idx === 2) setIsOk(currImage);
+    }, 100);
+
+    return () => clearTimeout(timeIdx);
+  }
+
+  /**
+   *
+   *
+   *
+   */
   async function onPressNext() {
 
     if (idx === 0) return props.navigation.navigate('Goals');
-    if (idx === 1) return props.navigation.navigate('Photo');
-    props.navigation.navigate('Welcome');
+    if (idx === 1) return await onConfirmGoals();
+    return await onConfirmPhoto();
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onConfirmGoals() {
+
+    setIsLoading(true);
+    const currUser = await firebase.patch('users', auth.info.USER.id, {goals: currGoals});
+    const currInfo = JSON.parse(await AsyncStorage.getItem(c.AUTH_INFO));
+    await AsyncStorage.setItem(c.AUTH_INFO, JSON.stringify({...currInfo, USER: currUser}));
+    props.navigation.navigate('Photo');
+    setIsLoading(false);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onConfirmPhoto() {
+
+    const currUser = await firebase.get('users', auth.info.USER.id);
+    const currInfo = JSON.parse(await AsyncStorage.getItem(c.AUTH_INFO));
+    const nextInfo = { ...currInfo, USER: currUser };
+    await AsyncStorage.setItem(c.IS_ONBOARDING_FINISH, JSON.stringify(true));
+    await AsyncStorage.setItem(c.AUTH_INFO, JSON.stringify(nextInfo));
+    RN.unstable_batchedUpdates(() => {
+      auth.setIsFinish(true);
+      auth.setInfo(nextInfo);
+    });
   }
 
   /**
@@ -209,19 +309,28 @@ export function Welcome(props) {
  */
 export function Goals(props) {
 
-  const [ options, setOptions ] = React.useState([]);
+  const isFocused = Nav.useIsFocused();
+  const auth = React.useContext(AuthContext.Context);
+  const [ currGoals, setCurrGoals ] = React.useState([]);
+  const setRecoilGoals = Recoil.useSetRecoilState(currGoalsState);
+  React.useEffect(() => { setRecoilGoals(currGoals); }, [currGoals]);
+  React.useEffect(() => { getMaybeSaved(); }, [isFocused]);
+  const onBack = () => props.navigation.navigate('Welcome');
 
   return (
     <S.ScrollView>
       <S.HeaderContainer>
-        <S.IconTouch onPress={() => props.navigation.navigate('Welcome')}>
+        <S.IconTouch onPress={onBack}>
           <I.ShortArrow />
         </S.IconTouch>
       </S.HeaderContainer>
       <S.BasicContainer>
         <T.H1B>What are your goals?</T.H1B>
         <U.Space height={10} />
-        <T.CXL>Help us personalise your experience based on your goals.</T.CXL>
+        <T.CXL>
+          Help us personalise your experience
+          based on your goals.
+        </T.CXL>
         <S.GoalOptionContainer>
           {GOALS.map(getOption)}
         </S.GoalOptionContainer>
@@ -234,16 +343,28 @@ export function Goals(props) {
    *
    *
    */
+  async function getMaybeSaved() {
+
+    if (!isFocused) return;
+    const maybeUser = await firebase.get('users', auth.info.USER.id);
+    if (maybeUser.goals) setCurrGoals(maybeUser.goals);
+  }
+
+  /**
+   *
+   *
+   *
+   */
   function getOption(elm) {
 
     const onPress = () => {
-      setOptions(prev => {
+      setCurrGoals(prev => {
         if (!prev.includes(elm)) return prev.concat(elm);
         return prev.filter(sub => sub !== elm);
       })
     };
 
-    const isSelect = options.includes(elm);
+    const isSelect = currGoals.includes(elm);
     const subProps = { key: elm, onPress, isSelect };
     const color = isSelect ? 'rgb(255, 255, 255)' : '';
 
@@ -264,17 +385,17 @@ export function Goals(props) {
 export function Photo(props) {
 
   const auth = React.useContext(AuthContext.Context);
-  const [ isOpen, setIsOpen ] = React.useState();
   const [ isLoading, setIsLoading ] = React.useState();
   const [ hasPermission, setHasPermission ] = React.useState();
   const [ imageUrl, setImageUrl ] = React.useState();
+  const setCurrImage = Recoil.useSetRecoilState(currImageState);
   React.useEffect(() => { onInit(); }, []);
-  console.log(`imageUrl`, imageUrl);
+  const onBack = () => props.navigation.navigate('Goals');
 
   return (
     <S.SuperContainer>
       <S.HeaderContainer>
-        <S.IconTouch onPress={() => props.navigation.navigate('Welcome')}>
+        <S.IconTouch onPress={onBack}>
           <I.ShortArrow />
         </S.IconTouch>
       </S.HeaderContainer>
@@ -286,16 +407,9 @@ export function Photo(props) {
           choose an image where your face can be seen.
         </T.CXL>
         <U.Space height={NOTCH ? 60 : 30} />
-        <S.ImagePlace onPress={onPressCamera}>
+        <S.ImagePlace isLoading={isLoading} onPress={onPressCamera}>
           {getInnerImage()}
         </S.ImagePlace>
-        {isOpen && (
-          <CameraRoll
-            onDone={onDoneCamera}
-            onClose={() => setIsOpen(false)}
-            isSingle={true}
-          />
-        )}
       </S.BasicContainer>
     </S.SuperContainer>
   );
@@ -307,8 +421,8 @@ export function Photo(props) {
    */
   function getInnerImage() {
 
-    if (imageUrl) return <S.FastImage source={imageUrl} />;
     if (isLoading) return <ActivityIndicator size={'large'} />;
+    if (imageUrl) return <S.FastImage source={{uri: imageUrl}} />;
     return <I.Camera width={70} height={70} />;
   }
 
@@ -318,6 +432,12 @@ export function Photo(props) {
    *
    */
   async function onInit() {
+
+    const maybeUser = await firebase.get('users', auth.info.USER.id);
+    if (maybeUser.imageSrc) RN.unstable_batchedUpdates(() => {
+      setImageUrl(maybeUser.imageSrc);
+      setCurrImage(maybeUser.imageSrc);
+    });
 
     const perm = await MediaLibrary.getPermissionsAsync();
     if (!perm.granted) return;
@@ -331,71 +451,18 @@ export function Photo(props) {
    */
   async function onPressCamera() {
 
-    const res = await MediaLibrary.requestPermissionsAsync();
-    if (!res.granted) return;
-    setHasPermission(true);
-    setIsOpen(true);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function onDoneCamera(photoUri) {
-
-    setIsOpen(false);
     setIsLoading(true);
-    const photoInfo = await MediaLibrary.getAssetInfoAsync(photoUri);
-    photoInfo.localUri = photoInfo.localUri.replace('.HEIC', '.jpg');
-    const uriParts = photoInfo.localUri.split('.');
-    const fileType = uriParts[uriParts.length - 1];
-    const randomName = utils.uuid();
-    console.log(`fileType`, fileType, photoInfo.localUri);
-
-    const store = new FormData();
-    store.append('photo', {
-      uri: photoInfo.localUri,
-      name: `photo.${fileType}`,
-      type: `image/${fileType}`
-    });
-
-    const STORAGE_BASE = 'https://firebasestorage.googleapis.com/v0/b';
-    const STORAGE_APP = '/delete-14bd8.appspot.com/o';
-    const QUERY = '?uploadType=multipart&name=' + randomName;
-    const STORAGE_URL = STORAGE_BASE + STORAGE_APP + QUERY;
-
-    const Authorization = `Bearer ${auth.info.FIRE_TOKEN}`;
-    const Accept = 'application/json';
-    const headers = { Authorization, Accept, 'Content-Type': 'multipart/form-data' };
-    const opts = { method: 'POST', body: store, headers };
-
-    /*
-      bucket: "delete-14bd8.appspot.com"
-      contentDisposition: "inline; filename*=utf-8''ad464359-579e-2c38-d4a4-101a5e39d886"
-      contentEncoding: "identity"
-      contentType: "image/heic"
-      crc32c: "L+JpCA=="
-      downloadTokens: "4612aad4-ddb2-465c-89ab-a089703b5523"
-      etag: "COfkkZ//yO8CEAE="
-      generation: "1616591127343719"
-      md5Hash: "JP6HpQhAejyl8Z6Bt4NfAQ=="
-      metageneration: "1"
-      name: "ad464359-579e-2c38-d4a4-101a5e39d886"
-      size: "2808983"
-      storageClass: "STANDARD"
-      timeCreated: "2021-03-24T13:05:27.405Z"
-      updated: "2021-03-24T13:05:27.405Z"
-    */
-    const response = await (await fetch(STORAGE_URL, opts)).json();
-    console.log(`response`, response);
-    const IMAGE_URL = STORAGE_BASE + STORAGE_APP + response.name + '_800x800?alt=media';
-    console.log(`IMAGE_URL`, IMAGE_URL);
+    const file = await ImagePicker.openPicker(OPTS_PICKER);
+    const response = await firebase.upload(file);
+    const IMAGE_URL = `${firebase.baseImage}/${response.name}_800x800?alt=media`;
+    await firebase.patch('users', auth.info.USER.id, {imageSrc: IMAGE_URL});
     await utils.pause(5000);
-    setIsLoading(false);
-    setImageUrl(IMAGE_URL);
-    // https://firebasestorage.googleapis.com/v0/b/
-    // delete-14bd8.appspot.com/o/d9fa6ecf-927a-0305-5f6b-de80a0440095?alt=media&token=f593a739-a95f-447c-b51c-4249ed186ff6
+
+    RN.unstable_batchedUpdates(() => {
+      setIsLoading(false);
+      setImageUrl(IMAGE_URL);
+      setCurrImage(IMAGE_URL);
+    });
   }
 }
 
@@ -493,23 +560,24 @@ S.GoalOption = styled.TouchableOpacity`
 `;
 
 S.ImagePlace = styled.TouchableOpacity`
-  width: 160px;
-  height: 160px;
-  border-radius: 80px;
+  width: ${NOTCH ? 240 : 160}px;
+  height: ${NOTCH ? 240 : 160}px;
+  border-radius: 120px;
   border: 0.5px solid rgba(85, 85, 87, 0.3);
   margin: 0px auto;
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  ${p => p.isLoading && `background: ${p.theme.bg.due}`}
 `;
 
 S.FastImage = styled(FastImage).attrs(() => ({
   resizeMode: 'cover',
 }))`
-  width: 160px;
-  height: 160px;
-  border-radius: 80px;
+  width: ${NOTCH ? 240 : 160}px;
+  height: ${NOTCH ? 240 : 160}px;
+  border-radius: 120px;
 `;
 
 /**

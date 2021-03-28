@@ -36,6 +36,32 @@ export const pause = (time, message) => {
 }
 
 
+/**
+ *
+ *
+ *
+ */
+export const mapToArr = (obj, callback) => {
+
+  return Object.keys(obj).map((key, idx) => {
+    return callback(key, obj[key], idx);
+  });
+};
+
+
+/**
+ *
+ *
+ *
+ */
+export const mapObj = (obj, callback) => {
+
+  return Object.keys(obj).reduce((acc, key, idx) => {
+    acc[key] = callback(key, obj[key], idx);
+    return acc;
+  }, {});
+};
+
 
 /**
  *

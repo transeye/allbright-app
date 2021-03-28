@@ -1,16 +1,23 @@
 import React from 'react';
-import { SafeAreaView, Appearance, StatusBar } from 'react-native';
 import styled from 'styled-components/native';
+import { SafeAreaView, Appearance, StatusBar } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import * as Nav from '@react-navigation/native';
 
+import config from '../../config';
+import * as firebase from '../utils/firebase';
+import * as c from '../constants';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
+import * as AuthContext from '../components/AuthContext';
+
 
 /**
+ *
  *
  *
  *  Resources:
@@ -21,6 +28,7 @@ import { BasicHeader } from '../components/Header';
  */
 export default function Test(props) {
 
+  const auth = React.useContext(AuthContext.Context);
   const navigation = Nav.useNavigation();
   const [ checkInfo, setCheckInfo ] = React.useState();
   const [ askInfo, setAskInfo ] = React.useState();
@@ -28,6 +36,8 @@ export default function Test(props) {
   const [ expoToken, setExpoToken ] = React.useState();
   const [ schedule, setSchedule ] = React.useState();
   const [ colorScheme, setColorScheme ] = React.useState();
+  const [ storageData, setStorageData ] = React.useState();
+  const [ resFireStore, setResFireStore ] = React.useState();
 
   return (
     <S.Container>
@@ -35,6 +45,10 @@ export default function Test(props) {
       <S.ScrollView showsVerticalScrollIndicator={false}>
         <Button name={'Navigate'} onPress={onNavigate} />
         <U.Space height={20} />
+        <U.Box isOpen={!!resFireStore} onClose={() => setResFireStore()}>
+          {resFireStore && <S.TextArea value={JSON.stringify(resFireStore, null, 2)} />}
+          <Button name={'Update Firestore'} onPress={onFireStore} />
+        </U.Box>
         <U.Box isOpen={!!checkInfo} onClose={() => setCheckInfo()}>
           {checkInfo && <S.TextArea value={JSON.stringify(checkInfo, null, 2)} />}
           <Button name={'Check Permission'} onPress={onCheckPermission} />
@@ -61,6 +75,11 @@ export default function Test(props) {
           {colorScheme && <S.TextArea value={JSON.stringify(colorScheme, null, 2)} />}
           <Button name={'Get Color Scheme'} onPress={onGetColorScheme} />
         </U.Box>
+        <U.Box isOpen={!!storageData} onClose={() => setStorageData()}>
+          {storageData && <S.TextArea value={JSON.stringify(storageData, null, 2)} />}
+          <Button name={'Get Storage Data'} onPress={onGetStorageData} />
+        </U.Box>
+        <Button name={'Set Storage Finish To False'} onPress={onFinishFalse} />
         <U.Space height={100} />
       </S.ScrollView>
     </S.Container>
@@ -145,6 +164,38 @@ export default function Test(props) {
   async function onGetScheduleAsync() {
     const data = await Notifications.getAllScheduledNotificationsAsync();
     setSchedule(data);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onGetStorageData() {
+    const currKeys = await AsyncStorage.getAllKeys();
+    const data = await AsyncStorage.multiGet([c.AUTH_INFO, c.IS_ONBOARDING_FINISH]);
+    setStorageData(data);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onFinishFalse() {
+    await AsyncStorage.setItem(c.IS_ONBOARDING_FINISH, JSON.stringify(false));
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onFireStore() {
+
+    const data = {okok: 'boom', hello: ['one', 'two', 222]};
+    const response = await firebase.patch('users', auth.info.USER.id, data);
+    console.log(`response`, response);
   }
 }
 

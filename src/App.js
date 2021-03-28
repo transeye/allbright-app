@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import { StatusBar, useColorScheme } from 'react-native';
 import { ThemeProvider } from 'styled-components/native';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
@@ -26,15 +27,17 @@ export default function App() {
   const currBar = isDark ? 'light-content' : 'dark-content';
 
   return (
-    <ThemeProvider theme={currTheme}>
-      <StatusBar barStyle={currBar} />
-      <AuthContext.Provider>
-        <NavigationContainer {...getNavProps()}>
-          <Notification {...getSubProps()} />
-          <StackNavigator />
-        </NavigationContainer>
-      </AuthContext.Provider>
-    </ThemeProvider>
+    <Recoil.RecoilRoot>
+      <ThemeProvider theme={currTheme}>
+        <StatusBar barStyle={currBar} />
+        <AuthContext.Provider>
+          <NavigationContainer {...getNavProps()}>
+            <Notification {...getSubProps()} />
+            <StackNavigator />
+          </NavigationContainer>
+        </AuthContext.Provider>
+      </ThemeProvider>
+    </Recoil.RecoilRoot>
   );
 
   /**
@@ -71,7 +74,7 @@ export default function App() {
 
     const prevName = routeRef.current;
     const currName = navRef.current.getCurrentRoute().name;
-    if (prevName !== currName) console.log('currName:', currName);
+    // if (prevName !== currName) console.log('currName:', currName);
     routeRef.current = currName;
   }
 

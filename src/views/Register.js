@@ -8,6 +8,8 @@ import { Chance } from 'chance';
 
 import config from '../../config';
 import countries from '../utils/countries';
+import * as firebase from '../utils/firebase';
+import * as c from '../constants';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
@@ -16,14 +18,6 @@ import { Tick } from '../components/Input';
 import { BasicHeader } from '../components/Header';
 import SubMode from '../components/SubMode';
 import * as AuthContext from '../components/AuthContext';
-
-
-/**
- *
- *
- *
- */
-const KEY = '@AUTH_INFO';
 
 
 /**
@@ -151,7 +145,7 @@ export default function Register(props) {
         </S.ScrollView>
       </S.KeyboardAvoidingView>
       <S.SubContainer>
-        <Button onPress={onRegister}>
+        <Button isLoading={isLoading} onPress={onRegister}>
           SIGN UP
         </Button>
       </S.SubContainer>
@@ -176,12 +170,27 @@ export default function Register(props) {
       registerMarketing,
     };
 
+    setIsLoading(true);
     const PATH_URL = config.BASE_PATH + '/api/signup';
     const headers = { 'Content-Type': 'application/json' };
     const opts = { method: 'POST', headers , body: JSON.stringify(body) };
     const data = await (await fetch(PATH_URL, opts)).json();
-    await AsyncStorage.setItem(KEY, JSON.stringify(data));
-    props.navigation.push('Onboarding');
+    /**
+     *
+     *  {
+     *    FIRE_TOKEN: '',
+     *    SB_TOKEN: '',
+     *    STREAM_APP: '',
+     *    STREAM_KEY: '',
+     *    STREAM_TOKEN: '',
+     *    USER: ''.
+     *    JWT: '',
+     *  }
+     *
+     */
+    await AsyncStorage.setItem(c.AUTH_INFO, JSON.stringify(data));
+    setIsLoading(false);
+    auth.setInfo(data);
   }
 
   /**
@@ -291,7 +300,7 @@ S.Input = styled.TextInput`
   height: 50px;
   font-style: normal;
   font-weight: normal;
-  font-size: 18px;
+  font-size: 16px;
   color: ${p => p.theme.txt.primo};
   background: ${p => p.theme.bg.primo};
   border: 0.5px solid ${p => p.theme.bg.due};

@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import { useColorScheme } from 'react-native';
 import { ThemeProvider } from 'styled-components/native';
 import { NavigationContainer } from '@react-navigation/native';
@@ -65,12 +66,14 @@ export default function MainStory() {
   const navTheme = isDark ? Theme.NavDark : Theme.NavLight;
 
   return (
-    <ThemeProvider theme={currTheme}>
-      <AuthContext.Provider>
-        <NavigationContainer theme={navTheme}>
-          <CurrStory />
-        </NavigationContainer>
-      </AuthContext.Provider>
-    </ThemeProvider>
+    <Recoil.RecoilRoot>
+      <ThemeProvider theme={currTheme}>
+        <AuthContext.Provider>
+          <NavigationContainer theme={navTheme}>
+            <CurrStory />
+          </NavigationContainer>
+        </AuthContext.Provider>
+      </ThemeProvider>
+    </Recoil.RecoilRoot>
   );
 }
