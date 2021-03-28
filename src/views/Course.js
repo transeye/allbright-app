@@ -5,6 +5,8 @@ import * as Nav from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import { Video, AVPlaybackStatus } from 'expo-av';
 import * as R from 'ramda';
+import dayjs from 'dayjs';
+import duration from 'dayjs/plugin/duration';
 
 import config from '../../config';
 import * as utils from '../utils';
@@ -13,6 +15,14 @@ import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import { BasicHeader } from '../components/Header';
 import * as AuthContext from '../components/AuthContext';
+
+
+/**
+ *
+ *
+ *
+ */
+dayjs.extend(duration);
 
 
 /**
@@ -114,7 +124,9 @@ export default function Course(props) {
         <I.Play />
         <U.Space width={5} />
         <T.CMB>{elm.activityTitle}</T.CMB>
-        <T.CM style={{marginLeft: 'auto'}}>{elm.runtime}</T.CM>
+        <T.CM style={{marginLeft: 'auto'}}>
+          {dayjs.duration(elm.runtime, 'seconds').format('mm:ss')}
+        </T.CM>
       </S.Activity>
     );
   }
