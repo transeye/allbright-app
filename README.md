@@ -18,6 +18,17 @@ $ npx uri-scheme open allbright://chat/jane --ios
 ```
 
 
+## Deploy
+
+
+```sh
+ # open xCode
+$ open ios/TestyTest.xcworkspace
+# choose "Any iOS Device (arm64)"
+# and under "Product" select "Archive"
+```
+
+
 ## Troubleshooting
 
 
