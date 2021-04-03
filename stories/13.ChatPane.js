@@ -1,8 +1,17 @@
 import React from 'react';
 import styled from 'styled-components/native';
-
+import { Chance } from 'chance';
 import ChatPane from '../src/views/ChatPane';
 import * as AuthContext from '../src/components/AuthContext';
+
+
+/**
+ *
+ *
+ *
+ */
+const chance = Chance();
+
 
 /**
  *
@@ -46,14 +55,22 @@ const BAR = {
 export default function CurrentStory() {
 
   const channel = { url: URL, members: [FOO, BAR], createPreviousMessageListQuery: () => ({}) };
-  const subProps = { route: { params: { channel } } };
+  const route = { params: { channel } };
+  const messages = [
+    {isMe: false, message: chance.sentence({words: 15}), createdAt: Date.now() + (1 * 900000)},
+    {isMe: true,  message: chance.sentence({words: 15}), createdAt: Date.now() + (2 * 900000)},
+    {isMe: false, message: chance.sentence({words: 15}), createdAt: Date.now() + (3 * 900000)},
+    {isMe: true,  message: chance.sentence({words: 15}), createdAt: Date.now() + (4 * 900000)},
+    {isMe: false, message: chance.sentence({words: 15}), createdAt: Date.now() + (5 * 900000)},
+    {isMe: true,  message: chance.sentence({words: 15}), createdAt: Date.now() + (6 * 900000)},
+    {isMe: false, message: chance.sentence({words: 15}), createdAt: Date.now() + (7 * 900000)},
+    {isMe: false, message: chance.sentence({words: 15}), createdAt: Date.now() + (8 * 900000)},
+    {isMe: false, message: chance.sentence({words: 15}), createdAt: Date.now() + (9 * 900000)},
+  ];
+  const subProps = { messages, route };
 
   return (
-    <AuthContext.Provider>
-      <S.Container>
-        <ChatPane {...subProps} />
-      </S.Container>
-    </AuthContext.Provider>
+    <ChatPane {...subProps} />
   );
 }
 

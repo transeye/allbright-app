@@ -1,12 +1,14 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { ActivityIndicator, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import calendar from 'dayjs/plugin/calendar';
 import dayjs from 'dayjs';
 
 import * as sb from '../utils/sendbird';
+import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Icons from '../components/Icons';
+import * as I from '../components/Icons';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
@@ -50,17 +52,54 @@ const KEY = '@CHANNELS';
 export default function Messages(props) {
 
   const auth = React.useContext(AuthContext.Context);
+  const [ isLoading, setIsLoading ] = React.useState(true);
   const [ channels, setChannels ] = React.useState();
   React.useEffect(() => { getChannels(); }, []);
+  const onNewMessage = () => props.navigation.push('NewMessage');
 
   return (
     <S.Container>
-      <BasicHeader {...props} name={'Messages'} />
+      <BasicHeader {...props} name={'Messages'}>
+        <S.Absolute right>
+          <S.IconWrap onPress={onNewMessage}>
+            <I.Pen />
+          </S.IconWrap>
+        </S.Absolute>
+      </BasicHeader>
       <S.ScrollView showsVerticalScrollIndicator={false}>
-        {channels?.map(getConvo)}
+        {getChannelsRes()}
       </S.ScrollView>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getChannelsRes() {
+
+    if (isLoading) {
+      return (
+        <React.Fragment>
+          <U.Space height={20} />
+          <ActivityIndicator />
+        </React.Fragment>
+      );
+    }
+
+    if (!channels.length) {
+      return (
+        <S.InnerContainer>
+          <U.Space height={20} />
+          <T.CM>No conversations.</T.CM>
+          <T.CM>Why you don't start a new one?</T.CM>
+        </S.InnerContainer>
+      );
+    };
+
+    return channels?.map(getConvo);
+  }
 
   /**
    *
@@ -76,6 +115,7 @@ export default function Messages(props) {
     const currUser = await sb.connect(opts);
     const channels = await sb.getChannels();
     setChannels(channels);
+    setIsLoading(false);
 
     const writeCache = JSON.stringify(channels);
     await AsyncStorage.setItem(KEY, writeCache);
@@ -139,7 +179,7 @@ export default function Messages(props) {
       if (isGroup) {
         return (
           <S.GroupWrap>
-            <Icons.Group />
+            <I.Group />
           </S.GroupWrap>
         );
       }
@@ -219,6 +259,12 @@ S.ScrollView = styled.ScrollView`
   flex: 1;
 `;
 
+S.InnerContainer = styled.View`
+  display: flex;
+  align-items: center;
+  padding-top: 50px;
+`;
+
 S.ItemContainer = styled.TouchableOpacity`
   display: flex;
   flex-direction: row;
@@ -284,4 +330,21 @@ S.GroupWrap = styled.View`
   display: flex;
   justify-content: center;
   align-items: center;
+`;
+
+S.Absolute = styled.View`
+  position: absolute;
+  ${p => p.left && `left: 0px;`}
+  ${p => p.right && `right: 0px;`}
+`;
+
+S.IconWrap = styled.TouchableOpacity`
+  width: 38px;
+  height: 38px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  margin-right: 15px;
 `;

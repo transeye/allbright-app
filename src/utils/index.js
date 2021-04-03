@@ -97,7 +97,7 @@ export const mapObjectAsArray = (obj) => {
  *
  *
  */
-exports.trimStr = (str, maxLength) => {
+export const trimStr = (str, maxLength) => {
   if (!str) return;
   if (str.length >= maxLength) return str.substring(0, maxLength) + '...';
   return str;
@@ -109,7 +109,7 @@ exports.trimStr = (str, maxLength) => {
  *
  *
  */
-exports.uuid = () => {
+export const uuid = () => {
   var s4 = () => Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(1);
   return s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4();
 };

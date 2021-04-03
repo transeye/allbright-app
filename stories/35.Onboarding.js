@@ -1,6 +1,5 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 
 import * as T from '../src/components/Typography';

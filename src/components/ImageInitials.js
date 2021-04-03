@@ -16,8 +16,8 @@ export default function ImageInitials(props) {
 
   const auth = React.useContext(AuthContext.Context);
   const [ isError, setIsError ] = React.useState(false);
-  const maybeSrc = (props.imageSrc ?? props.imgSrc ?? props.plainProfileUrl);
-  const maybeInit = getMaybeInit();
+  const maybeSrc = (props.imageSrc ?? props.imgSrc ?? props.plainProfileUrl ?? props.profileImageUrl);
+  const maybeInit = getMaybeInit().toUpperCase();
 
   if (props.isMe) {
 

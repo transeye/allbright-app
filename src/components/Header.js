@@ -81,7 +81,7 @@ export function BasicHeader(props) {
   return (
     <S.Container {...props}>
       <S.BasicContainer>
-        <S.Absolute>
+        <S.Absolute left>
           <S.BackWrapper onPress={goBack}>
             <I.ShortArrow />
           </S.BackWrapper>
@@ -89,6 +89,7 @@ export function BasicHeader(props) {
         <T.H3>
           {name}
         </T.H3>
+        {props.children}
       </S.BasicContainer>
     </S.Container>
   );
@@ -146,7 +147,8 @@ S.BasicContainer = styled.View`
 
 S.Absolute = styled.View`
   position: absolute;
-  left: 0px;
+  ${p => p.left && `left: 0px;`}
+  ${p => p.right && `right: 0px;`}
 `;
 
 S.MenuContainer = styled.View`
@@ -176,6 +178,17 @@ S.BackWrapper = styled.TouchableOpacity`
   justify-content: flex-start;
   align-items: center;
   margin-left: 8px;
+`;
+
+S.IconBasic = styled.TouchableOpacity`
+  width: 38px;
+  height: 38px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  margin-right: 15px;
 `;
 
 S.ImageWrapper = styled.TouchableOpacity`

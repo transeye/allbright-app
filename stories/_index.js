@@ -20,7 +20,7 @@ import * as AuthContext from '../src/components/AuthContext';
 // import CurrStory from './10.Connect';
 // import CurrStory from './11.TabNavigator';
 // import CurrStory from './12.Messages';
-// import CurrStory from './13.ChatPane';
+import CurrStory from './13.ChatPane';
 // import CurrStory from './14.Feed';
 // import CurrStory from './15.ActivityLoading';
 // import CurrStory from './16.ActivityHeader';
@@ -48,7 +48,9 @@ import * as AuthContext from '../src/components/AuthContext';
 // import CurrStory from './38.AppStart';
 // import CurrStory from './39.Linking';
 // import CurrStory from './40.SubMode';
-import CurrStory from './41.OnShort';
+// import CurrStory from './41.OnShort';
+// import CurrStory from './42.NewMessage';
+// import CurrStory from './43.Chat.Bubble';
 // import CurrStory from './99.Bench';
 
 

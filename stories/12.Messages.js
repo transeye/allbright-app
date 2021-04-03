@@ -1,8 +1,18 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { createStackNavigator } from '@react-navigation/stack';
 
 import Messages from '../src/views/Messages';
-import * as AuthContext from '../src/components/AuthContext';
+import NewMessage from '../src/views/NewMessage';
+import ChatPane from '../src/views/ChatPane';
+
+
+/**
+ *
+ *
+ *
+ */
+const Stack = createStackNavigator();
 
 
 /**
@@ -13,24 +23,10 @@ import * as AuthContext from '../src/components/AuthContext';
 export default function CurrentStory() {
 
   return (
-    <S.Container>
-      <AuthContext.Provider>
-        <Messages />
-      </AuthContext.Provider>
-    </S.Container>
+    <Stack.Navigator screenOptions={{headerShown: false}}>
+      <Stack.Screen name="Messages" component={Messages} />
+      <Stack.Screen name="NewMessage" component={NewMessage} />
+      <Stack.Screen name="ChatPane" component={ChatPane} />
+    </Stack.Navigator>
   );
 }
-
-
-/**
- *
- *
- *
- */
-const S = {};
-
-S.Container = styled.View`
-  flex: 1;
-  padding-top: 100px;
-  /* background: rgba(250, 125, 0, 0.5); */
-`;

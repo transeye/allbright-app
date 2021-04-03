@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { KeyboardAvoidingView, Dimensions, Image } from 'react-native';
+import { KeyboardAvoidingView, Dimensions, Image, Platform } from 'react-native';
 import * as MediaLibrary from 'expo-media-library';
 import FastImage from 'react-native-fast-image';
 

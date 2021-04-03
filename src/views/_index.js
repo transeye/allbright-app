@@ -49,6 +49,7 @@ import OnDemand from './OnDemand';
 import MyEvents from './MyEvents';
 import * as Edit from './Edit';
 import Messages from './Messages';
+import NewMessage from './NewMessage';
 import ChatPane from './ChatPane';
 import Notifications from './Notifications';
 import Settings from './Settings';
@@ -177,6 +178,7 @@ export function PostAuthStack() {
     <Stack.Navigator {...getSubProps()}>
       <Stack.Screen name="TabNavigator"  component={TabNavigator}  options={getHeader} />
       <Stack.Screen name="Messages"      component={Messages}      options={{headerShown: false}} />
+      <Stack.Screen name="NewMessage"    component={NewMessage}    options={{headerShown: false}} />
       <Stack.Screen name="ChatPane"      component={ChatPane}      options={{headerShown: false}} />
       <Stack.Screen name="Notifications" component={Notifications} options={{headerShown: false}} />
       <Stack.Screen name="Settings"      component={Settings}      options={{headerShown: false}} />
