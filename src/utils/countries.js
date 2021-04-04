@@ -5,10 +5,12 @@
  *
  */
 export default [
-  {Code: 'GB', Name: 'United Kingdom'},
-  {Code: 'US', Name: 'United States'},
-  {Code: 'HK', Name: 'Hong Kong'},
-  {Code: 'AU', Name: 'Australia'},
+  {Code: 'GB', Prefix:  '+44', Name: 'United Kingdom'},
+  {Code: 'US', Prefix:   '+1', Name: 'United States'},
+  {Code: 'HK', Prefix: '+852', Name: 'Hong Kong'},
+  {Code: 'AU', Prefix:  '+61', Name: 'Australia'},
+  {Code: 'CA', Prefix:   '+1', Name: 'Canada'},
+  {Code: 'NZ', Prefix:  '+64', Name: 'New Zealand'},
   {Code: 'AF', Name: 'Afghanistan'},
   {Code: 'AX', Name: '\u00c5land Islands'},
   {Code: 'AL', Name: 'Albania'},
@@ -47,7 +49,6 @@ export default [
   {Code: 'BI', Name: 'Burundi'},
   {Code: 'KH', Name: 'Cambodia'},
   {Code: 'CM', Name: 'Cameroon'},
-  {Code: 'CA', Name: 'Canada'},
   {Code: 'CV', Name: 'Cape Verde'},
   {Code: 'KY', Name: 'Cayman Islands'},
   {Code: 'CF', Name: 'Central African Republic'},
@@ -165,7 +166,6 @@ export default [
   {Code: 'NP', Name: 'Nepal'},
   {Code: 'NL', Name: 'Netherlands'},
   {Code: 'NC', Name: 'New Caledonia'},
-  {Code: 'NZ', Name: 'New Zealand'},
   {Code: 'NI', Name: 'Nicaragua'},
   {Code: 'NE', Name: 'Niger'},
   {Code: 'NG', Name: 'Nigeria'},

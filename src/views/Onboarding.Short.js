@@ -15,7 +15,7 @@ import config from '../../config';
 import * as firebase from '../utils/firebase';
 import * as utils from '../utils';
 import * as c from '../constants';
-import * as AuthContext from '../components/AuthContext';
+import * as Atoms from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
@@ -40,6 +40,7 @@ const NOTCH = DeviceInfo.hasNotch();
  */
 const GOALS = [
   'Looking for a new role',
+  'Expand my network',
   'Start my own business',
   'Grow my business',
   'Raising capital',
@@ -54,6 +55,8 @@ const GOALS = [
   'Find a mentee',
   'Pay it forward to the sisterhood',
   'Connect with other founders',
+  'Build a support system',
+  'Find a mentor'
 ];
 
 
@@ -121,7 +124,8 @@ export function CustomTabBar(props) {
 
   const idx = props.state.index;
   const subKey = (Math.random() * 10000).toFixed(0);
-  const auth = React.useContext(AuthContext.Context);
+  const [ authUser, setAuthUser ] = Recoil.useRecoilState(Atoms.userState);
+  const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
   const currImage = Recoil.useRecoilValue(currImageState);
   const currGoals = Recoil.useRecoilValue(currGoalsState);
   const [ isLoading, setIsLoading ] = React.useState(false);
@@ -193,9 +197,8 @@ export function CustomTabBar(props) {
   async function onConfirmGoals() {
 
     setIsLoading(true);
-    const currUser = await firebase.patch('users', auth.info.USER.id, {goals: currGoals});
-    const currInfo = JSON.parse(await AsyncStorage.getItem(c.AUTH_INFO));
-    await AsyncStorage.setItem(c.AUTH_INFO, JSON.stringify({...currInfo, USER: currUser}));
+    const currUser = await firebase.patch('users', authUser.id, {goals: currGoals});
+    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
     props.navigation.navigate('Photo');
     setIsLoading(false);
   }
@@ -207,14 +210,12 @@ export function CustomTabBar(props) {
    */
   async function onConfirmPhoto() {
 
-    const currUser = await firebase.get('users', auth.info.USER.id);
-    const currInfo = JSON.parse(await AsyncStorage.getItem(c.AUTH_INFO));
-    const nextInfo = { ...currInfo, USER: currUser };
-    await AsyncStorage.setItem(c.IS_ONBOARDING_FINISH, JSON.stringify(true));
-    await AsyncStorage.setItem(c.AUTH_INFO, JSON.stringify(nextInfo));
+    const currUser = await firebase.get('users', authUser.id);
+    await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(false));
+    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
     RN.unstable_batchedUpdates(() => {
-      auth.setIsFinish(true);
-      auth.setInfo(nextInfo);
+      setIsBoarding(false);
+      setAuthUser(currUser);
     });
   }
 
@@ -246,8 +247,7 @@ export function Welcome(props) {
   const textAnim = React.useRef(new Animated.Value(0)).current;
   const nameY = nameAnim.interpolate({inputRange: [0, 1], outputRange: [5, -10]});
   const textY = textAnim.interpolate({inputRange: [0, 1], outputRange: [5, -10]});
-  const auth = React.useContext(AuthContext.Context);
-  const firstName = auth.info?.USER?.firstName;
+  const currUser = Recoil.useRecoilValue(Atoms.userState);
   React.useEffect(() => onInit(), []);
 
   return (
@@ -260,13 +260,13 @@ export function Welcome(props) {
         />
         <U.Space height={NOTCH ? 50 : 30} />
         <Animated.View style={{opacity: nameAnim, transform: [{translateY: nameY}]}}>
-          <T.H1>Hi {firstName}!</T.H1>
+          <T.H1>Hi {currUser.firstName}!</T.H1>
         </Animated.View>
         <U.Space height={20} />
         <Animated.View style={{opacity: textAnim, transform: [{translateY: textY}]}}>
           <T.CXL style={{textAlign: 'center'}}>
-            Welcome to AllBright {firstName}! You’ve just
-            made the AllBright Sisterhood stronger.
+            Welcome to AllBright {currUser.firstName}! You’ve
+            just made the AllBright Sisterhood stronger.
           </T.CXL>
           <U.Space height={20} />
           <T.CXL style={{textAlign: 'center'}}>
@@ -310,7 +310,7 @@ export function Welcome(props) {
 export function Goals(props) {
 
   const isFocused = Nav.useIsFocused();
-  const auth = React.useContext(AuthContext.Context);
+  const authUser = Recoil.useRecoilValue(Atoms.userState);
   const [ currGoals, setCurrGoals ] = React.useState([]);
   const setRecoilGoals = Recoil.useSetRecoilState(currGoalsState);
   React.useEffect(() => { setRecoilGoals(currGoals); }, [currGoals]);
@@ -346,7 +346,7 @@ export function Goals(props) {
   async function getMaybeSaved() {
 
     if (!isFocused) return;
-    const maybeUser = await firebase.get('users', auth.info.USER.id);
+    const maybeUser = await firebase.get('users', authUser.id);
     if (maybeUser.goals) setCurrGoals(maybeUser.goals);
   }
 
@@ -384,7 +384,7 @@ export function Goals(props) {
  */
 export function Photo(props) {
 
-  const auth = React.useContext(AuthContext.Context);
+  const currUser = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState();
   const [ hasPermission, setHasPermission ] = React.useState();
   const [ imageUrl, setImageUrl ] = React.useState();
@@ -433,10 +433,10 @@ export function Photo(props) {
    */
   async function onInit() {
 
-    const maybeUser = await firebase.get('users', auth.info.USER.id);
-    if (maybeUser.imageSrc) RN.unstable_batchedUpdates(() => {
-      setImageUrl(maybeUser.imageSrc);
-      setCurrImage(maybeUser.imageSrc);
+    const maybeUser = await firebase.get('users', currUser.id);
+    if (maybeUser.profileImageUrl) RN.unstable_batchedUpdates(() => {
+      setImageUrl(maybeUser.profileImageUrl);
+      setCurrImage(maybeUser.profileImageUrl);
     });
 
     const perm = await MediaLibrary.getPermissionsAsync();
@@ -455,7 +455,7 @@ export function Photo(props) {
     const file = await ImagePicker.openPicker(OPTS_PICKER);
     const response = await firebase.upload(file);
     const IMAGE_URL = `${firebase.baseImage}/${response.name}_800x800?alt=media`;
-    await firebase.patch('users', auth.info.USER.id, {imageSrc: IMAGE_URL});
+    await firebase.patch('users', currUser.id, {imageSrc: IMAGE_URL});
     await utils.pause(5000);
 
     RN.unstable_batchedUpdates(() => {

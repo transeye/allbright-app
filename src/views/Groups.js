@@ -2,20 +2,13 @@ import React from 'react';
 import styled from 'styled-components/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import * as c from '../constants';
 import config from '../../config';
 import * as utils from '../utils';
+import * as firebase from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
-import * as AuthContext from '../components/AuthContext';
-
-
-/**
- *
- *
- *
- */
-const KEY = '@GROUPS';
 
 
 /**
@@ -25,7 +18,6 @@ const KEY = '@GROUPS';
  */
 export default function Groups(props) {
 
-  const auth = React.useContext(AuthContext.Context);
   const [ groups, setGroups ] = React.useState();
   const [ myGroups, setMyGroups ] = React.useState();
   React.useEffect(() => { onGetGroups(); }, []);
@@ -46,7 +38,7 @@ export default function Groups(props) {
       <S.GroupsContainer>
         <T.H4 style={{marginLeft: 15}}>All Groups</T.H4>
         <U.Space height={10} />
-        {groups?.slice(0, 8).map(getGroup)}
+        {groups?.slice(0, 20).map(getGroup)}
       </S.GroupsContainer>
     </S.Container>
   );
@@ -58,17 +50,17 @@ export default function Groups(props) {
    */
   async function onGetGroups() {
 
-    return;
-    const maybeCache = await AsyncStorage.getItem(KEY);
+    const maybeCache = await AsyncStorage.getItem(c.CACHE_GROUPS);
     if (maybeCache) setGroups(JSON.parse(maybeCache));
 
+    const accessToken = await firebase.getAccessToken();
     const PATH_URL = config.BASE_PATH + '/api/group';
-    const opts = { headers: { JWT: auth.info.JWT } };
+    const opts = { headers: { authorization: `Bearer ${accessToken}` } };
     const data = await (await fetch(PATH_URL, opts)).json();
     setGroups(data);
 
     const writeCache = JSON.stringify(data);
-    await AsyncStorage.setItem(KEY, writeCache);
+    await AsyncStorage.setItem(c.CACHE_GROUPS, writeCache);
   }
 
   /**
@@ -100,7 +92,7 @@ export default function Groups(props) {
     return (
       <S.GroupContainer onPress={onPress} key={elm.id}>
         <S.ImageWrapper>
-          <S.Image source={{uri: elm.imageSrc}} />
+          <S.Image source={{uri: elm.headerImageUrl}} />
         </S.ImageWrapper>
         <S.GroupInfo>
           <T.CMB>{elm.name}</T.CMB>

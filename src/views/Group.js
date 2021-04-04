@@ -1,7 +1,9 @@
 import React from 'react';
 import styled from 'styled-components/native';
 
+import * as c from '../constants';
 import config from '../../config';
+import * as firebase from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
@@ -20,9 +22,8 @@ import { BasicHeader } from '../components/Header';
  *
  */
 export default function Group(props) {
-  // console.log(`Group:props`, props);
+
   const info = props.route.params;
-  const auth = React.useContext(AuthContext.Context);
   const [ feed, setFeed ] = React.useState();
   React.useEffect(() => { onGetGroupFeed(); }, []);
 

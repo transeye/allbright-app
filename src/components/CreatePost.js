@@ -1,14 +1,15 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { KeyboardAvoidingView, Dimensions, Image, Platform } from 'react-native';
 import * as MediaLibrary from 'expo-media-library';
 import FastImage from 'react-native-fast-image';
 
 import * as U from './Utils';
-import * as Icons from './Icons';
+import * as I from './Icons';
 import * as T from './Typography';
+import * as Atoms from '../atoms';
 import Button from './Button';
-import * as AuthContext from './AuthContext';
 import ImageInitials from './ImageInitials';
 import CameraRoll from './CameraRoll';
 
@@ -23,7 +24,7 @@ import CameraRoll from './CameraRoll';
  */
 export default function CreatePost(props) {
 
-  const auth = React.useContext(AuthContext.Context);
+  const currUser = Recoil.useRecoilValue(Atoms.userState);
   const [ text, setText ] = React.useState();
   const [ hasPermission, setHasPermission ] = React.useState();
   const [ photos, setPhotos ] = React.useState();
@@ -37,7 +38,7 @@ export default function CreatePost(props) {
           <S.HeaderContainer>
             <U.ThreeColumns>
               <S.CloseWrapper onPress={props.onClose}>
-                <Icons.Close />
+                <I.Close />
               </S.CloseWrapper>
               <T.H3>Create post</T.H3>
               <Button onPress={onPost} style={{width: 80, borderRadius: 4, height: 32}}>
@@ -50,7 +51,7 @@ export default function CreatePost(props) {
               <ImageInitials size={'mid'} isMe={true} />
               <S.PreviewInfo>
                 <T.CMB color={'black'}>
-                  {auth.info.USER.name}
+                  {currUser.name}
                 </T.CMB>
                 <T.CS>Posting to Feed</T.CS>
               </S.PreviewInfo>
@@ -72,7 +73,7 @@ export default function CreatePost(props) {
               {isPreviewOpen && <CameraRoll onClose={() => setIsPreviewOpen(false)} />}
             </S.CameraContainer>
             <S.Option>
-              <Icons.Poll color={'rgb(50, 250, 0)'} width={35} height={35} />
+              <I.Poll color={'rgb(50, 250, 0)'} width={35} height={35} />
               <U.Space width={10} />
               <T.H4 weight={'normal'} color={'black'}>Create Poll</T.H4>
             </S.Option>
@@ -207,7 +208,7 @@ S.HeaderContainer = styled.View`
   align-items: flex-end;
   padding: 5px 10px;
   border-bottom-width: 0.5px;
-  border-color: rgb(242, 231, 223);
+  border-color: ${p => p.theme.bg.due};
 `;
 
 S.SubOneContainer = styled.View`
@@ -246,7 +247,8 @@ S.TextArea = styled.TextInput.attrs(p => ({
   margin-top: 10px;
   min-height: 90px;
   border-width: 0.5px;
-  border-color: rgb(202, 201, 203);
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
   border-radius: 4px;
   padding: 10px;
   margin-bottom: 10px;
@@ -312,7 +314,7 @@ SS.Permission = styled.View`
   display: flex;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.primo};
   height: 150px;
   border-radius: 4px;
   width: 100%;

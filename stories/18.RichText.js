@@ -1,9 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { Chance } from 'chance';
-
 import * as Utils from './_utils';
 import RichText from '../src/components/RichText';
 
@@ -308,12 +306,10 @@ function Profile(props) {
 export default function CurrentStory() {
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator initialRouteName="Story">
-        <Stack.Screen name="Story" component={Wrapper} />
-        <Stack.Screen name="Profile" component={Profile} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <Stack.Navigator initialRouteName="Story">
+      <Stack.Screen name="Story" component={Wrapper} />
+      <Stack.Screen name="Profile" component={Profile} />
+    </Stack.Navigator>
   );
 }
 

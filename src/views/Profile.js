@@ -141,7 +141,7 @@ S.ImageWrapper = styled.View`
   width: 200px;
   height: 200px;
   border-radius: 100px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.zero};
 `;
 
 S.IconWrapper = styled.TouchableOpacity`

@@ -1,10 +1,14 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { Keyboard, Modal, Platform, TouchableWithoutFeedback } from 'react-native';
+import { StreamChat } from 'stream-chat';
+import * as stream from 'getstream';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
 import * as Haptic from 'expo-haptics';
 import { Chance } from 'chance';
+import dayjs from 'dayjs';
 
 import config from '../../config';
 import countries from '../utils/countries';
@@ -14,10 +18,10 @@ import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import Button from '../components/Button';
+import * as Atoms from '../atoms';
 import { Tick } from '../components/Input';
 import { BasicHeader } from '../components/Header';
 import SubMode from '../components/SubMode';
-import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -28,7 +32,7 @@ import * as AuthContext from '../components/AuthContext';
  */
 export default function Register(props) {
 
-  const auth = React.useContext(AuthContext.Context);
+  const setUserState = Recoil.useSetRecoilState(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState();
   const [ isLocOpen, setIsLocOpen ] = React.useState(false);
   const [ firstName, setFirstName ] = React.useState();
@@ -159,38 +163,69 @@ export default function Register(props) {
    */
   async function onRegister() {
 
-    const body = {
-      firstName: firstName,
-      lastName: lastName,
-      email: email,
-      location: location?.Code,
-      phone: phone,
-      password: password,
-      communityRuleAgree,
-      registerMarketing,
-    };
-
-    setIsLoading(true);
-    const PATH_URL = config.BASE_PATH + '/api/signup';
-    const headers = { 'Content-Type': 'application/json' };
-    const opts = { method: 'POST', headers , body: JSON.stringify(body) };
-    const data = await (await fetch(PATH_URL, opts)).json();
     /**
      *
-     *  {
-     *    FIRE_TOKEN: '',
-     *    SB_TOKEN: '',
-     *    STREAM_APP: '',
-     *    STREAM_KEY: '',
-     *    STREAM_TOKEN: '',
-     *    USER: ''.
-     *    JWT: '',
-     *  }
+     *
      *
      */
-    await AsyncStorage.setItem(c.AUTH_INFO, JSON.stringify(data));
-    setIsLoading(false);
-    auth.setInfo(data);
+    setIsLoading(true);
+    const extras = { displayName: `${firstName} ${lastName}`, phoneNumber: phone };
+    const authRes = await firebase.signup(email, password, extras);
+
+    /**
+     *
+     *
+     *
+     */
+    await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refreshToken);
+    await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
+    await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.idToken);
+    await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
+
+    /**
+     *
+     *
+     *
+     */
+    const newUser = {
+      id: authRes.localId,
+      firstName: firstName,
+      lastName: lastName,
+      name: `${firstName} ${lastName}`,
+      email: email,
+      country: location?.Code,
+      phoneNumber: phone,
+      communityRulesAgreed: communityRuleAgree,
+      registerForMarketingEmails: registerMarketing,
+      createdAt: dayjs().unix(),
+      lastActiveAt: dayjs().unix(),
+    };
+
+    /**
+     *
+     *
+     *
+     */
+    const currOwnInfo = await firebase.create('users', authRes.localId, newUser);
+    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
+
+    /**
+     *
+     *
+     *
+     */
+    const PATH_URL = `${config.BASE_PATH}/api/stream.user`;
+    const opts = { method: 'POST', headers: { authorization: `Bearer ${authRes.idToken}` }, body: JSON.stringify(currOwnInfo) };
+    const streamTokens = await (await fetch(PATH_URL, opts)).json();
+    await AsyncStorage.setItem(c.FEED_TOKEN, streamTokens.feed);
+    await AsyncStorage.setItem(c.CHAT_TOKEN, streamTokens.chat);
+
+    /**
+     *
+     *
+     *
+     */
+    setUserState(currOwnInfo);
   }
 
   /**
@@ -214,7 +249,7 @@ export default function Register(props) {
     const first = inst.first({gender: 'female'});
     const last = inst.last({nationality: 'en'});
     const email = `${first}.${last}@example.com`.toLowerCase();
-    const phone = inst.phone({country: 'uk', mobile: true});
+    const phone = '+44 ' + inst.phone({country: 'uk', mobile: true});
     const location = {Code: 'GB', Name: 'United Kingdom'};
     const password = 'Correct123';
 
@@ -239,6 +274,7 @@ export default function Register(props) {
 
     const onPress = () => {
       setLocation(elm);
+      setPhone(elm.Prefix + ' ');
       setIsLocOpen(false);
     };
 

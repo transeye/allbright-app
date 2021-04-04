@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
-
 import OnShort from '../src/views/Onboarding.Short';
+import * as Atoms from '../src/atoms';
 
 
 /**

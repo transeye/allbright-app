@@ -1,14 +1,15 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import RN from 'react-native';
 import styled from 'styled-components/native';
 import * as Nav from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import * as Atoms from '../atoms';
 import * as U from '../components/Utils';
-import * as Icons from '../components/Icons';
+import * as I from '../components/Icons';
 import * as T from '../components/Typography';
-import * as AuthContext from '../components/AuthContext';
 import ImageInitials from '../components/ImageInitials';
 
 
@@ -20,7 +21,8 @@ import ImageInitials from '../components/ImageInitials';
 export default function Settings(props) {
 
   const navigation = Nav.useNavigation();
-  const auth = React.useContext(AuthContext.Context);
+  const [ currUser, setCurrUser ] = Recoil.useRecoilState(Atoms.userState);
+  const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
   const opts = getOptions();
   const imgSize = DeviceInfo.hasNotch() ? 'tx' : 'px';
 
@@ -28,14 +30,14 @@ export default function Settings(props) {
     <S.Container>
       <S.Header>
         <S.IconWrapper bg={'transparent'} onPress={() => navigation.goBack()}>
-          <Icons.ShortArrow />
+          <I.ShortArrow />
         </S.IconWrapper>
       </S.Header>
       <S.ScrollView showsVerticalScrollIndicator={false}>
         <S.ImageWrapper>
           <ImageInitials size={imgSize} isMe={true} />
           <U.Space height={20} />
-          <T.H2>{auth.info.USER.name}</T.H2>
+          <T.H2>{currUser.name}</T.H2>
         </S.ImageWrapper>
         {opts.map(getOption)}
         <S.InnerBottom>
@@ -55,7 +57,7 @@ export default function Settings(props) {
     return (
       <S.Option key={elm.name} onPress={elm.onPress}>
         <T.C>{elm.name}</T.C>
-        <Icons.ShortArrow transform={[{rotate: '180deg'}]} />
+        <I.ShortArrow transform={[{rotate: '180deg'}]} />
       </S.Option>
     );
   }
@@ -88,8 +90,8 @@ export default function Settings(props) {
 
     await AsyncStorage.clear();
     RN.unstable_batchedUpdates(() => {
-      auth.setIsFinish(false);
-      auth.setInfo(undefined);
+      setIsBoarding(false);
+      setCurrUser(undefined);
     });
   }
 }

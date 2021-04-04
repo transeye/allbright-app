@@ -13,11 +13,9 @@ import WhatsYourMind from '../src/components/WhatsYourMind';
 export default function CurrentStory() {
 
   return (
-    <AuthContext.Provider>
-      <S.Container>
-        <WhatsYourMind />
-      </S.Container>
-    </AuthContext.Provider>
+    <S.Container>
+      <WhatsYourMind />
+    </S.Container>
   );
 }
 

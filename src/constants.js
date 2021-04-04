@@ -27,4 +27,5 @@ export const FEED_TOKEN = '@FEED_TOKEN';
  *
  */
 export const CACHE_FEED = '@CACHE_FEED';
-export const CHANNELS_FEED = '@CHANNELS_FEED';
+export const CACHE_CHANNELS = '@CACHE_CHANNELS';
+export const CACHE_GROUPS = '@CACHE_GROUPS';

@@ -1,13 +1,8 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { Chance } from 'chance';
-
-import * as Utils from './_utils';
 import Group from '../src/views/Group';
-import * as AuthContext from '../src/components/AuthContext';
-
 
 /**
  *
@@ -44,12 +39,8 @@ export default function CurrentStory() {
   };
 
   return (
-    <AuthContext.Provider>
-      <NavigationContainer>
-        <Stack.Navigator initialRouteName="Story">
-          <Stack.Screen name="Story" component={() => <Group {...subProps} />} />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </AuthContext.Provider>
+    <Stack.Navigator screenOptions={{headerShown: false}}>
+      <Stack.Screen name="Story" component={() => <Group {...subProps} />} />
+    </Stack.Navigator>
   );
 }

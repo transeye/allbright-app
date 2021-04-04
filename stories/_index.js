@@ -9,7 +9,6 @@ import * as Theme from '../src/components/Theme';
 import * as c from '../src/constants';
 
 
-// import CurrStory from './00.App';
 // import CurrStory from './01.Icons';
 // import CurrStory from './02.Button';
 // import CurrStory from './03.Input';
@@ -21,7 +20,7 @@ import * as c from '../src/constants';
 // import CurrStory from './09.Activity';
 // import CurrStory from './10.Connect';
 // import CurrStory from './11.TabNavigator';
-import CurrStory from './12.Messages';
+// import CurrStory from './12.Messages';
 // import CurrStory from './13.ChatPane';
 // import CurrStory from './14.Feed';
 // import CurrStory from './15.ActivityLoading';
@@ -43,7 +42,7 @@ import CurrStory from './12.Messages';
 // import CurrStory from './31.Event';
 // import CurrStory from './32.Courses';
 // import CurrStory from './33.Login';
-// import CurrStory from './34.Register';
+import CurrStory from './34.Register';
 // import CurrStory from './35.Onboarding';
 // import CurrStory from './36.PreAuthStack';
 // import CurrStory from './37.Images';
@@ -62,7 +61,7 @@ import CurrStory from './12.Messages';
  *
  *
  */
-export default function MainStory() {
+export function SubStory() {
 
   const currScheme = useColorScheme();
   const isDark = (currScheme === 'dark');
@@ -89,8 +88,22 @@ export default function MainStory() {
   async function onInit() {
 
     const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
-    console.log(`MainStory:maybeUser`, maybeUser);
     if (maybeUser) setUserState(JSON.parse(maybeUser));
     setTimeout(() => { setIsLoading(false); }, 0);
   }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export default function SuperStory() {
+
+  return (
+    <Recoil.RecoilRoot>
+      <SubStory />
+    </Recoil.RecoilRoot>
+  );
 }

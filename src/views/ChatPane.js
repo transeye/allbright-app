@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { StyleSheet, Platform, useColorScheme } from 'react-native';
 import FastImage from 'react-native-fast-image';
@@ -11,7 +12,8 @@ import { StreamChat } from 'stream-chat';
 import * as sb from '../utils/sendbird';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Icons from '../components/Icons';
+import * as I from '../components/Icons';
+import * as Atoms from '../atoms';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 import * as AuthContext from '../components/AuthContext';
@@ -70,7 +72,7 @@ const NOTCH = DeviceInfo.hasNotch();
 export default function ChatPane(props) {
 
   console.log(`ChatPane:props`, props);
-  const auth = React.useContext(AuthContext.Context);
+  const currUser = Recoil.useRecoilValue(Atoms.userState);
   const { channel } = props.route.params;
   const [ messages, setMessages ] = React.useState(props.messages);
   React.useEffect(() => { getMessages(); }, [props.channel]);
@@ -86,7 +88,7 @@ export default function ChatPane(props) {
       <S.BlurWrapper tint={isDark ? 'dark' : 'light'} intensity={isDark ? 70 : 50}>
         <S.HeaderContainer>
           <S.BackWrapper onPress={() => props.navigation.pop()}>
-            <Icons.ShortArrow />
+            <I.ShortArrow />
           </S.BackWrapper>
           <S.ImageWrapper>
             {maybeImageGroup()}
@@ -223,8 +225,6 @@ export default function ChatPane(props) {
    */
   async function getMessages() {
 
-    const client = StreamChat.getInstance("drsmn8k6qbrv");
-    console.log(`client`, client);
     // if (!channel) return;
     // if (!channel.createPreviousMessageListQuery) return;
     // const query = channel.createPreviousMessageListQuery();
@@ -250,7 +250,7 @@ export default function ChatPane(props) {
   function getOthersInfo() {
 
     if (!channel) return;
-    const byNotMyId = elm => elm.userId !== auth.info.USER.id;
+    const byNotMyId = elm => elm.userId !== currUser.id;
     const others = channel.members.filter(byNotMyId);
     return others.map(elm => ({...elm, ...elm.metaData}));
   }
@@ -286,7 +286,7 @@ export default function ChatPane(props) {
    */
   function maybeImageGroup() {
 
-    if (isGroup) return <Icons.Group width={40} height={40} />;
+    if (isGroup) return <I.Group width={40} height={40} />;
     const [ other = {} ] = others ?? [];
     return <ImageInitials size={'mid'} {...other} />;
   }

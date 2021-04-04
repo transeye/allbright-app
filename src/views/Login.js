@@ -28,8 +28,8 @@ export default function Login(props) {
 
   const setUserState = Recoil.useSetRecoilState(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState();
-  const [ email, setEmail ] = React.useState();
   const [ password, setPassword ] = React.useState();
+  const [ email, setEmail ] = React.useState();
 
   return (
     <S.SuperContainer>
@@ -127,8 +127,7 @@ export default function Login(props) {
      *
      *
      */
-    const currOwnInfoRaw = await firebase.getOwnInfo(authRes.localId);
-    const currOwnInfo = utils.mapObj(currOwnInfoRaw.fields, utils.fromRawFire);
+    const currOwnInfo = await firebase.get('users', authRes.localId);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
 
     /**

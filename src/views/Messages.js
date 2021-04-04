@@ -101,7 +101,7 @@ export default function Messages(props) {
    */
   async function getChannels() {
 
-    const maybeCache = await AsyncStorage.getItem(c.CHANNELS_FEED);
+    const maybeCache = await AsyncStorage.getItem(c.CACHE_CHANNELS);
     if (maybeCache) setChannels(JSON.parse(maybeCache));
 
     // TODO
@@ -109,7 +109,7 @@ export default function Messages(props) {
     setIsLoading(false);
 
     const writeCache = JSON.stringify(channels);
-    await AsyncStorage.setItem(c.CHANNELS_FEED, writeCache);
+    await AsyncStorage.setItem(c.CACHE_CHANNELS, writeCache);
   }
 
   /**

@@ -1,8 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-
 import * as Utils from './_utils';
 import ActivityHeader from '../src/components/ActivityHeader';
 
@@ -40,11 +38,9 @@ function Wrapper(props) {
 export default function CurrentStory() {
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator initialRouteName="Story">
-        <Stack.Screen name="Story" component={Wrapper} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <Stack.Navigator>
+      <Stack.Screen name="Story" component={Wrapper} />
+    </Stack.Navigator>
   );
 }
 

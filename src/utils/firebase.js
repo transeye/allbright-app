@@ -8,7 +8,7 @@
  *  - https://firebase.google.com/docs/firestore/use-rest-api
  *  - https://firebase.google.com/docs/firestore/reference/rest
  *  - https://stackoverflow.com/q/46806545
- * - https://stackoverflow.com/q/38233687
+ *  - https://stackoverflow.com/q/38233687
  */
 'use strict';
 
@@ -71,7 +71,45 @@ export const login = async (email, password) => {
   const payload = {
     email,
     password,
-    returnSecureToken: true
+    returnSecureToken: true,
+  };
+
+  const opts = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  };
+
+  return await (await fetch(PATH_URL, opts)).json();
+};
+
+
+/**
+ *
+ *
+ *  {
+ *    kind: 'identitytoolkit#SignupNewUserResponse',
+ *    localId: 'f6effedad55debd98fbdc801cf03a407',
+ *    email: 'digital@allbright.co',
+ *    displayName: 'AllBright',
+ *    idToken: '...',
+ *    refreshToken: '...',
+ *    expiresIn: 3600,
+ *  }
+ *
+ */
+export const signup = async (email, password, extras) => {
+
+  const PATH_URL = [
+    `${baseAuth}/v1/accounts`,
+    `signUp?key=${config.apiKey}`
+  ].join(':');
+
+  const payload = {
+    email,
+    password,
+    returnSecureToken: true,
+    ...extras,
   };
 
   const opts = {
@@ -89,26 +127,27 @@ export const login = async (email, password) => {
  *
  *
  */
-export const getOwnInfo = async authLocalId => {
+export const getAccessToken = async () => {
 
   const currTime = dayjs().unix();
   const expireTime = +(await AsyncStorage.getItem(c.ACCESS_TOKEN_TIME));
   const accessToken = await AsyncStorage.getItem(c.ACCESS_TOKEN);
   const isExpire = (currTime - expireTime) > 3600;
-  // if (isExpire) // if "isExpire" do something...
+  if (!isExpire) return accessToken;
 
-  const PATH_URL = [
-    `${baseFirestore}/v1beta1/projects`,
-    `/${config.projectId}/databases/(default)/documents`,
-    `/users/${authLocalId}`
-  ].join('');
+  const refreshToken = await AsyncStorage.getItem(c.REFRESH_TOKEN);
+  const PATH_URL = `https://securetoken.googleapis.com/v1/token?key=${config.apiKey}`;
+  const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
+  const payload = {grant_type: 'refresh_token', refresh_token: refreshToken};
+  const body = utils.mapToArr(payload, (key, value) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`).join('&');
+  const opts = { method: 'POST', headers, body };
+  const authRes = await (await fetch(PATH_URL, opts)).json();
 
-  const headers = {
-    authorization: `Bearer ${accessToken}`,
-    accept: 'application/json',
-  };
-
-  return await (await fetch(PATH_URL, {headers})).json();
+  await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refresh_token);
+  await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
+  await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.id_token);
+  await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
+  return authRes.access_token;
 };
 
 
@@ -118,40 +157,47 @@ export const getOwnInfo = async authLocalId => {
  *
  *
  */
-export const refreshToken = async () => {
-
-  const info = JSON.parse(await AsyncStorage.getItem(c.AUTH_INFO));
-  const BASE_URL = baseConfig.BASE_PATH + '/api/custom-token';
-  const opts = { method: 'POST', headers: { JWT: info.JWT } };
-  const newFireToken = await fetch(BASE_URL, opts);
-  const newInfo = { ...info, FIRE_TOKEN: newFireToken };
-  await AsyncStorage.setItem(c.AUTH_INFO, JSON.stringify(newInfo));
-};
-
-
-/**
- *
- *
- *
- *
- */
-export const get = async function get(collection, doc, isRefreshTry) {
+export const get = async (collection, doc) => {
 
   const name = `projects/${config.projectId}/databases/(default)/documents/${collection}/${doc}`;
   const PATH_URL = `${baseFirestore}/v1beta1/${name}`;
+  const accessToken = await getAccessToken();
+  const headers = { authorization: `Bearer ${accessToken}` };
+  const raw = await (await fetch(PATH_URL, { headers })).json();
+  return utils.mapObj(raw.fields, utils.fromRawFire);
+};
 
-  const info = JSON.parse(await AsyncStorage.getItem(c.AUTH_INFO));
-  const authorization = `Bearer ${info.FIRE_TOKEN}`;
-  const accept = 'application/json';
-  const headers = { authorization, accept };
-  const opts = { headers, method: 'GET' };
 
+/**
+ *
+ *
+ *  Resources:
+ *  - https://cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.documents/createDocument
+ *
+ */
+export const create = async (collection, doc, data) => {
+
+  const name = `projects/${config.projectId}/databases/(default)/documents/${collection}`;
+  const PATH_URL = `${baseFirestore}/v1beta1/${name}?documentId="${doc}"`;
+  const fields = utils.mapObj(data, toStoreFields);
+  const accessToken = await getAccessToken();
+
+  const opts = {
+    method: 'POST',
+    body: JSON.stringify({fields}),
+    headers: {
+      authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+  };
+
+  console.log(`PATH_URL`, PATH_URL);
+  console.log(`opts`, JSON.stringify(fields, null, 2));
   const raw = await (await fetch(PATH_URL, opts)).json();
-  console.log(`raw`, raw);
-  if (raw?.error?.code !== 401) return utils.mapObj(raw.fields, toSimple);
-  if (isRefreshTry) return 'Not authorized';
-  await refreshToken(); return await get(collection, doc, true);
-}
+  if (raw?.error) console.log('raw?.error', raw?.error);
+  if (raw?.error) console.log(JSON.stringify(raw?.error?.details, null, 2));
+  return utils.mapObj(raw.fields, utils.fromRawFire);
+};
 
 
 /**
@@ -161,40 +207,26 @@ export const get = async function get(collection, doc, isRefreshTry) {
  *
  *
  */
-export const patch = async function patch(collection, doc, data, isRefreshTry) {
+export const patch = async function patch(collection, doc, data) {
 
   const name = `projects/${config.projectId}/databases/(default)/documents/${collection}/${doc}`;
   const paths = Object.keys(data).map(key => `updateMask.fieldPaths=${key}`).join('&');
   const query = 'currentDocument.exists=true&' + paths;
-  const fields = utils.mapObj(data, toStoreFields);
-  const payload = { name, fields };
-
-  const info = JSON.parse(await AsyncStorage.getItem(c.AUTH_INFO));
-  const authorization = `Bearer ${info.FIRE_TOKEN}`;
-  const accept = 'application/json';
-  const headers = { authorization, accept, 'Content-Type': accept };
-  const opts = { headers, method: 'PATCH', body: JSON.stringify(payload) };
   const PATH_URL = `${baseFirestore}/v1beta1/${name}?${query}`;
+  const fields = utils.mapObj(data, toStoreFields);
+  const accessToken = await getAccessToken();
+
+  const opts = {
+    method: 'PATCH',
+    body: JSON.stringify({name, fields}),
+    headers: {
+      authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+  };
+
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw?.error?.code !== 401) return utils.mapObj(raw.fields, toSimple);
-  if (isRefreshTry) return 'Not authorized';
-  await refreshToken(); return await patch(collection, doc, data, true);
-
-  /**
-   *
-   *
-   *
-   */
-  function toStoreFields(key, elm, idx) {
-
-    const currType = Object.prototype.toString.call(elm);
-    if (currType === '[object String]') return {stringValue: elm};
-    if (currType === '[object Array]') return {arrayValue: { values: elm.map(sub => toStoreFields(undefined, sub)) }};
-    if (currType === '[object Object]') return {mapValue: {fields: utils.mapObj(elm, toStoreFields)}};
-    if (currType === '[object Boolean]') return {booleanValue: elm};
-    if (currType === '[object Number]') return {integerValue: elm};
-    return elm;
-  }
+  return utils.mapObj(raw.fields, utils.fromRawFire);
 };
 
 
@@ -214,8 +246,8 @@ export const upload = async file => {
   const BASE_PATH = `${baseStorage}/v0/b/${config.storageBucket}/o`;
   const PATH_URL = BASE_PATH + QUERY;
 
-  const info = JSON.parse(await AsyncStorage.getItem(c.AUTH_INFO));
-  const authorization = `Bearer ${info.FIRE_TOKEN}`;
+  const accessToken = await getAccessToken();
+  const authorization = `Bearer ${accessToken}`;
   const headers = { authorization, accept: 'application/json', 'Content-Type': 'multipart/form-data' };
   const opts = { method: 'POST', body: store, headers };
   return await (await fetch(PATH_URL, opts)).json();
@@ -234,4 +266,21 @@ export function toSimple(key, objValue) {
   if (currKey !== 'arrayValue') return value;
   const values = objValue.arrayValue.values;
   return utils.mapToArr(values, toSimple);
+}
+
+
+/**
+ *
+ *
+ *
+ */
+function toStoreFields(key, elm, idx) {
+
+  const currType = Object.prototype.toString.call(elm);
+  if (currType === '[object String]') return {stringValue: elm};
+  if (currType === '[object Array]') return {arrayValue: { values: elm.map(sub => toStoreFields(undefined, sub)) }};
+  if (currType === '[object Object]') return {mapValue: {fields: utils.mapObj(elm, toStoreFields)}};
+  if (currType === '[object Boolean]') return {booleanValue: elm};
+  if (currType === '[object Number]') return {integerValue: elm};
+  return elm;
 }
