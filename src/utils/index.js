@@ -35,6 +35,20 @@ export const pause = (time, message) => {
   });
 }
 
+/**
+ *
+ *
+ *
+ */
+export const fromRawFire = (key, objValue) => {
+
+  const [ currKey ] = Object.keys(objValue);
+  const [ value ] = Object.values(objValue);
+  if (currKey !== 'arrayValue') return value;
+  const values = objValue.arrayValue.values;
+  return module.exports.mapToArr(values, fromRawFire);
+}
+
 
 /**
  *

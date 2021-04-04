@@ -4,16 +4,18 @@
  *
  *
  *  Resources:
+ *  - https://firebase.google.com/docs/reference/rest/auth
  *  - https://firebase.google.com/docs/firestore/use-rest-api
  *  - https://firebase.google.com/docs/firestore/reference/rest
  *  - https://stackoverflow.com/q/46806545
+ * - https://stackoverflow.com/q/38233687
  */
 'use strict';
 
-
-const utils = require('./index');
-const baseConfig = require('../../config').default;
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import dayjs from 'dayjs';
+import * as utils from './index';
+import baseConfig from '../../config';
 import * as c from '../constants';
 
 
@@ -23,13 +25,12 @@ import * as c from '../constants';
  *
  */
 const config = {
-  apiKey: "AIzaSyDltoI_LUZUogYznniE3s9bfoNbDNgMiLE",
-  authDomain: "delete-14bd8.firebaseapp.com",
-  projectId: "delete-14bd8",
-  storageBucket: "delete-14bd8.appspot.com",
-  messagingSenderId: "911013036990",
-  appId: "1:911013036990:web:e4d29bef480f63d789efef",
-  measurementId: "G-PHT83EL9D2"
+  apiKey: "AIzaSyA5knxokt6MN24qqLpdsUJd4lGf_YX7I2s",
+  authDomain: "allbright-496e8.firebaseapp.com",
+  projectId: "allbright-496e8",
+  storageBucket: "allbright-496e8.appspot.com",
+  messagingSenderId: "812776786652",
+  appId: "1:812776786652:web:3157ebdd6527bbd09e8219"
 };
 
 
@@ -38,9 +39,77 @@ const config = {
  *
  *
  */
+export const baseAuth = 'https://identitytoolkit.googleapis.com';
 export const baseStorage = 'https://firebasestorage.googleapis.com';
 export const baseFirestore = 'https://firestore.googleapis.com';
 export const baseImage = `${baseStorage}/v0/b/${config.storageBucket}/o`;
+
+
+/**
+ *
+ *
+ *  {
+ *    kind: 'identitytoolkit#VerifyPasswordResponse',
+ *    localId: 'f6effedad55debd98fbdc801cf03a407',
+ *    email: 'digital@allbright.co',
+ *    displayName: 'AllBright',
+ *    idToken: '...',
+ *    registered: true,
+ *    profilePicture: '...',
+ *    refreshToken: '...',
+ *    expiresIn: 3600,
+ *  }
+ *
+ */
+export const login = async (email, password) => {
+
+  const PATH_URL = [
+    `${baseAuth}/v1/accounts`,
+    `signInWithPassword?key=${config.apiKey}`
+  ].join(':');
+
+  const payload = {
+    email,
+    password,
+    returnSecureToken: true
+  };
+
+  const opts = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  };
+
+  return await (await fetch(PATH_URL, opts)).json();
+};
+
+
+/**
+ *
+ *
+ *
+ */
+export const getOwnInfo = async authLocalId => {
+
+  const currTime = dayjs().unix();
+  const expireTime = +(await AsyncStorage.getItem(c.ACCESS_TOKEN_TIME));
+  const accessToken = await AsyncStorage.getItem(c.ACCESS_TOKEN);
+  const isExpire = (currTime - expireTime) > 3600;
+  // if (isExpire) // if "isExpire" do something...
+
+  const PATH_URL = [
+    `${baseFirestore}/v1beta1/projects`,
+    `/${config.projectId}/databases/(default)/documents`,
+    `/users/${authLocalId}`
+  ].join('');
+
+  const headers = {
+    authorization: `Bearer ${accessToken}`,
+    accept: 'application/json',
+  };
+
+  return await (await fetch(PATH_URL, {headers})).json();
+};
 
 
 /**

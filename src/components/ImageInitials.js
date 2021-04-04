@@ -1,9 +1,9 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components';
 import FastImage from 'react-native-fast-image';
-
 import * as T from './Typography';
-import * as AuthContext from './AuthContext';
+import * as Atoms from '../atoms';
 
 
 /**
@@ -14,7 +14,7 @@ import * as AuthContext from './AuthContext';
  */
 export default function ImageInitials(props) {
 
-  const auth = React.useContext(AuthContext.Context);
+  const currUser = Recoil.useRecoilValue(Atoms.userState);
   const [ isError, setIsError ] = React.useState(false);
   const maybeSrc = (props.imageSrc ?? props.imgSrc ?? props.plainProfileUrl ?? props.profileImageUrl);
   const maybeInit = getMaybeInit().toUpperCase();
@@ -26,7 +26,7 @@ export default function ImageInitials(props) {
     return (
       <ImageInitials
         size={props.size}
-        {...auth.info.USER}
+        {...currUser}
         {...rest}
       />
     );

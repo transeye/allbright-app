@@ -76,8 +76,8 @@ const OPTS_PICKER = {
  *
  *
  */
-const currImageState = Recoil.atom({key: 'currImageState', default: false});
-const currGoalsState = Recoil.atom({key: 'currGoalsState', default: []});
+const currImageState = Recoil.atom({key: 'imageState', default: false});
+const currGoalsState = Recoil.atom({key: 'goalsState', default: []});
 
 
 /**

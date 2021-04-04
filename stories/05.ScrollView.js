@@ -37,18 +37,18 @@ export default function CurrentStory() {
    *
    *
    */
-  function getOne(elm) {
+  function getOne(elm, idx) {
 
     if (elm === 5) {
       return (
-        <S.RowContainer>
+        <S.RowContainer key={idx}>
           <Input />
         </S.RowContainer>
       );
     }
 
     return (
-      <S.RowContainer>
+      <S.RowContainer key={idx}>
         <T.H1>{elm}</T.H1>
       </S.RowContainer>
     );

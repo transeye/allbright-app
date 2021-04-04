@@ -1,11 +1,13 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { useNavigation } from '@react-navigation/native';
 
 import * as U from './Utils';
 import * as T from './Typography';
-import * as Icons from './Icons';
+import * as I from './Icons';
 import Image from  './Image';
+import * as Atoms from '../atoms';
 import ActivityHeader from './ActivityHeader';
 import ActivityComment from './ActivityComment';
 import RichText from './RichText';
@@ -20,8 +22,8 @@ import * as AuthContext from './AuthContext';
  */
 export default function Activity(props) {
 
-  const auth = React.useContext(AuthContext.Context);
   const navigation = useNavigation();
+  const currUser = Recoil.useRecoilValue(Atoms.userState);
   const count = React.useMemo(getSummary, [props]);
   const hasMe = React.useMemo(checkHasMe, [props]);
   const hasSummary = React.useMemo(checkHasSummary, [props]);
@@ -39,11 +41,11 @@ export default function Activity(props) {
         {hasSummary && getReactionSummary()}
         <S.ActionContainer isShort={props.isShort}>
           <S.IconWrapper onPress={onPressLike}>
-            {hasMe ? <Icons.HeartActive style={{marginRight: 5}} /> : <Icons.Heart style={{marginRight: 5}} />}
+            {hasMe ? <I.HeartActive style={{marginRight: 5}} /> : <I.Heart style={{marginRight: 5}} />}
             {count.like && <T.CMB>{count.like}</T.CMB>}
           </S.IconWrapper>
           <S.IconWrapper onPress={onPressComment}>
-            <Icons.Write style={{marginRight: 5}} />
+            <I.Write style={{marginRight: 5}} />
             {count.comment && <T.CMB>{count.comment}</T.CMB>}
           </S.IconWrapper>
         </S.ActionContainer>
@@ -78,7 +80,7 @@ export default function Activity(props) {
       <S.ReactionSummary>
         {count.like && (
           <S.View style={{marginRight: 'auto'}}>
-            <Icons.HeartActive width={15} height={15} />
+            <I.HeartActive width={15} height={15} />
             <U.Space width={5} />
             <T.Y>{getLikeText()}</T.Y>
           </S.View>
@@ -129,7 +131,7 @@ export default function Activity(props) {
     const likes = props.latest_reactions?.like;
     if (!likes) return false;
     const ids = likes.map(elm => elm.user.id);
-    return ids.includes(auth.info.USER.id);
+    return ids.includes(currUser.id);
   }
 
   /**

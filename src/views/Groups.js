@@ -58,6 +58,7 @@ export default function Groups(props) {
    */
   async function onGetGroups() {
 
+    return;
     const maybeCache = await AsyncStorage.getItem(KEY);
     if (maybeCache) setGroups(JSON.parse(maybeCache));
 
@@ -77,6 +78,7 @@ export default function Groups(props) {
    */
   async function onGetMyGroups() {
 
+    return;
     if (!groups) return;
     const PATH_URL = config.BASE_PATH + '/api/user';
     const opts = { headers: { JWT: auth.info.JWT } };

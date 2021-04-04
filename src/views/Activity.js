@@ -1,15 +1,17 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { Platform, Keyboard } from 'react-native';
-import * as R from 'ramda';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as stream from 'getstream';
+import * as R from 'ramda';
 
+import * as Atoms from '../atoms';
 import * as T from '../components/Typography';
 import { TinyButton } from '../components/Button';
 import { BasicHeader } from '../components/Header';
 import Activity from '../components/Activity';
 import ActivityLoading from '../components/ActivityLoading';
-import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -22,7 +24,6 @@ export default function ActivityPage(props) {
 
   const params = props.route.params;
   const [ store, setStore ] = React.useState(params);
-  const auth = React.useContext(AuthContext.Context);
   React.useEffect(() => { onMountUpdate(); }, []);
 
   return (
@@ -101,7 +102,9 @@ export default function ActivityPage(props) {
       reactions,
     };
 
+    AsyncStorage.getItem();
     const { STREAM_TOKEN, STREAM_KEY, STREAM_APP, USER } = auth.info;
+
     const client = stream.connect(STREAM_KEY, STREAM_TOKEN, STREAM_APP);
     const ref = client.feed('public', USER.id);
     const [ data = {} ] = (await ref.get(opts)).results;

@@ -4,19 +4,19 @@
  *
  */
 import React from 'react';
+import * as Recoil from 'recoil';
 import { Easing } from 'react-native';
 import styled from 'styled-components/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 
-
 /**
  *
  *
  *
  */
-import * as AuthContext from '../components/AuthContext';
+import * as Atoms from '../atoms';
 
 
 /**
@@ -86,10 +86,10 @@ const OnStack = createStackNavigator();
  */
 export default function AppNavigator() {
 
-  const auth = React.useContext(AuthContext.Context);
-  const isOnShort = (auth.info && !auth.isFinish);
-  if (auth.info && auth.isFinish) return <PostAuthStack />;
-  if (auth.info && !auth.isFinish) return <OnShortStack />;
+  const currUser = Recoil.useRecoilValue(Atoms.userState);
+  const currIsBoarding = Recoil.useRecoilValue(Atoms.isBoarding);
+  if (currUser && !currIsBoarding) return <PostAuthStack />;
+  if (currUser && currIsBoarding) return <OnShortStack />;
   return <PreAuthStack />;
 }
 
@@ -303,12 +303,15 @@ export function TabNavigator(props) {
  */
 export function Connect() {
 
+  return null;
   return (
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="Feed"    component={Feed} />
+      {/*
       <Top.Screen name="Groups"  component={Groups} />
       <Top.Screen name="Members" component={Members} />
       <Top.Screen name="Labs"    component={Labs} />
+      */}
     </Top.Navigator>
   );
 

@@ -1,16 +1,19 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { Platform, Keyboard, ActivityIndicator } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
+import dayjs from 'dayjs';
 
 import config from '../../config';
+import * as utils from '../utils/index';
+import * as firebase from '../utils/firebase';
 import * as c from '../constants';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Icons from '../components/Icons';
+import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
-import Input from '../components/Input';
 import * as AuthContext from '../components/AuthContext';
 import { BasicHeader } from '../components/Header';
 
@@ -23,10 +26,10 @@ import { BasicHeader } from '../components/Header';
  */
 export default function Login(props) {
 
-  const auth = React.useContext(AuthContext.Context);
+  const setUserState = Recoil.useSetRecoilState(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState();
-  const email = React.useRef();
-  const password = React.useRef();
+  const [ email, setEmail ] = React.useState();
+  const [ password, setPassword ] = React.useState();
 
   return (
     <S.SuperContainer>
@@ -34,20 +37,22 @@ export default function Login(props) {
         <BasicHeader {...props} name={'Login'} />
         <S.InnerContainer>
           <U.Space height={20} />
-          <Input
-            value={email.current}
-            holder={'Email'}
-            textContentType={'username'}
-            txtRef={email}
+          <Button onPress={onPreSet}>
+            Generate Random
+          </Button>
+          <U.Space height={20} />
+          <S.Input
+            value={email}
+            onChangeText={txt => setEmail(txt)}
+            placeholder={'Email address'}
             keyboardType={'email-address'}
           />
           <U.Space height={10} />
-          <Input
-            value={password.current}
-            holder={'Password'}
-            textContentType={'password'}
+          <S.Input
+            value={password}
+            onChangeText={txt => setPassword(txt)}
+            placeholder={'Password'}
             secureTextEntry={true}
-            txtRef={password}
           />
           <U.Space height={20} />
           <TinyButton onPress={onForgotPass}>
@@ -71,6 +76,19 @@ export default function Login(props) {
    *
    *
    */
+  function onPreSet() {
+
+    RN.unstable_batchedUpdates(() => {
+      setEmail('digital@allbright.co');
+      setPassword('AllBright101!');
+    });
+  }
+
+  /**
+   *
+   *
+   *
+   */
   function onForgotPass() {
     props.navigation.push('Reset');
   }
@@ -86,29 +104,52 @@ export default function Login(props) {
 
     if (isLoading) return;
     setIsLoading(true);
-    const PATH_URL = config.BASE_PATH + '/api/auth';
-    const body = { email: email.current, password: password.current };
-    const opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
-    const data = await (await fetch(PATH_URL, opts)).json();
+
     /**
      *
-     *  {
-     *    FIRE_TOKEN: '',
-     *    SB_TOKEN: '',
-     *    STREAM_APP: '',
-     *    STREAM_KEY: '',
-     *    STREAM_TOKEN: '',
-     *    USER: ''.
-     *    JWT: '',
-     *  }
+     *
      *
      */
-    await AsyncStorage.setItem(c.AUTH_INFO, JSON.stringify(data));
-    await AsyncStorage.setItem(c.IS_ONBOARDING_FINISH, JSON.stringify(true));
+    const authRes = await firebase.login(email, password);
+
+    /**
+     *
+     *
+     *
+     */
+    await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refreshToken);
+    await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
+    await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.idToken);
+    await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
+
+    /**
+     *
+     *
+     *
+     */
+    const currOwnInfoRaw = await firebase.getOwnInfo(authRes.localId);
+    const currOwnInfo = utils.mapObj(currOwnInfoRaw.fields, utils.fromRawFire);
+    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
+
+    /**
+     *
+     *
+     *
+     */
+    const PATH_URL = `${config.BASE_PATH}/api/stream.user`;
+    const opts = { method: 'OPTIONS', headers: { authorization: `Bearer ${authRes.idToken}` } };
+    const streamTokens = await (await fetch(PATH_URL, opts)).json();
+    await AsyncStorage.setItem(c.FEED_TOKEN, streamTokens.feed);
+    await AsyncStorage.setItem(c.CHAT_TOKEN, streamTokens.chat);
+
+    /**
+     *
+     *
+     *
+     */
     RN.unstable_batchedUpdates(() => {
+      setUserState(currOwnInfo);
       setIsLoading(false);
-      auth.setInfo(data);
-      auth.setIsFinish(true);
     });
   }
 }
@@ -128,10 +169,6 @@ S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
   flex: 1;
 `;
 
-S.SafeArea = styled.SafeAreaView`
-  flex: 1;
-`;
-
 S.Container = styled.TouchableOpacity`
   flex: 1;
 `;
@@ -139,9 +176,7 @@ S.Container = styled.TouchableOpacity`
 S.InnerContainer = styled.View`
   position: relative;
   flex: 1;
-  display: flex;
   padding: 0px 10px;
-  align-items: center;
 `;
 
 S.InnerBottom = styled.View`
@@ -159,4 +194,16 @@ S.SubContainer = styled.View`
   border-top-width: 1px;
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};
+`;
+
+S.Input = styled.TextInput`
+  height: 50px;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 16px;
+  color: ${p => p.theme.txt.primo};
+  background: ${p => p.theme.bg.primo};
+  border: 0.5px solid ${p => p.theme.bg.due};
+  border-radius: 4px;
+  padding-left: 15px;
 `;

@@ -21,7 +21,7 @@ function Provider(props) {
 
   const [ info, setInfo ] = React.useState(false);
   const [ isFinish, setIsFinish ] = React.useState(false);
-  React.useEffect(() => { onMountUpdate(); }, []);
+  // React.useEffect(() => { onMountUpdate(); }, []);
   if (info === false) return null;
   const value = { info, setInfo, isFinish, setIsFinish };
 

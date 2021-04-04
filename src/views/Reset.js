@@ -13,7 +13,7 @@ import Input from '../components/Input';
 
 
 /**
- *  Login Screen
+ *
  *
  *
  *  Resources:
@@ -23,7 +23,7 @@ import Input from '../components/Input';
 export default function ResetPassword() {
 
   const [ isLoading, setIsLoading ] = React.useState();
-  const email = React.useRef();
+  const [ email, setEmail ] = React.useState();
 
   return (
     <S.SuperContainer>
@@ -38,11 +38,11 @@ export default function ResetPassword() {
             a link to reset your password.
           </T.CM>
           <U.Space height={20} />
-          <Input
-            value={email.current}
-            holder={'Email'}
-            textContentType={'username'}
-            txtRef={email}
+          <S.Input
+            value={email}
+            onChangeText={txt => setEmail(txt)}
+            placeholder={'Email address'}
+            keyboardType={'email-address'}
           />
         </S.InnerContainer>
         <S.SubContainer>
@@ -85,11 +85,9 @@ S.Container = styled.TouchableOpacity`
 `;
 
 S.InnerContainer = styled.View`
-  position: relative;
   flex: 1;
-  display: flex;
+  position: relative;
   padding: 0px 16px;
-  align-items: flex-start;
 `;
 
 S.InnerBottom = styled.View`
@@ -108,4 +106,16 @@ S.SubContainer = styled.View`
   border-top-width: 1px;
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};
+`;
+
+S.Input = styled.TextInput`
+  height: 50px;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 16px;
+  color: ${p => p.theme.txt.primo};
+  background: ${p => p.theme.bg.primo};
+  border: 0.5px solid ${p => p.theme.bg.due};
+  border-radius: 4px;
+  padding-left: 15px;
 `;

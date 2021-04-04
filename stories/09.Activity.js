@@ -1,10 +1,21 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-
+// import * as Haptic from 'expo-haptics';
+// import { BlurView } from 'expo-blur';
+// import * as MediaLibrary from 'expo-media-library';
+// import * as Notifications from 'expo-notifications';
+// import Constants from 'expo-constants';
 import * as Utils from './_utils';
 import Activity from '../src/components/Activity';
+
+
+/**
+ *
+ *
+ *
+ */
+// console.log('Constants.manifest', Constants.manifest)
 
 
 /**
@@ -43,11 +54,9 @@ function Wrapper(props) {
 export default function CurrentStory() {
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator initialRouteName="Story">
-        <Stack.Screen name="Story" component={Wrapper} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <Stack.Navigator>
+      <Stack.Screen name="Story" component={Wrapper} />
+    </Stack.Navigator>
   );
 }
 
@@ -64,5 +73,5 @@ S.Container = styled.View`
   flex-direction: row;
   align-items: center;
   padding: 0px 20px;
-  background: rgb(250, 125, 0);
+  background: ${p => p.theme.bg.zero};
 `;

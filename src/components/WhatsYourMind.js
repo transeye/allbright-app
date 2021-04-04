@@ -3,7 +3,7 @@ import styled from 'styled-components/native';
 
 import * as U from './Utils';
 import * as T from './Typography';
-import * as Icons from  './Icons';
+import * as I from  './Icons';
 import ImageInitials from './ImageInitials';
 import * as AuthContext from './AuthContext';
 import CreatePost from './CreatePost';
@@ -18,17 +18,16 @@ import CreatePost from './CreatePost';
  */
 export default function WhatsYourMind(props) {
 
-  const auth = React.useContext(AuthContext.Context);
   const [ isOpen, setIsOpen ] = React.useState();
 
   return (
     <S.Container onPress={onOpenPost}>
       {isOpen && <CreatePost onClose={() => setIsOpen(false)} />}
-      <ImageInitials size={'mid'} {...auth.info.USER} />
+      <ImageInitials size={'mid'} isMe />
       <U.Space width={10} />
       <T.CL>What's on your mind?</T.CL>
       <S.IconWrapper>
-        <Icons.Plus color={'rgb(6, 189, 182)'} />
+        <I.Plus color={'rgb(6, 189, 182)'} />
       </S.IconWrapper>
     </S.Container>
   );

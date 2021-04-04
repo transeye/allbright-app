@@ -1,10 +1,12 @@
 import React from 'react';
 import * as Recoil from 'recoil';
-import { useColorScheme } from 'react-native';
+import RN, { useColorScheme } from 'react-native';
 import { ThemeProvider } from 'styled-components/native';
 import { NavigationContainer } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Atoms from '../src/atoms';
 import * as Theme from '../src/components/Theme';
-import * as AuthContext from '../src/components/AuthContext';
+import * as c from '../src/constants';
 
 
 // import CurrStory from './00.App';
@@ -16,11 +18,11 @@ import * as AuthContext from '../src/components/AuthContext';
 // import CurrStory from './06.KeyboardAvoidingView';
 // import CurrStory from './07.Header';
 // import CurrStory from './08.ImageInitials';
-// import CurrStory from './09.Activity';
+import CurrStory from './09.Activity';
 // import CurrStory from './10.Connect';
 // import CurrStory from './11.TabNavigator';
 // import CurrStory from './12.Messages';
-import CurrStory from './13.ChatPane';
+// import CurrStory from './13.ChatPane';
 // import CurrStory from './14.Feed';
 // import CurrStory from './15.ActivityLoading';
 // import CurrStory from './16.ActivityHeader';
@@ -66,16 +68,29 @@ export default function MainStory() {
   const isDark = (currScheme === 'dark');
   const currTheme = isDark ? Theme.dark : Theme.light;
   const navTheme = isDark ? Theme.NavDark : Theme.NavLight;
+  const setUserState = Recoil.useSetRecoilState(Atoms.userState);
+  const [ isLoading, setIsLoading ] = React.useState(true);
+  React.useEffect(() => { onInit(); }, []);
+  if (isLoading) return null;
 
   return (
-    <Recoil.RecoilRoot>
-      <ThemeProvider theme={currTheme}>
-        <AuthContext.Provider>
-          <NavigationContainer theme={navTheme}>
-            <CurrStory />
-          </NavigationContainer>
-        </AuthContext.Provider>
-      </ThemeProvider>
-    </Recoil.RecoilRoot>
+    <ThemeProvider theme={currTheme}>
+      <NavigationContainer theme={navTheme}>
+        <CurrStory />
+      </NavigationContainer>
+    </ThemeProvider>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  async function onInit() {
+
+    const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
+    console.log(`MainStory:maybeUser`, maybeUser);
+    if (maybeUser) setUserState(JSON.parse(maybeUser));
+    setTimeout(() => { setIsLoading(false); }, 0);
+  }
 }
