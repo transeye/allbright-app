@@ -41,9 +41,9 @@ export default {
    *
    *
    */
-  STREAM_PUBLIC: 'vwxd5tj745bn',
-  STREAM_SECRET: '9n4g34prmeya8qanpq2xcq9hu2n5duvuh3ubnh3gjngm929ssar8hae5r3c83qj4',
-  STREAM_APP_ID: '104079',
+  STREAM_PUBLIC: '3suahg46tpm9',
+  STREAM_SECRET: '6fvvyv28amxvw87kthmatwae6svvc9shdx9zdpagkf8cuwg76ae5sqnrvq7x7fq7',
+  STREAM_APP_ID: '1117468',
 
 
   /**

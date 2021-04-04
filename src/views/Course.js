@@ -3,7 +3,7 @@ import { ActivityIndicator } from 'react-native';
 import styled from 'styled-components/native';
 import * as Nav from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
-import { Video } from 'expo-av';
+// import { Video } from 'expo-av';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -180,7 +180,8 @@ S.VideoContainer = styled.View`
   background: ${p => p.theme.bg.primo};
 `;
 
-S.Video = styled(Video)`
+// S.Video = styled(Video)`
+S.Video = styled.View`
   position: absolute;
   top: 0;
   height: 200px;

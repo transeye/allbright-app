@@ -303,15 +303,12 @@ export function TabNavigator(props) {
  */
 export function Connect() {
 
-  return null;
   return (
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="Feed"    component={Feed} />
-      {/*
       <Top.Screen name="Groups"  component={Groups} />
       <Top.Screen name="Members" component={Members} />
       <Top.Screen name="Labs"    component={Labs} />
-      */}
     </Top.Navigator>
   );
 

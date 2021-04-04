@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import calendar from 'dayjs/plugin/calendar';
 import dayjs from 'dayjs';
 
+import * as c from '../constants';
 import * as sb from '../utils/sendbird';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -34,14 +35,6 @@ const TIME_OPTS = {
   lastWeek: 'dddd',
   sameElse: 'DD/MM/YYYY',
 };
-
-
-/**
- *
- *
- *
- */
-const KEY = '@CHANNELS';
 
 
 /**
@@ -88,7 +81,7 @@ export default function Messages(props) {
       );
     }
 
-    if (!channels.length) {
+    if (!channels?.length) {
       return (
         <S.InnerContainer>
           <U.Space height={20} />
@@ -108,17 +101,15 @@ export default function Messages(props) {
    */
   async function getChannels() {
 
-    const maybeCache = await AsyncStorage.getItem(KEY);
+    const maybeCache = await AsyncStorage.getItem(c.CHANNELS_FEED);
     if (maybeCache) setChannels(JSON.parse(maybeCache));
 
-    const opts = {userId: auth.info.USER.id, userToken: auth.info.SB_TOKEN};
-    const currUser = await sb.connect(opts);
-    const channels = await sb.getChannels();
-    setChannels(channels);
+    // TODO
+    const channels = [];
     setIsLoading(false);
 
     const writeCache = JSON.stringify(channels);
-    await AsyncStorage.setItem(KEY, writeCache);
+    await AsyncStorage.setItem(c.CHANNELS_FEED, writeCache);
   }
 
   /**
