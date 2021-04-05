@@ -172,9 +172,9 @@ export default function Test(props) {
    *
    */
   async function onGetStorageData() {
-    const currKeys = await AsyncStorage.getAllKeys();
-    const data = await AsyncStorage.multiGet([c.AUTH_INFO, c.IS_ONBOARDING_FINISH]);
-    setStorageData(data);
+
+    const data = await AsyncStorage.getItem(c.USER_INFO);
+    setStorageData(JSON.parse(data));
   }
 
   /**
