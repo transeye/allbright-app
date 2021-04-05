@@ -33,6 +33,7 @@ import SubMode from '../components/SubMode';
 export default function Register(props) {
 
   const setUserState = Recoil.useSetRecoilState(Atoms.userState);
+  const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
   const [ isLoading, setIsLoading ] = React.useState();
   const [ isLocOpen, setIsLocOpen ] = React.useState(false);
   const [ firstName, setFirstName ] = React.useState();
@@ -208,14 +209,18 @@ export default function Register(props) {
      */
     const currOwnInfo = await firebase.create('users', authRes.localId, newUser);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
+    await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(true));
 
     /**
      *
      *
      *
      */
-    const PATH_URL = `${config.BASE_PATH}/api/stream.user`;
-    const opts = { method: 'POST', headers: { authorization: `Bearer ${authRes.idToken}` }, body: JSON.stringify(currOwnInfo) };
+    const PATH_URL = `${config.BASE_PATH}/api/user.stream`;
+    const method = 'POST';
+    const body = JSON.stringify(currOwnInfo);
+    const headers = { authorization: `Bearer ${authRes.idToken}`, 'Content-Type': 'application/json' };
+    const opts = { method, headers, body };
     const streamTokens = await (await fetch(PATH_URL, opts)).json();
     await AsyncStorage.setItem(c.FEED_TOKEN, streamTokens.feed);
     await AsyncStorage.setItem(c.CHAT_TOKEN, streamTokens.chat);
@@ -226,6 +231,7 @@ export default function Register(props) {
      *
      */
     setUserState(currOwnInfo);
+    setIsBoarding(true);
   }
 
   /**

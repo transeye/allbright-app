@@ -73,15 +73,10 @@ export function SubApp() {
    */
   async function onConnect() {
 
-    if (!userState) return console.log('onConnect:noUser');
-    console.log('Connecting...');
+    if (!userState) return;
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const chatToken = await AsyncStorage.getItem(c.CHAT_TOKEN);
-    console.log(`chatToken`, chatToken);
     const connRes = await client.connectUser(userState, chatToken);
-
-    console.log('useState', JSON.stringify(userState, null, 2));
-    console.log(`connRes`, JSON.stringify(connRes, null, 2));
 
     const filter = { members: { $in: [userState.id] } };
     const sort = [{ last_message_at: -1 }];

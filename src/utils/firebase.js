@@ -154,16 +154,26 @@ export const getAccessToken = async () => {
 /**
  *
  *
- *
- *
+ *  Resources:
+ *  -
  */
 export const get = async (collection, doc) => {
 
   const name = `projects/${config.projectId}/databases/(default)/documents/${collection}/${doc}`;
   const PATH_URL = `${baseFirestore}/v1beta1/${name}`;
   const accessToken = await getAccessToken();
-  const headers = { authorization: `Bearer ${accessToken}` };
-  const raw = await (await fetch(PATH_URL, { headers })).json();
+
+  const opts = {
+    method: 'GET',
+    headers: {
+      'Authorization': `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    },
+  };
+
+  const raw = await (await fetch(PATH_URL, opts)).json();
+  if (raw.error) console.log('raw.error', raw.error);
   return utils.mapObj(raw.fields, utils.fromRawFire);
 };
 
@@ -172,13 +182,39 @@ export const get = async (collection, doc) => {
  *
  *
  *  Resources:
- *  - https://cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.documents/createDocument
+ *  - https://cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.documents/list
+ */
+export const list = async collection => {
+
+  const name = `projects/${config.projectId}/databases/(default)/documents/${collection}`;
+  const PATH_URL = `${baseFirestore}/v1beta1/${name}?pageSize=100`;
+  const accessToken = await getAccessToken();
+
+  const opts = {
+    method: 'GET',
+    headers: {
+      'Authorization': `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    },
+  };
+
+  const raw = await (await fetch(PATH_URL, opts)).json();
+  if (raw.error) console.log('raw.error', raw.error);
+  return raw.documents.map(doc => utils.mapObj(doc.fields, utils.fromRawFire));
+};
+
+
+/**
  *
+ *
+ *  Resources:
+ *  - https://cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.documents/createDocument
  */
 export const create = async (collection, doc, data) => {
 
   const name = `projects/${config.projectId}/databases/(default)/documents/${collection}`;
-  const PATH_URL = `${baseFirestore}/v1beta1/${name}?documentId="${doc}"`;
+  const PATH_URL = `${baseFirestore}/v1beta1/${name}?documentId=${doc}`;
   const fields = utils.mapObj(data, toStoreFields);
   const accessToken = await getAccessToken();
 
@@ -186,16 +222,14 @@ export const create = async (collection, doc, data) => {
     method: 'POST',
     body: JSON.stringify({fields}),
     headers: {
-      authorization: `Bearer ${accessToken}`,
+      'Authorization': `Bearer ${accessToken}`,
       'Content-Type': 'application/json',
+      'Accept': 'application/json',
     },
   };
 
-  console.log(`PATH_URL`, PATH_URL);
-  console.log(`opts`, JSON.stringify(fields, null, 2));
   const raw = await (await fetch(PATH_URL, opts)).json();
   if (raw?.error) console.log('raw?.error', raw?.error);
-  if (raw?.error) console.log(JSON.stringify(raw?.error?.details, null, 2));
   return utils.mapObj(raw.fields, utils.fromRawFire);
 };
 
@@ -220,8 +254,9 @@ export const patch = async function patch(collection, doc, data) {
     method: 'PATCH',
     body: JSON.stringify({name, fields}),
     headers: {
-      authorization: `Bearer ${accessToken}`,
+      'Authorization': `Bearer ${accessToken}`,
       'Content-Type': 'application/json',
+      'Accept': 'application/json',
     },
   };
 
@@ -242,14 +277,21 @@ export const upload = async file => {
 
   const store = new FormData();
   store.append('photo', {uri: file.path, name: 'photo.jpg', type: 'image/jpeg'});
+  const accessToken = await getAccessToken();
+
+  const opts = {
+    method: 'POST',
+    body: store,
+    headers: {
+      'Authorization': `Bearer ${accessToken}`,
+      'Content-Type': 'multipart/form-data',
+      'Accept': 'application/json',
+    },
+  };
+
   const QUERY = '?uploadType=multipart&name=' + utils.uuid();
   const BASE_PATH = `${baseStorage}/v0/b/${config.storageBucket}/o`;
   const PATH_URL = BASE_PATH + QUERY;
-
-  const accessToken = await getAccessToken();
-  const authorization = `Bearer ${accessToken}`;
-  const headers = { authorization, accept: 'application/json', 'Content-Type': 'multipart/form-data' };
-  const opts = { method: 'POST', body: store, headers };
   return await (await fetch(PATH_URL, opts)).json();
 };
 

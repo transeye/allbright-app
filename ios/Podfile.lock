@@ -11,7 +11,7 @@ PODS:
     - UMPermissionsInterface
   - EXBlur (9.0.0):
     - UMCore
-  - EXConstants (10.0.0):
+  - EXConstants (10.0.1):
     - UMConstantsInterface
     - UMCore
   - EXFileSystem (9.3.0):
@@ -622,7 +622,7 @@ SPEC CHECKSUMS:
   EXApplication: e3a06b6d81f94e526f029a57b2121d6cde044004
   EXAV: 398170ec4fb575be375f76b65a7218e097f89b30
   EXBlur: 1d3a68f80ebbbf94f4517e7b071e4d86530e74a0
-  EXConstants: 07a3effb73d2f73b61079703f810bbdd5364a1c5
+  EXConstants: d9483a8fe0a963dd7ee3389f371303773e6ecd37
   EXFileSystem: 0e4974ab77bff04cda68d2886d070cbe64b93a6b
   EXHaptics: 685bcf63881af13bbd657ad148292db1f7370268
   EXImageLoader: f96ec9992733a4224418bbd9382e5485c8948944

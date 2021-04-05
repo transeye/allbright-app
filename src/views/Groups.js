@@ -53,10 +53,7 @@ export default function Groups(props) {
     const maybeCache = await AsyncStorage.getItem(c.CACHE_GROUPS);
     if (maybeCache) setGroups(JSON.parse(maybeCache));
 
-    const accessToken = await firebase.getAccessToken();
-    const PATH_URL = config.BASE_PATH + '/api/group';
-    const opts = { headers: { authorization: `Bearer ${accessToken}` } };
-    const data = await (await fetch(PATH_URL, opts)).json();
+    const data = await firebase.list('groups');
     setGroups(data);
 
     const writeCache = JSON.stringify(data);

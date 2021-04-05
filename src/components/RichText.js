@@ -32,9 +32,11 @@ export default function RichText(props) {
   function getVersionPrev() {
 
     return (
-      <T.CMX color={'rgb(0, 0, 0)'}>
-        {props[props.verb]}
-      </T.CMX>
+      <S.InlineContainer>
+        <T.CMX color={'rgb(0, 0, 0)'}>
+          {props[props.verb]}
+        </T.CMX>
+      </S.InlineContainer>
     );
   }
 

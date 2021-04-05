@@ -109,7 +109,7 @@ export default function NewMessage(props) {
     const desc = [jobTitle, jobCompany].filter(e => e).join(' - ');
     const name = elm.item.displayName ?? elm.item.name;
     const id = elm.item.uid ?? elm.item.id;
-    const onPress = () => props.navigation.push('ChatPane');
+    const onPress = () => props.navigation.push('ChatPane', {users: [id]});
 
     return (
       <S.InnerContainer key={id} onPress={onPress}>

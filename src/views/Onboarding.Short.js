@@ -455,7 +455,7 @@ export function Photo(props) {
     const file = await ImagePicker.openPicker(OPTS_PICKER);
     const response = await firebase.upload(file);
     const IMAGE_URL = `${firebase.baseImage}/${response.name}_800x800?alt=media`;
-    await firebase.patch('users', currUser.id, {imageSrc: IMAGE_URL});
+    await firebase.patch('users', currUser.id, {profileImageUrl: IMAGE_URL});
     await utils.pause(5000);
 
     RN.unstable_batchedUpdates(() => {

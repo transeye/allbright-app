@@ -3,6 +3,7 @@ import styled from 'styled-components/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import * as c from '../constants';
+import * as firebase from '../utils/firebase';
 import config from '../../config';
 import * as stream from '../utils/stream';
 import * as T from '../components/Typography';
@@ -39,14 +40,13 @@ export default function Feed(props) {
     const maybeCache = await AsyncStorage.getItem(c.CACHE_FEED);
     if (maybeCache) setFeed(JSON.parse(maybeCache));
 
-    try {
-      const client = await stream.connect();
-      const params = { limit: 30, reactions: { recent: true, counts: true } };
-      var data = await client.feed('public', 'base').get(params);
-      setFeed(data?.results);
-    } catch(error) {
-      // console.log(`error`, error);
-    }
+
+
+    const accessToken = await firebase.getAccessToken();
+    const headers = { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' };
+    const PATH_URL = `${config.BASE_PATH}/api/stream.public`;
+    const data = await (await fetch(PATH_URL, {headers})).json();
+    setFeed(data?.results);
 
     if (!data?.results) return;
     const writeCache = JSON.stringify(data?.results);
