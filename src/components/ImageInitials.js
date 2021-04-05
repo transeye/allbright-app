@@ -16,7 +16,7 @@ export default function ImageInitials(props) {
 
   const currUser = Recoil.useRecoilValue(Atoms.userState);
   const [ isError, setIsError ] = React.useState(false);
-  const maybeSrc = (props.imageSrc ?? props.imgSrc ?? props.plainProfileUrl ?? props.profileImageUrl);
+  const maybeSrc = (props.imageSrc ?? props.imgSrc ?? props.plainProfileUrl ?? props.profileImageUrl ?? props.photoURL);
   const maybeInit = getMaybeInit().toUpperCase();
 
   if (props.isMe) {

@@ -107,15 +107,15 @@ export default function NewMessage(props) {
 
     const { jobTitle, jobCompany } = elm.item;
     const desc = [jobTitle, jobCompany].filter(e => e).join(' - ');
+    const name = elm.item.displayName ?? elm.item.name;
+    const id = elm.item.uid ?? elm.item.id;
     const onPress = () => props.navigation.push('ChatPane');
 
     return (
-      <S.InnerContainer key={elm.item.id} onPress={onPress}>
+      <S.InnerContainer key={id} onPress={onPress}>
         <ImageInitials size={'big'} {...elm.item} />
         <S.InfoContainer>
-          <T.H4 color={'rgb(0, 0, 0)'}>
-            {elm.item.name}
-          </T.H4>
+          <T.H4>{name}</T.H4>
           {!!desc && <T.CS>{utils.trimStr(desc, 40)}</T.CS>}
         </S.InfoContainer>
       </S.InnerContainer>
