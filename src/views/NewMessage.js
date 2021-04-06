@@ -109,7 +109,7 @@ export default function NewMessage(props) {
     const desc = [jobTitle, jobCompany].filter(e => e).join(' - ');
     const name = elm.item.displayName ?? elm.item.name;
     const id = elm.item.uid ?? elm.item.id;
-    const onPress = () => props.navigation.push('ChatPane', {users: [id]});
+    const onPress = () => props.navigation.push('ChatPane', {users: [elm.item]});
 
     return (
       <S.InnerContainer key={id} onPress={onPress}>
@@ -157,6 +157,8 @@ S.SearchInput = styled.TextInput.attrs(p => ({
   padding-left: 10px;
   color: ${p => p.theme.txt.primo};
   background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
+  border-width: 1px;
 `;
 
 S.InnerContainer = styled.TouchableOpacity`

@@ -20,8 +20,32 @@ export default function CurrStory() {
       <S.Button onPress={onGetOwnFire}>GET FIREBASE</S.Button>
       <S.Button onPress={onCheckToken}>CHECK TOKEN</S.Button>
       <S.Button onPress={onAsyncClear}>CLEAR STORAGE</S.Button>
+      <S.Button onPress={onExecQuery}>EXECUTE QUERY</S.Button>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  async function onExecQuery() {
+
+    const connReceive = await firebase.query('connections', {
+      op: 'EQUAL',
+      field: { fieldPath: 'receiverId' },
+      value: { stringValue: 'c69dc632d5a7524d3541c14634145232' }
+    });
+
+    const connIncomin = await firebase.query('connections', {
+      op: 'EQUAL',
+      field: { fieldPath: 'requesterId' },
+      value: { stringValue: 'c69dc632d5a7524d3541c14634145232' }
+    });
+
+    console.log(`connReceive`, JSON.stringify(connReceive, null, 2));
+    console.log(`connIncomin`, JSON.stringify(connIncomin, null, 2));
+  }
 
   /**
    *

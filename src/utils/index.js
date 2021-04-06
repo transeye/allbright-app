@@ -35,6 +35,26 @@ export const pause = (time, message) => {
   });
 }
 
+
+/**
+ *
+ *
+ *
+ */
+export const clean = obj => {
+
+  const store = { ...obj };
+
+  for (var propName in store) {
+    if (store[propName] === null || store[propName] === undefined) {
+      delete store[propName];
+    }
+  }
+
+  return store;
+};
+
+
 /**
  *
  *

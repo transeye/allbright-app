@@ -2,6 +2,7 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { StyleSheet, Platform, useColorScheme } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
 import { BlurView } from 'expo-blur';
@@ -9,6 +10,8 @@ import calendar from 'dayjs/plugin/calendar';
 import dayjs from 'dayjs';
 import { StreamChat } from 'stream-chat';
 
+import config from '../../config';
+import * as c from '../constants';
 import * as sb from '../utils/sendbird';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -71,20 +74,20 @@ const NOTCH = DeviceInfo.hasNotch();
  */
 export default function ChatPane(props) {
 
-  console.log(`ChatPane:props`, props);
-  const currUser = Recoil.useRecoilValue(Atoms.userState);
-  const { channel } = props.route.params;
-  const [ messages, setMessages ] = React.useState(props.messages);
-  React.useEffect(() => { getMessages(); }, [props.channel]);
+  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const [ channel, setChannel ] = React.useState();
+  const [ messages, setMessages ] = React.useState();
   const others = React.useMemo(getOthersInfo, [channel]);
-  const messagesWithDivider = React.useMemo(insertTimeDivider, [messages]);
+  const withDivider = React.useMemo(insertTimeDivider, [messages]);
+  React.useEffect(() => { onInit(); }, []);
+  // React.useEffect(() => { getMessages(); }, []);
   const isDark = (useColorScheme() === 'dark');
   const currTheme = isDark ? Theme.dark : Theme.light;
   const isGroup = (others?.length > 1);
 
   return (
     <S.Container isDark={isDark}>
-      <FastImage source={isDark ? ImageWhite : ImageDark} style={SS.background} />
+      {/* <FastImage source={isDark ? ImageWhite : ImageDark} style={SS.background} /> */}
       <S.BlurWrapper tint={isDark ? 'dark' : 'light'} intensity={isDark ? 70 : 50}>
         <S.HeaderContainer>
           <S.BackWrapper onPress={() => props.navigation.pop()}>
@@ -99,12 +102,36 @@ export default function ChatPane(props) {
           </S.InfoContainer>
         </S.HeaderContainer>
         <S.MessagesContainer>
-          {messagesWithDivider?.map(getMessageItem)}
+          {withDivider?.map(getMessageItem)}
         </S.MessagesContainer>
         <ChatInput />
       </S.BlurWrapper>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  async function onInit() {
+
+    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    const chatToken = await AsyncStorage.getItem(c.CHAT_TOKEN);
+    if (!client.userID) await client.connectUser(userState, chatToken);
+
+    const othersIds = props.route.params.users.map(elm => elm.id);
+    const ids = othersIds.concat(userState.id);
+    const channel = client.channel('messaging', {members: ids});
+    const currState = await channel.create();
+    const currKeys = Object.keys(channel.state);
+    // console.log(`currKeys`, JSON.stringify(currKeys, null, 2));
+    // console.log(`channel.state.members`, JSON.stringify(channel.state.members, null, 2));
+
+    RN.unstable_batchedUpdates(() => {
+      setChannel(channel);
+    });
+  }
 
   /**
    *
@@ -249,10 +276,23 @@ export default function ChatPane(props) {
    */
   function getOthersInfo() {
 
-    if (!channel) return;
-    const byNotMyId = elm => elm.userId !== currUser.id;
-    const others = channel.members.filter(byNotMyId);
-    return others.map(elm => ({...elm, ...elm.metaData}));
+    if (!channel) return getOtherFromProps();
+    const byNotMyId = id => id !== userState.id;
+    const othersIds = Object.keys(channel.state.members).filter(byNotMyId);
+    const currOthers = othersIds.map(id => channel.state.members[id]);
+    return currOthers.map(elm => (elm.user));
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getOtherFromProps() {
+
+    const byNotMyId = id => id !== userState.id;
+    const currOthers = props.route.params.users.filter(byNotMyId);
+    return currOthers;
   }
 
   /**

@@ -283,7 +283,8 @@ export function TabNavigator(props) {
       initialRouteName: 'Connect',
       tabBarOptions: {
         showLabel: true,
-        activeTintColor: 'rgb(6, 189, 182)'
+        activeTintColor: 'rgb(6, 189, 182)',
+        inactiveTintColor: 'rgb(158, 158, 158)',
       },
       screenOptions: opts => ({
         tabBarIcon: subOpts => {

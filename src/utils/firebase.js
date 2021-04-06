@@ -155,7 +155,7 @@ export const getAccessToken = async () => {
  *
  *
  *  Resources:
- *  -
+ *  - https://cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.documents/get
  */
 export const get = async (collection, doc) => {
 
@@ -173,8 +173,37 @@ export const get = async (collection, doc) => {
   };
 
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw.error) console.log('raw.error', raw.error);
+  if (raw.error) console.log('get:raw.error', raw.error);
   return utils.mapObj(raw.fields, utils.fromRawFire);
+};
+
+
+/**
+ *
+ *
+ *  Resources:
+ *  - https://cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.documents/runQuery
+ */
+export const query = async (collection, queryOpts) => {
+
+  const name = `projects/${config.projectId}/databases/(default)/documents`;
+  const PATH_URL = `${baseFirestore}/v1beta1/${name}:runQuery`;
+  const accessToken = await getAccessToken();
+  const structuredQuery = { where: { fieldFilter: queryOpts }, from: [{collectionId: collection}] };
+
+  const opts = {
+    method: 'POST',
+    body: JSON.stringify({ structuredQuery }),
+    headers: {
+      'Authorization': `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    },
+  };
+
+  const raw = await (await fetch(PATH_URL, opts)).json();
+  if (raw.error) console.log('query:raw.error', raw.error);
+  return raw.map(elm => utils.mapObj(elm.document.fields, utils.fromRawFire))
 };
 
 
@@ -229,7 +258,7 @@ export const create = async (collection, doc, data) => {
   };
 
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw?.error) console.log('raw?.error', raw?.error);
+  if (raw?.error) console.log('create:raw?.error', raw?.error);
   return utils.mapObj(raw.fields, utils.fromRawFire);
 };
 
@@ -261,6 +290,7 @@ export const patch = async function patch(collection, doc, data) {
   };
 
   const raw = await (await fetch(PATH_URL, opts)).json();
+  if (raw?.error) console.log('patch:raw?.error', raw?.error);
   return utils.mapObj(raw.fields, utils.fromRawFire);
 };
 

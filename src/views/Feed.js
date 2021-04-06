@@ -40,8 +40,6 @@ export default function Feed(props) {
     const maybeCache = await AsyncStorage.getItem(c.CACHE_FEED);
     if (maybeCache) setFeed(JSON.parse(maybeCache));
 
-
-
     const accessToken = await firebase.getAccessToken();
     const headers = { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' };
     const PATH_URL = `${config.BASE_PATH}/api/stream.public`;
