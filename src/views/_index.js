@@ -6,6 +6,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import { Easing } from 'react-native';
+import DeviceInfo from 'react-native-device-info';
 import styled from 'styled-components/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -77,6 +78,7 @@ const Tab = createBottomTabNavigator();
 const Top = createMaterialTopTabNavigator();
 const Stack = createStackNavigator();
 const OnStack = createStackNavigator();
+const NOTCH = DeviceInfo.hasNotch();
 
 
 /**
@@ -263,7 +265,6 @@ export function TabNavigator(props) {
 
   return (
     <Tab.Navigator {...subProps()}>
-      <Tab.Screen name="Home"    component={Home}     />
       <Tab.Screen name="Connect" component={Connect}  />
       <Tab.Screen name="Academy" component={Academy}  />
       <Tab.Screen name="Events"  component={Events}   />
@@ -280,7 +281,10 @@ export function TabNavigator(props) {
 
     return {
       initialRouteName: 'Connect',
-      tabBarOptions: { showLabel: false },
+      tabBarOptions: {
+        showLabel: true,
+        activeTintColor: 'rgb(6, 189, 182)'
+      },
       screenOptions: opts => ({
         tabBarIcon: subOpts => {
           const subProps = {width: 30, height: 30, color: 'rgb(158, 158, 158)'};

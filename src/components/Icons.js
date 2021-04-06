@@ -318,7 +318,6 @@ export function Bell(props) {
         fillRule="evenodd"
         clipRule="evenodd"
         d="M18 10.75v5l2 2v1H4v-1l2-2v-5c0-3.08 1.64-5.64 4.5-6.32v-.68c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v.68c2.87.68 4.5 3.25 4.5 6.32zm-4 9c0 1.1-.9 2-2 2s-2-.9-2-2h4z"
-        fill="currentColor"
       />
     </Svg>
   );
@@ -334,10 +333,7 @@ export function Inbox(props) {
 
   return (
     <Svg viewBox="0 0 24 24" fill="none" color="rgb(0, 0, 0)" width="18" height="18" {...props}>
-      <S.Path
-        d="M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5a2 2 0 00-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10z"
-        fill="currentColor"
-      />
+      <S.Path d="M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5a2 2 0 00-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10z" />
     </Svg>
   );
 }

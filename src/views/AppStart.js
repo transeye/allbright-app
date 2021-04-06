@@ -68,7 +68,11 @@ export default function AppStart(props) {
       <S.BlurWrapper>
         {DeviceInfo.hasNotch() || <U.Space height={20} />}
         <Animated.View style={{opacity: nameAnim, transform: [{translateY: animY}]}}>
-          <Icons.Logo fill={'rgb(228, 230, 235)'} height={size.h} width={size.w} />
+          <Icons.Logo
+            // fill={'rgb(228, 230, 235)'}
+            height={size.h}
+            width={size.w}
+          />
         </Animated.View>
         <S.SubContainer>
           <Button onPress={() => push('Register')}>
@@ -162,7 +166,7 @@ const S = {};
 
 S.Container = styled.SafeAreaView`
   flex: 1;
-  background: rgb(24, 26, 27);
+  /* background: rgb(24, 26, 27); */
 `;
 
 S.SubContainer = styled.View`

@@ -216,11 +216,10 @@ export default function Register(props) {
      *
      *
      */
-    const PATH_URL = `${config.BASE_PATH}/api/user.stream`;
-    const method = 'POST';
+    const PATH_URL = `${config.BASE_PATH}/api/stream.user`;
     const body = JSON.stringify(currOwnInfo);
     const headers = { authorization: `Bearer ${authRes.idToken}`, 'Content-Type': 'application/json' };
-    const opts = { method, headers, body };
+    const opts = { method: 'POST', headers, body };
     const streamTokens = await (await fetch(PATH_URL, opts)).json();
     await AsyncStorage.setItem(c.FEED_TOKEN, streamTokens.feed);
     await AsyncStorage.setItem(c.CHAT_TOKEN, streamTokens.chat);
