@@ -1,14 +1,20 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { ActivityIndicator, Platform } from 'react-native';
+import RN, { ActivityIndicator, Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Searcher } from 'fast-fuzzy';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
 
 import config from '../../config';
-import * as utils from '../utils';
+import * as c from '../constants';
+import * as firebase from '../utils/firebase';
+import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
+import * as Atoms from '../atoms';
 import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
 
@@ -21,9 +27,14 @@ import { BasicHeader } from '../components/Header';
  */
 export default function NewMessage(props) {
 
+  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const TEST_ID = userState.id; // 'c69dc632d5a7524d3541c14634145232';
   const [ isLoading, setIsLoading ] = React.useState(false);
+  const [ connections, setConnections ] = React.useState();
   const [ text, onChangeText ] = React.useState();
   const [ users, setUsers ] = React.useState();
+  const searcher = React.useMemo(getSearcher, [connections]);
+  React.useEffect(() => { onInit(); }, []);
   React.useEffect(onSearchChange, [text]);
 
   return (
@@ -43,18 +54,98 @@ export default function NewMessage(props) {
    *
    *
    */
-  function getSearchRes() {
+  async function onInit() {
 
-    if (isLoading) {
-      return (
-        <React.Fragment>
-          <U.Space height={20} />
-          <ActivityIndicator />
-        </React.Fragment>
-      );
+    const maybeCurrAccept = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_ACCEPTED);
+    if (maybeCurrAccept) return setConnections(JSON.parse(maybeCurrAccept ?? '[]'));
+
+    const queries = [
+      { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'requesterId' }, value: { stringValue: TEST_ID } } } },
+      { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'receiverId'  }, value: { stringValue: TEST_ID } } } },
+    ];
+
+    const data = (await Promise.all(queries.map(query => firebase.query('connections', query)))).flat();
+    const ids = data.map(toOtherInfo);
+    const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
+    const opts = { method: 'POST', body: JSON.stringify(ids) };
+    const usersRaw = await (await fetch(PATH_URL, opts)).json();
+    const usersMap = new Map(usersRaw.map(elm => ([elm.id, elm])));
+    const connsByState = data.reduce(byStateToUserInfo, {});
+
+    const currAccept = connsByState['ACCEPTED']?.map(toScoreProfile)?.sort(byRank) ?? [];
+    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_ACCEPTED, JSON.stringify(currAccept));
+    setConnections(currAccept);
+
+    /**
+     *
+     *
+     */
+    function byRank(a, b) { return b.score - a.score; }
+
+    /**
+     *
+     *
+     */
+    function toOtherInfo(elm) {
+      if (elm.requesterId === TEST_ID) return elm.receiverId;
+      return elm.requesterId;
     }
 
-    if (!users) return null;
+    /**
+     *
+     *
+     */
+    function byStateToUserInfo(acc, elm) {
+
+      const amRequester = elm.requesterId === TEST_ID;
+      const otherId = amRequester ? elm.receiverId : elm.requesterId;
+      const userInfo = usersMap.get(otherId);
+
+      if(!acc[elm.state]) acc[elm.state] = [];
+      const info = {isMe: amRequester, user: userInfo, message: elm.message};
+      acc[elm.state].push(info);
+      return acc;
+    }
+
+    /**
+     *
+     *
+     */
+    function toScoreProfile(elm) {
+
+      let score = 0;
+      if (elm.isMe) score -= 5;
+      if (elm.message) score += 5;
+      if (elm.user?.imageSrc) score += 5;
+      if (elm.user?.jobCompany) score += 1;
+      if (elm.user?.jobIndustry) score += 1;
+      if (elm.user?.jobLevel) score += 1;
+      if (elm.user?.jobTitle) score += 1;
+      return { ...elm, score };
+    }
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getSearcher() {
+
+    if (!connections) return;
+    const maybeName = elm => elm.user.name ?? elm.user.displayName ?? elm.user.email ?? console.log('elm', elm);
+    return new Searcher(connections, {keySelector: maybeName, threshold: 0.5});
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getSearchRes() {
+
+    if (!connections) return null;
+    if (!users) return connections?.map(getUser);
     if (!users.length) return null;
     return users.map(getUser);
   }
@@ -83,16 +174,9 @@ export default function NewMessage(props) {
    */
   function onSearchChange() {
 
-    if (!text || text.length < 3) return;
-    setIsLoading(true);
-    const id = setTimeout(async () => {
-      const url = config.BASE_ANALYTICS + '/user?search=' + text;
-      const data = await (await fetch(url)).json();
-      setUsers(data.slice(0, 20));
-      setIsLoading(false);
-    }, 500);
-
-    return () => clearTimeout(id);
+    if (!searcher) return;
+    const data = searcher.search(text, {returnMatchData: true});
+    setTimeout(() => setUsers(data.map(elm => elm.item)), 1);
   }
 
   /**
@@ -102,18 +186,18 @@ export default function NewMessage(props) {
    */
   function getUser(elm) {
 
-    const { jobTitle, jobCompany } = elm.item;
+    const { jobTitle, jobCompany } = elm.user;
     const desc = [jobTitle, jobCompany].filter(e => e).join(' - ');
-    const name = elm.item.displayName ?? elm.item.name;
-    const id = elm.item.uid ?? elm.item.id;
-    const onPress = () => props.navigation.push('ChatPane', {users: [elm.item]});
+    const name = elm.user.displayName ?? elm.user.name;
+    const id = elm.user.uid ?? elm.user.id;
+    const onPress = () => props.navigation.push('ChatPane', {users: [elm.user]});
 
     return (
       <S.InnerContainer key={id} onPress={onPress}>
-        <ImageInitials size={'big'} {...elm.item} />
+        <ImageInitials size={'big'} {...elm.user} />
         <S.InfoContainer>
           <T.H4>{name}</T.H4>
-          {!!desc && <T.CS>{utils.trimStr(desc, 40)}</T.CS>}
+          {!!desc && <T.CS>{u.trimStr(desc, 40)}</T.CS>}
         </S.InfoContainer>
       </S.InnerContainer>
     );
@@ -144,6 +228,10 @@ S.SearchContainer = styled.View`
 S.SearchInput = styled.TextInput.attrs(p => ({
   selectionColor: p.theme.txt.primo,
   autoCorrect: false,
+  autoCompleteType: 'off',
+  autoCorrect: false,
+  importantForAutofill: 'no',
+  dataDetectorTypes: 'none',
   placeholder: 'Search Connections...',
 }))`
   height: 40px;

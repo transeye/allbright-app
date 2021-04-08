@@ -78,14 +78,14 @@ export default function Members(props) {
     const maybeCurrPendin = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_PENDING);
     const maybeCurrReject = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_REJECTED);
 
-    // if (maybeCurrAccept || maybeCurrPendin || maybeCurrReject) {
-    //   return RN.unstable_batchedUpdates(() => {
-    //     setAccept(JSON.parse(maybeCurrAccept ?? '[]'));
-    //     setPendin(JSON.parse(maybeCurrPendin ?? '[]'));
-    //     setReject(JSON.parse(maybeCurrReject ?? '[]'));
-    //     setIsLoading(false);
-    //   });
-    // }
+    if (maybeCurrAccept || maybeCurrPendin || maybeCurrReject) {
+      return RN.unstable_batchedUpdates(() => {
+        setAccept(JSON.parse(maybeCurrAccept ?? '[]'));
+        setPendin(JSON.parse(maybeCurrPendin ?? '[]'));
+        setReject(JSON.parse(maybeCurrReject ?? '[]'));
+        setIsLoading(false);
+      });
+    }
 
     const queries = [
       { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'requesterId' }, value: { stringValue: userState.id } } } },
