@@ -42,6 +42,7 @@ import Register from './Register';
 import * as On from './Onboarding';
 import OnShort from './Onboarding.Short';
 import Login from './Login';
+import Subscribe from './Subscribe';
 import Reset from './Reset';
 import EventsInner from './Events';
 import Event from './Event';
@@ -193,6 +194,7 @@ export function PostAuthStack() {
       <Stack.Screen name="Test"            component={Test}           options={{headerShown: false}} />
       <Stack.Screen name="Connect.Pending" component={ConnectPending} options={{headerShown: false}} />
       <Stack.Screen name="Event.Attendees" component={EventAttendees} options={{headerShown: false}} />
+      <Stack.Screen name="Subscribe"       component={Subscribe}      options={{headerShown: false}} />
     </Stack.Navigator>
   );
 

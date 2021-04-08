@@ -1,10 +1,10 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { ActivityIndicator, Dimensions, StyleSheet } from 'react-native';
+import RN, { ActivityIndicator, Dimensions, StyleSheet, Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FastImage from 'react-native-fast-image';
-import { useNavigation } from '@react-navigation/native';
+import * as Navi from '@react-navigation/native';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
 
@@ -34,24 +34,35 @@ const TEST_ID = '6ff52d122fddcdbdb214d3a0602581b2';
  *
  *
  */
+const FAKE_IMGS = [ Imgs.AA, Imgs.AJ, Imgs.CE, Imgs.AC ];
+
+
+/**
+ *
+ *
+ *
+ */
 export default function Members(props) {
 
-  const navigation = useNavigation();
+  const nav = Navi.useNavigation();
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
-  const [ text, onChangeText ] = React.useState();
+  const [ searchText, onChangeText ] = React.useState();
   const [ searchRes, setSearchRes ] = React.useState();
   const [ accept, setAccept ] = React.useState();
   const [ pendin, setPendin ] = React.useState();
   const [ reject, setReject ] = React.useState();
-
+  const [ connsId, setConnsIds ] = React.useState();
   React.useEffect(() => { onInit(); }, []);
-  React.useEffect(onSearchChange, [text]);
+  React.useEffect(onSearchChange, [searchText]);
 
   return (
     <S.Scroll>
       <S.SearchContainer>
-        <S.SearchInput value={text} onChangeText={onChangeText} />
+        <S.SearchInput
+          onChangeText={onChangeText}
+          value={searchText}
+        />
       </S.SearchContainer>
       {getInnerContent()}
     </S.Scroll>
@@ -65,12 +76,12 @@ export default function Members(props) {
   function getInnerContent() {
 
     if (isLoading) return <S.ActivityIndicator />;
-    if (text) return users.map(getUser);
+    if (searchText) return searchRes?.map(getSearchRes);
     return <ConnsSummary />;
   }
 
   /**
-   *
+   *  It's simpler than it looks.
    *
    *
    */
@@ -105,15 +116,18 @@ export default function Members(props) {
     const currAccept = connsByState['ACCEPTED']?.map(toScoreProfile)?.sort(byRank) ?? [];
     const currPendin = connsByState['PENDING']?.map(toScoreProfile)?.sort(byRank)  ?? [];
     const currReject = connsByState['REJECTED']?.map(toScoreProfile)?.sort(byRank) ?? [];
+    const currIdsWithStatus = getIdsWithStatus();
 
     await AsyncStorage.setItem(c.CACHE_CONNECTIONS_ACCEPTED, JSON.stringify(currAccept));
     await AsyncStorage.setItem(c.CACHE_CONNECTIONS_PENDING,  JSON.stringify(currPendin));
     await AsyncStorage.setItem(c.CACHE_CONNECTIONS_REJECTED, JSON.stringify(currReject));
+    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(currIdsWithStatus));
 
     RN.unstable_batchedUpdates(() => {
       setAccept(currAccept);
       setPendin(currPendin);
       setReject(currReject);
+      setConnsIds(currIdsWithStatus);
       setIsLoading(false);
     });
 
@@ -150,6 +164,20 @@ export default function Members(props) {
       const info = {isMe: amRequester, user: userInfo, message: elm.message};
       acc[elm.state].push(info);
       return acc;
+    }
+
+    /**
+     *
+     *
+     *
+     */
+    function getIdsWithStatus() {
+
+      const byUser = state => (a, e) => { a[e.user.id] = { state, isMe: e.isMe }; return a; };
+      const currAcceptUsers = currAccept.reduce(byUser('ACCEPTED'), {});
+      const currPendinUsers = currPendin.reduce(byUser('PENDING'), {});
+      const currRejectUsers = currReject.reduce(byUser('REJECTED'), {});
+      return Object.assign(currAcceptUsers, currPendinUsers, currRejectUsers);
     }
   }
 
@@ -195,16 +223,18 @@ export default function Members(props) {
    */
   function onSearchChange() {
 
-    if (!text || text.length < 3) return;
+    if (!searchText || searchText.length < 3) return;
     setIsLoading(true);
     const id = setTimeout(async () => {
-      const url = config.BASE_ANALYTICS + '/user?search=' + text;
+      const url = `${config.BASE_ANALYTICS}/user?search=${searchText}`;
       const data = await (await fetch(url)).json();
-      setUsers(data.slice(0, 20));
-      setIsLoading(false);
+      RN.unstable_batchedUpdates(() => {
+        setSearchRes(data.slice(0, 20));
+        setIsLoading(false);
+      });
     }, 100);
 
-    return () => clearTimeout(id);
+    return () => { clearTimeout(id); setIsLoading(false); };
   }
 
   /**
@@ -212,23 +242,69 @@ export default function Members(props) {
    *
    *
    */
-  function getUser(elm) {
+  function getSearchRes(elm) {
 
     const { jobTitle, jobCompany } = elm.item;
     const desc = [jobTitle, jobCompany].filter(e => e).join(' - ');
     const name = elm.item.displayName ?? elm.item.name;
     const id = elm.item.uid ?? elm.item.id;
-    const onPress = () => props.navigation.push('ChatPane', {users: [elm.item]});
+    const onPressMes = () => nav.navigate('ChatPane', {users: [elm.item]});
+    const onPressInfo = () => nav.navigate('Profile', elm.item);
 
     return (
-      <S.InnerContainer key={id} onPress={onPress}>
+      <S.SearchResContainer key={id}>
         <ImageInitials size={'big'} {...elm.item} />
-        <S.InfoContainer>
+        <S.InfoContainer onPress={onPressInfo}>
           <T.H4>{name}</T.H4>
           {!!desc && <T.CS>{u.trimStr(desc, 40)}</T.CS>}
         </S.InfoContainer>
-      </S.InnerContainer>
+        <S.ActionContainer>
+          {getInnerAction()}
+        </S.ActionContainer>
+      </S.SearchResContainer>
     );
+
+    /**
+     *
+     *
+     *
+     */
+    function getInnerAction() {
+
+      const { state, isMe } = connsId[id] ?? {};
+
+      if (state === 'ACCEPTED') {
+        return (
+          <TinyButton onPress={onPressMes}>
+            MESSAGE
+          </TinyButton>
+        );
+      }
+
+      if (state === 'PENDING' && isMe) {
+        return (
+          <TinyButton onPress={onPressMes}>
+            REQUESTED
+          </TinyButton>
+        );
+      };
+
+      if (state === 'PENDING' && !isMe) {
+        return (
+          <TinyButton style={{backgroundColor: 'rgb(6, 189, 182)'}} onPress={onPressMes}>
+            ACCEPT
+          </TinyButton>
+        );
+      }
+
+      if (state === 'REJECTED') return null;
+
+      return (
+        <TinyButton>
+          <I.Profile />
+        </TinyButton>
+      );
+    }
   }
 
   /**
@@ -238,7 +314,7 @@ export default function Members(props) {
    */
   function ConnsSummary(props) {
 
-    const onGoPending = () => navigation.push('Connect.Pending');
+    const onGoPending = () => nav.push('Connect.Pending');
     const hasPendin = pendin.length > 0;
     const hasAccept = accept.length > 0;
 
@@ -265,7 +341,7 @@ export default function Members(props) {
           </TinyButton>
         </SC.RowContainer>
         <SC.SideScroll>
-          {Array(3).fill().map(getRecomConn)}
+          {Array(4).fill().map(getRecomConn)}
         </SC.SideScroll>
         {hasAccept && (
           <React.Fragment>
@@ -291,9 +367,13 @@ export default function Members(props) {
     return (
       <SP.Container key={elm.user.id}>
         <SP.Close onPress={() => {}}>
-          <I.Close width={14} height={14} />
+          <I.Cross width={30} height={30} />
         </SP.Close>
-        <ImageInitials size={'pxl'} {...elm.user} />
+        <ImageInitials
+          onPress={() => nav.navigate('Profile', elm.user)}
+          size={'pxl'}
+          {...elm.user}
+        />
         <U.Space height={10} />
         <T.H4 style={SS.center}>
           {elm.user.displayName}
@@ -325,7 +405,10 @@ export default function Members(props) {
    *
    *
    */
-  function onGoRecom() {}
+  function onGoRecom() {
+
+    nav.push('Subscribe');
+  }
 
   /**
    *
@@ -336,7 +419,12 @@ export default function Members(props) {
 
     return (
       <SP.Container key={idx}>
-        <ImageInitials size={'pxl'} />
+        <Image
+          style={SS.sml}
+          resizeMode='cover'
+          source={FAKE_IMGS[idx]}
+          blurRadius={15}
+        />
         <U.Space height={15} />
         <SH.Line height={15} width={'80%'} />
         <SH.Line width={'75%'} />
@@ -354,7 +442,11 @@ export default function Members(props) {
 
     return (
       <SA.Container key={elm.user.id}>
-        <ImageInitials size={'pxl'} {...elm.user} />
+        <ImageInitials
+          onPress={() => nav.navigate('Profile', elm.user)}
+          size={'pxl'}
+          {...elm.user}
+        />
         <U.Space height={10} />
         <T.H4 style={SS.center}>
           {elm.user.displayName}
@@ -364,7 +456,7 @@ export default function Members(props) {
           {elm.user?.jobIndustry}
         </T.C>
         <U.Space height={15} />
-        <TinyButton onPress={() => navigation.push('ChatPane', {users: [elm.user]})}>
+        <TinyButton onPress={() => nav.push('ChatPane', {users: [elm.user]})}>
           MESSAGE
         </TinyButton>
       </SA.Container>
@@ -380,6 +472,8 @@ export default function Members(props) {
  */
 export function SisterHood() {
 
+  const nav = Navi.useNavigation();
+
   return (
     <SH.Container>
       <FastImage style={SS.img} source={Imgs.EH} />
@@ -388,7 +482,7 @@ export function SisterHood() {
           Your new business partner, mentor
           or industry ally could be here.
         </T.CL>
-        <SH.Button>
+        <SH.Button onPress={() => nav.navigate('Subscribe')}>
           UPGRADE TO UNLOCK
           <U.Space width={5} />
           <I.Lock />
@@ -410,6 +504,7 @@ export function SisterHood() {
 const SS = StyleSheet.create({
   center: { textAlign: 'center' },
   img: { width: Dimensions.get('window').width, height: 185 },
+  sml: { width: 135, height: 135, borderRadius: 80 },
 });
 
 
@@ -453,18 +548,21 @@ S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
   margin-top: 20px;
 `;
 
-S.InnerContainer = styled.TouchableOpacity`
+S.SearchResContainer = styled.View`
   width: 100%;
   display: flex;
   flex-direction: row;
   padding-top: 15px;
-  /* background: red; */
+  padding-horizontal: 15px;
 `;
 
-S.InfoContainer = styled.View`
+S.InfoContainer = styled.TouchableOpacity`
   margin-left: 10px;
 `;
 
+S.ActionContainer = styled.View`
+  margin-left: auto;
+`;
 
 /**
  *
@@ -533,8 +631,8 @@ SP.Container = styled.View`
 
 SP.Close = styled.TouchableOpacity`
   position: absolute;
-  right: 10px;
-  top: 10px;
+  right: 2px;
+  top: 2px;
 `;
 
 SP.Button = styled(Button)`
@@ -593,6 +691,6 @@ SH.Line = styled.View`
   height: ${p => p.height ?? 10}px;
   background: ${p => p.theme.bg.due};
   width: ${p => p.width ?? '100%'};
-  border-radius: 4px;
+
   margin-bottom: 20px;
 `;

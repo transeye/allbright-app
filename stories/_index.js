@@ -9,7 +9,7 @@ import * as Theme from '../src/components/Theme';
 import * as c from '../src/constants';
 
 
-// import CurrStory from './01.Icons';
+import CurrStory from './01.Icons';
 // import CurrStory from './02.Button';
 // import CurrStory from './03.Input';
 // import CurrStory from './04.Reset';
@@ -53,7 +53,7 @@ import * as c from '../src/constants';
 // import CurrStory from './42.NewMessage';
 // import CurrStory from './43.Chat.Bubble';
 // import CurrStory from './44.Lightbox';
-import CurrStory from './45.Payment';
+// import CurrStory from './45.Payment';
 // import CurrStory from './99.Bench.Firebase';
 // import CurrStory from './99.Bench.Navigator';
 
