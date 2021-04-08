@@ -50,9 +50,10 @@ import * as c from '../src/constants';
 // import CurrStory from './39.Linking';
 // import CurrStory from './40.SubMode';
 // import CurrStory from './41.OnShort';
-import CurrStory from './42.NewMessage';
+// import CurrStory from './42.NewMessage';
 // import CurrStory from './43.Chat.Bubble';
 // import CurrStory from './44.Lightbox';
+import CurrStory from './45.Payment';
 // import CurrStory from './99.Bench.Firebase';
 // import CurrStory from './99.Bench.Navigator';
 

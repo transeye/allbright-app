@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { ActivityIndicator, Dimensions, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import FastImage from 'react-native-fast-image';
 import { useNavigation } from '@react-navigation/native';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
@@ -14,6 +15,7 @@ import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
+import * as Imgs from '../assets/example/_index.js';
 import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
@@ -237,24 +239,44 @@ export default function Members(props) {
   function ConnsSummary(props) {
 
     const onGoPending = () => navigation.push('Connect.Pending');
+    const hasPendin = pendin.length > 0;
+    const hasAccept = accept.length > 0;
 
     return (
       <SC.ScrollView>
+        {hasPendin && (
+          <React.Fragment>
+            <SC.RowContainer>
+              <T.H4>Pending Connections ({pendin.length})</T.H4>
+              <TinyButton onPress={onGoPending}>
+                SEE ALL
+              </TinyButton>
+            </SC.RowContainer>
+            <SC.SideScroll>
+              {pendin.slice(0, 5).map(getPendingConn)}
+            </SC.SideScroll>
+          </React.Fragment>
+        )}
+        <SisterHood />
         <SC.RowContainer>
-          <T.H4>Pending Connections ({pendin.length})</T.H4>
-          <TinyButton onPress={onGoPending}>
-            SEE ALL
+          <T.H4>Recommended Connections</T.H4>
+          <TinyButton onPress={onGoRecom}>
+            GET ACCESS
           </TinyButton>
         </SC.RowContainer>
         <SC.SideScroll>
-          {pendin.slice(0, 5).map(getPendingConn)}
+          {Array(3).fill().map(getRecomConn)}
         </SC.SideScroll>
-        <SC.RowContainer>
-          <T.H4>My Connections ({accept.length})</T.H4>
-        </SC.RowContainer>
-        <SC.RowsWrapContainer>
-          {accept.map(getAcceptConn)}
-        </SC.RowsWrapContainer>
+        {hasAccept && (
+          <React.Fragment>
+            <SC.RowContainer>
+              <T.H4>My Connections ({accept.length})</T.H4>
+            </SC.RowContainer>
+            <SC.RowsWrapContainer>
+              {accept.map(getAcceptConn)}
+            </SC.RowsWrapContainer>
+          </React.Fragment>
+        )}
       </SC.ScrollView>
     );
   }
@@ -303,6 +325,31 @@ export default function Members(props) {
    *
    *
    */
+  function onGoRecom() {}
+
+  /**
+   *
+   *
+   *
+   */
+  function getRecomConn(elm, idx) {
+
+    return (
+      <SP.Container key={idx}>
+        <ImageInitials size={'pxl'} />
+        <U.Space height={15} />
+        <SH.Line height={15} width={'80%'} />
+        <SH.Line width={'75%'} />
+        <SH.Line width={'65%'} />
+      </SP.Container>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
   function getAcceptConn(elm) {
 
     return (
@@ -331,8 +378,38 @@ export default function Members(props) {
  *
  *
  */
+export function SisterHood() {
+
+  return (
+    <SH.Container>
+      <FastImage style={SS.img} source={Imgs.EH} />
+      <SH.PaddingContainer>
+        <T.CL>
+          Your new business partner, mentor
+          or industry ally could be here.
+        </T.CL>
+        <SH.Button>
+          UPGRADE TO UNLOCK
+          <U.Space width={5} />
+          <I.Lock />
+        </SH.Button>
+        <U.Space height={20} />
+        <SH.Line height={2} />
+        <U.Space height={10} />
+      </SH.PaddingContainer>
+    </SH.Container>
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
 const SS = StyleSheet.create({
-  center: { textAlign: 'center' }
+  center: { textAlign: 'center' },
+  img: { width: Dimensions.get('window').width, height: 185 },
 });
 
 
@@ -488,4 +565,34 @@ SA.Container = styled.View`
   flex-direction: column;
   justify-content: center;
   align-items: center;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const SH = {};
+
+SH.Container = styled.View`
+
+`;
+
+SH.PaddingContainer = styled.View`
+  padding: 10px 15px;
+`;
+
+SH.Button = styled(Button)`
+  width: 220px;
+  margin-right: auto;
+  margin-top: 10px;
+`;
+
+SH.Line = styled.View`
+  height: ${p => p.height ?? 10}px;
+  background: ${p => p.theme.bg.due};
+  width: ${p => p.width ?? '100%'};
+  border-radius: 4px;
+  margin-bottom: 20px;
 `;
