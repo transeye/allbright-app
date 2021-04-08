@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { StyleSheet, Dimensions, StatusBar, ActivityIndicator } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
-import { useNavigation } from '@react-navigation/native';
+import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import { BlurView } from 'expo-blur';
 import dayjs from 'dayjs';
@@ -12,10 +12,9 @@ import config from '../../config';
 import * as utils from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Icons from '../components/Icons';
-import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
-import * as AuthContext from '../components/AuthContext';
+import Button, { TinyButton } from '../components/Button';
+import ImageInitials from '../components/ImageInitials';
 
 
 /**
@@ -24,6 +23,7 @@ import * as AuthContext from '../components/AuthContext';
  *
  */
 const IMAGE_HEIGHT = DeviceInfo.hasNotch() ? 210 : 170;
+const NOTCH = DeviceInfo.hasNotch();
 
 
 /**
@@ -35,39 +35,45 @@ const IMAGE_HEIGHT = DeviceInfo.hasNotch() ? 210 : 170;
  */
 export default function Event(props) {
 
-  const params = props.route.params;
-  const navigation = useNavigation();
-  const auth = React.useContext(AuthContext.Context);
-  const [ info, setInfo ] = React.useState({event: params});
-  React.useEffect(() => { getGetInfo(); }, []);
-  const img = { uri: info?.event?.cardImage?.url };
-  const time = getParseTime();
+  const info = props.route.params;
+  const navigation = Navi.useNavigation();
+  const [ users, setUsers ] = React.useState();
+  React.useEffect(() => { getUsers(); }, []);
+  const img = { uri: info.cardImage ?? info.heroImage };
   const maxLetter = DeviceInfo.hasNotch() ? 30 : 25;
+  const time = getParseTime();
 
   return (
     <S.SafeArea>
-      <BasicHeader name={utils.trimStr(info.event.title, maxLetter)} />
-      {!info ? <PlaceContainer /> : (
-        <S.ScrollView onScroll={onScroll} showsVerticalScrollIndicator={false}>
-          <S.ImageContainer>
-            <FastImage style={SS.img} resizeMode={'cover'} source={img} />
-            <S.BlurWrapper tint="dark" intensity={90}>
-              <FastImage style={SS.img} resizeMode={'contain'} source={img} />
-            </S.BlurWrapper>
-          </S.ImageContainer>
-          <S.InnerContainer>
-            <T.H3>{info.event.title}</T.H3>
-            <T.C>TIME & DATE</T.C>
-            <T.CM>{time}</T.CM>
-            <T.C>LOCATION</T.C>
-            <T.CMB>{info.event.location}</T.CMB>
-            <U.Space height={10} />
-            <T.CL opacity={1} color={'rgb(0, 0, 0)'}>
-              {getInnerContent()}
-            </T.CL>
-          </S.InnerContainer>
-        </S.ScrollView>
-      )}
+      <BasicHeader name={utils.trimStr(info.title, maxLetter)} />
+      <S.ScrollView>
+        <S.ImageContainer>
+          <FastImage style={SS.img} resizeMode={'cover'} source={img} />
+          <S.BlurWrapper tint="dark" intensity={90}>
+            <FastImage style={SS.img} resizeMode={'contain'} source={img} />
+          </S.BlurWrapper>
+        </S.ImageContainer>
+        <S.InnerContainer>
+          <T.H3>{info.title}</T.H3>
+          <T.C>TIME & DATE</T.C>
+          <T.CM>{time}</T.CM>
+          <T.C>LOCATION</T.C>
+          <T.CMB>{info.location}</T.CMB>
+          <U.Space height={10} />
+          <T.CL opacity={1} color={'rgb(0, 0, 0)'}>
+            {info.description}
+          </T.CL>
+        </S.InnerContainer>
+        <S.RowContainer>
+          <T.H4>Attendees ({info.attendees.length})</T.H4>
+          <TinyButton onPress={onSeeAttendees}>
+            SEE ALL
+          </TinyButton>
+        </S.RowContainer>
+        <S.SideScroll>
+          {users?.slice(0, 5).map(getUserInfo)}
+        </S.SideScroll>
+      </S.ScrollView>
       <S.SubContainer style={SS.shadow}>
         <Button onPress={onRsvp}>
           RSVP
@@ -81,8 +87,26 @@ export default function Event(props) {
    *
    *
    */
-  function onScroll(evt) {
+  function getUserInfo(elm) {
 
+    return (
+      <SU.Container key={elm.id}>
+        <ImageInitials size={'pxl'} {...elm} />
+        <U.Space height={10} />
+        <T.H4 style={SS.center}>
+          {elm.displayName}
+        </T.H4>
+        <U.Space height={5} />
+        <T.C style={SS.center} color={'rgb(65, 65, 67)'} opacity={0.7}>
+          {elm.jobTitle}
+        </T.C>
+        <U.Space height={5} />
+        <T.C style={SS.center} color={'rgb(65, 65, 67)'} opacity={0.7}>
+          {elm.jobCompany?.toUpperCase()}
+        </T.C>
+        <U.Space height={30} />
+      </SU.Container>
+    );
   }
 
   /**
@@ -90,14 +114,37 @@ export default function Event(props) {
    *
    *
    */
-  async function getGetInfo() {
+  async function getUsers() {
 
-    const { id } = props.route.params.sys;
-    const PATH_URL = config.BASE_PATH + '/api/content?event=' + id;
-    const opts = { headers: { JWT: auth.info.JWT } };
-    const data = await (await fetch(PATH_URL, opts)).json();
-    setInfo(data);
+    const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
+    const opts = { method: 'POST', body: JSON.stringify(info.attendees) };
+    const usersRaw = await (await fetch(PATH_URL, opts)).json();
+    const users = usersRaw?.filter(e => e)?.map(toScoreProfile)?.sort(byRank);
+    setUsers(users);
   }
+
+  /**
+   *
+   *
+   *
+   */
+  function toScoreProfile(elm) {
+
+    let score = 0;
+    if (elm.imageSrc) score += 5;
+    if (elm.jobCompany) score += 1;
+    if (elm.jobIndustry) score += 1;
+    if (elm.jobLevel) score += 1;
+    if (elm.jobTitle) score += 1;
+    return { ...elm, score };
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function byRank(a, b) { return b.score - a.score; }
 
   /**
    *
@@ -107,8 +154,8 @@ export default function Event(props) {
   function getParseTime() {
 
     if (!info) return;
-    const start = dayjs(info.event.startTime).format('ddd D MMM, YYYY | hh:mm');
-    const end = dayjs(info.event.endTime).format('hh:mmA');
+    const start = dayjs.unix(info.startTime).format('ddd D MMM, YYYY | hh:mm');
+    const end = dayjs.unix(info.endTime).format('hh:mmA');
     return start + ' - ' + end;
   }
 
@@ -117,28 +164,12 @@ export default function Event(props) {
    *
    *
    */
-  function getInnerContent() {
+  function onSeeAttendees() {
 
-    const blocks = info.event.description?.json?.content;
-    return blocks?.reduce(byParagraph, []);
-
-    /**
-     *
-     *
-     */
-    function byParagraph(acc, elm, idx) {
-      const curr = elm.content?.reduce(byText, '');
-      acc.push(<T.CL opacity={1} color={'rgb(0, 0, 0)'} key={idx}>{curr}</T.CL>);
-      return acc;
-    }
-
-    /**
-     *
-     *
-     */
-    function byText(acc, elm) {
-      return acc + elm.value;
-    }
+    props.navigation.navigate(
+      'Event.Attendees',
+      { attendees: users }
+    );
   }
 
   /**
@@ -190,8 +221,13 @@ S.SafeArea = styled.View`
   flex: 1;
 `;
 
-S.ScrollView = styled.ScrollView`
-  margin-bottom: 50px;
+S.ScrollView = styled.ScrollView.attrs(p => ({
+  showsVerticalScrollIndicator: false,
+  contentContainerStyle: [{
+    paddingBottom: NOTCH ? 120 : 100,
+  }]
+}))`
+
 `;
 
 S.PlaceContainer = styled.View`
@@ -230,4 +266,47 @@ S.SubContainer = styled.View`
   height: ${() => DeviceInfo.hasNotch() ? 100 : 80}px;
   background: ${p => p.theme.bg.primo};
   shadow-color: rgb(242, 231, 223);
+`;
+
+S.RowContainer = styled.View`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 0px 15px;
+`;
+
+S.SideScroll = styled.ScrollView.attrs(p => ({
+  horizontal: true,
+  showsHorizontalScrollIndicator: false,
+  contentContainerStyle: [{
+    paddingLeft: 15,
+    paddingRight: 5,
+  }]
+}))`
+
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const SU = {};
+
+SU.Container = styled.View`
+  width: 200px;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: ${p => p.theme.bg.primo};
+  margin-right: 10px;
+  padding: 20px 0px;
+  border-radius: 5px;
+  border-color: ${p => p.theme.bg.due};
+  border-width: 0.5px;
 `;

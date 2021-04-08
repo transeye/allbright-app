@@ -1,16 +1,31 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { ActivityIndicator, Platform } from 'react-native';
+import RN, { ActivityIndicator, Dimensions, StyleSheet } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useNavigation } from '@react-navigation/native';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
 
 import config from '../../config';
-import * as utils from '../utils';
+import * as c from '../constants';
+import * as firebase from '../utils/firebase';
+import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
-import Button from '../components/Button';
+import * as Atoms from '../atoms';
+import Button, { TinyButton } from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
+
+
+/**
+ *
+ *
+ *
+ */
+const TEST_ID = '6ff52d122fddcdbdb214d3a0602581b2';
+
 
 /**
  *
@@ -19,24 +34,25 @@ import ImageInitials from '../components/ImageInitials';
  */
 export default function Members(props) {
 
-  const [ isLoading, setIsLoading ] = React.useState(false);
+  const navigation = useNavigation();
+  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const [ isLoading, setIsLoading ] = React.useState(true);
   const [ text, onChangeText ] = React.useState();
-  const [ users, setUsers ] = React.useState();
+  const [ searchRes, setSearchRes ] = React.useState();
+  const [ accept, setAccept ] = React.useState();
+  const [ pendin, setPendin ] = React.useState();
+  const [ reject, setReject ] = React.useState();
+
   React.useEffect(() => { onInit(); }, []);
   React.useEffect(onSearchChange, [text]);
 
   return (
-    <S.Container>
+    <S.Scroll>
       <S.SearchContainer>
-        <S.SearchInput
-          value={text}
-          onChangeText={onChangeText}
-        />
+        <S.SearchInput value={text} onChangeText={onChangeText} />
       </S.SearchContainer>
-      <S.ScrollView showsVerticalScrollIndicator={false}>
-        {getSearchRes()}
-      </S.ScrollView>
-    </S.Container>
+      {getInnerContent()}
+    </S.Scroll>
   );
 
   /**
@@ -44,8 +60,11 @@ export default function Members(props) {
    *
    *
    */
-  async function onInit() {
-    console.log(`onInit`, onInit);
+  function getInnerContent() {
+
+    if (isLoading) return <S.ActivityIndicator />;
+    if (text) return users.map(getUser);
+    return <ConnsSummary />;
   }
 
   /**
@@ -53,20 +72,101 @@ export default function Members(props) {
    *
    *
    */
-  function getSearchRes() {
+  async function onInit() {
 
-    if (isLoading) {
-      return (
-        <React.Fragment>
-          <U.Space height={20} />
-          <ActivityIndicator />
-        </React.Fragment>
-      );
+    const maybeCurrAccept = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_ACCEPTED);
+    const maybeCurrPendin = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_PENDING);
+    const maybeCurrReject = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_REJECTED);
+
+    // if (maybeCurrAccept || maybeCurrPendin || maybeCurrReject) {
+    //   return RN.unstable_batchedUpdates(() => {
+    //     setAccept(JSON.parse(maybeCurrAccept ?? '[]'));
+    //     setPendin(JSON.parse(maybeCurrPendin ?? '[]'));
+    //     setReject(JSON.parse(maybeCurrReject ?? '[]'));
+    //     setIsLoading(false);
+    //   });
+    // }
+
+    const queries = [
+      { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'requesterId' }, value: { stringValue: userState.id } } } },
+      { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'receiverId'  }, value: { stringValue: userState.id } } } },
+    ];
+
+    const data = (await Promise.all(queries.map(query => firebase.query('connections', query)))).flat();
+    const ids = data.map(toOtherInfo);
+    const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
+    const opts = { method: 'POST', body: JSON.stringify(ids) };
+    const usersRaw = await (await fetch(PATH_URL, opts)).json();
+    const usersMap = new Map(usersRaw.map(elm => ([elm.id, elm])));
+    const connsByState = data.reduce(byStateToUserInfo, {});
+
+    const currAccept = connsByState['ACCEPTED']?.map(toScoreProfile)?.sort(byRank) ?? [];
+    const currPendin = connsByState['PENDING']?.map(toScoreProfile)?.sort(byRank)  ?? [];
+    const currReject = connsByState['REJECTED']?.map(toScoreProfile)?.sort(byRank) ?? [];
+
+    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_ACCEPTED, JSON.stringify(currAccept));
+    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_PENDING,  JSON.stringify(currPendin));
+    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_REJECTED, JSON.stringify(currReject));
+
+    RN.unstable_batchedUpdates(() => {
+      setAccept(currAccept);
+      setPendin(currPendin);
+      setReject(currReject);
+      setIsLoading(false);
+    });
+
+    /**
+     *
+     *
+     *
+     */
+    function byRank(a, b) { return b.score - a.score; }
+
+    /**
+     *
+     *
+     *
+     */
+    function toOtherInfo(elm) {
+
+      if (elm.requesterId === userState.id) return elm.receiverId;
+      return elm.requesterId;
     }
 
-    if (!users) return null;
-    if (!users.length) return null;
-    return users.map(getUser);
+    /**
+     *
+     *
+     *
+     */
+    function byStateToUserInfo(acc, elm) {
+
+      const amRequester = elm.requesterId === userState.id;
+      const otherId = amRequester ? elm.receiverId : elm.requesterId;
+      const userInfo = usersMap.get(otherId);
+
+      if(!acc[elm.state]) acc[elm.state] = [];
+      const info = {isMe: amRequester, user: userInfo, message: elm.message};
+      acc[elm.state].push(info);
+      return acc;
+    }
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function toScoreProfile(elm) {
+
+    let score = 0;
+    if (elm.isMe) score -= 5;
+    if (elm.message) score += 5;
+    if (elm.user.imageSrc) score += 5;
+    if (elm.user.jobCompany) score += 1;
+    if (elm.user.jobIndustry) score += 1;
+    if (elm.user.jobLevel) score += 1;
+    if (elm.user.jobTitle) score += 1;
+    return { ...elm, score };
   }
 
   /**
@@ -123,9 +223,104 @@ export default function Members(props) {
         <ImageInitials size={'big'} {...elm.item} />
         <S.InfoContainer>
           <T.H4>{name}</T.H4>
-          {!!desc && <T.CS>{utils.trimStr(desc, 40)}</T.CS>}
+          {!!desc && <T.CS>{u.trimStr(desc, 40)}</T.CS>}
         </S.InfoContainer>
       </S.InnerContainer>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function ConnsSummary(props) {
+
+    const onGoPending = () => navigation.push('Connect.Pending');
+
+    return (
+      <SC.ScrollView>
+        <SC.RowContainer>
+          <T.H4>Pending Connections ({pendin.length})</T.H4>
+          <TinyButton onPress={onGoPending}>
+            SEE ALL
+          </TinyButton>
+        </SC.RowContainer>
+        <SC.SideScroll>
+          {pendin.slice(0, 5).map(getPendingConn)}
+        </SC.SideScroll>
+        <SC.RowContainer>
+          <T.H4>My Connections ({accept.length})</T.H4>
+        </SC.RowContainer>
+        <SC.RowsWrapContainer>
+          {accept.map(getAcceptConn)}
+        </SC.RowsWrapContainer>
+      </SC.ScrollView>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getPendingConn(elm) {
+
+    return (
+      <SP.Container key={elm.user.id}>
+        <SP.Close onPress={() => {}}>
+          <I.Close width={14} height={14} />
+        </SP.Close>
+        <ImageInitials size={'pxl'} {...elm.user} />
+        <U.Space height={10} />
+        <T.H4 style={SS.center}>
+          {elm.user.displayName}
+        </T.H4>
+        <U.Space height={5} />
+        <T.C style={SS.center} color={'rgb(65, 65, 67)'} opacity={0.7}>
+          {elm.user?.jobTitle}
+        </T.C>
+        <U.Space height={5} />
+        <T.C style={SS.center} color={'rgb(65, 65, 67)'} opacity={0.7}>
+          {elm.user?.jobCompany?.toUpperCase()}
+        </T.C>
+        <U.Space height={30} />
+        {elm.isMe ? (
+          <SP.FadeButton>
+            REQUESTED
+          </SP.FadeButton>
+        ) : (
+          <SP.Button>
+            ACCEPT
+          </SP.Button>
+        )}
+      </SP.Container>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getAcceptConn(elm) {
+
+    return (
+      <SA.Container key={elm.user.id}>
+        <ImageInitials size={'pxl'} {...elm.user} />
+        <U.Space height={10} />
+        <T.H4 style={SS.center}>
+          {elm.user.displayName}
+        </T.H4>
+        <U.Space height={10} />
+        <T.C style={SS.center} color={'rgb(65, 65, 67)'} opacity={0.7}>
+          {elm.user?.jobIndustry}
+        </T.C>
+        <U.Space height={15} />
+        <TinyButton onPress={() => navigation.push('ChatPane', {users: [elm.user]})}>
+          MESSAGE
+        </TinyButton>
+      </SA.Container>
     );
   }
 }
@@ -136,13 +331,21 @@ export default function Members(props) {
  *
  *
  */
+const SS = StyleSheet.create({
+  center: { textAlign: 'center' }
+});
+
+
+/**
+ *
+ *
+ *
+ */
 const S = {};
 
-S.Container = styled.ScrollView`
-  flex: 1;
-`;
-
-S.ScrollView = styled.ScrollView`
+S.Scroll = styled.ScrollView.attrs(p => ({
+  showsVerticalScrollIndicator: false,
+}))`
   flex: 1;
 `;
 
@@ -167,15 +370,122 @@ S.SearchInput = styled.TextInput.attrs(p => ({
   border-width: 1px;
 `;
 
+S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
+
+}))`
+  margin-top: 20px;
+`;
+
 S.InnerContainer = styled.TouchableOpacity`
   width: 100%;
   display: flex;
   flex-direction: row;
-  padding: 5px 15px;
   padding-top: 15px;
   /* background: red; */
 `;
 
 S.InfoContainer = styled.View`
   margin-left: 10px;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const SC = {};
+
+SC.ScrollView = styled.ScrollView.attrs(p => ({
+  showsVerticalScrollIndicator: false,
+  contentContainerStyle: [{
+    paddingTop: 10,
+  }]
+}))`
+  flex: 1;
+  padding: 10px 0px;
+`;
+
+SC.RowContainer = styled.View`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 0px 15px;
+`;
+
+SC.SideScroll = styled.ScrollView.attrs(p => ({
+  horizontal: true,
+  showsHorizontalScrollIndicator: false,
+  contentContainerStyle: [{
+    paddingLeft: 15,
+    paddingRight: 5,
+  }]
+}))`
+  margin-bottom: 20px;
+`;
+
+SC.RowsWrapContainer = styled.View`
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+`;
+
+/**
+ *
+ *
+ *
+ */
+const SP = {};
+
+SP.Container = styled.View`
+  width: 200px;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: ${p => p.theme.bg.primo};
+  margin-right: 10px;
+  padding: 20px 0px;
+  border-radius: 5px;
+  border-color: ${p => p.theme.bg.due};
+  border-width: 0.5px;
+`;
+
+SP.Close = styled.TouchableOpacity`
+  position: absolute;
+  right: 10px;
+  top: 10px;
+`;
+
+SP.Button = styled(Button)`
+  margin-top: auto;
+  width: 100px;
+  height: 35px;
+`;
+
+SP.FadeButton = styled(Button)`
+  margin-top: auto;
+  width: 110px;
+  height: 35px;
+  background: rgb(137, 137, 137);
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const SA = {};
+
+SA.Container = styled.View`
+  width: ${Dimensions.get('window').width / 2}px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 `;

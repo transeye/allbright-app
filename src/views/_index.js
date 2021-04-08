@@ -43,9 +43,9 @@ import * as On from './Onboarding';
 import OnShort from './Onboarding.Short';
 import Login from './Login';
 import Reset from './Reset';
-import Home from './Home';
 import EventsInner from './Events';
 import Event from './Event';
+import EventAttendees from './Event.Attendees';
 import OnDemand from './OnDemand';
 import MyEvents from './MyEvents';
 import * as Edit from './Edit';
@@ -58,6 +58,7 @@ import Feed from './Feed';
 import Groups from './Groups';
 import Group from './Group';
 import Members from './Members';
+import ConnectPending from './Connect.Pending';
 import Profile from './Profile';
 import Labs from './Labs';
 import Activity from './Activity';
@@ -178,18 +179,20 @@ export function PostAuthStack() {
 
   return (
     <Stack.Navigator {...getSubProps()}>
-      <Stack.Screen name="TabNavigator"  component={TabNavigator}  options={getHeader} />
-      <Stack.Screen name="Messages"      component={Messages}      options={{headerShown: false}} />
-      <Stack.Screen name="NewMessage"    component={NewMessage}    options={{headerShown: false}} />
-      <Stack.Screen name="ChatPane"      component={ChatPane}      options={{headerShown: false}} />
-      <Stack.Screen name="Notifications" component={Notifications} options={{headerShown: false}} />
-      <Stack.Screen name="Settings"      component={Settings}      options={{headerShown: false}} />
-      <Stack.Screen name="Activity"      component={Activity}      options={{headerShown: false}} />
-      <Stack.Screen name="Event"         component={Event}         options={{headerShown: false}} />
-      <Stack.Screen name="Course"        component={Course}        options={{headerShown: false}} />
-      <Stack.Screen name="Group"         component={Group}         options={{headerShown: false}} />
-      <Stack.Screen name="Profile"       component={Profile}       options={{headerShown: false}} />
-      <Stack.Screen name="Test"          component={Test}          options={{headerShown: false}} />
+      <Stack.Screen name="TabNavigator"    component={TabNavigator}   options={getHeader} />
+      <Stack.Screen name="Messages"        component={Messages}       options={{headerShown: false}} />
+      <Stack.Screen name="NewMessage"      component={NewMessage}     options={{headerShown: false}} />
+      <Stack.Screen name="ChatPane"        component={ChatPane}       options={{headerShown: false}} />
+      <Stack.Screen name="Notifications"   component={Notifications}  options={{headerShown: false}} />
+      <Stack.Screen name="Settings"        component={Settings}       options={{headerShown: false}} />
+      <Stack.Screen name="Activity"        component={Activity}       options={{headerShown: false}} />
+      <Stack.Screen name="Event"           component={Event}          options={{headerShown: false}} />
+      <Stack.Screen name="Course"          component={Course}         options={{headerShown: false}} />
+      <Stack.Screen name="Group"           component={Group}          options={{headerShown: false}} />
+      <Stack.Screen name="Profile"         component={Profile}        options={{headerShown: false}} />
+      <Stack.Screen name="Test"            component={Test}           options={{headerShown: false}} />
+      <Stack.Screen name="Connect.Pending" component={ConnectPending} options={{headerShown: false}} />
+      <Stack.Screen name="Event.Attendees" component={EventAttendees} options={{headerShown: false}} />
     </Stack.Navigator>
   );
 
@@ -265,7 +268,8 @@ export function TabNavigator(props) {
 
   return (
     <Tab.Navigator {...subProps()}>
-      <Tab.Screen name="Connect" component={Connect}  />
+      <Tab.Screen name="Home"    component={Home}     />
+      <Tab.Screen name="Connect" component={Members}  />
       <Tab.Screen name="Academy" component={Academy}  />
       <Tab.Screen name="Events"  component={Events}   />
       <Tab.Screen name="Edit"    component={EditPart} />
@@ -279,19 +283,23 @@ export function TabNavigator(props) {
    */
   function subProps() {
 
+    const size = NOTCH ? 30 : 28;
+
     return {
-      initialRouteName: 'Connect',
+      initialRouteName: 'Home',
       tabBarOptions: {
         showLabel: true,
         activeTintColor: 'rgb(6, 189, 182)',
         inactiveTintColor: 'rgb(158, 158, 158)',
+        labelStyle: { marginBottom: NOTCH ? 0 : 5 },
+        style: { height: NOTCH ? 80 : 55 }
       },
       screenOptions: opts => ({
         tabBarIcon: subOpts => {
-          const subProps = {width: 30, height: 30, color: 'rgb(158, 158, 158)'};
+          const subProps = {width: size, height: size, color: 'rgb(158, 158, 158)'};
           if (subOpts.focused) subProps.color = 'rgb(6, 189, 182)';
-          if (opts.route.name === 'Home') { subProps.width = 32; subProps.height = 32; }
-          if (opts.route.name === 'Connect') { subProps.width = 35; subProps.height = 35; }
+          if (opts.route.name === 'Home') { subProps.width = (size + 2); subProps.height = (size + 2); }
+          if (opts.route.name === 'Connect') { subProps.width = (size + 5); subProps.height = (size + 5); }
           const CurrIcon = I[opts.route.name];
           return <CurrIcon {...subProps} />
         }
@@ -306,13 +314,12 @@ export function TabNavigator(props) {
  *
  *
  */
-export function Connect() {
+export function Home() {
 
   return (
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="Feed"    component={Feed} />
       <Top.Screen name="Groups"  component={Groups} />
-      <Top.Screen name="Members" component={Members} />
       <Top.Screen name="Labs"    component={Labs} />
     </Top.Navigator>
   );
@@ -327,7 +334,6 @@ export function Connect() {
     const TABS = [
       'Feed',
       'Groups',
-      'Members',
       'Labs'
     ];
 

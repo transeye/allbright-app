@@ -22,6 +22,7 @@
     "expo-haptics": "^9.0.0",
     "expo-media-library": "^11.0.0",
     "expo-notifications": "^0.9.0",
+    "fast-fuzzy": "^1.10.8",
     "firebase": "^8.2.9",
     "getstream": "^7.2.1",
     "jsonwebtoken": "^8.5.1",

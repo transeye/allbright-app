@@ -11,6 +11,7 @@ $ npx react-native run-android
 # utils command
 $ xcrun simctl list devices
 $ npx react-native run-ios --simulator="iPhone 8"
+$ npx react-native run-ios --simulator="iPhone 8 Plus"
 $ npx react-native run-ios --simulator="iPhone 12 Pro Max"
 $ npx react-native run-ios --simulator="iPhone 12 mini"
 $ npx react-native run-android --variant=release

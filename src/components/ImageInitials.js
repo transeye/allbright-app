@@ -70,7 +70,9 @@ export default function ImageInitials(props) {
  */
 const S = {};
 
-S.Container = styled.TouchableOpacity`
+S.Container = styled.TouchableOpacity.attrs(p => ({
+
+}))`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -86,6 +88,7 @@ S.Container = styled.TouchableOpacity`
     if (props.size === 'xl') return `width: 55px; height: 55px`;
     if (props.size === 'xxl') return `width: 75px; height: 75px`;
     if (props.size === 'px') return `width: 120px; height: 120px`;
+    if (props.size === 'pxl') return `width: 135px; height: 135px`;
     if (props.size === 'tx') return `width: 190px; height: 190px`;
   }}
 `;
@@ -104,6 +107,7 @@ S.Image = styled(FastImage)`
     if (props.size === 'xl') return `width: 55px; height: 55px`;
     if (props.size === 'xxl') return `width: 75px; height: 75px`;
     if (props.size === 'px') return `width: 120px; height: 120px`;
+    if (props.size === 'pxl') return `width: 135px; height: 135px`;
     if (props.size === 'tx') return `width: 190px; height: 190px`;
   }}
 `;
@@ -118,6 +122,7 @@ S.CM = styled(T.CM)`
     if (props.size === 'xl') return `font-size: 14px;`;
     if (props.size === 'xxl') return `font-size: 14px;`;
     if (props.size === 'px') return `font-size: 30px; line-height: 40px;`;
+    if (props.size === 'pxl') return `font-size: 35px; line-height: 45px;`;
     if (props.size === 'tx') return `font-size: 50px; line-height: 60px;`;
   }}
 `;

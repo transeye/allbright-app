@@ -2,13 +2,15 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { StyleSheet } from 'react-native';
 import FastImage from 'react-native-fast-image';
+import DeviceInfo from 'react-native-device-info';
+import { useNavigation } from '@react-navigation/native';
 
+import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Icons from '../components/Icons';
+import * as I from '../components/Icons';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
-import * as AuthContext from '../components/AuthContext';
 import Example from '../assets/images/41.png';
 
 
@@ -17,9 +19,7 @@ import Example from '../assets/images/41.png';
  *
  *
  */
-const RANDOM = [
-
-];
+const NOTCH = DeviceInfo.hasNotch();
 
 
 /**
@@ -29,40 +29,38 @@ const RANDOM = [
  */
 export default function Profile(props) {
 
-  const auth = React.useContext(AuthContext.Context);
+  const nav = useNavigation();
   const params = props.route.params;
 
   return (
-    <S.Container>
+    <S.ScrollView>
       <S.Header>
-        <S.IconWrapper bg={'transparent'} onPress={onPress}>
-          <Icons.ShortArrow />
+        <S.IconWrapper onPress={onBack}>
+          <I.ShortArrow />
         </S.IconWrapper>
-        <T.H1B>{params?.name}</T.H1B>
+        <T.H1C>{u.trimStr(params?.name, 18)}</T.H1C>
       </S.Header>
-      <S.ScrollView>
-        <S.InfoContainer>
-          <FastImage resizeMode={'cover'} source={Example} style={SS.image} />
-          <S.ImageWrapper>
-            <ImageInitials size={'tx'} {...params} />
-          </S.ImageWrapper>
-        </S.InfoContainer>
-        <U.Space height={120} />
-        <T.H2 style={{textAlign: 'center'}}>
-          {params?.name}
-        </T.H2>
-        <U.Space height={10} />
-        <S.ActionContainer>
-          <Button isTertiary={true} style={{flex: 1}}>
-            CONNECT
-          </Button>
-          <U.Space width={10} />
-          <Button style={{flex: 1}}>
-            MESSAGE
-          </Button>
-        </S.ActionContainer>
-      </S.ScrollView>
-    </S.Container>
+      <S.InfoContainer>
+        <FastImage resizeMode={'cover'} source={Example} style={SS.image} />
+        <S.ImageWrapper>
+          <ImageInitials size={'tx'} {...params} />
+        </S.ImageWrapper>
+      </S.InfoContainer>
+      <U.Space height={120} />
+      <T.H2 style={{textAlign: 'center'}}>
+        {params?.name}
+      </T.H2>
+      <U.Space height={10} />
+      <S.ActionContainer>
+        <Button isTertiary={true} style={SS.btn}>
+          CONNECT
+        </Button>
+        <U.Space width={10} />
+        <Button onPress={onMessage} style={SS.btn}>
+          MESSAGE
+        </Button>
+      </S.ActionContainer>
+    </S.ScrollView>
   );
 
   /**
@@ -70,8 +68,24 @@ export default function Profile(props) {
    *
    *
    */
-  function onPress() {
+  function onConnect() {}
+
+  /**
+   *
+   *
+   *
+   */
+  function onBack() {
     props.navigation.goBack();
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onMessage() {
+    nav.navigate('ChatPane', {users: [params]});
   }
 }
 
@@ -87,6 +101,9 @@ const SS = StyleSheet.create({
     height: 220,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10
+  },
+  btn: {
+    flex: 1
   }
 });
 
@@ -98,28 +115,22 @@ const SS = StyleSheet.create({
  */
 const S = {};
 
-S.Container = styled.View`
-  position: relative;
-  flex: 1;
+S.ScrollView = styled.ScrollView.attrs(p => ({
+  showsHorizontalScrollIndicator: false,
+  contentContainerStyle: [{
+    paddingHorizontal: 15,
+  }]
+}))`
+  margin-top: ${NOTCH ? 50 : 20}px;
 `;
 
 S.Header = styled.View`
-  zIndex: 1;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100px;
-  padding-top: 55px;
+  height: 60px;
   display: flex;
   flex-direction: row;
   align-items: center;
 `;
 
-S.ScrollView = styled.ScrollView`
-  padding: 0px 15px;
-  padding-top: 120px;
-`;
 
 S.InfoContainer = styled.View`
   position: relative;
@@ -145,16 +156,12 @@ S.ImageWrapper = styled.View`
 `;
 
 S.IconWrapper = styled.TouchableOpacity`
-  width: 50px;
-  height: 38px;
-  border-radius: 20px;
-  background: ${props => props.bg ?? 'rgb(243, 233, 226)'};
   display: flex;
   flex-direction: row;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  margin-left: 5px;
-  padding-right: 10px;
+  width: 40px;
+  height: 40px;
 `;
 
 S.ActionContainer = styled.View`

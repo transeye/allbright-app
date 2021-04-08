@@ -180,6 +180,19 @@ export const get = async (collection, doc) => {
 
 /**
  *
+ *  Example:
+ *
+ *  select: { fields: [{ fieldPath: 'requesterId' }] },
+ *  where: {
+ *    compositeFilter: {
+ *      op: 'AND',
+ *      filters: [
+ *        { fieldFilter: { op: 'EQUAL', field: { fieldPath: actorType }, value: { stringValue: TEST_ID } } },
+ *        { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'state' }, value: { stringValue: 'ACCEPTED' } } }
+ *      ]
+ *    }
+ *  }
+ *
  *
  *  Resources:
  *  - https://cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.documents/runQuery
@@ -189,7 +202,7 @@ export const query = async (collection, queryOpts) => {
   const name = `projects/${config.projectId}/databases/(default)/documents`;
   const PATH_URL = `${baseFirestore}/v1beta1/${name}:runQuery`;
   const accessToken = await getAccessToken();
-  const structuredQuery = { where: { fieldFilter: queryOpts }, from: [{collectionId: collection}] };
+  const structuredQuery = { ...queryOpts, from: [{collectionId: collection}] };
 
   const opts = {
     method: 'POST',
@@ -203,6 +216,7 @@ export const query = async (collection, queryOpts) => {
 
   const raw = await (await fetch(PATH_URL, opts)).json();
   if (raw.error) console.log('query:raw.error', raw.error);
+  if (raw.length === 1 && !raw[0].documents) return [];
   return raw.map(elm => utils.mapObj(elm.document.fields, utils.fromRawFire))
 };
 

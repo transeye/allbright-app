@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { StyleSheet } from 'react-native';
+import RN, { StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Nav from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
@@ -8,21 +8,15 @@ import dayjs from 'dayjs';
 import * as R from 'ramda';
 
 import config from '../../config';
+import * as c from '../constants';
+import * as firebase from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Icons from '../components/Icons';
-import * as AuthContext from '../components/AuthContext';
+import * as I from '../components/Icons';
 
 
 /**
  *
- *
- *
- */
-const KEY = '@EVENTS';
-
-
-/**
  *
  *
  *
@@ -30,14 +24,13 @@ const KEY = '@EVENTS';
 export default function Events(props) {
 
   const navigation = Nav.useNavigation();
-  const auth = React.useContext(AuthContext.Context);
+  const [ isLoading, setIsLoading ] = React.useState(true);
   const [ events, setEvents ] = React.useState();
-  const next = React.useMemo(getUpcomingEvents, [events]);
   React.useEffect(() => { onGetEvents(); }, []);
 
   return (
     <S.ScrollView>
-      {next?.slice(0, 4)?.map(getEvent)}
+      {events?.slice(0, 5)?.map(getEvent)}
     </S.ScrollView>
   );
 
@@ -48,16 +41,40 @@ export default function Events(props) {
    */
   async function onGetEvents() {
 
-    const maybeCache = await AsyncStorage.getItem(KEY);
-    if (maybeCache) setEvents(JSON.parse(maybeCache));
+    const maybeCache = await AsyncStorage.getItem(c.CACHE_EVENTS);
+    if (maybeCache) return RN.unstable_batchedUpdates(() => {
+      setIsLoading(false);
+      setEvents(JSON.parse(maybeCache));
+    });
 
-    const PATH_URL = config.BASE_PATH + '/api/content?events=true';
-    const opts = { headers: { JWT: auth.info.JWT } };
-    const data = await (await fetch(PATH_URL, opts)).json();
-    setEvents(data);
+    const query = {
+      where: {
+        fieldFilter: {
+          op: 'GREATER_THAN',
+          field: {fieldPath: 'startTime'},
+          value: {integerValue: dayjs().unix()}
+        }
+      },
+      orderBy: [
+        {
+          field: {fieldPath: 'startTime'},
+          direction: 'ASCENDING'
+        },
+        {
+          field: {fieldPath: '__name__'},
+          direction: 'ASCENDING'
+        }
+      ]
+    };
+
+    const data = await firebase.query('events', query);
+    RN.unstable_batchedUpdates(() => {
+      setEvents(data);
+      setIsLoading(false);
+    });
 
     const writeCache = JSON.stringify(data);
-    await AsyncStorage.setItem(KEY, writeCache);
+    await AsyncStorage.setItem(c.CACHE_EVENTS, writeCache);
   }
 
   /**
@@ -68,13 +85,13 @@ export default function Events(props) {
   function getEvent(elm) {
 
     const subProps = {
-      key: elm.sys.id,
+      key: elm.id,
       onPress: () => navigation.push('Event', elm),
     };
 
     return (
       <S.Container {...subProps}>
-        <FastImage style={SS.img} source={{uri: elm.cardImage.url}} />
+        <FastImage style={SS.img} source={{uri: elm.cardImage}} />
         <S.InfoContainer>
           <T.C color={'rgb(6, 189, 182)'}>
             {dayjs(elm.startTime).format('ddd D MMM | h:mmA')} GMT
@@ -84,49 +101,17 @@ export default function Events(props) {
             {elm.title}
           </T.CMB>
           <S.SubInfo>
-            <Icons.Location />
-            <T.CS opacity={1} color={'rgb(6, 189, 182)'}>
+            <I.Location />
+            <T.CS>
               {elm.location}
             </T.CS>
-            <T.CS opacity={1} style={{marginLeft: 'auto', color: 'black'}}>
-              {Math.floor(Math.random() * 100)} going
+            <T.CS opacity={1} style={{marginLeft: 'auto'}}>
+              {elm.attendees.length} going
             </T.CS>
           </S.SubInfo>
         </S.InfoContainer>
       </S.Container>
     );
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function getUpcomingEvents() {
-
-    if (!events) return;
-    const collections = events.eventCollection.items.slice();
-    return R.pipe(R.filter(isFuture), R.sort(oldFirst))(collections);
-
-    /**
-     *
-     *
-     */
-    function isFuture(event) {
-      const now = new Date().getTime();
-      const init = new Date(event.startTime).getTime();
-      return init >= now;
-    }
-
-    /**
-     *
-     *
-     */
-    function oldFirst(a, b) {
-      const aTime = new Date(a.startTime).getTime();
-      const bTime = new Date(b.startTime).getTime();
-      return aTime - bTime;
-    }
   }
 }
 
@@ -148,7 +133,9 @@ const SS = StyleSheet.create({
  */
 const S = {};
 
-S.ScrollView = styled.ScrollView`
+S.ScrollView = styled.ScrollView.attrs(p => ({
+  showsVerticalScrollIndicator: false,
+}))`
   padding-top: 10px;
 `;
 

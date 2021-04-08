@@ -96,7 +96,7 @@ export default function ChatPane(props) {
           <S.ImageWrapper>
             {maybeImageGroup()}
           </S.ImageWrapper>
-          <S.InfoContainer>
+          <S.InfoContainer onPress={onPressProfile}>
             <T.B4>{others?.reduce(getOthersName, []).join(', ')}</T.B4>
             <T.CS>{getSeenTimeOrMembers()}</T.CS>
           </S.InfoContainer>
@@ -131,6 +131,18 @@ export default function ChatPane(props) {
     RN.unstable_batchedUpdates(() => {
       setChannel(channel);
     });
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onPressProfile() {
+
+    console.log(`others.length`, others.length);
+    if (others.length > 1) return;
+    props.navigation.navigate('Profile', others[0]);
   }
 
   /**
@@ -430,7 +442,7 @@ S.BackWrapper = styled.TouchableOpacity`
   padding-left: 5px;
 `;
 
-S.ImageWrapper = styled.TouchableOpacity`
+S.ImageWrapper = styled.View`
   width: 40px;
   height: 40px;
   border-radius: 20px;

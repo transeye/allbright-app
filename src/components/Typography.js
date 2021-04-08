@@ -37,6 +37,21 @@ export const H1B = styled.Text`
  *
  *
  */
+export const H1C = styled.Text`
+  font-family: 'HK Grotesk';
+  font-style: normal;
+  font-weight: bold;
+  font-size: 30px;
+  line-height: 38px;
+  color: ${p => p.color ?? p.theme.txt.primo};
+`;
+
+
+/**
+ *
+ *
+ *
+ */
 export const H2 = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -119,6 +134,7 @@ export const C = styled.Text`
   line-height: 15px;
   letter-spacing: 1px;
   color: ${p => p.color || p.theme.txt.primo};
+  opacity: ${p => p.opacity ?? 1};
 `;
 
 

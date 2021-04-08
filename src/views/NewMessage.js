@@ -30,10 +30,7 @@ export default function NewMessage(props) {
     <S.Container behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <BasicHeader {...props} name={'New Message'} />
       <S.SearchContainer>
-        <S.SearchInput
-          value={text}
-          onChangeText={onChangeText}
-        />
+        <S.SearchInput value={text} onChangeText={onChangeText} />
       </S.SearchContainer>
       <S.ScrollView showsVerticalScrollIndicator={false}>
         {getSearchRes()}

@@ -14,7 +14,6 @@ import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
-import * as AuthContext from '../components/AuthContext';
 import { BasicHeader } from '../components/Header';
 
 

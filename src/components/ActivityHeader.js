@@ -16,6 +16,7 @@ import ImageInitials from './ImageInitials';
 export default function ActivityHeader(props) {
 
   const route = Navi.useRoute();
+  const navigation = Navi.useNavigation();
   const maybeActor = props.actor?.data;
   const time = dayjs(props.time).format('ddd DD MMMM HH:mm');
   const isPageActivity = (route.name === 'Activity');
@@ -23,7 +24,7 @@ export default function ActivityHeader(props) {
   return (
     <S.Container>
       <ImageInitials size={'mid'} {...maybeActor} />
-      <S.InfoContainer>
+      <S.InfoContainer onPress={onPressProfile}>
         <T.H4 color={'rgb(0, 0, 0)'}>
           {maybeActor.name}
         </T.H4>
@@ -43,6 +44,15 @@ export default function ActivityHeader(props) {
    *
    */
   function onPress() {}
+
+  /**
+   *
+   *
+   *
+   */
+  function onPressProfile() {
+    navigation.navigate('Profile', maybeActor);
+  }
 }
 
 
@@ -62,7 +72,7 @@ S.Container = styled.View`
   /* background: red; */
 `;
 
-S.InfoContainer = styled.View`
+S.InfoContainer = styled.TouchableOpacity`
   margin-left: 10px;
 
 `;

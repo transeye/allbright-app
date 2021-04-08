@@ -41,6 +41,23 @@ export const pause = (time, message) => {
  *
  *
  */
+export const groupArrByKey = (array, key) => {
+
+  return array.reduce((acc, elm) => {
+    const currKey = String(elm[key]);
+    if (!acc[currKey]) acc[currKey] = [];
+    acc[currKey].push(elm);
+    return acc;
+  }, {});
+};
+
+
+
+/**
+ *
+ *
+ *
+ */
 export const clean = obj => {
 
   const store = { ...obj };
