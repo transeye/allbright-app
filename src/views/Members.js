@@ -90,12 +90,14 @@ export default function Members(props) {
     const maybeCurrAccept = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_ACCEPTED);
     const maybeCurrPendin = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_PENDING);
     const maybeCurrReject = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_REJECTED);
+    const maybeCurrIdsWithStatus = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
 
     if (maybeCurrAccept || maybeCurrPendin || maybeCurrReject) {
       return RN.unstable_batchedUpdates(() => {
         setAccept(JSON.parse(maybeCurrAccept ?? '[]'));
         setPendin(JSON.parse(maybeCurrPendin ?? '[]'));
         setReject(JSON.parse(maybeCurrReject ?? '[]'));
+        setConnsIds(maybeCurrIdsWithStatus);
         setIsLoading(false);
       });
     }

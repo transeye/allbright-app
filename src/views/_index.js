@@ -59,6 +59,7 @@ import Feed from './Feed';
 import Groups from './Groups';
 import Group from './Group';
 import Members from './Members';
+import MembersSearch from './Members.Search';
 import ConnectPending from './Connect.Pending';
 import Profile from './Profile';
 import Labs from './Labs';
@@ -320,9 +321,10 @@ export function Home() {
 
   return (
     <Top.Navigator {...getSubProps()}>
-      <Top.Screen name="Feed"    component={Feed} />
-      <Top.Screen name="Groups"  component={Groups} />
-      <Top.Screen name="Labs"    component={Labs} />
+      <Top.Screen name="Feed"    component={Feed}          />
+      <Top.Screen name="Groups"  component={Groups}        />
+      <Top.Screen name="Members" component={MembersSearch} />
+      <Top.Screen name="Labs"    component={Labs}          />
     </Top.Navigator>
   );
 
@@ -336,11 +338,14 @@ export function Home() {
     const TABS = [
       'Feed',
       'Groups',
+      'Members',
       'Labs'
     ];
 
     return {
       initialRouteName: 'Feed',
+      lazy: true,
+      lazyPlaceholder: () => null,
       tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
     };
   }
