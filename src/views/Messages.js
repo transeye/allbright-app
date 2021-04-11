@@ -192,7 +192,7 @@ export default function Messages(props) {
 
       return (
         <S.CountWrapper count={count}>
-          <T.CS weight={'bold'} opacity={1}>
+          <T.CS color={'white'} weight={'bold'}>
             {count}
           </T.CS>
         </S.CountWrapper>

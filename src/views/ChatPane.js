@@ -54,6 +54,19 @@ const TIME_OPTS = {
  *
  *
  */
+const TIME_ONLINE = {
+  sameDay: '[today at] HH:mm',
+  lastDay: '[yesterday at] HH:mm',
+  lastWeek: 'dddd [at] HH:mm',
+  sameElse: 'DD/MM/YYYY',
+};
+
+
+/**
+ *
+ *
+ *
+ */
 const COLORS = [
   ''
 ];
@@ -150,14 +163,13 @@ export default function ChatPane(props) {
   function ChatInput(props) {
 
     const [ text, setText ] = React.useState();
-    const subProps = {value: text, onChangeText: setText, onSubmitEditing: onPress, blurOnSubmit: false};
     const hasText = !!text;
 
     return (
       <S.InputContainer>
-        <S.Input {...subProps} />
+        <S.Input {...getInputProps()} />
         {hasText && (
-          <S.Post onPress={onPress}>
+          <S.Post onPress={onPressSubmit}>
             <T.CMB>Send</T.CMB>
           </S.Post>
         )}
@@ -169,7 +181,21 @@ export default function ChatPane(props) {
      *
      *
      */
-    function onPress(evt) {
+    function getInputProps() {
+      return {
+        value: text,
+        onChangeText: setText,
+        onSubmitEditing: onPressSubmit,
+        blurOnSubmit: false,
+      };
+    }
+
+    /**
+     *
+     *
+     *
+     */
+    function onPressSubmit(evt) {
       evt.preventDefault();
       onSend(text);
       setText();
@@ -268,7 +294,7 @@ export default function ChatPane(props) {
     if (others?.length > 1) return '';
     const [ other = {} ] = others ?? [];
     const unixTime = Math.floor(other?.lastSeenAt / 1000);
-    const timeSeen = dayjs.unix(unixTime).calendar(null, TIME_OPTS);
+    const timeSeen = dayjs.unix(unixTime).calendar(null, TIME_ONLINE);
     return unixTime ? `last seen ${timeSeen}` : 'online';
   }
 

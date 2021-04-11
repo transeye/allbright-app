@@ -190,7 +190,7 @@ export const CS = styled.Text`
   font-weight: ${p => p?.weight ?? 'normal'};
   font-size: 12px;
   line-height: 15px;
-  color: ${p => p.theme.txt.primo};
+  color: ${p => p.color ?? p.theme.txt.primo};
   opacity: ${p => p.opacity ?? 1};
 `;
 

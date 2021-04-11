@@ -426,7 +426,7 @@ export default function Connect(props) {
           style={SS.sml}
           resizeMode='cover'
           source={FAKE_IMGS[idx]}
-          blurRadius={15}
+          blurRadius={25}
         />
         <U.Space height={15} />
         <SH.Line height={15} width={'80%'} />
