@@ -49,8 +49,7 @@ export default function Courses(props) {
     if (maybeCache) setCourses(JSON.parse(maybeCache));
 
     const PATH_URL = config.BASE_PATH + '/api/content?courses=true';
-    const opts = { headers: { JWT: auth.info.JWT } };
-    const data = await (await fetch(PATH_URL, opts)).json();
+    const data = await (await fetch(PATH_URL)).json();
     setCourses(data);
 
     const writeCache = JSON.stringify(data);

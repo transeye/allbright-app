@@ -55,11 +55,15 @@ export default function Event(props) {
         </S.ImageContainer>
         <S.InnerContainer>
           <T.H3>{info.title}</T.H3>
+          <U.Space height={NOTCH ? 20 : 15} />
           <T.C>TIME & DATE</T.C>
+          <U.Space height={NOTCH ? 5 : 3} />
           <T.CM>{time}</T.CM>
+          <U.Space height={NOTCH ? 20 : 15} />
           <T.C>LOCATION</T.C>
+          <U.Space height={NOTCH ? 5 : 3} />
           <T.CMB>{info.location}</T.CMB>
-          <U.Space height={10} />
+          <U.Space height={20} />
           <T.CL opacity={1} color={'rgb(0, 0, 0)'}>
             {info.description}
           </T.CL>
@@ -264,9 +268,9 @@ S.SubContainer = styled.View`
   bottom: 0;
   width: 100%;
   padding: 10px 15px;
-  height: ${() => DeviceInfo.hasNotch() ? 100 : 80}px;
+  height: ${NOTCH ? 100 : 65}px;
   background: ${p => p.theme.bg.primo};
-  shadow-color: rgb(242, 231, 223);
+  shadow-color: ${p => p.theme.isDark ? `rgb(242, 231, 223)` : `rgba(82, 61, 43, 0.5)`};
 `;
 
 S.RowContainer = styled.View`

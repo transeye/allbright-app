@@ -24,7 +24,6 @@ export default {
   // BASE_ANALYTICS: 'http://192.168.1.33:7000',
   BASE_ANALYTICS: 'https://allbright-analytics.herokuapp.com',
 
-
   /**
    *
    *

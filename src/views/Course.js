@@ -3,7 +3,7 @@ import { ActivityIndicator } from 'react-native';
 import styled from 'styled-components/native';
 import * as Nav from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
-// import { Video } from 'expo-av';
+import { Video } from 'expo-av';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
@@ -84,8 +84,7 @@ export default function Course(props) {
 
     const { id } = props.route.params.sys;
     const PATH_URL = config.BASE_PATH + '/api/content?course=' + id;
-    const opts = { headers: { JWT: auth.info.JWT } };
-    const data = await (await fetch(PATH_URL, opts)).json();
+    const data = await (await fetch(PATH_URL)).json();
     const lesson = R.head(data.lesson.lessonActivitiesCollection.items);
 
     setInfo(data.lesson);
@@ -180,8 +179,8 @@ S.VideoContainer = styled.View`
   background: ${p => p.theme.bg.primo};
 `;
 
-// S.Video = styled(Video)`
-S.Video = styled.View`
+// S.Video = styled.View`
+S.Video = styled(Video)`
   position: absolute;
   top: 0;
   height: 200px;
