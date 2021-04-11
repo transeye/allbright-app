@@ -2,7 +2,6 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { Platform, Keyboard, StatusBar } from 'react-native';
 
-
 import config from '../../config';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';

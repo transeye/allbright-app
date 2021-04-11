@@ -58,7 +58,7 @@ import Settings from './Settings';
 import Feed from './Feed';
 import Groups from './Groups';
 import Group from './Group';
-import Members from './Members';
+import Connect from './Connect';
 import MembersSearch from './Members.Search';
 import ConnectPending from './Connect.Pending';
 import Profile from './Profile';
@@ -68,6 +68,7 @@ import Courses from './Courses';
 import Course from './Course';
 import MyCourses from './MyCourses';
 import Test from './Test';
+import Report from './Report';
 
 
 /**
@@ -196,6 +197,7 @@ export function PostAuthStack() {
       <Stack.Screen name="Connect.Pending" component={ConnectPending} options={{headerShown: false}} />
       <Stack.Screen name="Event.Attendees" component={EventAttendees} options={{headerShown: false}} />
       <Stack.Screen name="Subscribe"       component={Subscribe}      options={{headerShown: false}} />
+      <Stack.Screen name="Report"          component={Report}         options={{headerShown: false}} />
     </Stack.Navigator>
   );
 
@@ -272,7 +274,7 @@ export function TabNavigator(props) {
   return (
     <Tab.Navigator {...subProps()}>
       <Tab.Screen name="Home"    component={Home}     />
-      <Tab.Screen name="Connect" component={Members}  />
+      <Tab.Screen name="Connect" component={Connect}  />
       <Tab.Screen name="Academy" component={Academy}  />
       <Tab.Screen name="Events"  component={Events}   />
       <Tab.Screen name="Edit"    component={EditPart} />

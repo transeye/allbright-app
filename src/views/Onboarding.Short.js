@@ -370,7 +370,9 @@ export function Goals(props) {
 
     return (
       <S.GoalOption {...subProps}>
-        <T.C color={color}>{elm}</T.C>
+        <T.CMX weight={'bold'} color={color}>
+          {elm}
+        </T.CMX>
       </S.GoalOption>
     );
   }

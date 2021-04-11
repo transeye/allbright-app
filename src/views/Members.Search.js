@@ -73,7 +73,7 @@ export default function MembersSearch(props) {
 
     RN.unstable_batchedUpdates(() => {
       setBaseUsers(topUsers);
-      setConnsIds(maybeConnsId);
+      setConnsIds(maybeConnsId ?? {});
       setIsLoading(false);
     });
   }

@@ -36,7 +36,7 @@ const NOTCH = DeviceInfo.hasNotch();
 export default function Event(props) {
 
   const info = props.route.params;
-  const navigation = Navi.useNavigation();
+  const nav = Navi.useNavigation();
   const [ users, setUsers ] = React.useState();
   React.useEffect(() => { getUsers(); }, []);
   const img = { uri: info.cardImage ?? info.heroImage };
@@ -91,7 +91,7 @@ export default function Event(props) {
 
     return (
       <SU.Container key={elm.id}>
-        <ImageInitials size={'pxl'} {...elm} />
+        <ImageInitials onPress={() => nav.navigate('Profile', elm)} size={'pxl'} {...elm} />
         <U.Space height={10} />
         <T.H4 style={SS.center}>
           {elm.displayName}
@@ -166,7 +166,7 @@ export default function Event(props) {
    */
   function onSeeAttendees() {
 
-    props.navigation.navigate(
+    nav.navigate(
       'Event.Attendees',
       { attendees: users }
     );
@@ -206,6 +206,7 @@ function PlaceContainer(props) {
 const SS = StyleSheet.create({
   img: { width: Dimensions.get('window').width, height: IMAGE_HEIGHT },
   shadow: { shadowOffset: { width: 0, height: 10 }, shadowOpacity: 1, shadowRadius: 10 },
+  center: { textAlign: 'center' },
 });
 
 

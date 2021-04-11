@@ -25,6 +25,7 @@ export const dark = {
   txt: {
     primo: 'rgb(228, 230, 235)'
   },
+  isDark: true,
 };
 
 
@@ -43,6 +44,7 @@ export const light = {
   txt: {
     primo: 'rgb(18, 18, 18)'
   },
+  isDark: false,
 };
 
 

@@ -24,6 +24,7 @@ export default {
   // BASE_ANALYTICS: 'http://192.168.1.33:7000',
   BASE_ANALYTICS: 'https://allbright-analytics.herokuapp.com',
 
+
   /**
    *
    *
@@ -43,7 +44,6 @@ export default {
    *
    */
   STREAM_PUBLIC: '3suahg46tpm9',
-  STREAM_SECRET: '6fvvyv28amxvw87kthmatwae6svvc9shdx9zdpagkf8cuwg76ae5sqnrvq7x7fq7',
   STREAM_APP_ID: '1117468',
 
   /**
@@ -51,8 +51,7 @@ export default {
    *
    *
    */
-  SENDBIRD_SECRET: '252fa106e4b7b000a0f9b15b218655311cd4e251',
-  SENDBIRD_APP_ID: 'D416874B-088C-4410-9E75-350055B60CBA',
+  SENDBIRD_APP_ID: '63874EE3-A924-416B-8766-F63916974751',
 
   /**
    *

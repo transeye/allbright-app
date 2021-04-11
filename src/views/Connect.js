@@ -42,7 +42,7 @@ const FAKE_IMGS = [ Imgs.AA, Imgs.AJ, Imgs.CE, Imgs.AC ];
  *
  *
  */
-export default function Members(props) {
+export default function Connect(props) {
 
   const nav = Navi.useNavigation();
   const userState = Recoil.useRecoilValue(Atoms.userState);
@@ -55,6 +55,7 @@ export default function Members(props) {
   const [ connsId, setConnsIds ] = React.useState();
   React.useEffect(() => { onInit(); }, []);
   React.useEffect(onSearchChange, [searchText]);
+  console.log(`connsId`, connsId);
 
   return (
     <S.Scroll>

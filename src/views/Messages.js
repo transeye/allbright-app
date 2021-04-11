@@ -1,6 +1,7 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { ActivityIndicator, Platform } from 'react-native';
+import RN, { ActivityIndicator, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import calendar from 'dayjs/plugin/calendar';
 import dayjs from 'dayjs';
@@ -13,7 +14,7 @@ import * as I from '../components/Icons';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
-import * as AuthContext from '../components/AuthContext';
+import * as Atoms from '../atoms';
 
 
 /**
@@ -44,7 +45,7 @@ const TIME_OPTS = {
  */
 export default function Messages(props) {
 
-  const auth = React.useContext(AuthContext.Context);
+  const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
   const [ channels, setChannels ] = React.useState();
   React.useEffect(() => { getChannels(); }, []);
@@ -101,13 +102,13 @@ export default function Messages(props) {
    */
   async function getChannels() {
 
+    const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
     const maybeCache = await AsyncStorage.getItem(c.CACHE_CHANNELS);
-    if (maybeCache) setChannels(JSON.parse(maybeCache));
-
-    // TODO
-    const channels = [];
-    setIsLoading(false);
-
+    if (maybeCache) RN.unstable_batchedUpdates(() => { setChannels(JSON.parse(maybeCache)); setIsLoading(false); });
+    const opts = {userId: userState.id, userToken: token};
+    const chatUser = await sb.connect(opts);
+    const channels = await sb.getChannels();
+    RN.unstable_batchedUpdates(() => { setChannels(channels); setIsLoading(false); });
     const writeCache = JSON.stringify(channels);
     await AsyncStorage.setItem(c.CACHE_CHANNELS, writeCache);
   }
@@ -119,13 +120,13 @@ export default function Messages(props) {
    */
   function getConvo(elm) {
 
-    const isFromMe = (elm.lastMessage._sender.userId === auth.info.USER.id);
+    const isFromMe = (elm.lastMessage._sender.userId === userState.id);
     const currOthers = getOthersInfo(elm);
     const isRead = currOthers.every(other => elm.cachedReadReceiptStatus[other.userId] >= elm.lastMessage.createdAt);
     const initials = currOthers.map(other => ([other?.firstName?.charAt(0), other?.lastName?.charAt(0)].join('')));
     const imgUrls = currOthers.map(other => other.plainProfileUrl);
     const time = dayjs.unix(Math.floor(elm.lastMessage.createdAt / 1000)).calendar(null, TIME_OPTS);
-    const subProps = {key: elm.url, onPress};
+    const subProps = {key: elm.url, onPress: onPressChannel};
 
     return (
       <S.ItemContainer {...subProps}>
@@ -154,8 +155,8 @@ export default function Messages(props) {
      *
      *
      */
-    function onPress() {
-      const params = { channel: elm };
+    function onPressChannel() {
+      const params = { channel: elm, users: currOthers };
       props.navigation.push('ChatPane', params);
     }
 
@@ -218,9 +219,9 @@ export default function Messages(props) {
   function getOthersInfo(channel) {
 
     if (!channel) return;
-    const byNotMyId = elm => elm.userId !== auth.info.USER.id;
+    const byNotMyId = elm => elm.userId !== userState.id;
     const others = channel.members.filter(byNotMyId);
-    return others.map(elm => ({...elm, ...elm.metaData}));
+    return others.map(elm => ({id: elm.userId, name: elm.nickname, ...elm, ...elm.metaData}));
   }
 
   /**
@@ -229,7 +230,7 @@ export default function Messages(props) {
    *
    */
   function getOthersName(acc, elm, idx, self) {
-    if (self.length === 1) return [elm.name ?? 'undefined'];
+    if (self.length === 1) return [elm.name ?? elm.nickname ?? 'undefined'];
     return acc.concat(elm.firstName);
   }
 }
@@ -290,6 +291,7 @@ S.ItemInnerBottom = styled.View`
   flex-direction: row;
   justify-content: space-between;
   align-items: stretch;
+  margin-top: 5px;
 `;
 
 S.MessageWrapper = styled.View`

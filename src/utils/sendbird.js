@@ -18,16 +18,11 @@ import config from '../../config';
  *
  *
  */
-export const getInstance = () => {
+export const getInstance = appId => {
 
-  let sendbirdInstance = SendBird.getInstance();
-
-  if (!sendbirdInstance) {
-    const APP_ID = config.SENDBIRD_APP_ID;
-    sendbirdInstance = new SendBird({appId: APP_ID});
-  }
-
-  return sendbirdInstance;
+  let sbInst = SendBird.getInstance();
+  if (!sbInst) sbInst = new SendBird({appId: config.SENDBIRD_APP_ID});
+  return sbInst;
 };
 
 
@@ -151,7 +146,7 @@ export const registerAPNSPushTokenForCurrentUser = ({
  */
 export const createChannel = ({
   instance = getInstance(),
-  inviteUserIds = [],
+  userIds = [],
   isDistinct = true,
 } = {}) => {
 
@@ -160,7 +155,7 @@ export const createChannel = ({
     instance
       .GroupChannel
       .createChannelWithUserIds(
-        inviteUserIds,
+        userIds,
         isDistinct,
         (channel, error) => {
           if (error) return reject(error);

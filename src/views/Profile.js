@@ -1,9 +1,9 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, ActionSheetIOS } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
-import { useNavigation } from '@react-navigation/native';
+import * as Navi from '@react-navigation/native';
 
 import * as u from '../utils';
 import * as U from '../components/Utils';
@@ -29,7 +29,7 @@ const NOTCH = DeviceInfo.hasNotch();
  */
 export default function Profile(props) {
 
-  const nav = useNavigation();
+  const nav = Navi.useNavigation();
   const params = props.route.params;
 
   return (
@@ -59,6 +59,10 @@ export default function Profile(props) {
         <Button onPress={onMessage} style={SS.btn}>
           MESSAGE
         </Button>
+        <U.Space width={10} />
+        <Button isTertiary={true} onPress={onOptions} style={SS.sml}>
+          <I.ThreeDots />
+        </Button>
       </S.ActionContainer>
     </S.ScrollView>
   );
@@ -87,6 +91,25 @@ export default function Profile(props) {
   function onMessage() {
     nav.navigate('ChatPane', {users: [params]});
   }
+
+  /**
+   *
+   *
+   *
+   */
+  function onOptions() {
+
+    const otps = {
+      options: [ 'Cancel', 'Report' ],
+      cancelButtonIndex: 0,
+      destructiveButtonIndex: 1,
+    };
+
+    ActionSheetIOS.showActionSheetWithOptions(otps, idx => {
+      if (idx === 0) return;
+      nav.navigate('Report', {profile: params});
+    });
+  }
 }
 
 
@@ -104,6 +127,9 @@ const SS = StyleSheet.create({
   },
   btn: {
     flex: 1
+  },
+  sml: {
+    width: 50
   }
 });
 
@@ -117,11 +143,9 @@ const S = {};
 
 S.ScrollView = styled.ScrollView.attrs(p => ({
   showsHorizontalScrollIndicator: false,
-  contentContainerStyle: [{
-    paddingHorizontal: 15,
-  }]
+  contentContainerStyle: [{paddingHorizontal: 15}]
 }))`
-  margin-top: ${NOTCH ? 50 : 20}px;
+  margin-top: ${NOTCH ? 40 : 20}px;
 `;
 
 S.Header = styled.View`

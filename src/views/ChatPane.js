@@ -1,18 +1,20 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { StyleSheet, Platform, useColorScheme } from 'react-native';
+import RN, { StyleSheet, Platform, FlatList } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
 import { BlurView } from 'expo-blur';
 import calendar from 'dayjs/plugin/calendar';
 import dayjs from 'dayjs';
-import { StreamChat } from 'stream-chat';
+import * as R from 'ramda';
 
 import config from '../../config';
-import * as c from '../constants';
 import * as sb from '../utils/sendbird';
+import * as c from '../constants';
+import * as u from '../utils';
+import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
@@ -40,9 +42,9 @@ dayjs.extend(calendar);
  *
  */
 const TIME_OPTS = {
-  sameDay: '[today at] HH:mm',
-  lastDay: '[yesterday at] HH:mm',
-  lastWeek: 'dddd [at] HH:mm',
+  sameDay: '[TODAY]',
+  lastDay: '[YESTERDAY]',
+  lastWeek: 'dddd',
   sameElse: 'DD/MM/YYYY',
 };
 
@@ -74,64 +76,40 @@ const NOTCH = DeviceInfo.hasNotch();
  */
 export default function ChatPane(props) {
 
+  // console.log(`ChatPane:props`, props.route.params);
+  const scrollViewRef = React.useRef();
+  const othersIds = R.pluck('id', props.route.params.users);
   const userState = Recoil.useRecoilValue(Atoms.userState);
-  const [ channel, setChannel ] = React.useState();
-  const [ messages, setMessages ] = React.useState();
+  const { channel, messages, onSend } = H.useWatchChannel({id: userState.id, othersIds});
   const others = React.useMemo(getOthersInfo, [channel]);
   const withDivider = React.useMemo(insertTimeDivider, [messages]);
-  React.useEffect(() => { onInit(); }, []);
-  // React.useEffect(() => { getMessages(); }, []);
-  const isDark = (useColorScheme() === 'dark');
-  const currTheme = isDark ? Theme.dark : Theme.light;
-  const isGroup = (others?.length > 1);
 
   return (
-    <S.Container isDark={isDark}>
-      {/* <FastImage source={isDark ? ImageWhite : ImageDark} style={SS.background} /> */}
-      <S.BlurWrapper tint={isDark ? 'dark' : 'light'} intensity={isDark ? 70 : 50}>
-        <S.HeaderContainer>
-          <S.BackWrapper onPress={() => props.navigation.pop()}>
-            <I.ShortArrow />
-          </S.BackWrapper>
-          <S.ImageWrapper>
-            {maybeImageGroup()}
-          </S.ImageWrapper>
-          <S.InfoContainer onPress={onPressProfile}>
-            <T.B4>{others?.reduce(getOthersName, []).join(', ')}</T.B4>
-            <T.CS>{getSeenTimeOrMembers()}</T.CS>
-          </S.InfoContainer>
-        </S.HeaderContainer>
-        <S.MessagesContainer>
-          {withDivider?.map(getMessageItem)}
-        </S.MessagesContainer>
+    <S.BlurWrapper>
+      <S.HeaderContainer>
+        <S.BackWrapper onPress={() => props.navigation.pop()}>
+          <I.ShortArrow />
+        </S.BackWrapper>
+        <S.ImageWrapper>
+          {maybeImageGroup()}
+        </S.ImageWrapper>
+        <S.InfoContainer onPress={onPressProfile}>
+          <T.B4>{others?.reduce(getOthersName, []).join(', ')}</T.B4>
+          <T.CS>{getSeenTimeOrMembers()}</T.CS>
+        </S.InfoContainer>
+      </S.HeaderContainer>
+      <S.AvoidingContainer>
+        <FlatList
+          data={withDivider}
+          renderItem={getMessageItem}
+          keyExtractor={e => e.messageId.toString()}
+          contentContainerStyle={{paddingHorizontal: 15}}
+          inverted={true}
+        />
         <ChatInput />
-      </S.BlurWrapper>
-    </S.Container>
+      </S.AvoidingContainer>
+    </S.BlurWrapper>
   );
-
-  /**
-   *
-   *
-   *
-   */
-  async function onInit() {
-
-    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    const chatToken = await AsyncStorage.getItem(c.CHAT_TOKEN);
-    if (!client.userID) await client.connectUser(userState, chatToken);
-
-    const othersIds = props.route.params.users.map(elm => elm.id);
-    const ids = othersIds.concat(userState.id);
-    const channel = client.channel('messaging', {members: ids});
-    const currState = await channel.create();
-    const currKeys = Object.keys(channel.state);
-    // console.log(`currKeys`, JSON.stringify(currKeys, null, 2));
-    // console.log(`channel.state.members`, JSON.stringify(channel.state.members, null, 2));
-
-    RN.unstable_batchedUpdates(() => {
-      setChannel(channel);
-    });
-  }
 
   /**
    *
@@ -140,7 +118,6 @@ export default function ChatPane(props) {
    */
   function onPressProfile() {
 
-    console.log(`others.length`, others.length);
     if (others.length > 1) return;
     props.navigation.navigate('Profile', others[0]);
   }
@@ -150,19 +127,19 @@ export default function ChatPane(props) {
    *
    *
    */
-  function getMessageItem(elm, idx) {
+  function getMessageItem(currElm) {
 
+    const elm = currElm.item;
     if (elm._type === 'divider') {
       return (
-        <S.TimeDividerContainer key={idx}>
+        <S.TimeDividerContainer key={elm.time}>
           <T.XS>{elm.time}</T.XS>
         </S.TimeDividerContainer>
       );
     }
 
-    return (
-      <Bubble key={idx} {...elm} />
-    );
+    elm.isMe = (elm._sender.userId === userState.id);
+    return <Bubble key={elm.messageId} {...elm} />;
   }
 
   /**
@@ -173,14 +150,15 @@ export default function ChatPane(props) {
   function ChatInput(props) {
 
     const [ text, setText ] = React.useState();
-    const subProps = {value: text, onChangeText: setText};
+    const subProps = {value: text, onChangeText: setText, onSubmitEditing: onPress, blurOnSubmit: false};
+    const hasText = !!text;
 
     return (
       <S.InputContainer>
         <S.Input {...subProps} />
-        {!!text && (
+        {hasText && (
           <S.Post onPress={onPress}>
-            <T.CMB>Post</T.CMB>
+            <T.CMB>Send</T.CMB>
           </S.Post>
         )}
       </S.InputContainer>
@@ -191,8 +169,9 @@ export default function ChatPane(props) {
      *
      *
      */
-    function onPress() {
-      onSendMessage(text);
+    function onPress(evt) {
+      evt.preventDefault();
+      onSend(text);
       setText();
     }
   }
@@ -205,7 +184,7 @@ export default function ChatPane(props) {
   function insertTimeDivider() {
 
     if (!messages) return;
-    return messages.reduce(byTimeDivider, []).reverse();
+    return messages.reduce(byTimeDivider, []);
 
     /**
      *
@@ -220,7 +199,7 @@ export default function ChatPane(props) {
         acc.push(elm);
 
         const time = dayjs.unix(Math.floor(elm.createdAt / 1000)).calendar(null, TIME_OPTS);
-        acc.push({_type: 'divider', time});
+        acc.push({_type: 'divider', time, messageId: 'divider-' + time});
         return acc;
       }
 
@@ -237,7 +216,7 @@ export default function ChatPane(props) {
         acc.push(elm);
 
         const time = dayjs.unix(Math.floor(elm.createdAt / 1000)).calendar(null, TIME_OPTS);
-        acc.push({_type: 'divider', time});
+        acc.push({_type: 'divider', time, messageId: 'divider-' + time});
         return acc;
       }
 
@@ -247,7 +226,7 @@ export default function ChatPane(props) {
 
       if (currTime.date() !== prevTime.date()) {
         const time = prevTime.calendar(null, TIME_OPTS);
-        acc.push({_type: 'divider', time});
+        acc.push({_type: 'divider', time, messageId: 'divider-' + time});
       }
 
       elm._type = 'message';
@@ -262,45 +241,7 @@ export default function ChatPane(props) {
    *
    *
    */
-  async function getMessages() {
-
-    // if (!channel) return;
-    // if (!channel.createPreviousMessageListQuery) return;
-    // const query = channel.createPreviousMessageListQuery();
-    // const responseQuery = await sb.getMessages(query);
-    // setMessages(responseQuery);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function renderBubble(subProps) {
-    // console.log(`renderBubble:subProps`, subProps);
-    return <Bubble {...subProps} />;
-  }
-
-  /**
-   *
-   *
-   *
-   */
   function getOthersInfo() {
-
-    if (!channel) return getOtherFromProps();
-    const byNotMyId = id => id !== userState.id;
-    const othersIds = Object.keys(channel.state.members).filter(byNotMyId);
-    const currOthers = othersIds.map(id => channel.state.members[id]);
-    return currOthers.map(elm => (elm.user));
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function getOtherFromProps() {
 
     const byNotMyId = id => id !== userState.id;
     const currOthers = props.route.params.users.filter(byNotMyId);
@@ -324,7 +265,7 @@ export default function ChatPane(props) {
    */
   function getSeenTimeOrMembers() {
 
-    if (isGroup) return '';
+    if (others?.length > 1) return '';
     const [ other = {} ] = others ?? [];
     const unixTime = Math.floor(other?.lastSeenAt / 1000);
     const timeSeen = dayjs.unix(unixTime).calendar(null, TIME_OPTS);
@@ -338,35 +279,9 @@ export default function ChatPane(props) {
    */
   function maybeImageGroup() {
 
-    if (isGroup) return <I.Group width={40} height={40} />;
+    if (others?.length > 1) return <I.Group width={40} height={40} />;
     const [ other = {} ] = others ?? [];
     return <ImageInitials size={'mid'} {...other} />;
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function onSendMessage(text) {
-
-    const raw = {
-      messageId: (Math.random() * 1000).toFixed(),
-      createdAt: new Date(),
-      _sender: { userId: 1 },
-      message: text,
-    };
-
-    setMessages(prev => prev.concat(raw));
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function renderFooter() {
-    return <U.Space height={30} />;
   }
 
   /**
@@ -409,17 +324,22 @@ const SS = StyleSheet.create({
  */
 const S = {};
 
-S.BlurWrapper = styled(BlurView)`
+S.BlurWrapper = styled(BlurView).attrs(p => ({
+  tint: p.theme.isDark ? 'dark' : 'light',
+  intensity: p.theme.isDark ? 70 : 50,
+}))`
   flex: 1;
 `;
 
-S.Container = styled.KeyboardAvoidingView.attrs(props => ({
+S.AvoidingContainer = styled.KeyboardAvoidingView.attrs(props => ({
   keyboardVerticalOffset: NOTCH ? -25 : 0,
-  behavior: Platform.OS === 'ios' ? 'padding' : 'height', // 'position'
+  // behavior: Platform.OS === 'ios' ? 'padding' : 'height',
+  contentContainerStyle: [{ flex: 1 }],
+  behavior: 'position',
 }))`
   flex: 1;
   position: relative;
-  background: ${p => p.isDark ? 'rgb(13, 20, 24)' : 'rgb(230, 221, 213)'};
+  background: ${p => p.theme.isDark ? 'rgb(13, 20, 24)' : 'rgb(230, 221, 213)'};
 `;
 
 S.HeaderContainer = styled.View`
@@ -431,6 +351,7 @@ S.HeaderContainer = styled.View`
   border-bottom-width: 0.5px;
   display: flex;
   flex-direction: row;
+  z-index: 2;
 `;
 
 S.BackWrapper = styled.TouchableOpacity`
@@ -458,7 +379,8 @@ S.InfoContainer = styled.TouchableOpacity`
 
 S.MessagesContainer = styled.ScrollView.attrs(p => ({
   contentContainerStyle: [{
-    justifyContent: 'flex-end'
+    flexDirection: 'column-reverse',
+    justifyContent: 'flex-start',
   }]
 }))`
   display: flex;
@@ -481,23 +403,27 @@ S.TimeDividerContainer = styled.View`
 S.InputContainer = styled.View`
   position: relative;
   width: 100%;
-  padding-bottom: ${NOTCH ? 30 : 5}px;
+  padding-bottom: ${NOTCH ? 30 : 0}px;
   background: ${p => p.theme.bg.primo};
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: flex-end;
 `;
 
 S.Input = styled.TextInput.attrs(p => ({
   selectionColor: p.theme.txt.primo,
   placeholder: 'Write a message...',
+  multiline: true,
+  placeholderTextColor: p.theme.isDark ? 'rgb(140, 140, 140)' : null,
 }))`
   flex: 1;
-  height: 40px;
+  min-height: 40px;
   font-size: 16px;
+  padding: 10px;
   padding-left: 10px;
   background: ${p => p.theme.bg.primo};
   color: ${p => p.theme.txt.primo};
+  text-align-vertical: top;
 `;
 
 S.Post = styled.TouchableOpacity`
@@ -508,4 +434,5 @@ S.Post = styled.TouchableOpacity`
   width: 50px;
   height: 20px;
   margin-right: 5px;
+  margin-bottom: 10px;
 `;

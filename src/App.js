@@ -73,14 +73,14 @@ export function SubApp() {
    */
   async function onConnect() {
 
-    if (!userState) return;
-    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    const chatToken = await AsyncStorage.getItem(c.CHAT_TOKEN);
-    const connRes = await client.connectUser(userState, chatToken);
-
-    const filter = { members: { $in: [userState.id] } };
-    const sort = [{ last_message_at: -1 }];
-    const channels = await client.queryChannels(filter, sort);
+    // if (!userState) return;
+    // const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    // const chatToken = await AsyncStorage.getItem(c.CHAT_TOKEN);
+    // const connRes = await client.connectUser(userState, chatToken);
+    //
+    // const filter = { members: { $in: [userState.id] } };
+    // const sort = [{ last_message_at: -1 }];
+    // const channels = await client.queryChannels(filter, sort);
   }
 
   /**

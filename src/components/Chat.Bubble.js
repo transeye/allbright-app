@@ -12,7 +12,6 @@ import * as I from './Icons';
  *
  */
 export default function Bubble(props) {
-  console.log(`props`, props);
 
   return (
     <S.Container {...props}>

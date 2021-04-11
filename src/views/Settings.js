@@ -20,7 +20,7 @@ import ImageInitials from '../components/ImageInitials';
  */
 export default function Settings(props) {
 
-  const navigation = Nav.useNavigation();
+  const nav = Nav.useNavigation();
   const [ currUser, setCurrUser ] = Recoil.useRecoilState(Atoms.userState);
   const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
   const opts = getOptions();
@@ -29,7 +29,7 @@ export default function Settings(props) {
   return (
     <S.Container>
       <S.Header>
-        <S.IconWrapper bg={'transparent'} onPress={() => navigation.goBack()}>
+        <S.IconWrapper bg={'transparent'} onPress={() => nav.goBack()}>
           <I.ShortArrow />
         </S.IconWrapper>
       </S.Header>
@@ -70,14 +70,14 @@ export default function Settings(props) {
   function getOptions() {
 
     return [
-      { name: 'TEST',               onPress: () => navigation.push('Test')                    },
-      { name: 'VIEW PROFILE',       onPress: () => navigation.push('Profile', auth.info.USER) },
-      { name: 'ACCOUNT DETAILS',    onPress: () => navigation.push('Account')                 },
-      { name: 'MEMBERSHIP',         onPress: () => navigation.push('Membership')              },
-      { name: 'SUPPORT',            onPress: () => navigation.push('Support')                 },
-      { name: 'PRIVACY POLICY',     onPress: () => navigation.push('Policy')                  },
-      { name: 'TERMS & CONDITIONS', onPress: () => navigation.push('Terms')                   },
-      { name: 'LOG OUT',            onPress: () => { onLogout(); }                            },
+      // { name: 'TEST',               onPress: () => nav.push('Test')              },
+      { name: 'VIEW PROFILE',       onPress: () => nav.push('Profile', currUser) },
+      { name: 'ACCOUNT DETAILS',    onPress: () => nav.push('Account')           },
+      { name: 'MEMBERSHIP',         onPress: () => nav.push('Membership')        },
+      { name: 'SUPPORT',            onPress: () => nav.push('Support')           },
+      { name: 'PRIVACY POLICY',     onPress: () => nav.push('Policy')            },
+      { name: 'TERMS & CONDITIONS', onPress: () => nav.push('Terms')             },
+      { name: 'LOG OUT',            onPress: () => { onLogout(); }               },
     ];
   }
 

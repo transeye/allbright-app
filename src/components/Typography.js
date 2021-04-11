@@ -149,7 +149,7 @@ export const CMX = styled.Text`
   font-weight: ${p => p?.weight ?? 'normal'};
   font-size: 15px;
   line-height: 21px;
-  color: ${p => p.theme.txt.primo};
+  color: ${p => p.color || p.theme.txt.primo};
 `;
 
 

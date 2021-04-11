@@ -121,6 +121,7 @@ S.Container = styled.View`
   padding-top: ${p => DeviceInfo.hasNotch() ? 55 : 25}px;
   padding-bottom: 10px;
   width: 100%;
+  z-index: 1;
   background: ${p => p.bg ?? p.theme.bg.primo};
   ${props => props.noBorder || `
     border-color: ${props.bg ?? props.theme.bg.due};
