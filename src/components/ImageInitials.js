@@ -55,10 +55,22 @@ export default function ImageInitials(props) {
 
     if (props.icon) return props.icon;
     if (props.inits) return props.inits;
-    if (!props.firstName && !props.lastName) return '';
+    if (!props.firstName && !props.lastName) return trySplitName();
     if (!props.firstName) return props.lastName?.charAt(0);
     if (!props.lastName) return props.firstName?.charAt(0);
     return props.firstName?.charAt(0) + props.lastName?.charAt(0);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function trySplitName() {
+
+    if (!props.name) return '';
+    const parts = props.name.split(' ');
+    return parts.map(elm => elm?.charAt(0)).join('');
   }
 }
 

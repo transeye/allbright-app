@@ -55,7 +55,6 @@ export default function Connect(props) {
   const [ connsId, setConnsIds ] = React.useState();
   React.useEffect(() => { onInit(); }, []);
   React.useEffect(onSearchChange, [searchText]);
-  console.log(`connsId`, connsId);
 
   return (
     <S.Scroll>

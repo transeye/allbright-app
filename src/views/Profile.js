@@ -1,10 +1,14 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { StyleSheet, ActionSheetIOS } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 
+import config from '../../config';
+import * as c from '../constants';
+import * as firebase from '../utils/firebase';
 import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -31,6 +35,7 @@ export default function Profile(props) {
 
   const nav = Navi.useNavigation();
   const params = props.route.params;
+  React.useEffect(() => { onInit(); }, []);
 
   return (
     <S.ScrollView>
@@ -66,6 +71,17 @@ export default function Profile(props) {
       </S.ActionContainer>
     </S.ScrollView>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  async function onInit() {
+
+    const maybeConnIds = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
+    console.log(`maybeConnIds`, maybeConnIds);
+  }
 
   /**
    *
