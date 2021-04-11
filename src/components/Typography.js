@@ -164,7 +164,7 @@ export const CM = styled.Text`
   font-weight: normal;
   font-size: 14px;
   line-height: 21px;
-  color: ${p => p.theme.txt.primo};
+  color: ${p => p.color ?? p.theme.txt.primo};
 `;
 
 

@@ -47,6 +47,7 @@ export default function Messages(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
+  const [ text, onChangeText ] = React.useState();
   const [ channels, setChannels ] = React.useState();
   React.useEffect(() => { getChannels(); }, []);
   const onNewMessage = () => props.navigation.push('NewMessage');
@@ -61,6 +62,9 @@ export default function Messages(props) {
         </S.Absolute>
       </BasicHeader>
       <S.ScrollView showsVerticalScrollIndicator={false}>
+        <S.SearchContainer>
+          <S.SearchInput value={text} onChangeText={onChangeText} />
+        </S.SearchContainer>
         {getChannelsRes()}
       </S.ScrollView>
     </S.Container>
@@ -249,6 +253,31 @@ S.Container = styled.View`
 
 S.ScrollView = styled.ScrollView`
   flex: 1;
+`;
+
+S.SearchContainer = styled.View`
+
+`;
+
+S.SearchInput = styled.TextInput.attrs(p => ({
+  selectionColor: p.theme.txt.primo,
+  autoCorrect: false,
+  autoCompleteType: 'off',
+  autoCorrect: false,
+  importantForAutofill: 'no',
+  dataDetectorTypes: 'none',
+  placeholder: 'Search...',
+}))`
+  height: 40px;
+  margin-top: 10px;
+  margin-horizontal: 15px;
+  font-size: 16px;
+  border-radius: 5px;
+  padding-left: 10px;
+  color: ${p => p.theme.txt.primo};
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
+  border-width: 1px;
 `;
 
 S.InnerContainer = styled.View`

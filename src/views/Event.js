@@ -48,9 +48,17 @@ export default function Event(props) {
       <BasicHeader name={utils.trimStr(info.title, maxLetter)} />
       <S.ScrollView>
         <S.ImageContainer>
-          <FastImage style={SS.img} resizeMode={'cover'} source={img} />
+          <FastImage
+            style={SS.img}
+            resizeMode={'cover'}
+            source={img}
+          />
           <S.BlurWrapper tint="dark" intensity={90}>
-            <FastImage style={SS.img} resizeMode={'contain'} source={img} />
+            <FastImage
+              style={SS.img}
+              resizeMode={'contain'}
+              source={img}
+            />
           </S.BlurWrapper>
         </S.ImageContainer>
         <S.InnerContainer>
@@ -62,7 +70,7 @@ export default function Event(props) {
           <U.Space height={NOTCH ? 20 : 15} />
           <T.C>LOCATION</T.C>
           <U.Space height={NOTCH ? 5 : 3} />
-          <T.CMB>{info.location}</T.CMB>
+          <T.CMB color={'#06BDB6'}>{info.location}</T.CMB>
           <U.Space height={20} />
           <T.CL opacity={1} color={'rgb(0, 0, 0)'}>
             {info.description}

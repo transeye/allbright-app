@@ -30,7 +30,7 @@ export default function Events(props) {
 
   return (
     <S.ScrollView>
-      {events?.slice(0, 5)?.map(getEvent)}
+      {events?.slice(0, 9)?.map(getEvent)}
     </S.ScrollView>
   );
 
@@ -94,7 +94,7 @@ export default function Events(props) {
         <FastImage style={SS.img} source={{uri: elm.cardImage}} />
         <S.InfoContainer>
           <T.C color={'rgb(6, 189, 182)'}>
-            {dayjs(elm.startTime).format('ddd D MMM | h:mmA')} GMT
+            {dayjs.unix(elm.startTime).format('ddd D MMM | h:mmA')} GMT
           </T.C>
           <U.Space height={5} />
           <T.CMB numberOfLines={3}>

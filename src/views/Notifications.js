@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Nav from '@react-navigation/native';
@@ -8,9 +9,9 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 
 import config from '../../config';
+import * as c from '../constants';
 import * as T from '../components/Typography'
-import * as Icons from '../components/Icons';
-import * as AuthContext from '../components/AuthContext';
+import * as Atoms from '../atoms';
 import { BasicHeader } from '../components/Header';
 import ImageInitials from '../components/ImageInitials';
 
@@ -40,17 +41,9 @@ const COLORS = {
  *
  *
  */
-const KEY = '@NOTIFICATIONS';
-
-
-/**
- *
- *
- *
- */
 export default function Notifications(props) {
 
-  const auth = React.useContext(AuthContext.Context);
+  const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ store, setStore ] = React.useState([]);
   React.useEffect(() => { onMountUpdate(); }, []);
 
@@ -70,17 +63,17 @@ export default function Notifications(props) {
    */
   async function onMountUpdate() {
 
-    const maybeCache = await AsyncStorage.getItem(KEY);
+    const tokenFeed = await AsyncStorage.getItem(c.FEED_TOKEN);
+    const maybeCache = await AsyncStorage.getItem(c.CACHE_NOTIFICATIONS);
     if (maybeCache) setStore(JSON.parse(maybeCache));
 
-    const { STREAM_TOKEN, STREAM_KEY, STREAM_APP, USER } = auth.info;
-    const client = stream.connect(STREAM_KEY, STREAM_TOKEN, STREAM_APP);
+    const client = stream.connect(config.STREAM_PUBLIC, tokenFeed, config.STREAM_APP_ID);
     const params = { limit: 20, mark_seen: true };
-    const data = await client.feed('notification', USER.id).get(params);
+    const data = await client.feed('notification', userState.id).get(params);
     setStore(data?.results);
 
     const writeCache = JSON.stringify(data?.results);
-    await AsyncStorage.setItem(KEY, writeCache);
+    await AsyncStorage.setItem(c.CACHE_NOTIFICATIONS, writeCache);
   }
 }
 
