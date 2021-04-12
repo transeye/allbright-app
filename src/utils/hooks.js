@@ -16,6 +16,17 @@ import * as sb from '../utils/sendbird';
  *
  *
  */
+export function useConnection() {
+
+  return {};
+}
+
+
+/**
+ *
+ *
+ *
+ */
 export function useWatchChannel(opts) {
 
   const [ channel, setChannel ] = React.useState();

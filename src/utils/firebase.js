@@ -284,7 +284,7 @@ export const create = async (collection, doc, data) => {
  *
  *
  */
-export const patch = async function patch(collection, doc, data) {
+export const patch = async (collection, doc, data) => {
 
   const name = `projects/${config.projectId}/databases/(default)/documents/${collection}/${doc}`;
   const paths = Object.keys(data).map(key => `updateMask.fieldPaths=${key}`).join('&');

@@ -1,10 +1,11 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { ActivityIndicator, Dimensions, StyleSheet, Image } from 'react-native';
+import RN, { ActivityIndicator, Dimensions, StyleSheet, Image, RefreshControl } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
+import { BlurView } from 'expo-blur';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
 
@@ -47,6 +48,7 @@ export default function Connect(props) {
   const nav = Navi.useNavigation();
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
+  const [ isRefresh, setIsRefresh ] = React.useState(false);
   const [ searchText, onChangeText ] = React.useState();
   const [ searchRes, setSearchRes ] = React.useState();
   const [ accept, setAccept ] = React.useState();
@@ -57,7 +59,7 @@ export default function Connect(props) {
   React.useEffect(onSearchChange, [searchText]);
 
   return (
-    <S.Scroll>
+    <S.Scroll refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
       <S.SearchContainer>
         <S.SearchInput
           onChangeText={onChangeText}
@@ -81,18 +83,29 @@ export default function Connect(props) {
   }
 
   /**
+   *
+   *
+   *
+   */
+  async function onRefresh() {
+    setIsRefresh(true);
+    await onInit(true);
+    setIsRefresh(false);
+  }
+
+  /**
    *  It's simpler than it looks.
    *
    *
    */
-  async function onInit() {
+  async function onInit(skipCache) {
 
     const maybeCurrAccept = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_ACCEPTED);
     const maybeCurrPendin = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_PENDING);
     const maybeCurrReject = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_REJECTED);
     const maybeCurrIdsWithStatus = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
 
-    if (maybeCurrAccept || maybeCurrPendin || maybeCurrReject) {
+    if (!skipCache && (maybeCurrAccept || maybeCurrPendin || maybeCurrReject)) {
       return RN.unstable_batchedUpdates(() => {
         setAccept(JSON.parse(maybeCurrAccept ?? '[]'));
         setPendin(JSON.parse(maybeCurrPendin ?? '[]'));
@@ -125,7 +138,7 @@ export default function Connect(props) {
     await AsyncStorage.setItem(c.CACHE_CONNECTIONS_REJECTED, JSON.stringify(currReject));
     await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(currIdsWithStatus));
 
-    RN.unstable_batchedUpdates(() => {
+    return RN.unstable_batchedUpdates(() => {
       setAccept(currAccept);
       setPendin(currPendin);
       setReject(currReject);
@@ -163,7 +176,7 @@ export default function Connect(props) {
       const userInfo = usersMap.get(otherId);
 
       if(!acc[elm.state]) acc[elm.state] = [];
-      const info = {isMe: amRequester, user: userInfo, message: elm.message};
+      const info = {id: elm.id, isMe: amRequester, user: userInfo, message: elm.message};
       acc[elm.state].push(info);
       return acc;
     }
@@ -394,12 +407,23 @@ export default function Connect(props) {
             REQUESTED
           </SP.FadeButton>
         ) : (
-          <SP.Button>
+          <SP.Button onPress={onAccept}>
             ACCEPT
           </SP.Button>
         )}
       </SP.Container>
     );
+
+    /**
+     *
+     *
+     *
+     */
+    async function onAccept() {
+      console.log(`onAccept:elm`, JSON.stringify(elm, null, 2));
+      await firebase.patch('connections', elm.id, {state: 'ACCEPTED'});
+      await onInit(true);
+    }
   }
 
   /**
@@ -425,12 +449,13 @@ export default function Connect(props) {
           style={SS.sml}
           resizeMode='cover'
           source={FAKE_IMGS[idx]}
-          blurRadius={25}
+          blurRadius={30}
         />
         <U.Space height={15} />
         <SH.Line height={15} width={'80%'} />
         <SH.Line width={'75%'} />
         <SH.Line width={'65%'} />
+        <SH.BlurView />
       </SP.Container>
     );
   }
@@ -693,6 +718,17 @@ SH.Line = styled.View`
   height: ${p => p.height ?? 10}px;
   background: ${p => p.theme.bg.due};
   width: ${p => p.width ?? '100%'};
+  border-radius: 3px;
+  margin-bottom: 15px;
+`;
 
-  margin-bottom: 20px;
+SH.BlurView = styled(BlurView).attrs(p => ({
+  tint: p.theme.isDark ? 'dark' : 'light',
+  intensity: 35,
+}))`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 `;

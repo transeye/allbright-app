@@ -17,14 +17,6 @@ import * as c from '../constants';
  *
  *
  */
-
-
-
-/**
- *
- *
- *
- */
 export const connect = async () => {
 
   const accessToken = await AsyncStorage.getItem(c.FEED_TOKEN);

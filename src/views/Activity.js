@@ -2,16 +2,25 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { Platform, Keyboard } from 'react-native';
+import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as stream from 'getstream';
 import * as R from 'ramda';
 
+import * as stream from '../utils/stream';
 import * as Atoms from '../atoms';
 import * as T from '../components/Typography';
 import { TinyButton } from '../components/Button';
 import { BasicHeader } from '../components/Header';
 import Activity from '../components/Activity';
 import ActivityLoading from '../components/ActivityLoading';
+
+
+/**
+ *
+ *
+ *
+ */
+const NOTCH = DeviceInfo.hasNotch();
 
 
 /**
@@ -70,9 +79,7 @@ export default function ActivityPage(props) {
         />
         <S.PostWrapper>
           <TinyButton width={55} onPress={onPressPost}>
-            <T.C>
-              POST
-            </T.C>
+            <T.C>POST</T.C>
           </TinyButton>
         </S.PostWrapper>
       </S.TextAreaContainer>
@@ -102,11 +109,8 @@ export default function ActivityPage(props) {
       reactions,
     };
 
-    AsyncStorage.getItem();
-    const { STREAM_TOKEN, STREAM_KEY, STREAM_APP, USER } = auth.info;
-
-    const client = stream.connect(STREAM_KEY, STREAM_TOKEN, STREAM_APP);
-    const ref = client.feed('public', USER.id);
+    const client = await stream.connect();
+    const ref = client.feed('public', 'base');
     const [ data = {} ] = (await ref.get(opts)).results;
     setStore(data);
   }
@@ -132,14 +136,7 @@ S.WaitContainer = styled.View`
 `;
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
-  keyboardVerticalOffset: -30,
-  behavior: Platform.OS === 'ios' ? 'padding' : 'height',
-}))`
-  flex: 1;
-`;
-
-S.Container = styled.KeyboardAvoidingView.attrs(props => ({
-  keyboardVerticalOffset: 70,
+  keyboardVerticalOffset: NOTCH ? -30 : 0,
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
 }))`
   flex: 1;
@@ -167,8 +164,8 @@ S.TextArea = styled.TextInput.attrs(p => ({
 }))`
   flex: 1;
   min-height: 30px;
-  padding: 15px 15px;
-  margin-bottom: 40px;
+  padding: 10px 10px;
+  margin-bottom: ${NOTCH ? 40 : 10}px;
   font-style: normal;
   font-weight: normal;
   font-size: 16px;
@@ -181,5 +178,5 @@ S.PostWrapper = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: center;
   align-items: flex-end;
-  padding-bottom: 40px;
+  padding-bottom: ${NOTCH ? 40 : 10}px;
 `;
