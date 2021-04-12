@@ -37,7 +37,20 @@ export const connect = async () => {
  *
  *
  */
+export const getPublic = async id => {
+
+  const client = await connect();
+  const opts = {limit: 30, reactions: { recent: true, counts: true }};
+  return await client?.feed('public', id).get(opts);
+};
+
+
+/**
+ *
+ *
+ *
+ */
 export const getChannels = async () => {
 
-  
+
 };

@@ -26,7 +26,7 @@ export default function ActivityHeader(props) {
       <ImageInitials size={'mid'} {...maybeActor} />
       <S.InfoContainer onPress={onPressProfile}>
         <T.H4 color={'rgb(0, 0, 0)'}>
-          {maybeActor.name}
+          {maybeActor?.name}
         </T.H4>
         <T.CS>{time}</T.CS>
       </S.InfoContainer>

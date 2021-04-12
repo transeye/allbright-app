@@ -4,15 +4,14 @@ import styled from 'styled-components/native';
 import * as c from '../constants';
 import config from '../../config';
 import * as firebase from '../utils/firebase';
+import * as stream from '../utils/stream';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Icons from '../components/Icons';
 import Button from '../components/Button';
 import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
-import Activity from '../components/Activity';
-import * as AuthContext from '../components/AuthContext';
 import { BasicHeader } from '../components/Header';
+import Activity from '../components/Activity';
 
 
 /**
@@ -32,7 +31,7 @@ export default function Group(props) {
       <BasicHeader noBorder={true} name={info.name} />
       <S.InnerContainer showsVerticalScrollIndicator={false}>
         <S.InnerInfo>
-          <S.Image source={{uri: info.imageSrc}} />
+          <S.Image source={{uri: info.imageSrc ?? info.headerImageUrl}} />
           <T.H3>{info.name}</T.H3>
           <U.Space height={10} />
           <T.CM>{info.description}</T.CM>
@@ -67,11 +66,8 @@ export default function Group(props) {
    *
    */
   async function onGetGroupFeed() {
-
-    const PATH_URL = `${config.BASE_PATH}/api/stream/group?id=${info.id}`;
-    const opts = { headers: { JWT: auth.info.JWT } };
-    const data = await (await fetch(PATH_URL, opts)).json();
-    setFeed(data);
+    const data = await stream.getPublic(info.id);
+    setFeed(data?.results);
   }
 
   /**
