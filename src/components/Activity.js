@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { useNavigation } from '@react-navigation/native';
+import * as Navi from '@react-navigation/native';
 
 import * as U from './Utils';
 import * as T from './Typography';
@@ -22,13 +22,13 @@ import * as AuthContext from './AuthContext';
  */
 export default function Activity(props) {
 
-  const navigation = useNavigation();
+  const navigation = Navi.useNavigation();
   const currUser = Recoil.useRecoilValue(Atoms.userState);
   const count = React.useMemo(getSummary, [props]);
   const hasMe = React.useMemo(checkHasMe, [props]);
   const hasSummary = React.useMemo(checkHasSummary, [props]);
   const dataObj = JSON.parse(props?.object ?? '{}');
-  const urls = (dataObj.urls ?? props.urls);
+  const urls = props.assets.map(elm => elm.url);
 
   return (
     <S.Container activeOpacity={props.noLink ? 1 : 0.8} onPress={onPressActivity}>

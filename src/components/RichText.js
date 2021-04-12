@@ -33,7 +33,7 @@ export default function RichText(props) {
 
     return (
       <S.InlineContainer>
-        <T.CMX color={'rgb(0, 0, 0)'}>
+        <T.CMX>
           {props[props.verb]}
         </T.CMX>
       </S.InlineContainer>
@@ -51,7 +51,7 @@ export default function RichText(props) {
     if (hasEntity) return getMaybeEntities(block);
 
     return (
-      <T.CMX key={block.key} color={'rgb(0, 0, 0)'}>
+      <T.CMX key={block.key}>
         {block.text}
       </T.CMX>
     );
