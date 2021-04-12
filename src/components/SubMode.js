@@ -14,7 +14,7 @@ export default function SubMode(props) {
       <S.CloseArea onPress={props.onClose}>
         <S.Line />
       </S.CloseArea>
-      <S.InnerContainer>
+      <S.InnerContainer flex={props.flex}>
         {props.children}
       </S.InnerContainer>
     </S.Container>
@@ -34,12 +34,12 @@ S.Container = styled.View`
   position: absolute;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  z-index: 2;
   background: rgba(0, 0, 0, 0.5);
 `;
 
 S.CloseArea = styled.TouchableOpacity`
-  flex: 2;
+  flex: 20;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -47,7 +47,8 @@ S.CloseArea = styled.TouchableOpacity`
 `;
 
 S.InnerContainer = styled.View`
-  flex: 3;
+  position: relative;
+  flex: ${p => p.flex ?? 30};
   background: ${p => p.theme.bg.primo};
   border-top-right-radius: 15px;
   border-top-left-radius: 15px;

@@ -11,10 +11,13 @@ import * as R from 'ramda';
 import config from '../../config';
 import * as utils from '../utils';
 import * as U from '../components/Utils';
+import * as I from '../components/Icons';
 import * as T from '../components/Typography';
+import { Tick } from '../components/Input';
 import { BasicHeader } from '../components/Header';
 import Button, { TinyButton } from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
+import SubMode from '../components/SubMode';
 
 
 /**
@@ -37,6 +40,8 @@ export default function Event(props) {
 
   const info = props.route.params;
   const nav = Navi.useNavigation();
+  const [ isRsvpLoading, setIsRsvpLoading ] = React.useState(false);
+  const [ isSubViewOpen, setIsSubViewOpen ] = React.useState(false);
   const [ users, setUsers ] = React.useState();
   React.useEffect(() => { getUsers(); }, []);
   const img = { uri: info.cardImage ?? info.heroImage };
@@ -45,6 +50,7 @@ export default function Event(props) {
 
   return (
     <S.SafeArea>
+      {isSubViewOpen && <RsvpSubView setIsOpen={setIsSubViewOpen} />}
       <BasicHeader name={utils.trimStr(info.title, maxLetter)} />
       <S.ScrollView>
         <S.ImageContainer>
@@ -87,7 +93,7 @@ export default function Event(props) {
         </S.SideScroll>
       </S.ScrollView>
       <S.SubContainer style={SS.shadow}>
-        <Button onPress={onRsvp}>
+        <Button isLoading={isRsvpLoading} onPress={onRsvp}>
           RSVP
         </Button>
       </S.SubContainer>
@@ -178,10 +184,9 @@ export default function Event(props) {
    */
   function onSeeAttendees() {
 
-    nav.navigate(
-      'Event.Attendees',
-      { attendees: users }
-    );
+    const pageView = 'Event.Attendees';
+    const pageOpts = { attendees: users };
+    nav.navigate(pageView, pageOpts);
   }
 
   /**
@@ -190,8 +195,45 @@ export default function Event(props) {
    *
    */
   async function onRsvp() {
+
     console.log('onRsvp');
+    // setIsRsvpLoading(true);
+    // await firebase.path('events', );
+    setIsSubViewOpen(true);
   }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+function RsvpSubView(props) {
+
+  const [ isVisi, setIsVisi ] = React.useState(true);
+
+  return (
+    <SubMode onClose={() => props.setIsOpen(false)} flex={NOTCH ? 15 : 20}>
+      <S.SubModeClose onPress={() => props.setIsOpen(false)}>
+        <I.Cross width={25} height={25} />
+      </S.SubModeClose>
+      <S.InnerSubMode>
+        <T.H2>You've RSVP'd to this event.</T.H2>
+        <U.Space height={NOTCH ? 20 : 10} />
+        <T.CM style={{textAlign: 'center'}}>
+          We’ll send you a reminder 1 hour before the
+          event starts. Add yourself to the RSVP list
+          so other members can connect with you.
+        </T.CM>
+        <U.Space height={35} />
+        <Tick isTrue={isVisi} onChange={() => setIsVisi(!isVisi)}>
+          INCLUDE ME IN RSVP LIST
+        </Tick>
+        <S.Button name={'OK'} onPress={() => {}} />
+      </S.InnerSubMode>
+    </SubMode>
+  );
 }
 
 
@@ -299,6 +341,36 @@ S.SideScroll = styled.ScrollView.attrs(p => ({
   }]
 }))`
 
+`;
+
+S.InnerSubMode = styled.View`
+  flex: 1;
+  padding: 20px;
+  padding-top: ${NOTCH ? 80 : 70}px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+`;
+
+S.SubModeClose = styled.TouchableOpacity`
+  z-index: 1;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 35px;
+  height: 35px;
+  border-radius: 20px;
+  background: ${p => p.theme.bg.due};
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+`;
+
+S.Button = styled(Button)`
+  margin-top: auto;
+  margin-bottom: ${NOTCH ? 25 : 0}px;
 `;
 
 

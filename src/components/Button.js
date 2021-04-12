@@ -28,7 +28,7 @@ export default function Button(props) {
   function getChildren() {
 
     if (props.isLoading) {
-      return <ActivityIndicator size={'small'} />;
+      return <S.ActivityIndicator />;
     }
 
     if (React.isValidElement(props.children)) {
@@ -76,7 +76,7 @@ export function TinyButton(props) {
   function getChildren() {
 
     if (props.isLoading) {
-      return <ActivityIndicator size={'small'} />;
+      return <S.ActivityIndicator />;
     }
 
     if (React.isValidElement(props.children)) {
@@ -113,6 +113,13 @@ S.Container = styled.TouchableOpacity`
     if (props.isWhite) return props.theme.bg.primo;
     return 'rgb(6, 189, 182)';
   }};
+`;
+
+S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
+  size: 'small',
+  color: p.theme.bg.primo,
+}))`
+
 `;
 
 

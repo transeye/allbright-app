@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { TextInput } from 'react-native';
+import * as I from './Icons';
 import * as T from './Typography';
 
 
@@ -80,11 +81,11 @@ export default function Input(props) {
 export function Tick(props) {
 
   return (
-    <ST.Container onClick={props.onChange}>
-      <ST.Tick isTrue={props.isTrue} />
-      <ST.Placeholder>
-        {props.children}
-      </ST.Placeholder>
+    <ST.Container onPress={props.onChange} style={props.style}>
+      <ST.TickWrapper>
+        {props.isTrue && <I.Tick />}
+      </ST.TickWrapper>
+      <T.C>{props.children}</T.C>
     </ST.Container>
   );
 }
@@ -124,22 +125,26 @@ S.Input = styled.TextInput`
  */
 const ST = {};
 
-ST.Container = styled.View`
+ST.Container = styled.TouchableOpacity`
   display: flex;
+  flex-direction: row;
   align-items: center;
 `;
 
-ST.Tick = styled.View`
-  width: 20px;
-  height: 20px;
-  background: ${props => props.isTrue ? 'rgb(6, 189, 182)' : 'white'};
+ST.TickWrapper = styled.View`
+  width: 22px;
+  height: 22px;
   border-radius: 2px;
-  border: 1px solid rgb(200, 200, 200);
+  background: ${p => p.theme.bg.primo};
+  border: 0.5px solid ${p => p.theme.bg.due};
   margin-right: 10px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 `;
 
 ST.Placeholder = styled.View`
-  flex: 1;
   font-size: 14px;
   color: rgba(65, 65, 67, 0.6);
 `;

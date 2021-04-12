@@ -39,7 +39,7 @@ import * as c from '../src/constants';
 // import CurrStory from './28.Notifications';
 // import CurrStory from './29.Settings';
 // import CurrStory from './30.Events';
-// import CurrStory from './31.Event';
+import CurrStory from './31.Event';
 // import CurrStory from './32.Courses';
 // import CurrStory from './33.Login';
 // import CurrStory from './34.Register';
@@ -54,7 +54,7 @@ import * as c from '../src/constants';
 // import CurrStory from './43.Chat.Bubble';
 // import CurrStory from './44.Lightbox';
 // import CurrStory from './45.Payment';
-import CurrStory from './46.Report';
+// import CurrStory from './46.Report';
 // import CurrStory from './99.Bench.Firebase';
 // import CurrStory from './99.Bench.Navigator';
 

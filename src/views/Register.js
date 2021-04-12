@@ -19,7 +19,6 @@ import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import Button from '../components/Button';
 import * as Atoms from '../atoms';
-import { Tick } from '../components/Input';
 import { BasicHeader } from '../components/Header';
 import SubMode from '../components/SubMode';
 
@@ -54,7 +53,7 @@ export default function Register(props) {
             <SM.InnerTop>
               <T.B1>Location</T.B1>
               <SM.TouchClose onPress={() => setIsLocOpen(false)}>
-                <I.Close />
+                <I.Cross width={32} height={32} />
               </SM.TouchClose>
             </SM.InnerTop>
             <SM.ScrollView>
@@ -437,6 +436,7 @@ SM.TouchClose = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  /* background: ${p => p.theme.bg.due}; */
   width: 35px;
   height: 35px;
   border-radius: 20px;
