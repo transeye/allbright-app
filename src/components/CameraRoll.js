@@ -2,12 +2,21 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { Dimensions, Image } from 'react-native';
 import * as MediaLibrary from 'expo-media-library';
+import DeviceInfo from 'react-native-device-info';
 import * as Haptic from 'expo-haptics';
 
 import * as U from './Utils';
 import * as T from './Typography';
 import Button from './Button';
 import * as I from './Icons';
+
+
+/**
+ *
+ *
+ *
+ */
+const NOTCH = DeviceInfo.hasNotch();
 
 
 /**
@@ -27,22 +36,24 @@ export default function CameraRoll(props) {
 
   return (
     <S.Container animationType={'slide'}>
-      <S.Header>
-        <U.ThreeColumns>
-          <S.CloseWrapper onPress={() => props.onClose()}>
-            <I.Close />
-          </S.CloseWrapper>
-          <T.H3>Camera roll</T.H3>
-          <TT.H3 onPress={() => props.onDone(store)}>
-            Done
-          </TT.H3>
-        </U.ThreeColumns>
-      </S.Header>
-      {hasPermission ? (
-        <S.ScrollView>
-          {photos?.map(getPreview)}
-        </S.ScrollView>
-      ) : <Permission />}
+      <S.InnerContainer>
+        <S.Header>
+          <U.ThreeColumns>
+            <S.CloseWrapper onPress={() => props.onClose()}>
+              <I.Cross width={30} height={30} />
+            </S.CloseWrapper>
+            <T.H3>Camera roll</T.H3>
+            <TT.H3 onPress={() => props.onDone(store)}>
+              Done
+            </TT.H3>
+          </U.ThreeColumns>
+        </S.Header>
+        {hasPermission ? (
+          <S.ScrollView>
+            {photos?.map(getPreview)}
+          </S.ScrollView>
+        ) : <Permission />}
+      </S.InnerContainer>
     </S.Container>
   );
 
@@ -148,13 +159,18 @@ S.Container = styled.Modal`
   flex: 1;
 `;
 
+S.InnerContainer = styled.View`
+  flex: 1;
+  background: ${p => p.theme.bg.zero};
+`;
+
 S.Header = styled.View`
   display: flex;
   flex-direction: row;
   align-items: flex-end;
   width: 100%;
-  height: 100px;
-  padding: 0px 15px;
+  height: ${NOTCH ? 100 : 70}px;
+  padding: 0px 10px;
   padding-bottom: 5px;
   border-bottom-width: 0.5px;
   border-color: rgb(242, 231, 223);

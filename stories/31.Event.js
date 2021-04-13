@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import Event from '../src/views/Event';
+import Events from '../src/views/Events';
 
 
 /**
@@ -82,7 +83,8 @@ export default function CurrentStory() {
 
   return (
     <Stack.Navigator screenOptions={{headerShown: false}}>
-      <Stack.Screen name="Wrapper" component={Wrapper} />
+      <Stack.Screen name="Event"  component={Wrapper} />
+      <Stack.Screen name="Events" component={Events} />
     </Stack.Navigator>
   );
 }

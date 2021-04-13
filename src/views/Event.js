@@ -1,6 +1,9 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { StyleSheet, Dimensions, StatusBar, ActivityIndicator } from 'react-native';
+import RN, { StyleSheet, Dimensions, StatusBar, ActivityIndicator } from 'react-native';
+import updateLocale from 'dayjs/plugin/updateLocale';
+import relativeTime from 'dayjs/plugin/relativeTime';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
@@ -10,9 +13,11 @@ import * as R from 'ramda';
 
 import config from '../../config';
 import * as utils from '../utils';
+import * as firebase from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
+import * as Atoms from '../atoms';
 import { Tick } from '../components/Input';
 import { BasicHeader } from '../components/Header';
 import Button, { TinyButton } from '../components/Button';
@@ -25,8 +30,39 @@ import SubMode from '../components/SubMode';
  *
  *
  */
-const IMAGE_HEIGHT = DeviceInfo.hasNotch() ? 210 : 170;
+dayjs.extend(updateLocale);
+dayjs.extend(relativeTime);
+
+/**
+ *
+ *
+ *  Resources:
+ *  - https://day.js.org/docs/en/customization/relative-time
+ */
+dayjs.updateLocale('en', {
+  relativeTime: {
+    past: '%s',
+    s:    '%ds',
+    m:    '%dM',
+    mm:   '0H %dM',
+    h:    '1H %dM',
+    hh:   '%dh',
+    d:    '1d',
+    dd:   '%dD',
+    M:    '%dd',
+    MM:   '%dm',
+  }
+});
+
+
+/**
+ *
+ *
+ *
+ */
 const NOTCH = DeviceInfo.hasNotch();
+const IMAGE_HEIGHT = NOTCH ? 210 : 170;
+const MAX_LETTER = NOTCH ? 30 : 25;
 
 
 /**
@@ -40,30 +76,30 @@ export default function Event(props) {
 
   const info = props.route.params;
   const nav = Navi.useNavigation();
+  const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isRsvpLoading, setIsRsvpLoading ] = React.useState(false);
   const [ isSubViewOpen, setIsSubViewOpen ] = React.useState(false);
   const [ users, setUsers ] = React.useState();
   React.useEffect(() => { getUsers(); }, []);
-  const img = { uri: info.cardImage ?? info.heroImage };
-  const maxLetter = DeviceInfo.hasNotch() ? 30 : 25;
-  const time = getParseTime();
+  // console.log(`userState`, JSON.stringify(userState, null, 2));
+  // console.log(`info`, JSON.stringify(info, null, 2));
 
   return (
     <S.SafeArea>
       {isSubViewOpen && <RsvpSubView setIsOpen={setIsSubViewOpen} />}
-      <BasicHeader name={utils.trimStr(info.title, maxLetter)} />
+      <BasicHeader name={utils.trimStr(info.title, MAX_LETTER)} />
       <S.ScrollView>
         <S.ImageContainer>
           <FastImage
             style={SS.img}
             resizeMode={'cover'}
-            source={img}
+            source={{uri: info.cardImage ?? info.heroImage}}
           />
           <S.BlurWrapper tint="dark" intensity={90}>
             <FastImage
               style={SS.img}
               resizeMode={'contain'}
-              source={img}
+              source={{uri: info.cardImage ?? info.heroImage}}
             />
           </S.BlurWrapper>
         </S.ImageContainer>
@@ -72,7 +108,7 @@ export default function Event(props) {
           <U.Space height={NOTCH ? 20 : 15} />
           <T.C>TIME & DATE</T.C>
           <U.Space height={NOTCH ? 5 : 3} />
-          <T.CM>{time}</T.CM>
+          <T.CM>{getParseTime()}</T.CM>
           <U.Space height={NOTCH ? 20 : 15} />
           <T.C>LOCATION</T.C>
           <U.Space height={NOTCH ? 5 : 3} />
@@ -93,9 +129,7 @@ export default function Event(props) {
         </S.SideScroll>
       </S.ScrollView>
       <S.SubContainer style={SS.shadow}>
-        <Button isLoading={isRsvpLoading} onPress={onRsvp}>
-          RSVP
-        </Button>
+        {getButtonState()}
       </S.SubContainer>
     </S.SafeArea>
   );
@@ -124,6 +158,43 @@ export default function Event(props) {
         </T.C>
         <U.Space height={30} />
       </SU.Container>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getButtonState() {
+
+    const now = dayjs().unix();
+    const isStarted = now > Number(info.startTime);
+    const isFinished = now > Number(info.endTime);
+    const inProgress = isStarted && !isFinished;
+    const amAttendee = info.attendees.includes(userState.id);
+
+    if (amAttendee && !isStarted) {
+      const text = `EVENT LIVE IN: ${dayjs.unix(info.startTime).fromNow(true)}`;
+      return <Button name={text} isTertiary={true} onPress={() => {}} />;
+    }
+
+    if (amAttendee && inProgress) {
+      const text = `EVENT LIVE: JOIN NOW`;
+      return <Button name={text} isTertiary={true} onPress={() => {}} />;
+    }
+
+    if (isFinished) {
+      const text = `EVENT WAS LIVE`;
+      return <Button name={text} isTertiary={true} onPress={() => {}} />;
+    }
+
+    return (
+      <Button
+        name="RSVP"
+        isLoading={isRsvpLoading}
+        onPress={onRsvp}
+      />
     );
   }
 
@@ -192,14 +263,40 @@ export default function Event(props) {
   /**
    *
    *
-   *
+   *  removeAllFromArray vs appendMissingElements
    */
   async function onRsvp() {
 
-    console.log('onRsvp');
-    // setIsRsvpLoading(true);
-    // await firebase.path('events', );
-    setIsSubViewOpen(true);
+    const updateToEvents = {
+      update: { name: 'projects/allbright-496e8/databases/(default)/documents/events/' + info.id },
+      updateMask: { fieldPaths: [] },
+      currentDocument: { exists: true },
+      updateTransforms: [{
+        fieldPath: 'attendees',
+        appendMissingElements: {
+          values: [{stringValue: userState.id }]
+        }
+      }]
+    };
+
+    const updateToUser = {
+      update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
+      updateMask: { fieldPaths: [] },
+      currentDocument: { exists: true },
+      updateTransforms: [{
+        fieldPath: 'events',
+        appendMissingElements: {
+          values: [{stringValue: info.id }]
+        }
+      }]
+    };
+
+    setIsRsvpLoading(true);
+    const res = await firebase.commit([updateToEvents, updateToUser]);
+    RN.unstable_batchedUpdates(() => {
+      setIsRsvpLoading(false);
+      setIsSubViewOpen(true);
+    });
   }
 }
 
@@ -214,10 +311,12 @@ function RsvpSubView(props) {
   const [ isVisi, setIsVisi ] = React.useState(true);
 
   return (
-    <SubMode onClose={() => props.setIsOpen(false)} flex={NOTCH ? 15 : 20}>
+    <SubMode onClose={() => props.setIsOpen(false)} flex={NOTCH ? 10 : 12}>
+      {/*
       <S.SubModeClose onPress={() => props.setIsOpen(false)}>
         <I.Cross width={25} height={25} />
       </S.SubModeClose>
+      */}
       <S.InnerSubMode>
         <T.H2>You've RSVP'd to this event.</T.H2>
         <U.Space height={NOTCH ? 20 : 10} />
@@ -227,10 +326,12 @@ function RsvpSubView(props) {
           so other members can connect with you.
         </T.CM>
         <U.Space height={35} />
+        {/*
         <Tick isTrue={isVisi} onChange={() => setIsVisi(!isVisi)}>
           INCLUDE ME IN RSVP LIST
         </Tick>
-        <S.Button name={'OK'} onPress={() => {}} />
+        */}
+        <S.Button name={'OK'} onPress={() => props.setIsOpen(false)} />
       </S.InnerSubMode>
     </SubMode>
   );
@@ -346,7 +447,7 @@ S.SideScroll = styled.ScrollView.attrs(p => ({
 S.InnerSubMode = styled.View`
   flex: 1;
   padding: 20px;
-  padding-top: ${NOTCH ? 80 : 70}px;
+  padding-top: 40px;
   display: flex;
   flex-direction: column;
   justify-content: center;

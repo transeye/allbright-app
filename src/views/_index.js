@@ -417,6 +417,7 @@ export function Events() {
     ];
 
     return {
+      lazy: true,
       initialRouteName: 'All Events',
       tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
     };

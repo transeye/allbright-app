@@ -1,8 +1,14 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import * as c from '../constants';
+import * as firebase from '../utils/firebase';
 import * as T from '../components/Typography';
+import * as Atoms from '../atoms';
 import Button from '../components/Button';
+import EventCard from '../components/Event.Card';
 
 
 /**
@@ -12,13 +18,17 @@ import Button from '../components/Button';
  */
 export default function MyEvents(props) {
 
-  const [ store, setStore ] = React.useState();
+  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const [ isLoading, setIsLoading ] = React.useState(true);
+  const [ events, setEvents ] = React.useState();
   React.useEffect(() => { getMyEvents(); }, []);
 
   return (
-    <S.Container>
-      <T.H1>MyEvents</T.H1>
-    </S.Container>
+    <S.ScrollView>
+      {events?.slice(0, 9)?.map(e => (
+        <EventCard key={e.id} {...e} />
+      ))}
+    </S.ScrollView>
   );
 
   /**
@@ -26,7 +36,14 @@ export default function MyEvents(props) {
    *
    *
    */
-  async function getMyEvents() {}
+  async function getMyEvents() {
+
+    const { events } = await firebase.get('users', userState.id);
+    const maybeCache = await AsyncStorage.getItem(c.CACHE_EVENTS);
+    const currEvents = JSON.parse(maybeCache).filter(elm => events.includes(elm.id));
+    setEvents(currEvents);
+    console.log(`currEvents`, JSON.stringify(currEvents, null, 2));
+  }
 }
 
 
@@ -37,9 +54,8 @@ export default function MyEvents(props) {
  */
 const S = {};
 
-S.Container = styled.View`
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+S.ScrollView = styled.ScrollView.attrs(p => ({
+  showsVerticalScrollIndicator: false,
+}))`
+  padding-top: 10px;
 `;

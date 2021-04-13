@@ -73,7 +73,7 @@ export const H3 = styled.Text`
   font-weight: bold;
   font-size: 20px;
   line-height: 25px;
-  color: ${p => p.theme.txt.primo};
+  color: ${p => p.color ?? p.theme.txt.primo};
 `;
 
 

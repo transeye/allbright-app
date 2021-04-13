@@ -313,6 +313,32 @@ export const patch = async (collection, doc, data) => {
  *
  *
  *
+ */
+export const commit = async writes => {
+
+  const PATH_URL = `${baseFirestore}/v1/projects/${config.projectId}/databases/(default)/documents:commit`;
+  const accessToken = await getAccessToken();
+
+  const opts = {
+    method: 'POST',
+    body: JSON.stringify({writes}),
+    headers: {
+      'Authorization': `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    },
+  };
+
+  const raw = await (await fetch(PATH_URL, opts)).json();
+  if (raw?.error) console.log('patch:raw?.error', raw?.error);
+  return raw;
+};
+
+
+/**
+ *
+ *
+ *
  *
  *  Resources:
  *  -

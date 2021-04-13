@@ -38,11 +38,11 @@ export default function CreatePost(props) {
           <S.HeaderContainer>
             <U.ThreeColumns>
               <S.CloseWrapper onPress={props.onClose}>
-                <I.Close />
+                <I.Cross width={30} height={30} />
               </S.CloseWrapper>
               <T.H3>Create post</T.H3>
               <Button onPress={onPost} style={{width: 80, borderRadius: 4, height: 32}}>
-                <TT.H3>Post</TT.H3>
+                <TT.H4>Post</TT.H4>
               </Button>
             </U.ThreeColumns>
           </S.HeaderContainer>
@@ -50,9 +50,7 @@ export default function CreatePost(props) {
             <S.PreviewTop>
               <ImageInitials size={'mid'} isMe={true} />
               <S.PreviewInfo>
-                <T.CMB color={'black'}>
-                  {currUser.name}
-                </T.CMB>
+                <T.CMB>{currUser.name}</T.CMB>
                 <T.CS>Posting to Feed</T.CS>
               </S.PreviewInfo>
             </S.PreviewTop>
@@ -72,11 +70,13 @@ export default function CreatePost(props) {
               {hasPermission ? <Preview onPress={() => setIsPreviewOpen(true)} photos={photos} /> : <Permission />}
               {isPreviewOpen && <CameraRoll onClose={() => setIsPreviewOpen(false)} />}
             </S.CameraContainer>
+            {/*
             <S.Option>
               <I.Poll color={'rgb(50, 250, 0)'} width={35} height={35} />
               <U.Space width={10} />
               <T.H4 weight={'normal'} color={'black'}>Create Poll</T.H4>
             </S.Option>
+            */}
           </S.ScrollView>
         </S.Container>
       </S.SafeContainer>
@@ -245,13 +245,14 @@ S.TextArea = styled.TextInput.attrs(p => ({
   placeholderTextColor: p.theme.txt.primo,
 }))`
   margin-top: 10px;
-  min-height: 90px;
+  min-height: 110px;
   border-width: 0.5px;
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};
   border-radius: 4px;
   padding: 10px;
   margin-bottom: 10px;
+  font-size: 16px;
 `;
 
 S.MediaContainer = styled.View`
@@ -299,7 +300,7 @@ S.Option = styled.TouchableOpacity`
  */
 const TT = {};
 
-TT.H3 = styled(T.H3)`
+TT.H4 = styled(T.H4)`
   color: rgb(255, 255, 255);
 `;
 
