@@ -57,10 +57,7 @@ export default function Events(props) {
   async function onGetEvents(skipCache) {
 
     const maybeCache = await AsyncStorage.getItem(c.CACHE_EVENTS);
-    if (maybeCache && !skipCache) return RN.unstable_batchedUpdates(() => {
-      setIsLoading(false);
-      setEvents(JSON.parse(maybeCache));
-    });
+    if (maybeCache && !skipCache) RN.unstable_batchedUpdates(() => { setIsLoading(false); setEvents(JSON.parse(maybeCache)); });
 
     const query = {
       where: {
@@ -83,10 +80,7 @@ export default function Events(props) {
     };
 
     const data = await firebase.query('events', query);
-    RN.unstable_batchedUpdates(() => {
-      setEvents(data);
-      setIsLoading(false);
-    });
+    RN.unstable_batchedUpdates(() => { setEvents(data); setIsLoading(false); });
 
     const writeCache = JSON.stringify(data);
     await AsyncStorage.setItem(c.CACHE_EVENTS, writeCache);

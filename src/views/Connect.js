@@ -401,7 +401,7 @@ export default function Connect(props) {
         <T.C style={SS.center} color={'rgb(65, 65, 67)'} opacity={0.7}>
           {elm.user?.jobCompany?.toUpperCase()}
         </T.C>
-        <U.Space height={30} />
+        <U.Space height={20} />
         {elm.isMe ? (
           <SP.FadeButton>
             REQUESTED

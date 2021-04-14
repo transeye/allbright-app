@@ -119,6 +119,19 @@ export const mapToArr = (obj, callback) => {
  *
  *
  */
+export const filterToArray = (obj, callback) => {
+
+  return Object.keys(obj).filter((key, idx) => {
+    return callback(key, obj[key], idx);
+  }).map(key => ({ key, ...obj[key] }));
+}
+
+
+/**
+ *
+ *
+ *
+ */
 export const mapObj = (obj, callback) => {
 
   return Object.keys(obj).reduce((acc, key, idx) => {

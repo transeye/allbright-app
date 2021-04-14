@@ -1,13 +1,16 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { ActivityIndicator, Platform } from 'react-native';
+import RN, { ActivityIndicator, Platform, FlatList } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import calendar from 'dayjs/plugin/calendar';
+import { StreamChat } from 'stream-chat';
 import dayjs from 'dayjs';
+import * as R from 'ramda';
 
+import config from '../../config';
 import * as c from '../constants';
-import * as sb from '../utils/sendbird';
+import * as u from '../utils/index.js';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
@@ -49,7 +52,7 @@ export default function Messages(props) {
   const [ isLoading, setIsLoading ] = React.useState(true);
   const [ text, onChangeText ] = React.useState();
   const [ channels, setChannels ] = React.useState();
-  React.useEffect(() => { getChannels(); }, []);
+  React.useEffect(() => { onInit(); }, []);
   const onNewMessage = () => props.navigation.push('NewMessage');
 
   return (
@@ -61,12 +64,7 @@ export default function Messages(props) {
           </S.IconWrap>
         </S.Absolute>
       </BasicHeader>
-      <S.ScrollView showsVerticalScrollIndicator={false}>
-        <S.SearchContainer>
-          <S.SearchInput value={text} onChangeText={onChangeText} />
-        </S.SearchContainer>
-        {getChannelsRes()}
-      </S.ScrollView>
+      {getInnerContent()}
     </S.Container>
   );
 
@@ -75,28 +73,57 @@ export default function Messages(props) {
    *
    *
    */
-  function getChannelsRes() {
+  function getInnerContent() {
 
     if (isLoading) {
       return (
-        <React.Fragment>
+        <S.Container>
+          <S.SearchContainer>
+            <S.SearchInput value={text} onChangeText={onChangeText} />
+          </S.SearchContainer>
           <U.Space height={20} />
           <ActivityIndicator />
-        </React.Fragment>
+        </S.Container>
       );
     }
 
     if (!channels?.length) {
       return (
-        <S.InnerContainer>
-          <U.Space height={20} />
-          <T.CM>No conversations.</T.CM>
-          <T.CM>Why you don't start a new one?</T.CM>
-        </S.InnerContainer>
+        <S.Container>
+          <S.SearchContainer>
+            <S.SearchInput value={text} onChangeText={onChangeText} />
+          </S.SearchContainer>
+          <S.InnerContainer>
+            <U.Space height={20} />
+            <T.CM>No conversations.</T.CM>
+            <T.CM>Why you don't start a new one?</T.CM>
+          </S.InnerContainer>
+        </S.Container>
       );
     };
 
-    return channels?.map(getConvo);
+    return (
+      <FlatList
+        data={[{isSearch: true, id: '_'}, ...channels]}
+        renderItem={subRender}
+        keyExtractor={elm => elm.id}
+      />
+    );
+
+    /**
+     *
+     *
+     *
+     */
+    function subRender(elm) {
+
+      if (!elm.item.isSearch) return getConvo(elm.item);
+      return (
+        <S.SearchContainer>
+          <S.SearchInput value={text} onChangeText={onChangeText} />
+        </S.SearchContainer>
+      );
+    }
   }
 
   /**
@@ -104,17 +131,136 @@ export default function Messages(props) {
    *
    *
    */
-  async function getChannels() {
+  async function onInit() {
 
-    const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
     const maybeCache = await AsyncStorage.getItem(c.CACHE_CHANNELS);
     if (maybeCache) RN.unstable_batchedUpdates(() => { setChannels(JSON.parse(maybeCache)); setIsLoading(false); });
-    const opts = {userId: userState.id, userToken: token};
-    const chatUser = await sb.connect(opts);
-    const channels = await sb.getChannels();
-    RN.unstable_batchedUpdates(() => { setChannels(channels); setIsLoading(false); });
-    const writeCache = JSON.stringify(channels);
-    await AsyncStorage.setItem(c.CACHE_CHANNELS, writeCache);
+
+    const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
+    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    if (!client._user) await client.connectUser({id: userState.id}, token);
+
+    const filter = { type: 'messaging', members: { $in: [userState.id] } };
+    const opts = { limit: 30, watch: true, message_limit: 500 };
+    const rawChannels = await client.queryChannels(filter, [{ updated_at: -1 }], opts);
+    // const rawChannels = await getChannels();
+    const currChannels = rawChannels.sort(byMostRecentLastMessage).map(toSimpleFormat);
+    RN.unstable_batchedUpdates(() => { setChannels(currChannels); setIsLoading(false); });
+    await AsyncStorage.setItem(c.CACHE_CHANNELS, JSON.stringify(currChannels));
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function byMostRecentLastMessage(a, b) {
+
+    const aLast = R.last(a.state.messages);
+    const bLast = R.last(b.state.messages);
+    if (!aLast || !bLast) return -1;
+    const aTime = dayjs(aLast._created_at ?? aLast.created_at).unix();
+    const bTime = dayjs(bLast._created_at ?? bLast.created_at).unix();
+    return bTime - aTime;
+  }
+
+  /**
+   *
+   *
+    {
+      cid: 'messaging:!members-w8lRgB4btL3VmD8OQsnlowffzijBKYThmwh2u6FAYWU',
+      isTyping: false,
+      initialized: true,
+      data: {
+        created_by: @User,
+        last_message_at: '2021-04-13T23:55:42.263287Z',
+        updated_at: '2021-04-13T23:55:42.108002Z',
+        member_count: 2,
+      },
+      state: {
+        last_message_at: '2021-04-13T23:55:42.263287Z',
+        members: {
+          1ffd9a5f2424947c629b018dd9445dc0: @Member,
+          bf8c380d4739006b5d6dd6e39d6ff48f: @Member,
+        },
+        read: {
+          1ffd9a5f2424947c629b018dd9445dc0: { last_read: '2021-04-13T23:55:42.263287Z', unread_messages: 0, user: @User },
+          bf8c380d4739006b5d6dd6e39d6ff48f: { last_read: '2021-04-13T23:55:42.263287Z', unread_messages: 1, user: @User },
+        },
+        messages: @Array<{
+          created_at: '2021-04-13T23:55:42.263287Z',
+          _created_at: '2021-04-02T08:13:24.972Z',
+          id: '8dd86d6c-e41b-49b4-ac1f-ad5d3d7b13a0',
+          text: 'Hi Allison, it would be good to connect',
+          status: 'received'
+        }>
+      }
+    }
+
+    @Member: {
+      role: 'owner' | 'member',
+      updated_at: '2021-04-13T23:55:42.11155Z',
+      user_id: '1ffd9a5f2424947c629b018dd9445dc0',
+      user: @User,
+    }
+
+    @User: {
+      id: '1ffd9a5f2424947c629b018dd9445dc0',
+      name: 'Luciana Hermida',
+      profileImageUrl: 'https://digital-production-uploads-bucket.s3.amazonaws.com/3419b964-7036-491d-928d-974a6f5a1d87',
+      online: false
+    }
+   *
+   *
+   */
+  function toSimpleFormat(elm) {
+
+    const members = u.mapToArr(elm.state.members, (key, elm) => elm.user);
+    const creator = elm.data.created_by;
+    const others = members.filter(elm => elm.id !== userState.id);
+    const messages = elm.state.messages.map(toChatPaneFormat);
+
+    return {
+      id: elm.cid,
+      creator: creator,
+      members: others,
+      read: elm.state.read,
+      messages: messages,
+    };
+
+    /**
+     *
+     *
+     */
+    function toChatPaneFormat(raw) {
+
+      return {
+        id: raw.id,
+        text: raw.text,
+        createdAt: dayjs(raw._created_at ?? raw.created_at).unix(),
+        user: { id: raw.user.id, name: raw.user.name },
+        isMe: raw.user.id === userState.id,
+      };
+    }
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function getChannels(store=[], nextOffset=0) {
+
+    await u.pause(1000);
+    const sort = [{ updated_at: -1 }];
+    const filter = { type: 'messaging', members: { $in: [userState.id] } };
+    const opts = { limit: 30, offset: nextOffset, watch: false, message_limit: 500 };
+    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    const currChannels = await client.queryChannels(filter, sort, opts);
+    store.push(...currChannels);
+    console.log('QUERY OFFSET:', String(nextOffset).padStart(4, '0'), String(currChannels.length).padStart(2, '0'));
+    if (currChannels.length) return getChannels(store, nextOffset + 30);
+    return store;
   }
 
   /**
@@ -124,26 +270,25 @@ export default function Messages(props) {
    */
   function getConvo(elm) {
 
-    const isFromMe = (elm.lastMessage._sender.userId === userState.id);
-    const currOthers = getOthersInfo(elm);
-    const isRead = currOthers.every(other => elm.cachedReadReceiptStatus[other.userId] >= elm.lastMessage.createdAt);
-    const initials = currOthers.map(other => ([other?.firstName?.charAt(0), other?.lastName?.charAt(0)].join('')));
-    const imgUrls = currOthers.map(other => other.plainProfileUrl);
-    const time = dayjs.unix(Math.floor(elm.lastMessage.createdAt / 1000)).calendar(null, TIME_OPTS);
-    const subProps = {key: elm.url, onPress: onPressChannel};
+    const message = R.last(elm.messages) ?? {};
+    const isFromMe = (message.user?.id === userState.id);
+    const inits = elm.members.map(other => ([other?.firstName?.charAt(0), other?.lastName?.charAt(0)].join('')));
+    const isRead = elm.members.every(other => elm.read[other.id] >= message._created_at ?? message.created_at);
+    const imgUrls = elm.members.map(other => other.profileImageUrl);
+    const time = dayjs.unix(message.createdAt).calendar(null, TIME_OPTS);
 
     return (
-      <S.ItemContainer {...subProps}>
+      <S.ItemContainer onPress={onPressChannel}>
         {maybeImageGroup()}
         <S.ItemInnerMain>
           <S.ItemInnerTop>
-            <T.B4>{currOthers.reduce(getOthersName, []).join(', ')}</T.B4>
+            <T.B4>{elm.members.reduce(getOthersName, []).join(', ')}</T.B4>
             <T.CM>{time}</T.CM>
           </S.ItemInnerTop>
           <S.ItemInnerBottom>
             <S.MessageWrapper>
               <T.CS numberOfLines={2} ellipsizeMode="tail">
-                {elm.lastMessage.message}
+                {message.text}
               </T.CS>
             </S.MessageWrapper>
             <S.CountContainer>
@@ -160,8 +305,8 @@ export default function Messages(props) {
      *
      */
     function onPressChannel() {
-      const params = { channel: elm, users: currOthers };
-      props.navigation.push('ChatPane', params);
+      const params = { id: elm.id, members: elm.members, messages: elm.messages };
+      props.navigation.navigate('ChatPane', params);
     }
 
     /**
@@ -171,8 +316,7 @@ export default function Messages(props) {
      */
     function maybeImageGroup() {
 
-      const isGroup = elm.joinedMemberCount > 2;
-      if (isGroup) {
+      if (elm.members.length > 2) {
         return (
           <S.GroupWrap>
             <I.Group />
@@ -180,17 +324,18 @@ export default function Messages(props) {
         );
       }
 
-      return (
-        <ImageInitials
-          size={'xl'}
-          {...currOthers[0]}
-        />
-      );
+      const [ other ] = elm.members;
+      return (<ImageInitials size={'xl'} {...other} />);
     }
 
+    /**
+     *
+     *
+     *
+     */
     function getMaybeCount() {
 
-      const count = elm.unreadMessageCount;
+      const count = elm.read[userState.id]?.unread_messages;
       const noNewMessage = count < 1;
       if (noNewMessage) return null;
 
@@ -209,33 +354,10 @@ export default function Messages(props) {
    *
    *
    */
-  function byMostRecent(a, b) {
-    const aTime = a.lastMessage.createdAt;
-    const bTime = b.lastMessage.createdAt;
-    return bTime - aTime;
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function getOthersInfo(channel) {
-
-    if (!channel) return;
-    const byNotMyId = elm => elm.userId !== userState.id;
-    const others = channel.members.filter(byNotMyId);
-    return others.map(elm => ({id: elm.userId, name: elm.nickname, ...elm, ...elm.metaData}));
-  }
-
-  /**
-   *
-   *
-   *
-   */
   function getOthersName(acc, elm, idx, self) {
-    if (self.length === 1) return [elm.name ?? elm.nickname ?? 'undefined'];
-    return acc.concat(elm.firstName);
+
+    if (self.length === 1) return [elm?.name ?? elm.nickname ?? 'undefined'];
+    return acc.concat(elm?.firstName ?? elm.nickname ?? 'undefined');
   }
 }
 

@@ -42,8 +42,8 @@ dayjs.extend(calendar);
  *
  */
 const TIME_OPTS = {
-  sameDay: '[TODAY]',
-  lastDay: '[YESTERDAY]',
+  sameDay: '[Today]',
+  lastDay: '[Yesterday]',
   lastWeek: 'dddd',
   sameElse: 'DD/MM/YYYY',
 };
@@ -84,17 +84,22 @@ const NOTCH = DeviceInfo.hasNotch();
  *
  *
  *
+ */
+const IS_REVERSE = true;
+
+
+/**
+ *
+ *
+ *
  *
  *
  */
 export default function ChatPane(props) {
 
-  // console.log(`ChatPane:props`, props.route.params);
-  const scrollViewRef = React.useRef();
-  const othersIds = R.pluck('id', props.route.params.users);
   const userState = Recoil.useRecoilValue(Atoms.userState);
-  const { channel, messages, onSend } = H.useWatchChannel({id: userState.id, othersIds});
-  const others = React.useMemo(getOthersInfo, [channel]);
+  const { channel, messages, onSend } = H.useWatchChannel(props.route.params);
+  const others = props.route.params.members;
   const withDivider = React.useMemo(insertTimeDivider, [messages]);
 
   return (
@@ -115,7 +120,7 @@ export default function ChatPane(props) {
         <FlatList
           data={withDivider}
           renderItem={getMessageItem}
-          keyExtractor={e => e.messageId.toString()}
+          keyExtractor={e => e.id ?? e.time}
           contentContainerStyle={{paddingHorizontal: 15}}
           inverted={true}
         />
@@ -131,8 +136,9 @@ export default function ChatPane(props) {
    */
   function onPressProfile() {
 
-    if (others.length > 1) return;
-    props.navigation.navigate('Profile', others[0]);
+    const { members } = props.route.params;
+    if (members.length > 1) return;
+    props.navigation.navigate('Profile', members[0]);
   }
 
   /**
@@ -140,19 +146,18 @@ export default function ChatPane(props) {
    *
    *
    */
-  function getMessageItem(currElm) {
+  function getMessageItem(currElm, idx) {
 
     const elm = currElm.item;
     if (elm._type === 'divider') {
       return (
-        <S.TimeDividerContainer key={elm.time}>
-          <T.XS>{elm.time}</T.XS>
+        <S.TimeDividerContainer>
+          <T.XS>{elm.time.toUpperCase()}</T.XS>
         </S.TimeDividerContainer>
       );
     }
 
-    elm.isMe = (elm._sender.userId === userState.id);
-    return <Bubble key={elm.messageId} {...elm} />;
+    return <Bubble {...elm} />;
   }
 
   /**
@@ -210,7 +215,7 @@ export default function ChatPane(props) {
   function insertTimeDivider() {
 
     if (!messages) return;
-    return messages.reduce(byTimeDivider, []);
+    return [...messages].reverse().reduce(byTimeDivider, []);
 
     /**
      *
@@ -219,59 +224,42 @@ export default function ChatPane(props) {
      */
     function byTimeDivider(acc, elm, idx, self) {
 
+      const isOnlyOneMessage = (self.length === 1);
+      const isFirstFromBottom = (idx === 0);
+      const isLastFromBottom = (idx === (self.length - 1));
+
       if (self.length === 1) {
-        elm._type = 'message';
-        elm.time = dayjs(elm.createdAt).format('HH:mm');
         acc.push(elm);
 
-        const time = dayjs.unix(Math.floor(elm.createdAt / 1000)).calendar(null, TIME_OPTS);
-        acc.push({_type: 'divider', time, messageId: 'divider-' + time});
+        const time = dayjs.unix(elm.createdAt).calendar(null, TIME_OPTS);
+        acc.push({_type: 'divider', time, id: 'divider-' + time});
         return acc;
       }
 
-      if (idx === 0) {
-        elm._type = 'message';
-        elm.time = dayjs(elm.createdAt).format('HH:mm');
+      if (isFirstFromBottom) {
         acc.push(elm);
-        return acc;
-      }
-
-      if (idx === (self.length - 1)) {
-        elm._type = 'message';
-        elm.time = dayjs(elm.createdAt).format('HH:mm');
-        acc.push(elm);
-
-        const time = dayjs.unix(Math.floor(elm.createdAt / 1000)).calendar(null, TIME_OPTS);
-        acc.push({_type: 'divider', time, messageId: 'divider-' + time});
         return acc;
       }
 
       const prevElm = acc[acc.length - 1];
-      const prevTime = dayjs.unix(Math.floor(prevElm.createdAt / 1000));
-      const currTime = dayjs.unix(Math.floor(elm.createdAt / 1000));
+      const prevTime = dayjs.unix(prevElm.createdAt);
+      const currTime = dayjs.unix(elm.createdAt);
 
       if (currTime.date() !== prevTime.date()) {
         const time = prevTime.calendar(null, TIME_OPTS);
-        acc.push({_type: 'divider', time, messageId: 'divider-' + time});
+        acc.push({_type: 'divider', id: `div-${time}`, time});
       }
 
-      elm._type = 'message';
-      elm.time = dayjs(elm.createdAt).format('HH:mm');
+      if (isLastFromBottom) {
+        acc.push(elm);
+        const time = dayjs.unix(elm.createdAt).calendar(null, TIME_OPTS);
+        acc.push({_type: 'divider', id: `div-${time}`, time});
+        return acc;
+      }
+
       acc.push(elm);
       return acc;
     }
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function getOthersInfo() {
-
-    const byNotMyId = id => id !== userState.id;
-    const currOthers = props.route.params.users.filter(byNotMyId);
-    return currOthers;
   }
 
   /**

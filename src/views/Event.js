@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { StyleSheet, Dimensions, StatusBar, ActivityIndicator } from 'react-native';
+import RN, { StyleSheet, Dimensions, StatusBar, ActivityIndicator, ActionSheetIOS } from 'react-native';
 import updateLocale from 'dayjs/plugin/updateLocale';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import DeviceInfo from 'react-native-device-info';
@@ -47,8 +47,8 @@ dayjs.updateLocale('en', {
     mm:   '0H %dM',
     h:    '1H %dM',
     hh:   '%dh',
-    d:    '1d',
-    dd:   '%dD',
+    d:    '1 DAY',
+    dd:   '%d DAYS',
     M:    '%dd',
     MM:   '%dm',
   }
@@ -142,8 +142,8 @@ export default function Event(props) {
   function getUserInfo(elm) {
 
     return (
-      <SU.Container key={elm.id}>
-        <ImageInitials onPress={() => nav.navigate('Profile', elm)} size={'pxl'} {...elm} />
+      <SU.Container key={elm.id} onPress={() => nav.navigate('Profile', elm)}>
+        <ImageInitials size={'pxl'} {...elm} />
         <U.Space height={10} />
         <T.H4 style={SS.center}>
           {elm.displayName}
@@ -173,10 +173,18 @@ export default function Event(props) {
     const isFinished = now > Number(info.endTime);
     const inProgress = isStarted && !isFinished;
     const amAttendee = info.attendees.includes(userState.id);
+    // console.log(`amAttendee`, amAttendee);
 
     if (amAttendee && !isStarted) {
       const text = `EVENT LIVE IN: ${dayjs.unix(info.startTime).fromNow(true)}`;
-      return <Button name={text} isTertiary={true} onPress={() => {}} />;
+      return (
+        <React.Fragment>
+          <Button name={text} isTertiary={true} style={SS.btn} />
+          <Button onPress={onOptions} style={SS.sml}>
+            <I.ThreeDots />
+          </Button>
+        </React.Fragment>
+      );
     }
 
     if (amAttendee && inProgress) {
@@ -196,6 +204,24 @@ export default function Event(props) {
         onPress={onRsvp}
       />
     );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onOptions() {
+
+    const otps = {
+      options: [ 'Cancel', 'Resend invite email', 'Leave' ],
+      cancelButtonIndex: 0,
+      destructiveButtonIndex: 2,
+    };
+
+    ActionSheetIOS.showActionSheetWithOptions(otps, idx => {
+      if (idx === 0) return;
+    });
   }
 
   /**
@@ -362,6 +388,8 @@ const SS = StyleSheet.create({
   img: { width: Dimensions.get('window').width, height: IMAGE_HEIGHT },
   shadow: { shadowOffset: { width: 0, height: 10 }, shadowOpacity: 1, shadowRadius: 10 },
   center: { textAlign: 'center' },
+  btn: { flex: 1 },
+  sml: { width: 60, marginLeft: 15, backgroundColor: 'rgba(250, 125, 0, 0.5)' },
 });
 
 
@@ -416,6 +444,9 @@ S.InnerContainer = styled.View`
 
 S.SubContainer = styled.View`
   position: absolute;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
   bottom: 0;
   width: 100%;
   padding: 10px 15px;
@@ -482,7 +513,7 @@ S.Button = styled(Button)`
  */
 const SU = {};
 
-SU.Container = styled.View`
+SU.Container = styled.TouchableOpacity`
   width: 200px;
   display: flex;
   position: relative;

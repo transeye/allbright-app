@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import dayjs from 'dayjs';
 
 import * as U from './Utils';
 import * as T from './Typography';
@@ -15,9 +16,9 @@ export default function Bubble(props) {
 
   return (
     <S.Container {...props}>
-      <T.CM>{props.message}</T.CM>
+      <T.CM>{props.message || props.text}</T.CM>
       <U.Space height={5} />
-      <T.XS>{props.time}</T.XS>
+      <T.XS>{dayjs.unix(props.createdAt).format('HH:mm')}</T.XS>
     </S.Container>
   );
 }
