@@ -38,10 +38,10 @@ export default function MyEvents(props) {
    */
   async function getMyEvents() {
 
-    const { events } = await firebase.get('users', userState.id);
+    const { events = [] } = await firebase.get('users', userState.id);
     const maybeCache = await AsyncStorage.getItem(c.CACHE_EVENTS);
     const currEvents = JSON.parse(maybeCache).filter(elm => events.includes(elm.id));
-    // console.log(`currEvents`, JSON.stringify(currEvents, null, 2));
+  // console.log(`currEvents`, JSON.stringify(currEvents, null, 2));
     setEvents(currEvents);
   }
 }

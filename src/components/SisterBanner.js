@@ -1,0 +1,132 @@
+import React from 'react';
+import * as Recoil from 'recoil';
+import styled from 'styled-components/native';
+import RN, { Dimensions, StyleSheet } from 'react-native';
+import FastImage from 'react-native-fast-image';
+import * as Navi from '@react-navigation/native';
+
+import * as U from './Utils';
+import * as T from './Typography';
+import * as I from './Icons';
+import * as Imgs from '../assets/example/_index.js';
+import * as Atoms from '../atoms';
+import Button from './Button';
+
+
+/**
+ *
+ *
+ *
+ */
+export default function SisterBanner(props) {
+
+  const nav = Navi.useNavigation();
+  const userState = Recoil.useRecoilValue(Atoms.userState);
+  userState.isPaid = true;
+
+  return (
+    <S.Container>
+      <FastImage style={SS.img} source={Imgs.EH} />
+      <S.PaddingContainer>
+        <T.CL>
+          Your new business partner, mentor
+          or industry ally could be here.
+        </T.CL>
+        {getButtonState()}
+        {props.noLine || (
+          <React.Fragment>
+            <U.Space height={20} />
+            <S.Line height={2} />
+            <U.Space height={10} />
+          </React.Fragment>
+        )}
+      </S.PaddingContainer>
+    </S.Container>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getButtonState() {
+
+    if (userState.isPaid) {
+      return (
+        <S.Button onPress={onPress}>
+          MEET YOUR MATCHES
+        </S.Button>
+      );
+    }
+
+    return (
+      <S.Button onPress={onPress}>
+        UPGRADE TO UNLOCK
+        <U.Space width={5} />
+        <II.Lock fill={'white'} />
+      </S.Button>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onPress() {
+
+    // if (userState.isPaid) return nav.navigate('Subscribe');
+    nav.navigate('SisterMatching');
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+const SS = StyleSheet.create({
+  img: { width: Dimensions.get('window').width, height: 185 },
+});
+
+/**
+ *
+ *
+ *
+ */
+const S = {};
+
+S.Container = styled.View`
+
+`;
+
+S.PaddingContainer = styled.View`
+  padding: 10px 15px;
+`;
+
+S.Button = styled(Button)`
+  width: 220px;
+  margin-right: auto;
+  margin-top: 10px;
+`;
+
+S.Line = styled.View`
+  height: ${p => p.height ?? 10}px;
+  background: ${p => p.theme.bg.due};
+  width: ${p => p.width ?? '100%'};
+  border-radius: 3px;
+  margin-bottom: 15px;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const II = {};
+
+II.Lock = styled(I.Lock)`
+  margin-top: -2px;
+`;

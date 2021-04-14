@@ -63,6 +63,7 @@ import Connect from './Connect';
 import MembersSearch from './Members.Search';
 import ConnectPending from './Connect.Pending';
 import Profile from './Profile';
+import ProfileEdit from './Profile.Edit';
 import Labs from './Labs';
 import Activity from './Activity';
 import Courses from './Courses';
@@ -70,6 +71,7 @@ import Course from './Course';
 import MyCourses from './MyCourses';
 import Test from './Test';
 import Report from './Report';
+import SisterMatching from './SisterMatching';
 
 
 /**
@@ -194,11 +196,13 @@ export function PostAuthStack() {
       <Stack.Screen name="Course"          component={Course}         options={{headerShown: false}} />
       <Stack.Screen name="Group"           component={Group}          options={{headerShown: false}} />
       <Stack.Screen name="Profile"         component={Profile}        options={{headerShown: false}} />
+      <Stack.Screen name="ProfileEdit"     component={ProfileEdit}    options={{headerShown: false}} />
       <Stack.Screen name="Test"            component={Test}           options={{headerShown: false}} />
       <Stack.Screen name="Connect.Pending" component={ConnectPending} options={{headerShown: false}} />
       <Stack.Screen name="Event.Attendees" component={EventAttendees} options={{headerShown: false}} />
       <Stack.Screen name="Subscribe"       component={Subscribe}      options={{headerShown: false}} />
       <Stack.Screen name="Report"          component={Report}         options={{headerShown: false}} />
+      <Stack.Screen name="SisterMatching"  component={SisterMatching} options={{headerShown: false}} />
     </Stack.Navigator>
   );
 

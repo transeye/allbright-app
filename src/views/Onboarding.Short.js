@@ -4,16 +4,18 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { StyleSheet, Animated, Easing, ActivityIndicator } from 'react-native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import * as Nav from '@react-navigation/native';
+import * as Navi from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
 import FastImage from 'react-native-fast-image';
 import * as MediaLibrary from 'expo-media-library';
 import ImagePicker from 'react-native-image-crop-picker';
+import { StreamChat } from 'stream-chat';
 
 import config from '../../config';
 import * as firebase from '../utils/firebase';
 import * as utils from '../utils';
+import * as stream from '../utils/stream';
 import * as c from '../constants';
 import * as Atoms from '../atoms';
 import * as U from '../components/Utils';
@@ -309,7 +311,7 @@ export function Welcome(props) {
  */
 export function Goals(props) {
 
-  const isFocused = Nav.useIsFocused();
+  const isFocused = Navi.useIsFocused();
   const authUser = Recoil.useRecoilValue(Atoms.userState);
   const [ currGoals, setCurrGoals ] = React.useState([]);
   const setRecoilGoals = Recoil.useSetRecoilState(currGoalsState);
@@ -456,9 +458,14 @@ export function Photo(props) {
     setIsLoading(true);
     const file = await ImagePicker.openPicker(OPTS_PICKER);
     const response = await firebase.upload(file);
-    const IMAGE_URL = `${firebase.baseImage}/${response.name}_800x800?alt=media`;
+    const IMAGE_URL = `${firebase.baseImage}/${response.name}_400x400?alt=media`;
     await firebase.patch('users', currUser.id, {profileImageUrl: IMAGE_URL});
-    await utils.pause(5000);
+
+    const chatClient = StreamChat.getInstance(config.STREAM_PUBLIC);
+    const feedClient = await stream.connect();
+    const chatResponse = await chatClient.partialUpdateUser({id: currUser.id, set: { profileImageUrl: IMAGE_URL }});
+    await feedClient.user(currUser.id).update({ profileImageUrl: IMAGE_URL });
+    await utils.pause(4000);
 
     RN.unstable_batchedUpdates(() => {
       setIsLoading(false);

@@ -20,6 +20,7 @@ import * as Imgs from '../assets/example/_index.js';
 import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
+import SisterBanner from '../components/SisterBanner';
 
 
 /**
@@ -348,7 +349,7 @@ export default function Connect(props) {
             </SC.SideScroll>
           </React.Fragment>
         )}
-        <SisterHood />
+        <SisterBanner />
         <SC.RowContainer>
           <T.H4>Recommended Connections</T.H4>
           <TinyButton onPress={onGoRecom}>
@@ -489,37 +490,6 @@ export default function Connect(props) {
       </SA.Container>
     );
   }
-}
-
-
-/**
- *
- *
- *
- */
-export function SisterHood() {
-
-  const nav = Navi.useNavigation();
-
-  return (
-    <SH.Container>
-      <FastImage style={SS.img} source={Imgs.EH} />
-      <SH.PaddingContainer>
-        <T.CL>
-          Your new business partner, mentor
-          or industry ally could be here.
-        </T.CL>
-        <SH.Button onPress={() => nav.navigate('Subscribe')}>
-          UPGRADE TO UNLOCK
-          <U.Space width={5} />
-          <I.Lock />
-        </SH.Button>
-        <U.Space height={20} />
-        <SH.Line height={2} />
-        <U.Space height={10} />
-      </SH.PaddingContainer>
-    </SH.Container>
-  );
 }
 
 

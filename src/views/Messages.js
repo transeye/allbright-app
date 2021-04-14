@@ -118,6 +118,7 @@ export default function Messages(props) {
     function subRender(elm) {
 
       if (!elm.item.isSearch) return getConvo(elm.item);
+
       return (
         <S.SearchContainer>
           <S.SearchInput value={text} onChangeText={onChangeText} />
@@ -409,6 +410,7 @@ S.InnerContainer = styled.View`
 `;
 
 S.ItemContainer = styled.TouchableOpacity`
+  width: 100%;
   display: flex;
   flex-direction: row;
   align-items: center;

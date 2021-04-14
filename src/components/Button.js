@@ -37,14 +37,14 @@ export default function Button(props) {
 
     if (props.isWhite || props.isTertiary) {
       return (
-        <T.C>{props.name || props.children}</T.C>
+        <TT.C>{props.name || props.children}</TT.C>
       );
     }
 
     return (
-      <T.C color={'rgb(255, 255, 255)'}>
+      <TT.C color={'rgb(255, 255, 255)'}>
         {props.name || props.children}
-      </T.C>
+      </TT.C>
     );
   }
 }
@@ -84,9 +84,9 @@ export function TinyButton(props) {
     }
 
     return (
-      <T.C>
+      <TT.C>
         {props.children}
-      </T.C>
+      </TT.C>
     );
   }
 }
@@ -120,6 +120,18 @@ S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
   color: p.theme.bg.primo,
 }))`
 
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const TT = {};
+
+TT.C = styled(T.C)`
+  line-height: 18px;
 `;
 
 

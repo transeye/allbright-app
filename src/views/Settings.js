@@ -2,10 +2,12 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import RN from 'react-native';
 import styled from 'styled-components/native';
-import * as Nav from '@react-navigation/native';
+import * as Navi from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { StreamChat } from 'stream-chat';
 
+import config from '../../config';
 import * as Atoms from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
@@ -20,7 +22,7 @@ import ImageInitials from '../components/ImageInitials';
  */
 export default function Settings(props) {
 
-  const nav = Nav.useNavigation();
+  const nav = Navi.useNavigation();
   const [ currUser, setCurrUser ] = Recoil.useRecoilState(Atoms.userState);
   const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
   const opts = getOptions();
@@ -89,6 +91,9 @@ export default function Settings(props) {
   async function onLogout() {
 
     await AsyncStorage.clear();
+    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    if (client._user) client.disconnect();
+
     RN.unstable_batchedUpdates(() => {
       setIsBoarding(false);
       setCurrUser(undefined);

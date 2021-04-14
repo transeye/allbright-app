@@ -141,12 +141,8 @@ const SS = StyleSheet.create({
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10
   },
-  btn: {
-    flex: 1
-  },
-  sml: {
-    width: 50
-  }
+  btn: { flex: 1 },
+  sml: { width: 50 },
 });
 
 

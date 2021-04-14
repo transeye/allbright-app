@@ -57,9 +57,8 @@ export default function CreatePost(props) {
             <S.TextArea
               multiline={true}
               onChangeText={txt => setText(txt)}
-              value={text}
               placeholder={'What\'s on your mind?'}
-              // autoFocus={true}
+              value={text}
             />
             <S.CameraContainer>
               <U.SpaceBetween>
@@ -169,6 +168,7 @@ export function Preview(props) {
     const winWidth = Dimensions.get('window').width;
     const currWidth = winWidth - 30 - 10;
     style.width = (currWidth / 3);
+    style.height = (currWidth / 3);
     const subProps = { key: elm.id, onPress: () => props.onPress(), isLast };
 
     return (
@@ -242,7 +242,7 @@ S.PreviewInfo = styled.View`
 `;
 
 S.TextArea = styled.TextInput.attrs(p => ({
-  placeholderTextColor: p.theme.txt.primo,
+  placeholderTextColor: p.theme.isDark ? 'rgba(185, 185, 187, 0.5)' : 'rgba(65, 65, 67, 0.5)',
 }))`
   margin-top: 10px;
   min-height: 110px;

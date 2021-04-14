@@ -89,6 +89,7 @@ export const H4 = styled.Text`
   font-size: 16px;
   line-height: 22px;
   color: ${p => p.theme.txt.primo};
+  ${p => p.textAlign && `textAlign: ${p.textAlign}`}
 `;
 
 
@@ -135,6 +136,7 @@ export const C = styled.Text`
   letter-spacing: 1px;
   color: ${p => p.color || p.theme.txt.primo};
   opacity: ${p => p.opacity ?? 1};
+  ${p => p.textAlign && `textAlign: ${p.textAlign}`}
 `;
 
 
@@ -165,6 +167,8 @@ export const CM = styled.Text`
   font-size: 14px;
   line-height: 21px;
   color: ${p => p.color ?? p.theme.txt.primo};
+  opacity: ${p => p.opacity ?? 1};
+  ${p => p.textAlign && `textAlign: ${p.textAlign}`}
 `;
 
 

@@ -6,10 +6,12 @@ import * as c from '../constants';
 import * as firebase from '../utils/firebase';
 import config from '../../config';
 import * as stream from '../utils/stream';
+import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import Activity from '../components/Activity';
+import SisterBanner from '../components/SisterBanner';
 
 
 /**
@@ -26,6 +28,8 @@ export default function Feed(props) {
   return (
     <S.Container showsVerticalScrollIndicator={false}>
       <WhatsYourMind />
+      <SisterBanner noLine={true} />
+      <U.Space height={10} />
       {feed?.reduce(getSingleFeed, []) ?? <Placeholders />}
     </S.Container>
   );

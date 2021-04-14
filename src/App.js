@@ -21,7 +21,7 @@ import Notification from './components/Notification';
  *
  *
  */
-export function SubApp() {
+export function SubAppCheckBelow() {
 
   const navRef = React.useRef();
   const routeRef = React.useRef();
@@ -75,12 +75,10 @@ export function SubApp() {
 
     if (!userState) return;
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    const chatToken = await AsyncStorage.getItem(c.CHAT_TOKEN);
-    const connRes = await client.connectUser(userState, chatToken);
-
-    // const filter = { members: { $in: [userState.id] } };
-    // const sort = [{ last_message_at: -1 }];
-    // const channels = await client.queryChannels(filter, sort);
+    const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
+    if (client._user) return;
+    const connRes = await client.connectUser({id: userState.id}, token);
+    console.log('onConnect:', connRes.me.email);
   }
 
   /**
@@ -145,7 +143,7 @@ export default function App() {
 
   return (
     <Recoil.RecoilRoot>
-      <SubApp />
+      <SubAppCheckBelow />
     </Recoil.RecoilRoot>
   );
 }

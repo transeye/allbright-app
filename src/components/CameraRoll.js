@@ -173,7 +173,7 @@ S.Header = styled.View`
   padding: 0px 10px;
   padding-bottom: 5px;
   border-bottom-width: 0.5px;
-  border-color: rgb(242, 231, 223);
+  border-color: ${p => p.theme.bg.due};
 `;
 
 S.CloseWrapper = styled.TouchableOpacity`
