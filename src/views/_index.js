@@ -51,6 +51,7 @@ import EventAttendees from './Event.Attendees';
 import OnDemand from './OnDemand';
 import MyEvents from './MyEvents';
 import * as Edit from './Edit';
+import EditArticle from './Edit.Article';
 import Messages from './Messages';
 import NewMessage from './NewMessage';
 import ChatPane from './ChatPane';
@@ -205,6 +206,7 @@ export function PostAuthStack() {
       <Stack.Screen name="Subscribe"       component={Subscribe}      options={{headerShown: false}} />
       <Stack.Screen name="Report"          component={Report}         options={{headerShown: false}} />
       <Stack.Screen name="SisterMatching"  component={SisterMatching} options={{headerShown: false}} />
+      <Stack.Screen name="Edit.Article"    component={EditArticle}    options={{headerShown: false}} />
     </Stack.Navigator>
   );
 

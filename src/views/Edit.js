@@ -2,7 +2,9 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { StyleSheet, Dimensions } from 'react-native';
 import FastImage from 'react-native-fast-image';
+import * as Navi from '@react-navigation/native';
 
+import config from '../../config';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 
@@ -12,43 +14,24 @@ import * as T from '../components/Typography';
  *
  *
  */
-const MAIN = {
-  img: 'https://allbright-web.vercel.app/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2F2r3ks6xyfvix%2F5Y8alNsTS1bYyBO4DLolZS%2F460ec7e780889f387af4480bd145b0bc%2F6_Negotiation_Tips_To_Help_You_Ace_Your_Appraisal_Website_hero.png&w=3840&q=75',
-  category: 'BUILD',
-  title: '6 Tips To Ace Giving And Receiving Feedback',
-};
-
-
-/**
- *
- *
- *
- */
-const OTHERS = [
-  {
-    img: 'https://allbright-web.vercel.app/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2F2r3ks6xyfvix%2F2Hv3v7Rrmq3xBRG0uUgdgn%2F7161b40143e1bd072bfaeafdf684a13a%2Fovariancancer.jpg&w=3840&q=75',
-    title: '“Our mission is undoubtedly to end ovarian cancer” - The Silent Killer and How Camilla Freeman-Topper is Honouring Her Mother’s Legacy Through Fashion',
-    category: 'BELIEVE',
-  },
-  {
-    img: 'https://allbright-web.vercel.app/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2F2r3ks6xyfvix%2F30C7ogIh72BuZ4UsYQaMdq%2F8e5d810d10a3254fbfa3036de9e52ab6%2FWebsite_hero.png&w=3840&q=75',
-    title: '“How Going Part-Time Changed My Life”',
-    category: 'BECOME',
-  }
-];
-
-
-/**
- *
- *
- *
- */
 export function All(props) {
+
+  const nav = Navi.useNavigation();
+  const [ rawData, setRawData ] = React.useState();
+  React.useEffect(() => { getData(); }, []);
+  const main = getMainArticle();
+
 
   return (
     <S.Container>
-      <MainArticle {...MAIN} />
-      {OTHERS.map(getSingle)}
+      <SA.Container onPress={() => nav.navigate('Edit.Article', main)}>
+        <FastImage resizeMode={'cover'} style={SS.main} source={{uri: main.img}} />
+        <U.Space height={10} />
+        <SA.InnerContainer>
+          <T.H3>{main.title}</T.H3>
+        </SA.InnerContainer>
+      </SA.Container>
+      {getSections()?.map(getSingle)}
     </S.Container>
   );
 
@@ -60,15 +43,86 @@ export function All(props) {
   function getSingle(elm) {
 
     return (
-      <S.SingleContainer key={elm.title}>
+      <S.InnerContainer onPress={() => nav.navigate('Edit.Article', elm)} key={elm.id}>
         <FastImage style={SS.img} source={{uri: elm.img}} />
-        <S.TitleContainer>
-          <T.H3 numberOfLines={3}>
+        <S.SubContainer>
+          <T.H3 numberOfLines={5}>
             {elm.title}
           </T.H3>
-        </S.TitleContainer>
-      </S.SingleContainer>
+        </S.SubContainer>
+      </S.InnerContainer>
     );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function getData() {
+
+    const PATH_URL = `${config.BASE_PATH}/api/content?edits=true`;
+    const data = await (await fetch(PATH_URL)).json();
+    setRawData(data);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getMainArticle() {
+
+    return {
+      id: rawData?.homePage?.headerPost?.sys?.id,
+      author: rawData?.homePage?.headerPost?.author,
+      title: rawData?.homePage?.headerPost?.postTitle,
+      pillar: rawData?.homePage?.headerPost?.pillar?.pillar,
+      img: rawData?.homePage?.headerPost?.image?.url,
+    };
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getSections() {
+
+    return rawData?.homePage?.sectionsCollection?.items?.reduce((acc, elm) => {
+
+      if (elm.__typename === 'OneByOneHorizontalCard') {
+
+        acc.push({
+          id: elm.post?.sys?.id,
+          author: elm.post?.author,
+          title: elm.post?.postTitle,
+          pillar: elm.post?.pillar?.pillar,
+          img: elm.post?.image?.url,
+        });
+      }
+
+      if (elm.__typename === 'TwoByOneVerticalRow') {
+
+        acc.push({
+          id: elm.postLeft?.sys?.id,
+          author: elm.postLeft?.author,
+          title: elm.postLeft?.postTitle,
+          pillar: elm.postLeft?.pillar?.pillar,
+          img: elm.postLeft?.image?.url,
+        });
+
+        acc.push({
+          id: elm.postRight?.sys?.id,
+          author: elm.postRight?.author,
+          title: elm.postRight?.postTitle,
+          pillar: elm.postRight?.pillar?.pillar,
+          img: elm.postRight?.image?.url,
+        });
+      }
+
+      return acc;
+    }, []);
   }
 }
 
@@ -123,28 +177,9 @@ export function Become(props) {
  *
  *
  */
-export function MainArticle(props) {
-
-  return (
-    <SA.Container>
-      <FastImage style={SS.main} source={{uri: props.img}} />
-      <U.Space height={10} />
-      <SA.InnerContainer>
-        <T.H3>{props.title}</T.H3>
-      </SA.InnerContainer>
-    </SA.Container>
-  );
-}
-
-
-/**
- *
- *
- *
- */
 const SS = StyleSheet.create({
   main: { width: Dimensions.get('window').width, height: 300 },
-  img: { width: 150, height: 150 },
+  img: { width: 150, height: 150, borderRadius: 5 },
 });
 
 
@@ -161,7 +196,7 @@ S.Container = styled.ScrollView.attrs(p => ({
   flex: 1;
 `;
 
-S.SingleContainer = styled.View`
+S.InnerContainer = styled.TouchableOpacity`
   height: 150px;
   margin-top: 20px;
   padding: 0px 15px;
@@ -170,8 +205,9 @@ S.SingleContainer = styled.View`
   align-items: center;
 `;
 
-S.TitleContainer = styled.View`
-  padding: 0px 15px;
+S.SubContainer = styled.View`
+  flex: 1;
+  padding: 0px 10px 0px 10px;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -186,7 +222,7 @@ S.TitleContainer = styled.View`
  */
 const SA = {};
 
-SA.Container = styled.View`
+SA.Container = styled.TouchableOpacity`
 
 `;
 

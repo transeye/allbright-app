@@ -74,6 +74,7 @@ export const H3 = styled.Text`
   font-size: 20px;
   line-height: 25px;
   color: ${p => p.color ?? p.theme.txt.primo};
+  ${p => p.textAlign && `textAlign: ${p.textAlign}`}
 `;
 
 
