@@ -104,6 +104,7 @@ export default function Messages(props) {
 
     return (
       <FlatList
+        showsVerticalScrollIndicator={false}
         data={[{isSearch: true, id: '_'}, ...channels]}
         renderItem={subRender}
         keyExtractor={elm => elm.id}

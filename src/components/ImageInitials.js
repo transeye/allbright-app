@@ -33,15 +33,32 @@ export default function ImageInitials(props) {
   }
 
   if (maybeSrc && !isError) {
+
+    if (props.onPress) {
+      return (
+        <S.TouchContainer size={props.size} onPress={props.onPress}>
+          <S.Image size={props.size} source={{uri: maybeSrc}} />
+        </S.TouchContainer>
+      );
+    }
+
     return (
-      <S.Container size={props.size} onPress={props.onPress}>
+      <S.Container size={props.size}>
         <S.Image size={props.size} source={{uri: maybeSrc}} />
       </S.Container>
     );
   }
 
+  if (props.onPress) {
+    return (
+      <S.TouchContainer size={props.size} onPress={props.onPress}>
+        <S.CM size={props.size}>{maybeInit}</S.CM>
+      </S.TouchContainer>
+    );
+  }
+
   return (
-    <S.Container size={props.size} onPress={props.onPress}>
+    <S.Container size={props.size}>
       <S.CM size={props.size}>{maybeInit}</S.CM>
     </S.Container>
   );
@@ -82,7 +99,28 @@ export default function ImageInitials(props) {
  */
 const S = {};
 
-S.Container = styled.TouchableOpacity.attrs(p => ({
+S.Container = styled.View`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(242, 231, 223);
+  width: 32px;
+  height: 32px;
+  border-radius: 200px;
+  ${props => {
+    if (!props.size) return '';
+    if (props.size === 'sml') return `width: 25px; height: 25px`;
+    if (props.size === 'mid') return `width: 40px; height: 40px`;
+    if (props.size === 'big') return `width: 50px; height: 50px`;
+    if (props.size === 'xl') return `width: 55px; height: 55px`;
+    if (props.size === 'xxl') return `width: 75px; height: 75px`;
+    if (props.size === 'px') return `width: 120px; height: 120px`;
+    if (props.size === 'pxl') return `width: 135px; height: 135px`;
+    if (props.size === 'tx') return `width: 190px; height: 190px`;
+  }}
+`;
+
+S.TouchContainer = styled.TouchableOpacity.attrs(p => ({
 
 }))`
   display: flex;

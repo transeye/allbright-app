@@ -11,6 +11,14 @@ import RichText from '../src/components/RichText';
  *
  *
  */
+const inst = Chance();
+
+
+/**
+ *
+ *
+ *
+ */
 const FAKE_TEXT = {
   "blocks": [
     {
@@ -250,6 +258,17 @@ const FAKE_MULTI = {
  *
  *
  */
+const FAKE_PREV = {
+  post: inst.sentence({words: 80}),
+  verb: 'post',
+};
+
+
+/**
+ *
+ *
+ *
+ */
 const Stack = createStackNavigator();
 
 
@@ -260,18 +279,19 @@ const Stack = createStackNavigator();
  */
 function Wrapper() {
 
-  const subProps = { editorContent: FAKE_MULTI };
-  const inst = Chance();
-  const para = inst.sentence({words: 50});
+  // const subProps = { editorContent: FAKE_MULTI };
+  const subProps = FAKE_PREV;
 
   return (
     <S.Container>
       <S.InnerContainer>
         <RichText {...subProps} />
+        {/*
         <S.MyText>
           <S.MyText>Hello, World!</S.MyText>
-          <S.MyText>{para}</S.MyText>
+          <S.MyText>{inst.sentence({words: 50})}</S.MyText>
         </S.MyText>
+        */}
         <S.SubContainer />
       </S.InnerContainer>
     </S.Container>
@@ -337,11 +357,12 @@ S.SubContainer = styled.View`
 `;
 
 S.MyText = styled.Text`
-
+  padding: 0px 15px;
 `;
 
 S.InfoContainer = styled.View`
   flex: 1;
   flex-direction: row;
   align-items: center;
+  padding: 0px 15px;
 `;

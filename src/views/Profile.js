@@ -31,10 +31,28 @@ const NOTCH = DeviceInfo.hasNotch();
  *
  *
  */
+const SECTIONS = [
+  { key: 'bio',           txt: 'About Me' },
+  { key: 'jobLevel',      txt: 'Job Level' },
+  { key: 'jobIndustry',   txt: 'Industry' },
+  { key: 'talkToMeAbout', txt: 'Talk to me about' },
+  { key: 'goals',         txt: 'My Goals' },
+  { key: 'instagram',     txt: 'Instagram' },
+  { key: 'website',       txt: 'Website' },
+  { key: 'linkedin',      txt: 'Linkedin' },
+];
+
+
+/**
+ *
+ *
+ *
+ */
 export default function Profile(props) {
 
   const nav = Navi.useNavigation();
   const params = props.route.params;
+  const [ currInfo, setCurrInfo ] = React.useState(params);
   React.useEffect(() => { onInit(); }, []);
 
   return (
@@ -43,17 +61,17 @@ export default function Profile(props) {
         <S.IconWrapper onPress={onBack}>
           <I.ShortArrow />
         </S.IconWrapper>
-        <T.H1C>{u.trimStr(params?.name, 18)}</T.H1C>
+        <T.H1C>{u.trimStr(currInfo?.name, 18)}</T.H1C>
       </S.Header>
       <S.InfoContainer>
         <FastImage resizeMode={'cover'} source={Example} style={SS.image} />
         <S.ImageWrapper>
-          <ImageInitials size={'tx'} {...params} />
+          <ImageInitials size={'tx'} {...currInfo} />
         </S.ImageWrapper>
       </S.InfoContainer>
       <U.Space height={120} />
       <T.H2 style={{textAlign: 'center'}}>
-        {params?.name}
+        {currInfo?.name}
       </T.H2>
       <U.Space height={10} />
       <S.ActionContainer>
@@ -69,6 +87,7 @@ export default function Profile(props) {
           <I.ThreeDots />
         </Button>
       </S.ActionContainer>
+      {SECTIONS.reduce(getSection, [])}
     </S.ScrollView>
   );
 
@@ -77,10 +96,51 @@ export default function Profile(props) {
    *
    *
    */
+  function getSection(acc, elm, idx) {
+
+    if (!currInfo[elm.key]) return acc;
+
+    if (elm.key === 'goals') {
+      acc.push(
+        <S.Section key={elm.key}>
+          <T.XS>{elm.txt}</T.XS>
+          <SO.Container>
+            {currInfo[elm.key].map(elm => (
+              <SO.Option>
+                <T.CMX color={'white'} weight={'bold'}>
+                  {elm}
+                </T.CMX>
+              </SO.Option>
+            ))}
+          </SO.Container>
+        </S.Section>
+      );
+    } else {
+      acc.push(
+        <S.Section key={elm.key}>
+          <T.XS>{elm.txt}</T.XS>
+          <T.CL opacity={1}>
+            {currInfo[elm.key].trim()}
+          </T.CL>
+        </S.Section>
+      );
+    }
+
+    return acc;
+  }
+
+  /**
+   *
+   *
+   *
+   */
   async function onInit() {
 
-    const maybeConnIds = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
-    console.log(`maybeConnIds`, maybeConnIds);
+    // const maybeConnIds = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
+    // console.log(`maybeConnIds`, maybeConnIds);
+    const data = await firebase.get('users', params.id);
+    console.log(`data`, JSON.stringify(data, null, 2));
+    setCurrInfo(data);
   }
 
   /**
@@ -105,7 +165,7 @@ export default function Profile(props) {
    *
    */
   function onMessage() {
-    nav.navigate('ChatPane', {users: [params]});
+    nav.navigate('ChatPane', {users: [currInfo]});
   }
 
   /**
@@ -123,7 +183,7 @@ export default function Profile(props) {
 
     ActionSheetIOS.showActionSheetWithOptions(otps, idx => {
       if (idx === 0) return;
-      nav.navigate('Report', {profile: params});
+      nav.navigate('Report', { type: 'profile', profile: currInfo });
     });
   }
 }
@@ -155,7 +215,7 @@ const S = {};
 
 S.ScrollView = styled.ScrollView.attrs(p => ({
   showsHorizontalScrollIndicator: false,
-  contentContainerStyle: [{paddingHorizontal: 15}]
+  contentContainerStyle: [{paddingHorizontal: 15, paddingBottom: 80}]
 }))`
   margin-top: ${NOTCH ? 40 : 20}px;
 `;
@@ -203,4 +263,36 @@ S.IconWrapper = styled.TouchableOpacity`
 S.ActionContainer = styled.View`
   display: flex;
   flex-direction: row;
+`;
+
+S.Section = styled.View`
+  margin-top: 25px;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const SO = {};
+
+SO.Container = styled.View`
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+`;
+
+SO.Option = styled.View`
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 15px;
+  border-radius: 20px;
+  margin: 10px 10px 0px 0px;
+  border: 0.5px solid rgba(6, 189, 182, 0.3);
+  background: rgb(6, 189, 182);
 `;

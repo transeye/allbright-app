@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import { ActionSheetIOS } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import dayjs from 'dayjs';
 
@@ -16,22 +17,24 @@ import ImageInitials from './ImageInitials';
 export default function ActivityHeader(props) {
 
   const route = Navi.useRoute();
-  const navigation = Navi.useNavigation();
+  const nav = Navi.useNavigation();
   const maybeActor = props.actor?.data;
   const time = dayjs(props.time).format('ddd DD MMMM HH:mm');
   const isPageActivity = (route.name === 'Activity');
 
   return (
     <S.Container>
-      <ImageInitials size={'mid'} {...maybeActor} />
-      <S.InfoContainer onPress={onPressProfile}>
-        <T.H4 color={'rgb(0, 0, 0)'}>
-          {maybeActor?.name}
-        </T.H4>
-        <T.CS>{time}</T.CS>
-      </S.InfoContainer>
+      <S.TouchableOpacity onPress={onPressProfile}>
+        <ImageInitials size={'mid'} {...maybeActor} />
+        <S.InfoContainer>
+          <T.H4 color={'rgb(0, 0, 0)'}>
+            {maybeActor?.name}
+          </T.H4>
+          <T.CS>{time}</T.CS>
+        </S.InfoContainer>
+      </S.TouchableOpacity>
       {isPageActivity || (
-        <S.IconWrapper onPress={onPress}>
+        <S.IconWrapper onPress={onOptions}>
           <Icons.ThreeDots />
         </S.IconWrapper>
       )}
@@ -43,7 +46,19 @@ export default function ActivityHeader(props) {
    *
    *
    */
-  function onPress() {}
+  function onOptions() {
+
+    const otps = {
+      options: [ 'Cancel', 'Report' ],
+      cancelButtonIndex: 0,
+      destructiveButtonIndex: 1,
+    };
+
+    ActionSheetIOS.showActionSheetWithOptions(otps, idx => {
+      if (idx === 0) return;
+      nav.navigate('Report', { type: 'feed', feed: props });
+    });
+  }
 
   /**
    *
@@ -51,7 +66,7 @@ export default function ActivityHeader(props) {
    *
    */
   function onPressProfile() {
-    navigation.navigate('Profile', maybeActor);
+    nav.navigate('Profile', { ...props.actor, ...maybeActor });
   }
 }
 
@@ -72,7 +87,12 @@ S.Container = styled.View`
   /* background: red; */
 `;
 
-S.InfoContainer = styled.TouchableOpacity`
+S.TouchableOpacity = styled.TouchableOpacity`
+  display: flex;
+  flex-direction: row;
+`;
+
+S.InfoContainer = styled.View`
   margin-left: 10px;
 
 `;

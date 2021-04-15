@@ -121,7 +121,7 @@ export default function SisterMatching(props) {
         <T.H4 textAlign={'center'}>
           {elm.displayName ?? elm.name}
         </T.H4>
-        <T.C opacity={0.7} textAlign={'center'}>
+        <T.C opacity={0.7} textAlign={'center'} numberOfLines={3}>
           {getSomeJob(elm)}
         </T.C>
         <U.Space height={25} />

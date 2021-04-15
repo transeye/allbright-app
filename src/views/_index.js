@@ -331,7 +331,7 @@ export function Home() {
       <Top.Screen name="Feed"    component={Feed}          />
       <Top.Screen name="Groups"  component={Groups}        />
       <Top.Screen name="Members" component={MembersSearch} />
-      <Top.Screen name="Labs"    component={Labs}          />
+      {/* <Top.Screen name="Labs"    component={Labs}          /> */}
     </Top.Navigator>
   );
 
@@ -346,7 +346,7 @@ export function Home() {
       'Feed',
       'Groups',
       'Members',
-      'Labs'
+      // 'Labs'
     ];
 
     return {

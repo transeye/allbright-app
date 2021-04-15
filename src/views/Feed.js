@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Navi from '@react-navigation/native';
 
 import * as c from '../constants';
 import * as firebase from '../utils/firebase';

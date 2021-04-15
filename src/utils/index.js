@@ -175,6 +175,19 @@ export const mapObjectAsArray = (obj) => {
  *
  *
  */
+export const reduceToArr = (obj, callback, acc) => {
+
+  return Object.keys(obj).reduce((acc, key, idx) => {
+    return callback(acc, key, obj[key], idx);
+  }, acc);
+};
+
+
+/**
+ *
+ *
+ *
+ */
 export const trimStr = (str, maxLength) => {
   if (!str) return;
   if (str.length >= maxLength) return str.substring(0, maxLength) + '...';

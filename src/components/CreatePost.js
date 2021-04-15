@@ -41,7 +41,7 @@ export default function CreatePost(props) {
                 <I.Cross width={30} height={30} />
               </S.CloseWrapper>
               <T.H3>Create post</T.H3>
-              <Button onPress={onPost} style={{width: 80, borderRadius: 4, height: 32}}>
+              <Button onPress={onPost} style={{width: 70, borderRadius: 20, height: 32}}>
                 <TT.H4>Post</TT.H4>
               </Button>
             </U.ThreeColumns>
@@ -293,6 +293,7 @@ S.Option = styled.TouchableOpacity`
   align-items: center;
 `;
 
+
 /**
  *
  *
@@ -303,6 +304,7 @@ const TT = {};
 TT.H4 = styled(T.H4)`
   color: rgb(255, 255, 255);
 `;
+
 
 /**
  *

@@ -16,6 +16,7 @@ import * as T from './Typography';
 export default function RichText(props) {
 
   const navigation = useNavigation();
+  const [ showMore, setShowMore ] = React.useState(false);
   if (!props.editorContent) return getVersionPrev();
 
   return (
@@ -32,12 +33,20 @@ export default function RichText(props) {
   function getVersionPrev() {
 
     return (
-      <S.InlineContainer>
-        <T.CMX>
-          {props[props.verb]}
-        </T.CMX>
+      <S.InlineContainer onTextLayout={onTextLayout}>
+        <T.CMX>{props[props.verb]}</T.CMX>
       </S.InlineContainer>
     );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onTextLayout(evt) {
+    // evt.nativeEvent.lines
+    // console.log(`evt.nativeEvent`, JSON.stringify(evt.nativeEvent, null, 2));
   }
 
   /**

@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, Alert } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 import dayjs from 'dayjs';
@@ -21,7 +21,7 @@ import { BasicHeader } from '../components/Header';
  *
  *
  */
-const REASONS = [
+const REASONS_PROFILE = [
   'Fake account',
   'Fake name',
   'Pretending to be someone',
@@ -29,6 +29,33 @@ const REASONS = [
   'Harassment or bullying',
   'Something else',
 ];
+
+
+/**
+ *
+ *
+ *
+ */
+const REASONS_FEED = [
+  'Spam',
+  'False information',
+  'Violence',
+  'Unauthorised sales',
+  'Harassment',
+  'Something else',
+];
+
+
+/**
+ *
+ *
+ *
+ */
+const ALERT_MSG = [
+  'Thank you for keeping the AllBright',
+  'community safe. We received your',
+  'report and will be in touch soon.',
+].join('');
 
 
 /**
@@ -51,23 +78,27 @@ export default function Report(props) {
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ currReasons, setCurrReasons ] = React.useState([]);
   const [ text, setText ] = React.useState('');
+  const OPTS = params.type === 'feed' ? REASONS_FEED : REASONS_PROFILE;
 
   return (
     <S.Container>
       <BasicHeader name={'Report'} />
       <S.AvoidingContainer>
         <S.ScrollView>
-          <T.H3>Thank you for keeping the AllBright community safe</T.H3>
+          <T.H3>
+            Thank you for keeping the
+            AllBright community safe
+          </T.H3>
           <U.Space height={20} />
           <S.OptionContainer>
-            {REASONS.map(getOption)}
+            {OPTS.map(getOption)}
           </S.OptionContainer>
           <U.Space height={20} />
           <S.TextArea
             multiline={true}
             onChangeText={txt => setText(txt)}
-            value={text}
             placeholder={'Add a note'}
+            value={text}
           />
         </S.ScrollView>
         <S.SubContainer>
@@ -88,15 +119,20 @@ export default function Report(props) {
 
     const payload = {
       id: u.getRandomStr(28),
+      type: params.type,
       reporter: userState.id,
       reasons: currReasons,
-      user: params.profile.id,
+      user: params.profile?.id,
+      feed: params.feed?.id,
       text: text.trim(),
       createdAt: dayjs().unix(),
     };
 
     await firebase.create('reports', payload.id, payload);
-    nav.goBack();
+
+    Alert.alert('Thank you!', ALERT_MSG, [{
+      text: 'OK', onPress: () => nav.goBack()
+    }]);
   }
 
   /**
@@ -191,9 +227,9 @@ S.Option = styled.TouchableOpacity`
 `;
 
 S.TextArea = styled.TextInput.attrs(p => ({
-  placeholderTextColor: p.theme.txt.primo,
+  placeholderTextColor: p.theme.isDark ? 'rgba(185, 185, 187, 0.5)' : 'rgba(65, 65, 67, 0.5)',
 }))`
-  font-size: 18px;
+  font-size: 16px;
   min-height: 150px;
   border-width: 1px;
   background: ${p => p.theme.bg.primo};
@@ -202,6 +238,7 @@ S.TextArea = styled.TextInput.attrs(p => ({
   padding: 10px;
   margin-bottom: 10px;
   margin-top: auto;
+  color: ${p => p.theme.txt.primo};
 `;
 
 S.SubContainer = styled.View`
