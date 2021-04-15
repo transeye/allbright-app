@@ -34,7 +34,7 @@ export default function Courses(props) {
 
   return (
     <S.ScrollView>
-      {courses?.lessonCollection?.items?.slice(0, 10)?.map(getCourse)}
+      {courses?.lessonCollection?.items?.slice(0, 15)?.map(getCourse)}
     </S.ScrollView>
   );
 
