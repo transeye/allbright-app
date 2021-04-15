@@ -28,7 +28,13 @@ export function All(props) {
         <FastImage resizeMode={'cover'} style={SS.main} source={{uri: main.img}} />
         <U.Space height={10} />
         <SA.InnerContainer>
+          <T.C opacity={0.7}>
+            {main.pillar?.toUpperCase()}
+          </T.C>
+          <U.Space height={10} />
           <T.H3>{main.title}</T.H3>
+          <U.Space height={10} />
+          <SA.Line height={2} />
         </SA.InnerContainer>
       </SA.Container>
       {getSections()?.map(getSingle)}
@@ -46,7 +52,11 @@ export function All(props) {
       <S.InnerContainer onPress={() => nav.navigate('Edit.Article', elm)} key={elm.id}>
         <FastImage style={SS.img} source={{uri: elm.img}} />
         <S.SubContainer>
-          <T.H3 numberOfLines={5}>
+          <T.C opacity={0.7}>
+            {elm.pillar?.toUpperCase()}
+          </T.C>
+          <U.Space height={5} />
+          <T.H3 numberOfLines={4}>
             {elm.title}
           </T.H3>
         </S.SubContainer>
@@ -212,9 +222,9 @@ S.SubContainer = styled.View`
   flex: 1;
   padding: 0px 10px 0px 10px;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
 `;
 
 
@@ -231,4 +241,11 @@ SA.Container = styled.TouchableOpacity`
 
 SA.InnerContainer = styled.View`
   padding: 0px 15px;
+`;
+
+SA.Line = styled.View`
+  height: ${p => p.height ?? 10}px;
+  background: ${p => p.theme.bg.due};
+  width: ${p => p.width ?? '100%'};
+  border-radius: 3px;
 `;

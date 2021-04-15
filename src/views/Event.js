@@ -46,10 +46,10 @@ dayjs.updateLocale('en', {
     m:    '%dM',
     mm:   '0H %dM',
     h:    '1H %dM',
-    hh:   '%dh',
+    hh:   '%d HOURS',
     d:    '1 DAY',
     dd:   '%d DAYS',
-    M:    '%dd',
+    M:    '%d DAYS',
     MM:   '%dm',
   }
 });
@@ -81,8 +81,6 @@ export default function Event(props) {
   const [ isSubViewOpen, setIsSubViewOpen ] = React.useState(false);
   const [ users, setUsers ] = React.useState();
   React.useEffect(() => { getUsers(); }, []);
-  // console.log(`userState`, JSON.stringify(userState, null, 2));
-  // console.log(`info`, JSON.stringify(info, null, 2));
 
   return (
     <S.SafeArea>

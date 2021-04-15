@@ -93,9 +93,9 @@ export default function Groups(props) {
         </S.ImageWrapper>
         <S.GroupInfo>
           <T.CMB>{elm.name}</T.CMB>
-          <T.CS opacity={0.7}>
-            {num} Members
-          </T.CS>
+          {/*
+          <T.CS opacity={0.7}>{num} Members</T.CS>
+          */}
         </S.GroupInfo>
       </S.GroupContainer>
     );
