@@ -1,9 +1,10 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { StyleSheet, Dimensions } from 'react-native';
+import { StyleSheet, Dimensions, ActivityIndicator } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
+import * as R from 'ramda';
 
 import config from '../../config';
 import * as u from '../utils';
@@ -30,10 +31,11 @@ export default function EditArticle(props) {
   const params = props.route.params;
   const [ data, setData ] = React.useState(params);
   React.useEffect(() => { getData(); }, []);
+  console.log(`params`, JSON.stringify(params, null, 2));
 
   return (
     <S.Container>
-      <BasicHeader {...props} name={u.trimStr(data.title, 25)} />
+      <BasicHeader {...props} name={u.trimStr(params.title, 25)} />
       <S.ScrollView>
         <FastImage style={SS.main} source={{uri: params.img}} />
         <S.InnerContainer>
@@ -48,6 +50,13 @@ export default function EditArticle(props) {
           <T.C opacity={0.7}>
             Words by {params?.author?.toUpperCase()}
           </T.C>
+          {params.moreInfo && (
+            <React.Fragment>
+              <U.Space height={10} />
+              <T.C opacity={0.7}>{params?.moreInfo}</T.C>
+            </React.Fragment>
+          )}
+          {getSectionsRaw()?.map(getParagraph) || <S.ActivityIndicator />}
         </S.InnerContainer>
       </S.ScrollView>
     </S.Container>
@@ -60,7 +69,81 @@ export default function EditArticle(props) {
    */
   async function getData() {
 
+    const PATH_URL = `${config.BASE_PATH}/api/content?edit=${params.id}`;
+    const currData = await (await fetch(PATH_URL)).json();
+    setData(currData);
+  }
 
+  /**
+   *
+   *
+   *
+   */
+  function getSectionsRaw() {
+
+    const maybeSections = data?.editorialPost?.contentCollection?.items?.reduce((acc, elm) => {
+
+      if (elm.__typename === 'ArticleSell') {
+        acc.push({ style: 'italic', txt: elm.sellText });
+        return acc;
+      }
+
+      if (elm.__typename === 'Media') {
+        acc.push({ style: 'image', url: elm.image.url });
+        return acc;
+      }
+
+      if (elm.__typename === 'EditorialPostQuoteSection') {
+        acc.push({ style: 'quote', txt: elm.quotation, author: elm.author });
+        return acc;
+      }
+
+      const paragraphs = elm?.body?.json?.content?.reduce((subAcc, subElm) => {
+        subAcc.push({ style: 'normal', txt: R.pluck('value', subElm.content).join('') });
+        return subAcc;
+      }, []);
+
+      acc.push(paragraphs);
+      return acc;
+    }, []);
+
+
+    return maybeSections?.flat(2)?.filter(e => e);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getParagraph(elm, idx) {
+
+    if (elm.url) {
+      return (
+        <FastImage
+          style={SS.img}
+          source={{uri: elm.url}}
+        />
+      );
+    }
+
+    if (elm.style === 'quote') {
+      return (
+        <S.Paragraph key={idx}>
+          <T.CMX style={{fontStyle: 'italic', textAlign: 'center'}}>
+            {elm.txt?.trim()}
+          </T.CMX>
+        </S.Paragraph>
+      );
+    }
+
+    return (
+      <S.Paragraph key={idx}>
+        <T.CMX style={{fontStyle: elm.style}}>
+          {elm.txt?.trim()}
+        </T.CMX>
+      </S.Paragraph>
+    );
   }
 }
 
@@ -71,7 +154,7 @@ export default function EditArticle(props) {
  */
 const SS = StyleSheet.create({
   main: { width: Dimensions.get('window').width, height: 300 },
-  img: { width: 150, height: 150, borderRadius: 5 },
+  img: { width: Dimensions.get('window').width, height: 250, marginVertical: 20 },
 });
 
 
@@ -88,7 +171,9 @@ S.Container = styled.View`
 `;
 
 S.ScrollView = styled.ScrollView.attrs(p => ({
-
+  contentContainerStyle: [{
+    paddingBottom: 50
+  }]
 }))`
 
 `;
@@ -99,4 +184,12 @@ S.InnerContainer = styled.View`
   display: flex;
   justify-content: center;
   align-items: center;
+`;
+
+S.Paragraph = styled.View`
+  margin-top: 20px
+`;
+
+S.ActivityIndicator = styled.ActivityIndicator`
+  margin-top: 20px;
 `;

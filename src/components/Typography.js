@@ -147,7 +147,7 @@ export const C = styled.Text`
  *
  */
 export const CMX = styled.Text`
-  font-family: 'HK Grotesk';
+  /* font-family: 'HK Grotesk'; */
   font-style: normal;
   font-weight: ${p => p?.weight ?? 'normal'};
   font-size: 15px;

@@ -96,6 +96,7 @@ export function All(props) {
         acc.push({
           id: elm.post?.sys?.id,
           author: elm.post?.author,
+          moreInfo: elm.post?.moreInfo,
           title: elm.post?.postTitle,
           pillar: elm.post?.pillar?.pillar,
           img: elm.post?.image?.url,
@@ -107,6 +108,7 @@ export function All(props) {
         acc.push({
           id: elm.postLeft?.sys?.id,
           author: elm.postLeft?.author,
+          moreInfo: elm.postLeft?.moreInfo,
           title: elm.postLeft?.postTitle,
           pillar: elm.postLeft?.pillar?.pillar,
           img: elm.postLeft?.image?.url,
@@ -115,6 +117,7 @@ export function All(props) {
         acc.push({
           id: elm.postRight?.sys?.id,
           author: elm.postRight?.author,
+          moreInfo: elm.postRight?.moreInfo,
           title: elm.postRight?.postTitle,
           pillar: elm.postRight?.pillar?.pillar,
           img: elm.postRight?.image?.url,
