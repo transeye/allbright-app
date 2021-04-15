@@ -26,7 +26,7 @@ import * as c from '../src/constants';
 // import CurrStory from './15.ActivityLoading';
 // import CurrStory from './16.ActivityHeader';
 // import CurrStory from './17.Activity';
-import CurrStory from './18.RichText';
+// import CurrStory from './18.RichText';
 // import CurrStory from './19.ActivityComment';
 // import CurrStory from './20.ImageBackground';
 // import CurrStory from './21.Groups';
@@ -56,6 +56,7 @@ import CurrStory from './18.RichText';
 // import CurrStory from './45.Payment';
 // import CurrStory from './46.Report';
 // import CurrStory from './47.SisterBanner';
+import CurrStory from './48.Edit';
 // import CurrStory from './99.Bench.Firebase';
 // import CurrStory from './99.Bench.Navigator';
 
