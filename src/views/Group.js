@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import * as Navi from '@react-navigation/native';
 
 import * as c from '../constants';
 import config from '../../config';
@@ -22,6 +23,7 @@ import Activity from '../components/Activity';
  */
 export default function Group(props) {
 
+  const nav = Navi.useNavigation();
   const info = props.route.params;
   const [ feed, setFeed ] = React.useState();
   React.useEffect(() => { onGetGroupFeed(); }, []);
@@ -38,7 +40,7 @@ export default function Group(props) {
           <U.Space height={20} />
           {getButtonAction()}
         </S.InnerInfo>
-        <WhatsYourMind />
+        <WhatsYourMind postingTo={`Posting to ${info.name}`} />
         {feed?.reduce(getSingleFeed, []) ?? <Placeholders />}
       </S.InnerContainer>
     </S.Container>
@@ -89,7 +91,7 @@ export default function Group(props) {
           LEAVE
         </Button>
         <U.Space width={10} />
-        <Button style={{flex: 1}}>
+        <Button onPress={() => nav.navigate('Group.Members')} style={{flex: 1}}>
           VIEW MEMBERS
         </Button>
       </S.ButtonContainer>

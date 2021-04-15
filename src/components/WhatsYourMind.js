@@ -22,7 +22,12 @@ export default function WhatsYourMind(props) {
 
   return (
     <S.Container onPress={onOpenPost}>
-      {isOpen && <CreatePost onClose={() => setIsOpen(false)} />}
+      {isOpen && (
+        <CreatePost
+          postingTo={props.postingTo}
+          onClose={() => setIsOpen(false)}
+        />
+      )}
       <ImageInitials size={'mid'} isMe />
       <U.Space width={10} />
       <T.CL>What's on your mind?</T.CL>

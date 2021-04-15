@@ -22,7 +22,6 @@ export default function SisterBanner(props) {
 
   const nav = Navi.useNavigation();
   const userState = Recoil.useRecoilValue(Atoms.userState);
-  userState.isPaid = true;
 
   return (
     <S.Container>
@@ -75,8 +74,8 @@ export default function SisterBanner(props) {
    */
   function onPress() {
 
-    // if (userState.isPaid) return nav.navigate('Subscribe');
-    nav.navigate('SisterMatching');
+    if (userState.isPaid) return nav.navigate('SisterMatching');
+    nav.navigate('Subscribe');
   }
 }
 

@@ -1,10 +1,15 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import DeviceInfo from 'react-native-device-info';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import * as u from '../utils';
+import * as c from '../constants';
 import * as I from '../components/Icons';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
+import * as Atoms from '../atoms';
 import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
 
@@ -42,6 +47,8 @@ const COPY_TEXT = [
  */
 export default function Subscribe(props) {
 
+  const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
+  const [ isLoading, setIsLoading ] = React.useState(false);
   const [ currSel, setCurrSel ] = React.useState('HIGH');
 
   return (
@@ -77,7 +84,7 @@ export default function Subscribe(props) {
         <T.CS style={{textAlign: 'center'}}>
           Terms & Conditions
         </T.CS>
-        <S.Button>
+        <S.Button isLoading={isLoading} onPress={onTrySubscribe}>
           TRY FREE THEN SUBSCRIBE
         </S.Button>
       </S.InnerContainer>
@@ -97,6 +104,23 @@ export default function Subscribe(props) {
         <T.CM>{text}</T.CM>
       </S.RowContainer>
     );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onTrySubscribe() {
+
+    setIsLoading(true);
+    await u.pause(1000);
+
+    const nextState = {...userState, isPaid: true};
+    setUserState(nextState);
+    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(nextState));
+
+    setIsLoading(false);
   }
 }
 

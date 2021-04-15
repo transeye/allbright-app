@@ -59,6 +59,7 @@ import Settings from './Settings';
 import Feed from './Feed';
 import Groups from './Groups';
 import Group from './Group';
+import GroupMembers from './Group.Members';
 import Connect from './Connect';
 import MembersSearch from './Members.Search';
 import ConnectPending from './Connect.Pending';
@@ -195,6 +196,7 @@ export function PostAuthStack() {
       <Stack.Screen name="Event"           component={Event}          options={{headerShown: false}} />
       <Stack.Screen name="Course"          component={Course}         options={{headerShown: false}} />
       <Stack.Screen name="Group"           component={Group}          options={{headerShown: false}} />
+      <Stack.Screen name="Group.Members"   component={GroupMembers}   options={{headerShown: false}} />
       <Stack.Screen name="Profile"         component={Profile}        options={{headerShown: false}} />
       <Stack.Screen name="ProfileEdit"     component={ProfileEdit}    options={{headerShown: false}} />
       <Stack.Screen name="Test"            component={Test}           options={{headerShown: false}} />

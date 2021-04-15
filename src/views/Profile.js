@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { StyleSheet, ActionSheetIOS } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -13,6 +14,7 @@ import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
+import * as Atoms from '../atoms';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 import Example from '../assets/images/41.png';
@@ -139,7 +141,7 @@ export default function Profile(props) {
     // const maybeConnIds = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
     // console.log(`maybeConnIds`, maybeConnIds);
     const data = await firebase.get('users', params.id);
-    console.log(`data`, JSON.stringify(data, null, 2));
+    // console.log(`data`, JSON.stringify(data, null, 2));
     setCurrInfo(data);
   }
 
@@ -165,7 +167,8 @@ export default function Profile(props) {
    *
    */
   function onMessage() {
-    nav.navigate('ChatPane', {users: [currInfo]});
+    const params = { members: [currInfo] };
+    nav.navigate('ChatPane', params);
   }
 
   /**
