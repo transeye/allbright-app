@@ -421,7 +421,7 @@ export default function Connect(props) {
      *
      */
     async function onAccept() {
-      console.log(`onAccept:elm`, JSON.stringify(elm, null, 2));
+
       await firebase.patch('connections', elm.id, {state: 'ACCEPTED'});
       await onInit(true);
     }

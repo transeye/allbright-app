@@ -57,6 +57,9 @@ import NewMessage from './NewMessage';
 import ChatPane from './ChatPane';
 import Notifications from './Notifications';
 import Settings from './Settings';
+import Support from './Support';
+import Membership from './Membership';
+import AccountDetails from './AccountDetails';
 import Feed from './Feed';
 import Groups from './Groups';
 import Group from './Group';
@@ -193,6 +196,9 @@ export function PostAuthStack() {
       <Stack.Screen name="ChatPane"        component={ChatPane}       options={{headerShown: false}} />
       <Stack.Screen name="Notifications"   component={Notifications}  options={{headerShown: false}} />
       <Stack.Screen name="Settings"        component={Settings}       options={{headerShown: false}} />
+      <Stack.Screen name="Support"         component={Support}        options={{headerShown: false}} />
+      <Stack.Screen name="Membership"      component={Membership}     options={{headerShown: false}} />
+      <Stack.Screen name="AccountDetails"  component={AccountDetails} options={{headerShown: false}} />
       <Stack.Screen name="Activity"        component={Activity}       options={{headerShown: false}} />
       <Stack.Screen name="Event"           component={Event}          options={{headerShown: false}} />
       <Stack.Screen name="Course"          component={Course}         options={{headerShown: false}} />
@@ -334,7 +340,7 @@ export function Home() {
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="Feed"    component={Feed}          />
       <Top.Screen name="Groups"  component={Groups}        />
-      <Top.Screen name="Members" component={MembersSearch} />
+      {/* <Top.Screen name="Members" component={MembersSearch} /> */}
       {/* <Top.Screen name="Labs"    component={Labs}          /> */}
     </Top.Navigator>
   );
@@ -349,7 +355,7 @@ export function Home() {
     const TABS = [
       'Feed',
       'Groups',
-      'Members',
+      // 'Members',
       // 'Labs'
     ];
 

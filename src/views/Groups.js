@@ -1,6 +1,9 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Navi from '@react-navigation/native';
+import FastImage from 'react-native-fast-image';
 
 import * as c from '../constants';
 import config from '../../config';
@@ -9,6 +12,15 @@ import * as firebase from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
+import * as Atoms from '../atoms';
+
+
+/**
+ *
+ *
+ *
+ */
+const SIZE = 160;
 
 
 /**
@@ -18,10 +30,10 @@ import Button from '../components/Button';
  */
 export default function Groups(props) {
 
+  const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ groups, setGroups ] = React.useState();
-  const [ myGroups, setMyGroups ] = React.useState();
+  const myGroups = React.useMemo(onGetMyGroups, [groups]);
   React.useEffect(() => { onGetGroups(); }, []);
-  React.useEffect(() => { onGetMyGroups(); }, [groups]);
   const hasGroups = (myGroups && myGroups.length > 0);
 
   return (
@@ -29,7 +41,7 @@ export default function Groups(props) {
       {hasGroups && (
         <React.Fragment>
           <U.Space height={15} />
-          <T.H4 style={{marginLeft: 15}}>My Groups</T.H4>
+          <T.H4 style={{marginLeft: 15}}>My Groups ({myGroups?.length})</T.H4>
           <S.MyGroupsContainer showsHorizontalScrollIndicator={false} horizontal={true}>
             {myGroups?.map(getMyGroup)}
           </S.MyGroupsContainer>
@@ -65,16 +77,11 @@ export default function Groups(props) {
    *
    *
    */
-  async function onGetMyGroups() {
+  function onGetMyGroups() {
 
-    return;
     if (!groups) return;
-    const PATH_URL = config.BASE_PATH + '/api/user';
-    const opts = { headers: { JWT: auth.info.JWT } };
-    const user = await (await fetch(PATH_URL, opts)).json();
     const store = utils.mapToObjectByKey(groups, 'id');
-    const currMyGroups = user.groups?.map(id => store[id]);
-    setMyGroups(currMyGroups);
+    return userState.groups?.map(id => store[id]);
   }
 
   /**
@@ -93,9 +100,9 @@ export default function Groups(props) {
         </S.ImageWrapper>
         <S.GroupInfo>
           <T.CMB>{elm.name}</T.CMB>
-          {/*
-          <T.CS opacity={0.7}>{num} Members</T.CS>
-          */}
+          {/* <T.CS opacity={0.7}>{num} Members</T.CS> */}
+          <T.CS numberOfLines={2} opacity={0.7}>{elm.description}</T.CS>
+          {elm.isPrivate && <S.PrivateBtn isTertiary={true} name={'PRIVATE'} />}
         </S.GroupInfo>
       </S.GroupContainer>
     );
@@ -118,14 +125,14 @@ export default function Groups(props) {
   function getMyGroup(elm) {
 
     return (
-      <S.MyGroupContainer onPress={onPress} key={elm.id}>
-        <S.ImageWrapper size={120}>
-          <S.Image size={120} source={{uri: elm.imageSrc}} />
+      <S.MyGroupContainer width={SIZE} onPress={onPress} key={elm.id}>
+        <S.ImageWrapper size={SIZE}>
+          <S.Image size={SIZE} source={{uri: elm.headerImageUrl}} />
         </S.ImageWrapper>
         <U.Space height={5} />
         <T.CSB>{elm.name}</T.CSB>
       </S.MyGroupContainer>
-    );
+    );å
 
     /**
      *
@@ -137,7 +144,6 @@ export default function Groups(props) {
     }
   }
 }
-
 
 /**
  *
@@ -157,7 +163,7 @@ S.MyGroupsContainer = styled.ScrollView`
 `;
 
 S.MyGroupContainer = styled.TouchableOpacity`
-  width: 120px;
+  width: ${SIZE}px;
   margin-right: 15px;
 `;
 
@@ -180,12 +186,20 @@ S.ImageWrapper = styled.View`
 `;
 
 S.GroupInfo = styled.View`
+  flex: 1;
   margin-left: 10px;
 `;
 
-S.Image = styled.Image`
+S.Image = styled(FastImage)`
   resize-mode: cover;
   width: ${p => p.size ?? 80}px;
   height: ${p => p.size ?? 80}px;
   border-radius: 4px;
+`;
+
+S.PrivateBtn = styled(Button)`
+  width: 80px;
+  height: 22px;
+  margin: 5px 0px;
+  background: ${p => p.theme.isDark ? 'rgb(173, 137, 24)' : 'rgb(255, 220, 113)'};
 `;

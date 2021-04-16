@@ -1,11 +1,14 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
+import FastImage from 'react-native-fast-image';
 
 import * as c from '../constants';
 import config from '../../config';
 import * as firebase from '../utils/firebase';
 import * as stream from '../utils/stream';
+import * as I from '../components/Icons';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
@@ -13,6 +16,7 @@ import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import { BasicHeader } from '../components/Header';
 import Activity from '../components/Activity';
+import * as Atoms from '../atoms';
 
 
 /**
@@ -25,8 +29,10 @@ export default function Group(props) {
 
   const nav = Navi.useNavigation();
   const info = props.route.params;
+  const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ feed, setFeed ] = React.useState();
   React.useEffect(() => { onGetGroupFeed(); }, []);
+  const isMember = userState?.groups?.includes(info.id);
 
   return (
     <S.Container>
@@ -41,7 +47,7 @@ export default function Group(props) {
           {getButtonAction()}
         </S.InnerInfo>
         <WhatsYourMind postingTo={`Posting to ${info.name}`} />
-        {feed?.reduce(getSingleFeed, []) ?? <Placeholders />}
+        {userState.isPaid ? feed?.reduce(getSingleFeed, []) : <Placeholders />}
       </S.InnerContainer>
     </S.Container>
   );
@@ -79,22 +85,36 @@ export default function Group(props) {
    */
   function getButtonAction() {
 
-    // return (
-    //   <Button>
-    //     JOIN GROUP
-    //   </Button>
-    // );
+    if (isMember) {
+      return (
+        <S.ButtonContainer>
+          <Button style={{flex: 1}} isTertiary={true}>
+            LEAVE
+          </Button>
+          <U.Space width={10} />
+          <Button onPress={() => nav.navigate('Group.Members')} style={{flex: 1}}>
+            VIEW MEMBERS
+            <U.Space width={5} />
+            <I.Connect />
+          </Button>
+        </S.ButtonContainer>
+      );
+    }
+
+    if (!userState.isPaid) {
+      return (
+        <Button onPress={() => nav.navigate('Subscribe')}>
+          UPGRADE TO UNLOCK
+          <U.Space width={5} />
+          <II.Lock fill={'white'} />
+        </Button>
+      );
+    }
 
     return (
-      <S.ButtonContainer>
-        <Button style={{flex: 1}} isTertiary={true}>
-          LEAVE
-        </Button>
-        <U.Space width={10} />
-        <Button onPress={() => nav.navigate('Group.Members')} style={{flex: 1}}>
-          VIEW MEMBERS
-        </Button>
-      </S.ButtonContainer>
+      <Button style={{flex: 1}} isTertiary={true}>
+        JOIN
+      </Button>
     );
   }
 }
@@ -134,9 +154,25 @@ S.ButtonContainer = styled.View`
   justify-content: space-between;
 `;
 
-S.Image = styled.Image`
+S.Button = styled(Button)`
+
+`;
+
+S.Image = styled(FastImage)`
   width: 132px;
   height: 132px;
   border-radius: 4px;
   margin-bottom: 15px;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const II = {};
+
+II.Lock = styled(I.Lock)`
+  margin-top: -2px;
 `;

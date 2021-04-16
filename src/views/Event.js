@@ -195,6 +195,16 @@ export default function Event(props) {
       return <Button name={text} isTertiary={true} onPress={() => {}} />;
     }
 
+    if (!userState.isPaid) {
+      return (
+        <Button onPress={() => nav.navigate('Subscribe')}>
+          UPGRADE TO UNLOCK
+          <U.Space width={5} />
+          <I.Lock style={{marginTop: -2}} fill={'white'} />
+        </Button>
+      );
+    }
+
     return (
       <Button
         name="RSVP"

@@ -56,7 +56,8 @@ import * as c from '../src/constants';
 // import CurrStory from './45.Payment';
 // import CurrStory from './46.Report';
 // import CurrStory from './47.SisterBanner';
-import CurrStory from './48.Edit';
+// import CurrStory from './48.Edit';
+import CurrStory from './49.Membership';
 // import CurrStory from './99.Bench.Firebase';
 // import CurrStory from './99.Bench.Navigator';
 

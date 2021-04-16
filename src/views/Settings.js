@@ -74,7 +74,7 @@ export default function Settings(props) {
     return [
       // { name: 'TEST',               onPress: () => nav.push('Test')              },
       { name: 'VIEW PROFILE',       onPress: () => nav.push('Profile', currUser) },
-      { name: 'ACCOUNT DETAILS',    onPress: () => nav.push('Account')           },
+      { name: 'ACCOUNT DETAILS',    onPress: () => nav.push('AccountDetails')    },
       { name: 'MEMBERSHIP',         onPress: () => nav.push('Membership')        },
       { name: 'SUPPORT',            onPress: () => nav.push('Support')           },
       { name: 'PRIVACY POLICY',     onPress: () => nav.push('Policy')            },

@@ -20,6 +20,21 @@ export const Space = styled.View`
  *
  *
  */
+export const Row = styled.View`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  ${p => p.margin && `
+    margin: 0px 10px;
+  `}
+`;
+
+
+/**
+ *
+ *
+ *
+ */
 export const SpaceBetween = styled.View`
   display: flex;
   flex-direction: row;
