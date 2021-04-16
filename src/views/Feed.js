@@ -29,7 +29,7 @@ export default function Feed(props) {
   return (
     <S.Container showsVerticalScrollIndicator={false}>
       <WhatsYourMind />
-      <SisterBanner noLine={true} />
+      {/* <SisterBanner noLine={true} /> */}
       <U.Space height={10} />
       {feed?.reduce(getSingleFeed, []) ?? <Placeholders />}
     </S.Container>
