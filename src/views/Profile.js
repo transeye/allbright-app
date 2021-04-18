@@ -6,10 +6,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
+import dayjs from 'dayjs';
 
 import config from '../../config';
 import * as c from '../constants';
-import * as firebase from '../utils/firebase';
+import * as f from '../utils/firebase';
 import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -35,7 +36,9 @@ const NOTCH = DeviceInfo.hasNotch();
  */
 const SECTIONS = [
   { key: 'bio',           txt: 'About Me' },
+  { key: 'jobTitle',      txt: 'Job Title' },
   { key: 'jobLevel',      txt: 'Job Level' },
+  { key: 'jobCompany',    txt: 'Company' },
   { key: 'jobIndustry',   txt: 'Industry' },
   { key: 'talkToMeAbout', txt: 'Talk to me about' },
   { key: 'goals',         txt: 'My Goals' },
@@ -54,7 +57,10 @@ export default function Profile(props) {
 
   const nav = Navi.useNavigation();
   const params = props.route.params;
+  const [ { contents: connIds }, setConnsIds ] = Recoil.useRecoilStateLoadable(Atoms.connIds);
+  const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ currInfo, setCurrInfo ] = React.useState(params);
+  const [ isLoading, setIsLoading ] = React.useState(false);
   React.useEffect(() => { onInit(); }, []);
 
   return (
@@ -77,13 +83,7 @@ export default function Profile(props) {
       </T.H2>
       <U.Space height={10} />
       <S.ActionContainer>
-        <Button isTertiary={true} style={SS.btn}>
-          CONNECT
-        </Button>
-        <U.Space width={10} />
-        <Button onPress={onMessage} style={SS.btn}>
-          MESSAGE
-        </Button>
+        {getActionBtn()}
         <U.Space width={10} />
         <Button isTertiary={true} onPress={onOptions} style={SS.sml}>
           <I.ThreeDots />
@@ -92,6 +92,72 @@ export default function Profile(props) {
       {SECTIONS.reduce(getSection, [])}
     </S.ScrollView>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getActionBtn() {
+
+    const { state, isMe } = connIds[currInfo.id] ?? {};
+
+    if (state === 'PENDING' && isMe) return (
+      <Button name={'REQUESTED'} style={SS.btn} isTertiary={true} />
+    );
+
+    if (state === 'PENDING' && !isMe) return (
+      <React.Fragment>
+        <Button name={'ACCEPT'} style={SS.btn} onPress={onAccept} />
+        <Button name={'REMOVE'} style={SS.btn} onPress={onRemove} isTertiary={true} />
+      </React.Fragment>
+    );
+
+    if (state === 'ACCEPTED') return (
+      <React.Fragment>
+        <Button isTertiary={true} style={SS.btn}>
+          CONNECTED
+        </Button>
+        <U.Space width={10} />
+        <Button onPress={onMessage} style={SS.btn}>
+          MESSAGE
+        </Button>
+      </React.Fragment>
+    );
+
+    return (
+      <Button isLoading={isLoading} style={SS.btn} onPress={onConnect}>
+        <T.C color={'rgb(255, 255, 255)'}>CONNECT</T.C>
+        <U.Space width={5} />
+        <I.Profile fill={'rgb(255, 255, 255)'} />
+      </Button>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onAccept() {
+
+    setIsLoading(true);
+    await u.pause(1000);
+    const currConn = connIds[currInfo.id];
+    await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
+    currConn.state = 'ACCEPTED';
+    const nextConnsIds = { ...connIds.contents, [props.user.id]: currConn };
+    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(nextConnsIds));
+    setConnsIds(nextConnsIds);
+    setIsLoading(false);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onRemove() {}
 
   /**
    *
@@ -138,10 +204,10 @@ export default function Profile(props) {
    */
   async function onInit() {
 
-    // const maybeConnIds = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
-    // console.log(`maybeConnIds`, maybeConnIds);
-    const data = await firebase.get('users', params.id);
-    // console.log(`data`, JSON.stringify(data, null, 2));
+    console.log(`params.id`, params.id);
+    console.log(`params`, JSON.stringify(params, null, 2));
+    const data = await f.get('users', params.id);
+    console.log(`data`, JSON.stringify(data, null, 2));
     setCurrInfo(data);
   }
 
@@ -150,7 +216,23 @@ export default function Profile(props) {
    *
    *
    */
-  function onConnect() {}
+  async function onConnect() {
+
+    const payload = {
+      id: u.getRandomStr(28),
+      createdAt: dayjs().unix(),
+      receiverId: currInfo.id,
+      requesterId: userState.id,
+      state: 'PENDING',
+    };
+
+    setIsLoading(true);
+    const result = await f.create('connections', payload.id, payload);
+    const nextConnsIds = { ...connIds.contents, [currInfo.id]: { isMe: true, state: 'PENDING', id: payload.id } };
+    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(nextConnsIds));
+    setConnsIds(nextConnsIds);
+    setIsLoading(false);
+  }
 
   /**
    *

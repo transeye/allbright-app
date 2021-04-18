@@ -16,6 +16,7 @@ import * as Imgs from '../assets/example/_index.js';
 import * as Atoms from '../atoms';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
+import * as Cards from '../components/Cards';
 
 
 /**
@@ -35,8 +36,9 @@ const WIDTH = Dimensions.get('window').width;
 export default function SisterMatching(props) {
 
   const nav = Navi.useNavigation();
+  const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
   const [ sisters, setSisters ] = React.useState();
-  React.useEffect(() => { getRandom(); }, []);
+  React.useEffect(() => { getRandom(); }, [connIds]);
 
   return (
     <S.ScrollView>
@@ -100,10 +102,10 @@ export default function SisterMatching(props) {
   async function getRandom() {
 
     const maybeSisters = await AsyncStorage.getItem(c.CACHE_SISTER);
-    if (maybeSisters) return setSisters(JSON.parse(maybeSisters));
+    if (maybeSisters) return setSisters(JSON.parse(maybeSisters).filter(byAlreadyInConns));
     const PATH_URL = `${config.BASE_ANALYTICS}/topUsers`;
     const data = await (await fetch(PATH_URL)).json();
-    setSisters(data);
+    setSisters(data.filter(byAlreadyInConns));
     await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
   }
 
@@ -112,38 +114,17 @@ export default function SisterMatching(props) {
    *
    *
    */
-  function getSister(elm) {
-
-    return (
-      <SM.Container onPress={() => nav.navigate('Profile', elm)} key={elm.id}>
-        <ImageInitials size={'pxl'} {...elm} />
-        <U.Space height={10} />
-        <T.H4 textAlign={'center'}>
-          {elm.displayName ?? elm.name}
-        </T.H4>
-        <T.C opacity={0.7} textAlign={'center'} numberOfLines={3}>
-          {getSomeJob(elm)}
-        </T.C>
-        <U.Space height={25} />
-        <SM.Button>
-          CONNECT
-          <U.Space width={5} />
-          <II.Profile />
-        </SM.Button>
-      </SM.Container>
-    );
-  }
+  function byAlreadyInConns(elm) { return !connIds[elm.id]; }
 
   /**
    *
    *
    *
    */
-  function getSomeJob(elm) {
+  function getSister(elm) {
 
-    const ini = (elm.jobTitle ?? elm.jobLevel).trim();
-    const end = (elm.jobIndustry ?? elm.jobCompany).trim();
-    return [ini, end].join(' · ');
+    const subProps = { key: elm.id, ...elm };
+    return (<Cards.Sister {...subProps} />);
   }
 }
 

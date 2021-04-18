@@ -17,9 +17,18 @@ const Stack = createStackNavigator();
  *
  */
 const USER = {
-  id: '6hOSFh1G9J1UUpvfUPgU',
-  name: 'Freelancers & Consultants',
-  imageSrc: 'https://digital-production-uploads-bucket.s3.amazonaws.com/34be34c7-4419-4a38-b3bc-c5c01997dc00',
+  "jobTitle": "Global CRM Manager",
+  "jobCompany": "BMOGAM",
+  "jobLevel": "Manager",
+  "jobIndustry": "Accounting and Finance",
+  "goals": [],
+  "firstName": "Jen",
+  "lastName": "Smith",
+  "name": "Jen Smith",
+  "id": "446e71966c23770da83bd719d898f11b",
+  "role": "user",
+  "imageSrc": "https://digital-production-uploads-bucket.s3.amazonaws.com/51d085d7-ea9a-4a3c-aa5d-124e5c1b2d3a",
+  "displayName": "Jen Smith"
 };
 
 

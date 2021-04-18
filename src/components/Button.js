@@ -85,7 +85,7 @@ export function TinyButton(props) {
 
     return (
       <TT.C>
-        {props.children}
+        {props.name || props.children}
       </TT.C>
     );
   }

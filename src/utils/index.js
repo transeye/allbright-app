@@ -41,6 +41,17 @@ export const pause = (time, message) => {
  *
  *
  */
+export const exclude = (arr, value) => {
+
+  return arr.filter(elm => elm !== value);
+};
+
+
+/**
+ *
+ *
+ *
+ */
 export const groupArrByKey = (array, key) => {
 
   return array.reduce((acc, elm) => {
@@ -108,6 +119,7 @@ export const fromRawFire = (key, objValue) => {
  */
 export const mapToArr = (obj, callback) => {
 
+  if (!obj) return [];
   return Object.keys(obj).map((key, idx) => {
     return callback(key, obj[key], idx);
   });

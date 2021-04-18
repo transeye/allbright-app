@@ -11,7 +11,25 @@ import { StreamChat } from 'stream-chat';
 import * as R from 'ramda';
 import config from '../../config';
 import * as c from '../constants';
+import * as firebase from '../utils/firebase';
 import * as Atoms from '../atoms';
+
+
+/**
+ *
+ *
+ *
+ *
+ */
+export function useConnections() {
+
+  // console.log(`useConnections`);
+  const [ accept, setAccept ] = React.useState();
+  const [ pendin, setPendin ] = React.useState();
+  const [ reject, setReject ] = React.useState();
+  const [ ids, setIds ] = React.useState();
+  return { accept, pendin, reject, ids };
+}
 
 
 /**
