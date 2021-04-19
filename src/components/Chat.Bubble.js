@@ -16,9 +16,13 @@ export default function Bubble(props) {
 
   return (
     <S.Container {...props}>
-      <T.CM>{props.message || props.text}</T.CM>
+      <T.CM color={props.isMe && 'white'}>
+        {props.message || props.text}
+      </T.CM>
       <U.Space height={5} />
-      <T.XS>{dayjs.unix(props.createdAt).format('HH:mm')}</T.XS>
+      <T.XS color={props.isMe ? 'white' : '#414143'} opacity={0.5}>
+        {dayjs.unix(props.createdAt).format('HH:mm')}
+      </T.XS>
     </S.Container>
   );
 }

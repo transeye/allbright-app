@@ -17,6 +17,7 @@ import * as I from '../components/Icons';
 import * as Atoms from '../atoms';
 import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
+import * as Cards from '../components/Cards';
 
 
 /**
@@ -186,21 +187,8 @@ export default function NewMessage(props) {
    */
   function getUser(elm) {
 
-    const { jobTitle, jobCompany } = elm.user;
-    const desc = [jobTitle, jobCompany].filter(e => e).join(' - ');
-    const name = elm.user.displayName ?? elm.user.name;
     const id = elm.user.uid ?? elm.user.id;
-    const onPress = () => props.navigation.push('ChatPane', {users: [elm.user]});
-
-    return (
-      <S.InnerContainer key={id} onPress={onPress}>
-        <ImageInitials size={'big'} {...elm.user} />
-        <S.InfoContainer>
-          <T.H4>{name}</T.H4>
-          {!!desc && <T.CS>{u.trimStr(desc, 40)}</T.CS>}
-        </S.InfoContainer>
-      </S.InnerContainer>
-    );
+    return (<Cards.List key={id} {...elm.user} />);
   }
 }
 

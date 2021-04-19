@@ -59,7 +59,7 @@ export default function Profile(props) {
   const params = props.route.params;
   const [ { contents: connIds }, setConnsIds ] = Recoil.useRecoilStateLoadable(Atoms.connIds);
   const userState = Recoil.useRecoilValue(Atoms.userState);
-  const [ currInfo, setCurrInfo ] = React.useState(params);
+  const [ currInfo, setCurrInfo ] = React.useState(params || {});
   const [ isLoading, setIsLoading ] = React.useState(false);
   React.useEffect(() => { onInit(); }, []);
 
@@ -100,7 +100,7 @@ export default function Profile(props) {
    */
   function getActionBtn() {
 
-    const { state, isMe } = connIds[currInfo.id] ?? {};
+    const { state, isMe } = connIds[currInfo?.id] ?? {};
 
     if (state === 'PENDING' && isMe) return (
       <Button name={'REQUESTED'} style={SS.btn} isTertiary={true} />
@@ -109,6 +109,7 @@ export default function Profile(props) {
     if (state === 'PENDING' && !isMe) return (
       <React.Fragment>
         <Button name={'ACCEPT'} style={SS.btn} onPress={onAccept} />
+        <U.Space width={10} />
         <Button name={'REMOVE'} style={SS.btn} onPress={onRemove} isTertiary={true} />
       </React.Fragment>
     );
@@ -146,7 +147,7 @@ export default function Profile(props) {
     const currConn = connIds[currInfo.id];
     await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
     currConn.state = 'ACCEPTED';
-    const nextConnsIds = { ...connIds.contents, [props.user.id]: currConn };
+    const nextConnsIds = { ...connIds, [currInfo.id]: currConn };
     await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(nextConnsIds));
     setConnsIds(nextConnsIds);
     setIsLoading(false);
@@ -166,7 +167,7 @@ export default function Profile(props) {
    */
   function getSection(acc, elm, idx) {
 
-    if (!currInfo[elm.key]) return acc;
+    if (!currInfo[elm?.key]) return acc;
 
     if (elm.key === 'goals') {
       acc.push(
@@ -174,7 +175,7 @@ export default function Profile(props) {
           <T.XS>{elm.txt}</T.XS>
           <SO.Container>
             {currInfo[elm.key].map(elm => (
-              <SO.Option>
+              <SO.Option key={elm}>
                 <T.CMX color={'white'} weight={'bold'}>
                   {elm}
                 </T.CMX>
@@ -204,10 +205,7 @@ export default function Profile(props) {
    */
   async function onInit() {
 
-    console.log(`params.id`, params.id);
-    console.log(`params`, JSON.stringify(params, null, 2));
     const data = await f.get('users', params.id);
-    console.log(`data`, JSON.stringify(data, null, 2));
     setCurrInfo(data);
   }
 
@@ -228,7 +226,7 @@ export default function Profile(props) {
 
     setIsLoading(true);
     const result = await f.create('connections', payload.id, payload);
-    const nextConnsIds = { ...connIds.contents, [currInfo.id]: { isMe: true, state: 'PENDING', id: payload.id } };
+    const nextConnsIds = { ...connIds, [currInfo.id]: { isMe: true, state: 'PENDING', id: payload.id } };
     await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(nextConnsIds));
     setConnsIds(nextConnsIds);
     setIsLoading(false);

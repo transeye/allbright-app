@@ -38,33 +38,10 @@ export const connIds = Recoil.atom({
   key: 'connectionsIds',
   default: new Promise(async resolve => {
 
-    const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
     const maybeConnIds = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
-    // if (maybeConnIds) return resolve(JSON.parse(maybeConnIds));
-    const currUserInfo = maybeUser && JSON.parse(maybeUser);
-
-    const queries = [
-      { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'requesterId' }, value: { stringValue: currUserInfo.id } } } },
-      { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'receiverId'  }, value: { stringValue: currUserInfo.id } } } },
-    ];
-
-    const queryResult = (await Promise.all(queries.map(q => f.query('connections', q)))).flat();
-    const data = queryResult.reduce(byOthersInfo, {});
+    // if (maybeConnIds) resolve(JSON.parse(maybeConnIds));
+    const data = await f.getConnections();
     await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(data));
     return resolve(data);
-
-    /**
-     *
-     *
-     *
-     */
-    function byOthersInfo(acc, elm) {
-
-      const { requesterId, receiverId } = elm;
-      const [ otherId ] = u.exclude([requesterId, receiverId], currUserInfo.id);
-      const amRequester = elm.requesterId === currUserInfo.id;
-      acc[otherId] = { isMe: amRequester, state: elm.state, id: elm.id };
-      return acc;
-    }
   })
 });

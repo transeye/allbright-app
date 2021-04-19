@@ -168,7 +168,7 @@ export const CM = styled.Text`
   font-weight: normal;
   font-size: 14px;
   line-height: 21px;
-  color: ${p => p.color ?? p.theme.txt.primo};
+  color: ${p => p.color || p.theme.txt.primo};
   opacity: ${p => p.opacity ?? 1};
   ${p => p.textAlign && `textAlign: ${p.textAlign}`}
 `;
@@ -255,7 +255,7 @@ export const XS = styled.Text`
   font-weight: ${p => p?.weight ?? 'normal'};
   font-size: 10px;
   line-height: 13px;
-  color: ${p => p.theme.txt.primo};
+  color: ${p => p.color ?? p.theme.txt.primo};
   opacity: ${p => p?.opacity ?? 0.5};
   ${p => p.textAlign && `textAlign: ${p.textAlign};`}
 `;

@@ -136,6 +136,7 @@ export function SectionPending(props) {
   const [ users, setUsers ] = React.useState([]);
   React.useEffect(() => { getIdsData(); }, [ids]);
   const onSeeAll = () => nav.push('Connect.List', {type: 'PENDING'});
+  if (!total) return null;
 
   return (
     <React.Fragment>
@@ -182,11 +183,11 @@ export function SectionPending(props) {
     const currIds = R.pluck('key', ids);
     const usersIds = users.map(elm => elm.user.id);
     const hasAlreadySubset = R.all(id => usersIds.includes(id), currIds);
-    if (hasAlreadySubset) return setUsers(users.filter(elm => currIds.includes(elm.user.id)));
+    // if (hasAlreadySubset) return setUsers(users.filter(elm => currIds.includes(elm.user.id)));
     const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
     const opts = { method: 'POST', body: JSON.stringify(currIds) };
     const response = await (await fetch(PATH_URL, opts)).json();
-    const data = response.map(elm => ({ ...connIds[elm.id], user: elm }))
+    const data = response.map((elm, idx) => ({ ...ids[idx], user: elm }))
     setUsers(data);
   }
 
@@ -213,7 +214,7 @@ export function SectionRecommend(props) {
   const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ sisters, setSisters ] = React.useState();
-  React.useEffect(() => { getRandom(); }, []);
+  React.useEffect(() => { getRandom(); }, [userState.isPaid]);
 
   return (
     <React.Fragment>
@@ -297,6 +298,7 @@ export function SectionAccept(props) {
   const { ids, total } = React.useMemo(getPagination, [connIds]);
   React.useEffect(() => { getIdsData(); }, [ids]);
   const onSeeAll = () => nav.push('Connect.List', {type: 'ACCEPTED'});
+  if (!total) return null;
 
   return (
     <React.Fragment>
@@ -361,7 +363,7 @@ export function SectionAccept(props) {
           {elm.user?.jobIndustry}
         </T.C>
         <U.Space height={15} />
-        <TinyButton onPress={() => nav.push('ChatPane', {users: [elm.user]})}>
+        <TinyButton onPress={() => nav.push('ChatPane', {members: [elm.user]})}>
           MESSAGE
         </TinyButton>
       </SA.Container>

@@ -146,9 +146,18 @@ export default function Messages(props) {
     const opts = { limit: 30, watch: true, message_limit: 500 };
     const rawChannels = await client.queryChannels(filter, [{ updated_at: -1 }], opts);
     // const rawChannels = await getChannels();
-    const currChannels = rawChannels.sort(byMostRecentLastMessage).map(toSimpleFormat);
+    const currChannels = rawChannels.filter(hasMessages).sort(byMostRecentLastMessage).map(toSimpleFormat);
     RN.unstable_batchedUpdates(() => { setChannels(currChannels); setIsLoading(false); });
     await AsyncStorage.setItem(c.CACHE_CHANNELS, JSON.stringify(currChannels));
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function hasMessages(elm) {
+    return elm.state.messages.length;
   }
 
   /**

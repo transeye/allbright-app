@@ -154,6 +154,28 @@ export const getAccessToken = async () => {
 /**
  *
  *
+ *
+ */
+export const authUpdate = async data => {
+
+  const PATH_URL = `https://identitytoolkit.googleapis.com/v1/accounts:update?key=${config.apiKey}`;
+  const accessToken = await getAccessToken();
+
+  const opts = {
+    method: 'POST',
+    body: JSON.stringify({ idToken: accessToken, ...data }),
+    headers: { 'Content-Type': 'application/json' },
+  };
+
+  const raw = await (await fetch(PATH_URL, opts)).json();
+  console.log(`raw`, JSON.stringify(raw, null, 2));
+  return raw;
+}
+
+
+/**
+ *
+ *
  *  Resources:
  *  - https://cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.documents/get
  */
@@ -364,6 +386,41 @@ export const upload = async file => {
   const PATH_URL = BASE_PATH + QUERY;
   return await (await fetch(PATH_URL, opts)).json();
 };
+
+
+/**
+ *
+ *
+ *
+ */
+export const getConnections = async () => {
+
+  const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
+  const currUserInfo = maybeUser && JSON.parse(maybeUser);
+  if (!currUserInfo) return [];
+
+  const queries = [
+    { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'requesterId' }, value: { stringValue: currUserInfo.id } } } },
+    { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'receiverId'  }, value: { stringValue: currUserInfo.id } } } },
+  ];
+
+  const queryResult = (await Promise.all(queries.map(q => query('connections', q)))).flat();
+  return queryResult.reduce(byOthersInfo, {});
+
+  /**
+   *
+   *
+   *
+   */
+  function byOthersInfo(acc, elm) {
+
+    const { requesterId, receiverId } = elm;
+    const [ otherId ] = utils.exclude([requesterId, receiverId], currUserInfo.id);
+    const amRequester = elm.requesterId === currUserInfo.id;
+    acc[otherId] = { isMe: amRequester, state: elm.state, id: elm.id };
+    return acc;
+  }
+}
 
 
 /**

@@ -35,6 +35,7 @@ export default function Settings(props) {
   const nav = Navi.useNavigation();
   const [ currUser, setCurrUser ] = Recoil.useRecoilState(Atoms.userState);
   const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
+  const setConnIds = Recoil.useSetRecoilState(Atoms.connIds);
   const opts = getOptions();
   const imgSize = DeviceInfo.hasNotch() ? 'tx' : 'px';
 
@@ -107,6 +108,7 @@ export default function Settings(props) {
     RN.unstable_batchedUpdates(() => {
       setIsBoarding(false);
       setCurrUser(undefined);
+      setConnIds(undefined);
     });
   }
 }

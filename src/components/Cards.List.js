@@ -48,7 +48,7 @@ export default function List(props) {
 
     const id = props.uid ?? props.id;
     const { state, isMe } = ids[id] ?? {};
-    const onPressChat = () => nav.navigate('ChatPane', {users: [props]});
+    const onPressChat = () => nav.navigate('ChatPane', {members: [props]});
     if (state === 'ACCEPTED') return (<TinyButton name={'MESSAGE'} onPress={onPressChat} />);
     if (state === 'PENDING' && isMe) return (<TinyButton name={'REQUESTED'} />);
     if (state === 'PENDING' && !isMe) return (<S.Button name={'ACCEPT'} isLoading={isLoading} onPress={onAccept} />);

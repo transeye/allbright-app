@@ -39,7 +39,7 @@ export const light = {
     zero: 'rgb(249, 244, 241)',
     primo: 'rgb(255, 255, 255)',
     due: 'rgb(242, 231, 223)',
-    msg: { me: 'rgb(36, 219, 212)', em: 'rgb(243, 233, 226)'},
+    msg: { me: 'rgb(6, 189, 182)', em: 'rgb(243, 233, 226)'},
   },
   txt: {
     primo: 'rgb(18, 18, 18)'

@@ -36,6 +36,7 @@ const APP_NUM = VERSION + '.' + BUILD;
 export default function Login(props) {
 
   const setUserState = Recoil.useSetRecoilState(Atoms.userState);
+  const setConnIds = Recoil.useSetRecoilState(Atoms.connIds);
   const [ isLoading, setIsLoading ] = React.useState();
   const [ password, setPassword ] = React.useState();
   const [ email, setEmail ] = React.useState();
@@ -149,6 +150,15 @@ export default function Login(props) {
     const tokens = await (await fetch(PATH_URL, opts)).json();
     await AsyncStorage.setItem(c.FEED_TOKEN, tokens.feed);
     await AsyncStorage.setItem(c.CHAT_TOKEN, tokens.chat);
+
+    /**
+     *
+     *
+     *
+     */
+    const connIds = await firebase.getConnections();
+    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(connIds));
+    setConnIds(connIds);
 
     /**
      *

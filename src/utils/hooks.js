@@ -9,27 +9,13 @@ import * as Recoil from 'recoil';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StreamChat } from 'stream-chat';
 import * as R from 'ramda';
+import dayjs from 'dayjs';
+
 import config from '../../config';
+import * as u from './index';
 import * as c from '../constants';
 import * as firebase from '../utils/firebase';
 import * as Atoms from '../atoms';
-
-
-/**
- *
- *
- *
- *
- */
-export function useConnections() {
-
-  // console.log(`useConnections`);
-  const [ accept, setAccept ] = React.useState();
-  const [ pendin, setPendin ] = React.useState();
-  const [ reject, setReject ] = React.useState();
-  const [ ids, setIds ] = React.useState();
-  return { accept, pendin, reject, ids };
-}
 
 
 /**
@@ -54,6 +40,11 @@ export function useWatchChannel(opts) {
   const [ channel, setChannel ] = React.useState();
   React.useEffect(onAttach, []);
 
+  /**
+   *
+   *
+   *
+   */
   return { isTyping, onlineStatus, channel, onSend, messages };
 
   /**
@@ -64,13 +55,20 @@ export function useWatchChannel(opts) {
   function onAttach() {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    // console.log(`client._user`, client._user);
+    const currIds = R.pluck('id', [...opts.members, userState]);
+    const currChannel = client.channel('messaging', {members: currIds});
+    setChannel(currChannel);
 
-    (async () => {
-
+    (async function getChannelConnection() {
       const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
       if (!client._user) await client.connectUser({id: userState.id}, token);
+      const state = await currChannel.watch();
     })();
+
+    currChannel.on('typing.start', () => setIsTyping(true));
+    currChannel.on('typing.stop', () => setIsTyping(false));
+    currChannel.on('user.presence.changed', evt => console.log(`presence:evt`, evt));
+    currChannel.on('message.new', onNewMessage);
   }
 
   /**
@@ -78,7 +76,34 @@ export function useWatchChannel(opts) {
    *
    *
    */
-  function onSend() {}
+  function onNewMessage(evt) {
+    // console.log(`evt`, JSON.stringify(evt, null, 2));
+    setMessages(prev => prev.concat(toChatPaneFormat(evt.message)));
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onSend(text) {
+    await channel.sendMessage({text});
+  }
+
+  /**
+   *
+   *
+   */
+  function toChatPaneFormat(raw) {
+
+    return {
+      id: raw.id,
+      text: raw.text,
+      createdAt: dayjs(raw._created_at ?? raw.created_at).unix(),
+      user: { id: raw.user.id, name: raw.user.name },
+      isMe: raw.user.id === userState.id,
+    };
+  }
 }
 
 

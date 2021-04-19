@@ -213,6 +213,7 @@ export function CustomTabBar(props) {
   async function onConfirmPhoto() {
 
     const currUser = await firebase.get('users', authUser.id);
+    const newAuthUser = await firebase.authUpdate({ photoUrl: currUser.profileImageUrl });
     await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(false));
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
     RN.unstable_batchedUpdates(() => {

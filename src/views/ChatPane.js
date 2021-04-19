@@ -98,7 +98,7 @@ const IS_REVERSE = true;
 export default function ChatPane(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
-  const { channel, messages, onSend } = H.useWatchChannel(props.route.params);
+  const { channel, messages, isTyping, onSend } = H.useWatchChannel(props.route.params);
   const others = props.route.params.members;
   const withDivider = React.useMemo(insertTimeDivider, [messages]);
 
@@ -194,7 +194,6 @@ export default function ChatPane(props) {
         blurOnSubmit: false,
       };
     }
-
     /**
      *
      *
@@ -268,6 +267,7 @@ export default function ChatPane(props) {
    *
    */
   function getOthersName(acc, elm, idx, self) {
+
     if (self.length === 1) return [elm.name ?? 'undefined'];
     return acc.concat(elm.firstName);
   }
@@ -279,6 +279,7 @@ export default function ChatPane(props) {
    */
   function getSeenTimeOrMembers() {
 
+    if (isTyping) return 'Typing...';
     if (others?.length > 1) return '';
     const [ other = {} ] = others ?? [];
     const unixTime = Math.floor(other?.lastSeenAt / 1000);
@@ -353,7 +354,7 @@ S.AvoidingContainer = styled.KeyboardAvoidingView.attrs(props => ({
 }))`
   flex: 1;
   position: relative;
-  background: ${p => p.theme.isDark ? 'rgb(13, 20, 24)' : 'rgb(230, 221, 213)'};
+  background: ${p => p.theme.bg.zero};
 `;
 
 S.HeaderContainer = styled.View`
