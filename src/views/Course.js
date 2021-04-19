@@ -1,20 +1,23 @@
 import React from 'react';
-import { ActivityIndicator } from 'react-native';
 import styled from 'styled-components/native';
+import { ActivityIndicator } from 'react-native';
 import * as Nav from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import duration from 'dayjs/plugin/duration';
 import { Video } from 'expo-av';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
-import duration from 'dayjs/plugin/duration';
 
 import config from '../../config';
 import * as utils from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
+import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
 import * as AuthContext from '../components/AuthContext';
+import TabsHeader from '../components/TabsHeader';
 
 
 /**
@@ -65,12 +68,19 @@ export default function Course(props) {
         )}
       </S.VideoContainer>
       <S.ScrollView showsVerticalScrollIndicator={false}>
-        <T.H3>{title}</T.H3>
-        <U.Space height={10} />
-        <T.CL>{info.lessonIntroductionText}</T.CL>
-        <S.Activities>
-          {info.lessonActivitiesCollection.items.map(getActivity)}
-        </S.Activities>
+        <S.InnerPadding>
+          <T.H3>{title}</T.H3>
+          <U.Space height={10} />
+          <T.CL>{info.lessonIntroductionText}</T.CL>
+          <S.Activities>
+            {info.lessonActivitiesCollection.items.map(getActivity)}
+          </S.Activities>
+          <S.Button>
+            DOWNLOAD COURSE WORKSHEET
+          </S.Button>
+        </S.InnerPadding>
+        <SubTabCourse />
+        <U.Space height={20} />
       </S.ScrollView>
     </S.Container>
   );
@@ -137,6 +147,89 @@ export default function Course(props) {
  *
  *
  */
+const Top = createMaterialTopTabNavigator();
+
+
+/**
+ *
+ *
+ *
+ */
+export function SubTabCourse(props) {
+
+  return (
+    <Top.Navigator {...getSubProps()}>
+      <Top.Screen name="Introduction" component={Introduction} />
+      <Top.Screen name="Author Bio"   component={AuthorBio} />
+      <Top.Screen name="Reading List" component={ReadingList} />
+    </Top.Navigator>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSubProps() {
+
+    const TABS = [
+      'Introduction',
+      'Author Bio',
+      'Reading List',
+    ];
+
+    return {
+      initialRouteName: 'Introduction',
+      tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
+    };
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function Introduction(props) {
+
+  return (
+    <S.InnerContainer />
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function AuthorBio(props) {
+
+  return (
+    <S.InnerContainer />
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function ReadingList(props) {
+
+  return (
+    <S.InnerContainer />
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
 const S = {};
 
 S.SafeArea = styled.View`
@@ -149,7 +242,20 @@ S.Container = styled.View`
   display: flex;
 `;
 
-S.ScrollView = styled.ScrollView`
+S.InnerContainer = styled.View`
+  flex: 1;
+  display: flex;
+  height: 100px;
+  background: ${p => p.theme.bg.primo};
+`;
+
+S.ScrollView = styled.ScrollView.attrs(p => ({
+
+}))`
+
+`;
+
+S.InnerPadding = styled.View`
   padding: 10px 15px;
 `;
 
@@ -187,4 +293,9 @@ S.Video = styled(Video)`
   width: 100%;
   background: ${p => p.theme.bg.primo};
   background: transparent;
+`;
+
+S.Button = styled(Button)`
+  border-radius: 10px;
+  margin: 20px 0px;
 `;

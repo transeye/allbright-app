@@ -29,14 +29,26 @@ export default function Courses(props) {
 
   const navigation = Nav.useNavigation();
   const auth = React.useContext(AuthContext.Context);
+  const [ isLoading, setIsLoading ] = React.useState(true);
   const [ courses, setCourses ] = React.useState();
   React.useEffect(() => { onGetCourses(); }, []);
 
   return (
     <S.ScrollView>
-      {courses?.lessonCollection?.items?.slice(0, 15)?.map(getCourse)}
+      {getInnerContent()}
     </S.ScrollView>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getInnerContent() {
+
+    if (isLoading) return <S.ActivityIndicator />;
+    return courses?.lessonCollection?.items?.slice(0, 15)?.map(getCourse);
+  }
 
   /**
    *
@@ -51,6 +63,7 @@ export default function Courses(props) {
     const PATH_URL = config.BASE_PATH + '/api/content?courses=true';
     const data = await (await fetch(PATH_URL)).json();
     setCourses(data);
+    setIsLoading(false);
 
     const writeCache = JSON.stringify(data);
     await AsyncStorage.setItem(KEY, writeCache);
@@ -117,6 +130,10 @@ S.Container = styled.TouchableOpacity`
   border-radius: 4px;
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};
+`;
+
+S.ActivityIndicator = styled.ActivityIndicator`
+  margin-top: 10px;
 `;
 
 S.InfoContainer = styled.View`

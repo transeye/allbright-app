@@ -73,8 +73,8 @@ export default function ToDoCheckList(props) {
                 To do list:
               </T.H1B>
               <U.Space height={NOTCH ? 20 : 10} />
-              {SECTIONS.map(elm => (
-                <S.SectionContainer>
+              {SECTIONS.map((elm, idx) => (
+                <S.SectionContainer key={idx}>
                   <U.Column>
                     <T.H4 color={'white'}>{elm.title}</T.H4>
                     {elm.sub && <T.CL color={'white'} opacity={0.7}>{elm.sub}</T.CL>}
@@ -139,7 +139,7 @@ S.CloseWrapper = styled.TouchableOpacity`
   height: 35px;
   border-radius: 20px;
   background: rgb(243, 233, 226);
-  top: 20pxA
+  top: 20px;
   right: 15px;
   display: flex;
   flex-direction: row;
