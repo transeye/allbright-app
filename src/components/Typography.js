@@ -29,6 +29,7 @@ export const H1B = styled.Text`
   font-size: 32px;
   line-height: 42px;
   color: ${p => p.color ?? p.theme.txt.primo};
+  ${p => p.textAlign && `textAlign: ${p.textAlign};`}
 `;
 
 
@@ -239,6 +240,7 @@ export const CXL = styled.Text`
   line-height: 23px;
   color: ${p => p.color ?? p.theme.txt.primo};
   opacity: ${p => p.opacity ?? 1};
+  ${p => p.textAlign && `textAlign: ${p.textAlign};`}
 `;
 
 
@@ -255,6 +257,7 @@ export const XS = styled.Text`
   line-height: 13px;
   color: ${p => p.theme.txt.primo};
   opacity: ${p => p?.opacity ?? 0.5};
+  ${p => p.textAlign && `textAlign: ${p.textAlign};`}
 `;
 
 

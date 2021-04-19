@@ -20,6 +20,16 @@ import ImageInitials from '../components/ImageInitials';
  *
  *
  */
+const VERSION = DeviceInfo.getVersion();
+const BUILD = DeviceInfo.getBuildNumber();
+const APP_NUM = VERSION + '.' + BUILD;
+
+
+/**
+ *
+ *
+ *
+ */
 export default function Settings(props) {
 
   const nav = Navi.useNavigation();
@@ -43,7 +53,7 @@ export default function Settings(props) {
         </S.ImageWrapper>
         {opts.map(getOption)}
         <S.InnerBottom>
-          <T.XS>App version: [APP VERSION]</T.XS>
+          <T.XS>App version: [{APP_NUM}]</T.XS>
         </S.InnerBottom>
       </S.ScrollView>
     </S.Container>

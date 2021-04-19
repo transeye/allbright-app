@@ -20,7 +20,8 @@ import * as Imgs from '../assets/example/_index.js';
  */
 const AnimFastImage = Animated.createAnimatedComponent(FastImage);
 const AnimBlurImage = Animated.createAnimatedComponent(BlurView);
-const SCALE = DeviceInfo.hasNotch() ? 1.4 : 1;
+const NOTCH = DeviceInfo.hasNotch();
+const SCALE = NOTCH ? 1.2 : 1;
 
 
 /**
@@ -29,21 +30,22 @@ const SCALE = DeviceInfo.hasNotch() ? 1.4 : 1;
  *
  */
 const STORE = [
-  { img: Imgs.AJ, xyc: [ '42%', '10%', 40 * SCALE ] },
-  { img: Imgs.BI, xyc: [ '10%', '10%', 50 * SCALE ] },
-  { img: Imgs.BA, xyc: [ '78%', '12%', 45 * SCALE ] },
-  { img: Imgs.EG, xyc: [ '50%', '20%', 50 * SCALE ] },
-  { img: Imgs.DJ, xyc: [ '81%', '56%', 30 * SCALE ] },
-  { img: Imgs.DI, xyc: [ '50%', '55%', 60 * SCALE ] },
-  { img: Imgs.AF, xyc: [ '75%', '65%', 40 * SCALE ] },
-  { img: Imgs.DF, xyc: [ '32%', '60%', 30 * SCALE ] },
-  { img: Imgs.ED, xyc: [ '20%', '23%', 50 * SCALE ] },
-  { img: Imgs.CE, xyc: [ ' 8%', '34%', 35 * SCALE ] },
-  { img: Imgs.BD, xyc: [ '10%', '68%', 60 * SCALE ] },
-  { img: Imgs.DD, xyc: [ '70%', '30%', 50 * SCALE ] },
-  { img: Imgs.BG, xyc: [ ' 3%', '55%', 45 * SCALE ] },
-  { img: Imgs.AA, xyc: [ '50%', '35%', 30 * SCALE ] },
-  { img: Imgs.AC, xyc: [ '40%', '75%', 50 * SCALE ] },
+  { img: Imgs.FB, xyc: [ '42%',  '7%', 80 * SCALE ] },
+  { img: Imgs.FC, xyc: [ '78%', '14%', 50 * SCALE ] },
+  { img: Imgs.FD, xyc: [ '18%', '18%', 60 * SCALE ] },
+  { img: Imgs.FE, xyc: [ '5%',  '28%', 60 * SCALE ] },
+  { img: Imgs.FF, xyc: [ '40%', '28%', 45 * SCALE ] },
+  { img: Imgs.FG, xyc: [ '82%', '30%', 45 * SCALE ] },
+  { img: Imgs.FH, xyc: [ '4%',  '12%', 40 * SCALE ] },
+  { img: Imgs.FI, xyc: [ '62%', '23%', 65 * SCALE ] },
+  { img: Imgs.FJ, xyc: [ '81%', '63%', 50 * SCALE ] },
+  { img: Imgs.GA, xyc: [ '72%', '74%', 65 * SCALE ] },
+  { img: Imgs.GB, xyc: [ '58%', '61%', 60 * SCALE ] },
+  // { img: Imgs.GC, xyc: [ '56%', '71%', 50 * SCALE ] },
+  { img: Imgs.GD, xyc: [ '36%', '74%', 78 * SCALE ] },
+  { img: Imgs.GE, xyc: [ '32%', '62%', 50 * SCALE ] },
+  { img: Imgs.GF, xyc: [ '11%', '75%', 50 * SCALE ] },
+  { img: Imgs.GG, xyc: [  '5%', '59%', 65 * SCALE ] },
 ];
 
 
@@ -66,13 +68,16 @@ export default function AppStart(props) {
     <S.Container>
       {STORE.map(getImage)}
       <S.BlurWrapper>
-        {DeviceInfo.hasNotch() || <U.Space height={20} />}
+        <U.Space height={NOTCH ? 0 : 50} />
         <Animated.View style={{opacity: nameAnim, transform: [{translateY: animY}]}}>
-          <Icons.Logo
-            // fill={'rgb(228, 230, 235)'}
-            height={size.h}
-            width={size.w}
-          />
+          <T.H1B textAlign={'center'}>
+            Welcome to{'\n'}AllBright.
+          </T.H1B>
+          <U.Space height={10} />
+          <T.CXL textAlign={'center'}>
+            A professional community for
+            {'\n'} smart-minded women
+          </T.CXL>
         </Animated.View>
         <S.SubContainer>
           <Button onPress={() => push('Register')}>
@@ -166,7 +171,7 @@ const S = {};
 
 S.Container = styled.SafeAreaView`
   flex: 1;
-  /* background: rgb(24, 26, 27); */
+  background: ${p => p.theme.bg.zero};
 `;
 
 S.SubContainer = styled.View`

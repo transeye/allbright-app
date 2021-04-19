@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { Platform, Keyboard, ActivityIndicator } from 'react-native';
+import RN, { Platform, Keyboard, ActivityIndicator, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
 import dayjs from 'dayjs';
@@ -15,6 +15,16 @@ import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
 import { BasicHeader } from '../components/Header';
+
+
+/**
+ *
+ *
+ *
+ */
+const VERSION = DeviceInfo.getVersion();
+const BUILD = DeviceInfo.getBuildNumber();
+const APP_NUM = VERSION + '.' + BUILD;
 
 
 /**
@@ -36,9 +46,7 @@ export default function Login(props) {
         <BasicHeader {...props} name={'Login'} />
         <S.InnerContainer>
           <U.Space height={20} />
-          <Button onPress={onPreSet}>
-            Generate Random
-          </Button>
+          <Button name={'Generate Random'} onPress={onPreSet} />
           <U.Space height={20} />
           <S.Input
             value={email}
@@ -54,11 +62,13 @@ export default function Login(props) {
             secureTextEntry={true}
           />
           <U.Space height={20} />
-          <TinyButton onPress={onForgotPass}>
+          <TinyButton style={SS.center} onPress={onForgotPass}>
             FORGOT PASSWORD?
           </TinyButton>
           <S.InnerBottom>
-            <T.XS>App version: [APP VERSION]</T.XS>
+            <T.XS textAlign={'center'}>
+              App version: [{APP_NUM}]
+            </T.XS>
           </S.InnerBottom>
         </S.InnerContainer>
         <S.SubContainer>
@@ -158,6 +168,16 @@ export default function Login(props) {
  *
  *
  */
+const SS = StyleSheet.create({
+  center: { width: 190, marginLeft: 'auto', marginRight: 'auto' }
+});
+
+
+/**
+ *
+ *
+ *
+ */
 const S = {};
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
@@ -180,6 +200,7 @@ S.InnerContainer = styled.View`
 S.InnerBottom = styled.View`
   position: absolute;
   bottom: 10px;
+  width: 100%;
 `;
 
 S.SubContainer = styled.View`
