@@ -13,6 +13,7 @@ import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import Activity from '../components/Activity';
 import SisterBanner from '../components/SisterBanner';
+import ToDoCheckList from '../components/ToDoCheckList';
 
 
 /**
@@ -28,9 +29,12 @@ export default function Feed(props) {
 
   return (
     <S.Container showsVerticalScrollIndicator={false}>
+      <U.Space height={15} />
+      <ToDoCheckList />
+      <U.Space height={5} />
       <WhatsYourMind />
       {/* <SisterBanner noLine={true} /> */}
-      <U.Space height={10} />
+      <U.Space height={5} />
       {feed?.reduce(getSingleFeed, []) ?? <Placeholders />}
     </S.Container>
   );

@@ -136,7 +136,7 @@ export default function Messages(props) {
   async function onInit() {
 
     const maybeCache = await AsyncStorage.getItem(c.CACHE_CHANNELS);
-    if (maybeCache) RN.unstable_batchedUpdates(() => { setChannels(JSON.parse(maybeCache)); setIsLoading(false); });
+    // if (maybeCache) RN.unstable_batchedUpdates(() => { setChannels(JSON.parse(maybeCache)); setIsLoading(false); });
 
     const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
@@ -144,8 +144,8 @@ export default function Messages(props) {
 
     const filter = { type: 'messaging', members: { $in: [userState.id] } };
     const opts = { limit: 30, watch: true, message_limit: 500 };
-    const rawChannels = await client.queryChannels(filter, [{ updated_at: -1 }], opts);
-    // const rawChannels = await getChannels();
+    // const rawChannels = await client.queryChannels(filter, [{ updated_at: -1 }], opts);
+    const rawChannels = await getChannels();
     const currChannels = rawChannels.filter(hasMessages).sort(byMostRecentLastMessage).map(toSimpleFormat);
     RN.unstable_batchedUpdates(() => { setChannels(currChannels); setIsLoading(false); });
     await AsyncStorage.setItem(c.CACHE_CHANNELS, JSON.stringify(currChannels));
@@ -260,9 +260,8 @@ export default function Messages(props) {
    *
    *
    */
-  async function getChannels(store=[], nextOffset=0) {
+  async function getChannels(store=[], nextOffset=0, limit=90) {
 
-    await u.pause(1000);
     const sort = [{ updated_at: -1 }];
     const filter = { type: 'messaging', members: { $in: [userState.id] } };
     const opts = { limit: 30, offset: nextOffset, watch: false, message_limit: 500 };
@@ -270,7 +269,7 @@ export default function Messages(props) {
     const currChannels = await client.queryChannels(filter, sort, opts);
     store.push(...currChannels);
     console.log('QUERY OFFSET:', String(nextOffset).padStart(4, '0'), String(currChannels.length).padStart(2, '0'));
-    if (currChannels.length) return getChannels(store, nextOffset + 30);
+    if (currChannels.length >= 30 && limit > nextOffset) return getChannels(store, nextOffset + 30, limit);
     return store;
   }
 

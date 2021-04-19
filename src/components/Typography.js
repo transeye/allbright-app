@@ -90,7 +90,7 @@ export const H4 = styled.Text`
   font-weight: ${p => p?.weight ?? 'bold'};
   font-size: 16px;
   line-height: 22px;
-  color: ${p => p.theme.txt.primo};
+  color: ${p => p.color ?? p.theme.txt.primo};
   ${p => p.textAlign && `textAlign: ${p.textAlign}`}
 `;
 
@@ -222,7 +222,7 @@ export const CL = styled.Text`
   font-weight: normal;
   font-size: 16px;
   line-height: 22px;
-  color: ${p => p.theme.txt.primo};
+  color: ${p => p.color || p.theme.txt.primo};
   opacity: ${p => p?.opacity ?? 0.5};
 `;
 

@@ -35,6 +35,20 @@ export const Row = styled.View`
  *
  *
  */
+export const Column = styled.View`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
 export const SpaceBetween = styled.View`
   display: flex;
   flex-direction: row;
