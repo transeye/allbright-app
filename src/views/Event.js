@@ -2,8 +2,10 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { StyleSheet, Dimensions, StatusBar, ActivityIndicator, ActionSheetIOS } from 'react-native';
-import updateLocale from 'dayjs/plugin/updateLocale';
-import relativeTime from 'dayjs/plugin/relativeTime';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Notifications from 'expo-notifications';
+import updateLocalePlugin from 'dayjs/plugin/updateLocale';
+import relativeTimePlugin from 'dayjs/plugin/relativeTime';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
@@ -13,7 +15,8 @@ import * as R from 'ramda';
 
 import config from '../../config';
 import * as utils from '../utils';
-import * as firebase from '../utils/firebase';
+import * as c from '../constants';
+import * as f from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
@@ -30,8 +33,9 @@ import SubMode from '../components/SubMode';
  *
  *
  */
-dayjs.extend(updateLocale);
-dayjs.extend(relativeTime);
+dayjs.extend(updateLocalePlugin);
+dayjs.extend(relativeTimePlugin);
+
 
 /**
  *
@@ -39,20 +43,18 @@ dayjs.extend(relativeTime);
  *  Resources:
  *  - https://day.js.org/docs/en/customization/relative-time
  */
-dayjs.updateLocale('en', {
-  relativeTime: {
-    past: '%s',
-    s:    '%ds',
-    m:    '%dM',
-    mm:   '0H %dM',
-    h:    '1H %dM',
-    hh:   '%d HOURS',
-    d:    '1 DAY',
-    dd:   '%d DAYS',
-    M:    '%d DAYS',
-    MM:   '%dm',
-  }
-});
+const relativeTime = {
+  past: '%s',
+  s:    '%ds',
+  m:    '%dM',
+  mm:   '0H %dM',
+  h:    '1H %dM',
+  hh:   '%d HOURS',
+  d:    '1 DAY',
+  dd:   '%d DAYS',
+  M:    '%d DAYS',
+  MM:   '%dm',
+};
 
 
 /**
@@ -76,7 +78,7 @@ export default function Event(props) {
 
   const info = props.route.params;
   const nav = Navi.useNavigation();
-  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
   const [ isRsvpLoading, setIsRsvpLoading ] = React.useState(false);
   const [ isSubViewOpen, setIsSubViewOpen ] = React.useState(false);
   const [ users, setUsers ] = React.useState();
@@ -166,18 +168,19 @@ export default function Event(props) {
    */
   function getButtonState() {
 
+    dayjs.updateLocale('en', {relativeTime});
     const now = dayjs().unix();
     const isStarted = now > Number(info.startTime);
     const isFinished = now > Number(info.endTime);
     const inProgress = isStarted && !isFinished;
-    const amAttendee = info.attendees.includes(userState.id);
+    const amAttendee = info.attendees.includes(userState.id) && userState.events.includes(info.id);
     // console.log(`amAttendee`, amAttendee);
 
     if (amAttendee && !isStarted) {
       const text = `EVENT LIVE IN: ${dayjs.unix(info.startTime).fromNow(true)}`;
       return (
         <React.Fragment>
-          <Button name={text} isTertiary={true} style={SS.btn} />
+          <Button isLoading={isRsvpLoading} name={text} isTertiary={true} style={SS.btn} />
           <Button onPress={onOptions} style={SS.sml}>
             <I.ThreeDots />
           </Button>
@@ -205,13 +208,7 @@ export default function Event(props) {
       );
     }
 
-    return (
-      <Button
-        name="RSVP"
-        isLoading={isRsvpLoading}
-        onPress={onRsvp}
-      />
-    );
+    return (<Button name="RSVP" isLoading={isRsvpLoading} onPress={onRsvp} />);
   }
 
   /**
@@ -229,6 +226,7 @@ export default function Event(props) {
 
     ActionSheetIOS.showActionSheetWithOptions(otps, idx => {
       if (idx === 0) return;
+      if (idx === 2) return onLeave();
     });
   }
 
@@ -326,10 +324,57 @@ export default function Event(props) {
     };
 
     setIsRsvpLoading(true);
-    const res = await firebase.commit([updateToEvents, updateToUser]);
+    await f.commit([updateToEvents, updateToUser]);
+    const nextUserState = await f.get('users', userState.id);
+    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(nextUserState));
+
     RN.unstable_batchedUpdates(() => {
       setIsRsvpLoading(false);
       setIsSubViewOpen(true);
+      setUserState(nextUserState);
+    });
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onLeave() {
+
+    const updateToEvents = {
+      update: { name: 'projects/allbright-496e8/databases/(default)/documents/events/' + info.id },
+      updateMask: { fieldPaths: [] },
+      currentDocument: { exists: true },
+      updateTransforms: [{
+        fieldPath: 'attendees',
+        removeAllFromArray: {
+          values: [{stringValue: userState.id }]
+        }
+      }]
+    };
+
+    const updateToUser = {
+      update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
+      updateMask: { fieldPaths: [] },
+      currentDocument: { exists: true },
+      updateTransforms: [{
+        fieldPath: 'events',
+        removeAllFromArray: {
+          values: [{stringValue: info.id }]
+        }
+      }]
+    };
+
+    setIsRsvpLoading(true);
+    await f.commit([updateToEvents, updateToUser]);
+    const nextUserState = await f.get('users', userState.id);
+    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(nextUserState));
+
+    RN.unstable_batchedUpdates(() => {
+      setIsRsvpLoading(false);
+      setIsSubViewOpen(false);
+      setUserState(nextUserState);
     });
   }
 }
@@ -342,10 +387,12 @@ export default function Event(props) {
  */
 function RsvpSubView(props) {
 
+  const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isVisi, setIsVisi ] = React.useState(true);
+  const [ hasNotify, setHasNotify ] = React.useState(false);
 
   return (
-    <SubMode onClose={() => props.setIsOpen(false)} flex={NOTCH ? 10 : 12}>
+    <SubMode onClose={() => props.setIsOpen(false)} flex={NOTCH ? 15 : 20}>
       {/*
       <S.SubModeClose onPress={() => props.setIsOpen(false)}>
         <I.Cross width={25} height={25} />
@@ -360,15 +407,108 @@ function RsvpSubView(props) {
           so other members can connect with you.
         </T.CM>
         <U.Space height={35} />
-        {/*
-        <Tick isTrue={isVisi} onChange={() => setIsVisi(!isVisi)}>
-          INCLUDE ME IN RSVP LIST
-        </Tick>
-        */}
+        <S.TicksContainer>
+          <Tick isTrue={isVisi} onChange={() => setIsVisi(!isVisi)}>
+            INCLUDE ME IN RSVP LIST
+          </Tick>
+          <U.Space height={15} />
+          <Tick isTrue={hasNotify} onChange={onAcceptNotify}>
+            NOTIFY ME WHEN THE EVENT IS STARTING
+          </Tick>
+        </S.TicksContainer>
         <S.Button name={'OK'} onPress={() => props.setIsOpen(false)} />
       </S.InnerSubMode>
     </SubMode>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  async function onAcceptNotify() {
+
+    const nextPerm = await onAskPermission();
+    if (!nextPerm.granted) return;
+
+
+
+    /**
+     *
+      {
+        "status": "granted",
+        "granted": true,
+        "canAskAgain": true,
+        "expires": "never",
+        "ios": {
+          "status": 2,
+          "allowsBadge": true,
+          "allowsAnnouncements": null,
+          "alertStyle": 1,
+          "allowsDisplayInCarPlay": null,
+          "allowsPreviews": 1,
+          "allowsDisplayInNotificationCenter": true,
+          "allowsAlert": true,
+          "allowsCriticalAlerts": null,
+          "providesAppNotificationSettings": false,
+          "allowsDisplayOnLockScreen": true,
+          "allowsSound": true
+        },
+      }
+     *
+     */
+    async function onAskPermission() {
+
+      const currPerm = await Notifications.getPermissionsAsync();
+      if (currPerm.granted) { onPushToken(); return currPerm; }
+
+      const opts = { ios: { allowAlert: true, allowBadge: true, allowSound: true, allowAnnouncements: true } };
+      const resAction = await Notifications.requestPermissionsAsync(opts);
+      if (resAction.granted) { onPushToken(); return resAction; }
+      onShowDenyMessage();
+      return resAction;
+    }
+
+    /**
+     *
+     *
+     *
+     */
+    async function onPushToken() {
+
+      const { data, type } = await Notifications.getDevicePushTokenAsync();
+
+      const updateUser = {
+        update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
+        updateMask: { fieldPaths: [] },
+        currentDocument: { exists: true },
+        updateTransforms: [{
+          fieldPath: 'pushTokens',
+          appendMissingElements: {
+            values: [{
+              mapValue: {
+                fields: {
+                  data: { stringValue: data },
+                  type: { stringValue: type },
+                }
+              }
+            }]
+          }
+        }]
+      };
+
+      await f.commit([updateUser]);
+    }
+
+    /**
+     *
+     *
+     *
+     */
+    function onShowDenyMessage() {
+
+    }
+  }
 }
 
 
@@ -491,6 +631,10 @@ S.InnerSubMode = styled.View`
   flex-direction: column;
   justify-content: center;
   align-items: center;
+`;
+
+S.TicksContainer = styled.View`
+
 `;
 
 S.SubModeClose = styled.TouchableOpacity`

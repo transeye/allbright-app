@@ -27,7 +27,7 @@ export default function ActivityHeader(props) {
       <S.TouchableOpacity onPress={onPressProfile}>
         <ImageInitials size={'mid'} {...maybeActor} />
         <S.InfoContainer>
-          <T.H4 color={'rgb(0, 0, 0)'}>
+          <T.H4>
             {maybeActor?.name}
           </T.H4>
           <T.CS>{time}</T.CS>

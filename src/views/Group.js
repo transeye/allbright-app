@@ -1,12 +1,13 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 
 import * as c from '../constants';
 import config from '../../config';
-import * as firebase from '../utils/firebase';
+import * as f from '../utils/firebase';
 import * as stream from '../utils/stream';
 import * as I from '../components/Icons';
 import * as U from '../components/Utils';
@@ -29,7 +30,8 @@ export default function Group(props) {
 
   const nav = Navi.useNavigation();
   const info = props.route.params;
-  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
+  const [ isLoading, setIsLoading ] = React.useState(false);
   const [ feed, setFeed ] = React.useState();
   React.useEffect(() => { onGetGroupFeed(); }, []);
   const isMember = userState?.groups?.includes(info.id);
@@ -88,7 +90,7 @@ export default function Group(props) {
     if (isMember) {
       return (
         <S.ButtonContainer>
-          <Button style={{flex: 1}} isTertiary={true}>
+          <Button isLoading={isLoading} style={{flex: 1}} isTertiary={true} onPress={onLeave}>
             LEAVE
           </Button>
           <U.Space width={10} />
@@ -112,10 +114,88 @@ export default function Group(props) {
     }
 
     return (
-      <Button style={{flex: 1}} isTertiary={true}>
+      <Button isLoading={isLoading} style={{flex: 1}} isTertiary={true} onPress={onJoin}>
         JOIN
       </Button>
     );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onJoin() {
+
+    const updateToGroups = {
+      update: { name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + info.id },
+      updateMask: { fieldPaths: [] },
+      currentDocument: { exists: true },
+      updateTransforms: [{
+        fieldPath: 'members',
+        appendMissingElements: {
+          values: [{stringValue: userState.id }]
+        }
+      }]
+    };
+
+    const updateToUser = {
+      update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
+      updateMask: { fieldPaths: [] },
+      currentDocument: { exists: true },
+      updateTransforms: [{
+        fieldPath: 'groups',
+        appendMissingElements: {
+          values: [{stringValue: info.id }]
+        }
+      }]
+    };
+
+    setIsLoading(true);
+    await f.commit([updateToGroups, updateToUser]);
+    const currUserState =  await f.get('users', userState.id);
+    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
+    setUserState(currUserState);
+    setIsLoading(false);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onLeave() {
+
+    const updateToGroups = {
+      update: { name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + info.id },
+      updateMask: { fieldPaths: [] },
+      currentDocument: { exists: true },
+      updateTransforms: [{
+        fieldPath: 'members',
+        removeAllFromArray: {
+          values: [{stringValue: userState.id }]
+        }
+      }]
+    };
+
+    const updateToUser = {
+      update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
+      updateMask: { fieldPaths: [] },
+      currentDocument: { exists: true },
+      updateTransforms: [{
+        fieldPath: 'groups',
+        removeAllFromArray: {
+          values: [{stringValue: info.id }]
+        }
+      }]
+    };
+
+    setIsLoading(true);
+    await f.commit([updateToGroups, updateToUser]);
+    const currUserState =  await f.get('users', userState.id);
+    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
+    setUserState(currUserState);
+    setIsLoading(false);
   }
 }
 

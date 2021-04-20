@@ -2,9 +2,10 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import dayjs from 'dayjs';
 
 import * as c from '../constants';
-import * as firebase from '../utils/firebase';
+import * as f from '../utils/firebase';
 import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
 import Button from '../components/Button';
@@ -20,12 +21,24 @@ export default function MyEvents(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
-  const [ events, setEvents ] = React.useState();
-  React.useEffect(() => { getMyEvents(); }, []);
+  const [ myEvents, setMyEvents ] = React.useState();
+  const [ future, past ] = React.useMemo(getTimeSplit, [myEvents]);
+  React.useEffect(() => { getMyEvents(); }, [userState.events]);
+  if (isLoading) return <S.ActivityIndicator />
 
   return (
     <S.ScrollView>
-      {events?.slice(0, 9)?.map(e => (
+      <S.SectionContainer>
+        <T.H4>Upcoming Events</T.H4>
+      </S.SectionContainer>
+      {future?.slice(0, 30)?.map(e => (
+        <EventCard key={e.id} {...e} />
+      ))}
+      <S.Separator />
+      <S.SectionContainer>
+        <T.H4>Past Events</T.H4>
+      </S.SectionContainer>
+      {past?.slice(0, 30)?.map(e => (
         <EventCard key={e.id} {...e} />
       ))}
     </S.ScrollView>
@@ -38,11 +51,29 @@ export default function MyEvents(props) {
    */
   async function getMyEvents() {
 
-    const { events = [] } = await firebase.get('users', userState.id);
-    const maybeCache = await AsyncStorage.getItem(c.CACHE_EVENTS);
-    const currEvents = JSON.parse(maybeCache).filter(elm => events.includes(elm.id));
-  // console.log(`currEvents`, JSON.stringify(currEvents, null, 2));
-    setEvents(currEvents);
+    const currUser = await f.get('users', userState.id);
+    const currEvents = await Promise.all(currUser?.events.map(id => f.get('events', id)));
+    const data = currEvents.filter(byHasInfo).sort(byRecentFirst);
+    setMyEvents(data);
+    setIsLoading(false);
+
+    function byHasInfo(e) { return (e.location && e.description && e.title); }
+    function byRecentFirst(a, b) { return Number(b.startTime) - Number(a.startTime); }
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getTimeSplit() {
+
+    if (!myEvents) return [];
+    return myEvents?.reduce((acc, elm) => {
+      const isFuture = Number(elm.startTime) > dayjs().unix();
+      isFuture ? acc[0].push(elm) : acc[1].push(elm);
+      return acc;
+    }, [[], []]);
   }
 }
 
@@ -58,4 +89,20 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
   showsVerticalScrollIndicator: false,
 }))`
   padding-top: 10px;
+`;
+
+S.ActivityIndicator = styled.ActivityIndicator`
+  margin-top: 20px;
+`;
+
+S.SectionContainer = styled.View`
+  padding: 0px 15px;
+  margin-bottom: 10px;
+`;
+
+S.Separator = styled.View`
+  width: 60%;
+  margin: 15px auto;
+  border-bottom-width: 3px;
+  border-color: ${p => p.theme.bg.due};
 `;

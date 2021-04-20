@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import * as u from '../utils';
 import * as c from '../constants';
+import * as f from '../utils/firebase';
 import * as I from '../components/Icons';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -114,12 +115,9 @@ export default function Subscribe(props) {
   async function onTrySubscribe() {
 
     setIsLoading(true);
-    await u.pause(1000);
-
-    const nextState = {...userState, isPaid: true};
-    setUserState(nextState);
+    const nextState = await f.patch('users', userState.id, {isPaid: true});
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(nextState));
-
+    setUserState(nextState);
     setIsLoading(false);
   }
 }

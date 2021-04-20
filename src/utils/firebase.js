@@ -167,9 +167,7 @@ export const authUpdate = async data => {
     headers: { 'Content-Type': 'application/json' },
   };
 
-  const raw = await (await fetch(PATH_URL, opts)).json();
-  console.log(`raw`, JSON.stringify(raw, null, 2));
-  return raw;
+  return await (await fetch(PATH_URL, opts)).json();
 }
 
 

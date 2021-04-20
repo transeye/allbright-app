@@ -56,9 +56,6 @@ export default function Events(props) {
    */
   async function onGetEvents(skipCache) {
 
-    const maybeCache = await AsyncStorage.getItem(c.CACHE_EVENTS);
-    if (maybeCache && !skipCache) RN.unstable_batchedUpdates(() => { setIsLoading(false); setEvents(JSON.parse(maybeCache)); });
-
     const query = {
       where: {
         fieldFilter: {

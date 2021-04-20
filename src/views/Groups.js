@@ -32,18 +32,17 @@ export default function Groups(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ groups, setGroups ] = React.useState();
-  const myGroups = React.useMemo(onGetMyGroups, [groups]);
   React.useEffect(() => { onGetGroups(); }, []);
-  const hasGroups = (myGroups && myGroups.length > 0);
+  const hasGroups = (userState.groups && userState.groups.length > 0);
 
   return (
     <S.Container>
       {hasGroups && (
         <React.Fragment>
           <U.Space height={15} />
-          <T.H4 style={{marginLeft: 15}}>My Groups ({myGroups?.length})</T.H4>
+          <T.H4 style={{marginLeft: 15}}>My Groups ({userState?.groups?.length})</T.H4>
           <S.MyGroupsContainer showsHorizontalScrollIndicator={false} horizontal={true}>
-            {myGroups?.map(getMyGroup)}
+            {groups && userState?.groups?.map(getMyGroup)}
           </S.MyGroupsContainer>
         </React.Fragment>
       )}
@@ -122,7 +121,10 @@ export default function Groups(props) {
    *
    *
    */
-  function getMyGroup(elm) {
+  function getMyGroup(currGroupId) {
+
+    const byId = e => e.id === currGroupId;
+    const elm = groups.find(byId);
 
     return (
       <S.MyGroupContainer width={SIZE} onPress={onPress} key={elm.id}>

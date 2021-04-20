@@ -25,7 +25,7 @@ export default function EventCard(elm) {
       <FastImage style={SS.img} source={{uri: elm.cardImage}} />
       <S.InfoContainer>
         <T.C color={'rgb(6, 189, 182)'}>
-          {dayjs.unix(elm.startTime).format('ddd D MMM | h:mmA')} GMT
+          {dayjs.unix(+elm.startTime).format('ddd D MMM | h:mmA')} GMT
         </T.C>
         <U.Space height={5} />
         <T.CMB numberOfLines={3}>

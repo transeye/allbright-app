@@ -135,7 +135,7 @@ ST.TickWrapper = styled.View`
   width: 22px;
   height: 22px;
   border-radius: 2px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.zero};
   border: 0.5px solid ${p => p.theme.bg.due};
   margin-right: 10px;
   display: flex;

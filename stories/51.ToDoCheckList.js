@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import ToDo from '../src/components/ToDo';
+import ToDoCheckList from '../src/components/ToDoCheckList';
 
 
 /**
@@ -21,7 +21,7 @@ function Wrapper() {
 
   return (
     <S.Container>
-      <ToDo />
+      <ToDoCheckList />
     </S.Container>
   );
 }
