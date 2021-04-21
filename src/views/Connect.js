@@ -42,10 +42,12 @@ export default function Connect(props) {
   return (
     <S.Scroll>
       <S.SearchContainer>
-        <S.SearchInput
-          onChangeText={onChangeText}
-          value={searchText}
-        />
+        <S.SearchInput onChangeText={onChangeText} value={searchText} />
+        {!!searchText && (
+          <S.SearchClose onPress={() => onChangeText()}>
+            <I.Cross />
+          </S.SearchClose>
+        )}
       </S.SearchContainer>
       {getInnerContent()}
     </S.Scroll>
@@ -398,7 +400,7 @@ S.Scroll = styled.ScrollView.attrs(p => ({
 `;
 
 S.SearchContainer = styled.View`
-
+  position: relative;
 `;
 
 S.SearchInput = styled.TextInput.attrs(p => ({
@@ -416,6 +418,21 @@ S.SearchInput = styled.TextInput.attrs(p => ({
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};
   border-width: 1px;
+`;
+
+S.SearchClose = styled.TouchableOpacity`
+  z-index: 1;
+  right: 25px;
+  top: 17px;
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border-radius: 20px;
+  background: ${p => p.theme.bg.due};
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 `;
 
 S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
