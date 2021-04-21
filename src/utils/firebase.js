@@ -395,7 +395,7 @@ export const getConnections = async () => {
 
   const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
   const currUserInfo = maybeUser && JSON.parse(maybeUser);
-  if (!currUserInfo) return [];
+  if (!currUserInfo) return {};
 
   const queries = [
     { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'requesterId' }, value: { stringValue: currUserInfo.id } } } },

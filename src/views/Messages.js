@@ -15,6 +15,7 @@ import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import Button from '../components/Button';
+import ChatList from '../components/Chat.List';
 import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
 import * as Atoms from '../atoms';
@@ -43,6 +44,50 @@ const TIME_OPTS = {
 
 /**
  *
+ *
+  {
+    cid: 'messaging:!members-w8lRgB4btL3VmD8OQsnlowffzijBKYThmwh2u6FAYWU',
+    isTyping: false,
+    initialized: true,
+    data: {
+      created_by: @User,
+      last_message_at: '2021-04-13T23:55:42.263287Z',
+      updated_at: '2021-04-13T23:55:42.108002Z',
+      member_count: 2,
+    },
+    state: {
+      last_message_at: '2021-04-13T23:55:42.263287Z',
+      members: {
+        1ffd9a5f2424947c629b018dd9445dc0: @Member,
+        bf8c380d4739006b5d6dd6e39d6ff48f: @Member,
+      },
+      read: {
+        1ffd9a5f2424947c629b018dd9445dc0: { last_read: '2021-04-13T23:55:42.263287Z', unread_messages: 0, user: @User },
+        bf8c380d4739006b5d6dd6e39d6ff48f: { last_read: '2021-04-13T23:55:42.263287Z', unread_messages: 1, user: @User },
+      },
+      messages: @Array<{
+        created_at: '2021-04-13T23:55:42.263287Z',
+        _created_at: '2021-04-02T08:13:24.972Z',
+        id: '8dd86d6c-e41b-49b4-ac1f-ad5d3d7b13a0',
+        text: 'Hi Allison, it would be good to connect',
+        status: 'received'
+      }>
+    }
+  }
+
+  @Member: {
+    role: 'owner' | 'member',
+    updated_at: '2021-04-13T23:55:42.11155Z',
+    user_id: '1ffd9a5f2424947c629b018dd9445dc0',
+    user: @User,
+  }
+
+  @User: {
+    id: '1ffd9a5f2424947c629b018dd9445dc0',
+    name: 'Luciana Hermida',
+    profileImageUrl: 'https://digital-production-uploads-bucket.s3.amazonaws.com/3419b964-7036-491d-928d-974a6f5a1d87',
+    online: false
+  }
  *
  *
  */
@@ -118,7 +163,7 @@ export default function Messages(props) {
      */
     function subRender(elm) {
 
-      if (!elm.item.isSearch) return getConvo(elm.item);
+      if (!elm.item.isSearch) return <ChatList {...elm.item} />;
 
       return (
         <S.SearchContainer>
@@ -135,124 +180,13 @@ export default function Messages(props) {
    */
   async function onInit() {
 
-    const maybeCache = await AsyncStorage.getItem(c.CACHE_CHANNELS);
-    // if (maybeCache) RN.unstable_batchedUpdates(() => { setChannels(JSON.parse(maybeCache)); setIsLoading(false); });
-
     const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    if (!client._user) await client.connectUser({id: userState.id}, token);
-
     const filter = { type: 'messaging', members: { $in: [userState.id] } };
     const opts = { limit: 30, watch: true, message_limit: 500 };
-    // const rawChannels = await client.queryChannels(filter, [{ updated_at: -1 }], opts);
     const rawChannels = await getChannels();
-    const currChannels = rawChannels.filter(hasMessages).sort(byMostRecentLastMessage).map(toSimpleFormat);
-    RN.unstable_batchedUpdates(() => { setChannels(currChannels); setIsLoading(false); });
-    await AsyncStorage.setItem(c.CACHE_CHANNELS, JSON.stringify(currChannels));
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function hasMessages(elm) {
-    return elm.state.messages.length;
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function byMostRecentLastMessage(a, b) {
-
-    const aLast = R.last(a.state.messages);
-    const bLast = R.last(b.state.messages);
-    if (!aLast || !bLast) return -1;
-    const aTime = dayjs(aLast._created_at ?? aLast.created_at).unix();
-    const bTime = dayjs(bLast._created_at ?? bLast.created_at).unix();
-    return bTime - aTime;
-  }
-
-  /**
-   *
-   *
-    {
-      cid: 'messaging:!members-w8lRgB4btL3VmD8OQsnlowffzijBKYThmwh2u6FAYWU',
-      isTyping: false,
-      initialized: true,
-      data: {
-        created_by: @User,
-        last_message_at: '2021-04-13T23:55:42.263287Z',
-        updated_at: '2021-04-13T23:55:42.108002Z',
-        member_count: 2,
-      },
-      state: {
-        last_message_at: '2021-04-13T23:55:42.263287Z',
-        members: {
-          1ffd9a5f2424947c629b018dd9445dc0: @Member,
-          bf8c380d4739006b5d6dd6e39d6ff48f: @Member,
-        },
-        read: {
-          1ffd9a5f2424947c629b018dd9445dc0: { last_read: '2021-04-13T23:55:42.263287Z', unread_messages: 0, user: @User },
-          bf8c380d4739006b5d6dd6e39d6ff48f: { last_read: '2021-04-13T23:55:42.263287Z', unread_messages: 1, user: @User },
-        },
-        messages: @Array<{
-          created_at: '2021-04-13T23:55:42.263287Z',
-          _created_at: '2021-04-02T08:13:24.972Z',
-          id: '8dd86d6c-e41b-49b4-ac1f-ad5d3d7b13a0',
-          text: 'Hi Allison, it would be good to connect',
-          status: 'received'
-        }>
-      }
-    }
-
-    @Member: {
-      role: 'owner' | 'member',
-      updated_at: '2021-04-13T23:55:42.11155Z',
-      user_id: '1ffd9a5f2424947c629b018dd9445dc0',
-      user: @User,
-    }
-
-    @User: {
-      id: '1ffd9a5f2424947c629b018dd9445dc0',
-      name: 'Luciana Hermida',
-      profileImageUrl: 'https://digital-production-uploads-bucket.s3.amazonaws.com/3419b964-7036-491d-928d-974a6f5a1d87',
-      online: false
-    }
-   *
-   *
-   */
-  function toSimpleFormat(elm) {
-
-    const members = u.mapToArr(elm.state.members, (key, elm) => elm.user);
-    const creator = elm.data.created_by;
-    const others = members.filter(elm => elm.id !== userState.id);
-    const messages = elm.state.messages.map(toChatPaneFormat);
-
-    return {
-      id: elm.cid,
-      creator: creator,
-      members: others,
-      read: elm.state.read,
-      messages: messages,
-    };
-
-    /**
-     *
-     *
-     */
-    function toChatPaneFormat(raw) {
-
-      return {
-        id: raw.id,
-        text: raw.text,
-        createdAt: dayjs(raw._created_at ?? raw.created_at).unix(),
-        user: { id: raw.user.id, name: raw.user.name },
-        isMe: raw.user.id === userState.id,
-      };
-    }
+    setChannels(rawChannels.filter(hasMessages));
+    setIsLoading(false);
   }
 
   /**
@@ -264,7 +198,7 @@ export default function Messages(props) {
 
     const sort = [{ updated_at: -1 }];
     const filter = { type: 'messaging', members: { $in: [userState.id] } };
-    const opts = { limit: 30, offset: nextOffset, watch: false, message_limit: 500 };
+    const opts = { limit: 30, offset: nextOffset, watch: true, message_limit: 500 };
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const currChannels = await client.queryChannels(filter, sort, opts);
     store.push(...currChannels);
@@ -278,96 +212,8 @@ export default function Messages(props) {
    *
    *
    */
-  function getConvo(elm) {
-
-    const message = R.last(elm.messages) ?? {};
-    const isFromMe = (message.user?.id === userState.id);
-    const inits = elm.members.map(other => ([other?.firstName?.charAt(0), other?.lastName?.charAt(0)].join('')));
-    const isRead = elm.members.every(other => elm.read[other.id] >= message._created_at ?? message.created_at);
-    const imgUrls = elm.members.map(other => other.profileImageUrl);
-    const time = dayjs.unix(message.createdAt).calendar(null, TIME_OPTS);
-
-    return (
-      <S.ItemContainer onPress={onPressChannel}>
-        {maybeImageGroup()}
-        <S.ItemInnerMain>
-          <S.ItemInnerTop>
-            <T.B4>{elm.members.reduce(getOthersName, []).join(', ')}</T.B4>
-            <T.CM>{time}</T.CM>
-          </S.ItemInnerTop>
-          <S.ItemInnerBottom>
-            <S.MessageWrapper>
-              <T.CS numberOfLines={2} ellipsizeMode="tail">
-                {message.text}
-              </T.CS>
-            </S.MessageWrapper>
-            <S.CountContainer>
-              {getMaybeCount()}
-            </S.CountContainer>
-          </S.ItemInnerBottom>
-        </S.ItemInnerMain>
-      </S.ItemContainer>
-    );
-
-    /**
-     *
-     *
-     *
-     */
-    function onPressChannel() {
-      const params = { id: elm.id, members: elm.members, messages: elm.messages };
-      props.navigation.navigate('ChatPane', params);
-    }
-
-    /**
-     *
-     *
-     *
-     */
-    function maybeImageGroup() {
-
-      if (elm.members.length > 2) {
-        return (
-          <S.GroupWrap>
-            <I.Group />
-          </S.GroupWrap>
-        );
-      }
-
-      const [ other ] = elm.members;
-      return (<ImageInitials size={'xl'} {...other} />);
-    }
-
-    /**
-     *
-     *
-     *
-     */
-    function getMaybeCount() {
-
-      const count = elm.read[userState.id]?.unread_messages;
-      const noNewMessage = count < 1;
-      if (noNewMessage) return null;
-
-      return (
-        <S.CountWrapper count={count}>
-          <T.CS color={'white'} weight={'bold'}>
-            {count}
-          </T.CS>
-        </S.CountWrapper>
-      );
-    }
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function getOthersName(acc, elm, idx, self) {
-
-    if (self.length === 1) return [elm?.name ?? elm.nickname ?? 'undefined'];
-    return acc.concat(elm?.firstName ?? elm.nickname ?? 'undefined');
+  function hasMessages(elm) {
+    return elm.state?.messages?.length;
   }
 }
 

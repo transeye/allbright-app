@@ -191,11 +191,11 @@ export const CMB = styled(CM)`
  */
 export const CS = styled.Text`
   flex-shrink: 1;
-  font-family: 'HK Grotesk';
-  font-style: normal;
-  font-weight: ${p => p?.weight ?? 'normal'};
+  /* font-family: 'HK Grotesk'; */
   font-size: 12px;
   line-height: 15px;
+  font-style: ${p => p.fontStyle || 'normal'};
+  font-weight: ${p => p?.weight || 'normal'};
   color: ${p => p.color ?? p.theme.txt.primo};
   opacity: ${p => p.opacity ?? 1};
 `;

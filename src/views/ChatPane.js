@@ -189,7 +189,7 @@ export default function ChatPane(props) {
     function getInputProps() {
       return {
         value: text,
-        onChangeText: setText,
+        onChangeText: txt => { channel.keystroke(); setText(txt); },
         onSubmitEditing: onPressSubmit,
         blurOnSubmit: false,
       };

@@ -117,9 +117,8 @@ export const fromRawFire = (key, objValue) => {
  *
  *
  */
-export const mapToArr = (obj, callback) => {
+export const mapToArr = (obj={}, callback) => {
 
-  if (!obj) return [];
   return Object.keys(obj).map((key, idx) => {
     return callback(key, obj[key], idx);
   });
@@ -131,8 +130,9 @@ export const mapToArr = (obj, callback) => {
  *
  *
  */
-export const filterToArray = (obj, callback) => {
+export const filterToArray = (obj={}, callback) => {
 
+  if (!obj) return [];
   return Object.keys(obj).filter((key, idx) => {
     return callback(key, obj[key], idx);
   }).map(key => ({ key, ...obj[key] }));
@@ -144,7 +144,8 @@ export const filterToArray = (obj, callback) => {
  *
  *
  */
-export const mapObj = (obj, callback) => {
+export const mapObj = (obj={}, callback) => {
+
 
   return Object.keys(obj).reduce((acc, key, idx) => {
     acc[key] = callback(key, obj[key], idx);
@@ -158,7 +159,7 @@ export const mapObj = (obj, callback) => {
  *
  *
  */
-export const mapToObjectByKey = (arr, key) => {
+export const mapToObjectByKey = (arr=[], key) => {
 
   return arr.reduce((acc, elm) => {
     const currKeyValue = elm[key];

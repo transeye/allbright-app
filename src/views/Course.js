@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { ActivityIndicator } from 'react-native';
+import RN, { ActivityIndicator } from 'react-native';
 import * as Nav from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
@@ -44,6 +44,7 @@ export default function Course(props) {
   const videoRef = React.useRef(null);
   const navigation = Nav.useNavigation();
   const auth = React.useContext(AuthContext.Context);
+  const [ rawData, setRawData ] = React.useState();
   const [ info, setInfo ] = React.useState(params);
   const [ currLesson, setCurrLesson ] = React.useState(paramsLesson);
   const [ videoUrl, setVideoUrl ] = React.useState();
@@ -95,10 +96,14 @@ export default function Course(props) {
     const { id } = props.route.params.sys;
     const PATH_URL = config.BASE_PATH + '/api/content?course=' + id;
     const data = await (await fetch(PATH_URL)).json();
+    console.log(`data`, JSON.stringify(data, null, 2));
     const lesson = R.head(data.lesson.lessonActivitiesCollection.items);
 
-    setInfo(data.lesson);
-    setCurrLesson(lesson);
+    RN.unstable_batchedUpdates(() => {
+      setRawData(data);
+      setInfo(data.lesson);
+      setCurrLesson(lesson);
+    });
   }
 
   /**

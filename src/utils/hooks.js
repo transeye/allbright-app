@@ -63,9 +63,10 @@ export function useWatchChannel(opts) {
       const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
       if (!client._user) await client.connectUser({id: userState.id}, token);
       const state = await currChannel.watch();
+      await currChannel.markRead();
     })();
 
-    currChannel.on('typing.start', () => setIsTyping(true));
+    currChannel.on('typing.start', evt => evt.user.id !== userState.id && setIsTyping(true));
     currChannel.on('typing.stop', () => setIsTyping(false));
     currChannel.on('user.presence.changed', evt => console.log(`presence:evt`, evt));
     currChannel.on('message.new', onNewMessage);
