@@ -1,8 +1,9 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 
-import * as T from '../components/Typography';
-import Button from '../components/Button';
+import * as Atoms from '../atoms';
+import CourseCard from '../components/Course.Card';
 
 /**
  *
@@ -11,11 +12,24 @@ import Button from '../components/Button';
  */
 export default function MyCourses(props) {
 
+  const [ marks, setMarks ] = Recoil.useRecoilStateLoadable(Atoms.bookmarks);
+
   return (
-    <S.Container>
-      <T.H1>MyCourses</T.H1>
-    </S.Container>
+    <S.ScrollView>
+      {marks?.contents?.map(getCourse)}
+    </S.ScrollView>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getCourse(elm) {
+
+    const subProps = { key: elm.sys.id, ...elm };
+    return <CourseCard {...subProps} />;
+  }
 }
 
 
@@ -26,9 +40,6 @@ export default function MyCourses(props) {
  */
 const S = {};
 
-S.Container = styled.View`
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+S.ScrollView = styled.ScrollView`
+  padding-top: 10px;
 `;

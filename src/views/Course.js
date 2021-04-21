@@ -1,9 +1,10 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import RN, { ActivityIndicator } from 'react-native';
+import RN, { StyleSheet, Linking, ActivityIndicator } from 'react-native';
 import * as Nav from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import Markdown from 'react-native-markdown-display';
 import duration from 'dayjs/plugin/duration';
 import { Video } from 'expo-av';
 import * as R from 'ramda';
@@ -16,8 +17,8 @@ import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
-import * as AuthContext from '../components/AuthContext';
 import TabsHeader from '../components/TabsHeader';
+import ImageInitials from '../components/ImageInitials';
 
 
 /**
@@ -43,7 +44,6 @@ export default function Course(props) {
   const paramsLesson = R.head(params.lessonActivitiesCollection.items);
   const videoRef = React.useRef(null);
   const navigation = Nav.useNavigation();
-  const auth = React.useContext(AuthContext.Context);
   const [ rawData, setRawData ] = React.useState();
   const [ info, setInfo ] = React.useState(params);
   const [ currLesson, setCurrLesson ] = React.useState(paramsLesson);
@@ -52,6 +52,7 @@ export default function Course(props) {
   React.useEffect(() => { getVideoRaw(); }, [currLesson]);
   const title = currLesson?.activityTitle ?? info?.activityTitle;
   const maxLetter = DeviceInfo.hasNotch() ? 30 : 25;
+  const worksheet = rawData?.lesson?.courseWorksheet?.url;
 
   return (
     <S.Container>
@@ -76,11 +77,17 @@ export default function Course(props) {
           <S.Activities>
             {info.lessonActivitiesCollection.items.map(getActivity)}
           </S.Activities>
-          <S.Button>
-            DOWNLOAD COURSE WORKSHEET
-          </S.Button>
+          {worksheet && (
+            <S.Button onPress={async () => await Linking.openURL(worksheet)}>
+              <I.Download fill={'white'} />
+              <U.Space width={10} />
+              <T.C color={'white'}>
+                DOWNLOAD COURSE WORKSHEET
+              </T.C>
+            </S.Button>
+          )}
         </S.InnerPadding>
-        <SubTabCourse />
+        <SubTabCourse {...rawData} />
         <U.Space height={20} />
       </S.ScrollView>
     </S.Container>
@@ -96,7 +103,6 @@ export default function Course(props) {
     const { id } = props.route.params.sys;
     const PATH_URL = config.BASE_PATH + '/api/content?course=' + id;
     const data = await (await fetch(PATH_URL)).json();
-    console.log(`data`, JSON.stringify(data, null, 2));
     const lesson = R.head(data.lesson.lessonActivitiesCollection.items);
 
     RN.unstable_batchedUpdates(() => {
@@ -164,9 +170,15 @@ export function SubTabCourse(props) {
 
   return (
     <Top.Navigator {...getSubProps()}>
-      <Top.Screen name="Introduction" component={Introduction} />
-      <Top.Screen name="Author Bio"   component={AuthorBio} />
-      <Top.Screen name="Reading List" component={ReadingList} />
+      <Top.Screen name="Introduction">
+        {() => <Introduction {...props} />}
+      </Top.Screen>
+      <Top.Screen name="Author Bio">
+        {() => <AuthorBio {...props} />}
+      </Top.Screen>
+      <Top.Screen name="Reading List">
+        {() => <ReadingList {...props} />}
+      </Top.Screen>
     </Top.Navigator>
   );
 
@@ -199,7 +211,12 @@ export function SubTabCourse(props) {
 export function Introduction(props) {
 
   return (
-    <S.InnerContainer />
+    <S.InnerContainer>
+      <U.Space height={10} />
+      <T.CL opacity={1}>
+        {props?.lesson?.lessonIntroductionText}
+      </T.CL>
+    </S.InnerContainer>
   );
 }
 
@@ -211,9 +228,36 @@ export function Introduction(props) {
  */
 export function AuthorBio(props) {
 
+  const authorName = props?.lesson?.lessonAuthor;
+  const inits = authorName?.split(' ').map(e => e.charAt(0)).join(' ');
+  const paragraphs = props?.lesson?.authorBiography?.json?.content;
+
   return (
-    <S.InnerContainer />
+    <S.InnerContainer>
+      <U.Row style={{height: 80}}>
+        <ImageInitials size={'xxl'} inits={inits} />
+        <S.InnerInfo>
+          <T.H3>{authorName}</T.H3>
+          <T.CL>Author Bio</T.CL>
+        </S.InnerInfo>
+      </U.Row>
+      <U.Space height={10} />
+      <T.CL opacity={1}>
+        {paragraphs?.map(onOnlyText)}
+      </T.CL>
+      <U.Space height={10} />
+    </S.InnerContainer>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function onOnlyText(elm) {
+
+    return elm.content.map(e => e.value);
+  }
 }
 
 
@@ -225,9 +269,23 @@ export function AuthorBio(props) {
 export function ReadingList(props) {
 
   return (
-    <S.InnerContainer />
+    <S.InnerContainer>
+      <Markdown style={SS}>
+        {props?.lesson?.readingListUse}
+      </Markdown>
+    </S.InnerContainer>
   );
 }
+
+
+/**
+ *
+ *
+ *
+ */
+const SS = StyleSheet.create({
+  link: { color: 'rgb(6, 189, 182)' }
+})
 
 
 /**
@@ -250,8 +308,17 @@ S.Container = styled.View`
 S.InnerContainer = styled.View`
   flex: 1;
   display: flex;
-  height: 100px;
+  justify-content: flex-start;
   background: ${p => p.theme.bg.primo};
+  padding: 0px 15px;
+`;
+
+S.InnerInfo = styled.View`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  margin-left: 10px;
 `;
 
 S.ScrollView = styled.ScrollView.attrs(p => ({
@@ -303,4 +370,7 @@ S.Video = styled(Video)`
 S.Button = styled(Button)`
   border-radius: 10px;
   margin: 20px 0px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 `;

@@ -45,3 +45,24 @@ export const connIds = Recoil.atom({
     return resolve(data);
   })
 });
+
+
+/**
+ *
+ *
+ *
+ */
+export const bookmarks = Recoil.atom({
+  key: 'bookmarks',
+  default: new Promise(async resolve => {
+    const maybeBookmarks = await AsyncStorage.getItem(c.BOOK_MARKS);
+    if (maybeBookmarks) return resolve(JSON.parse(maybeBookmarks));
+    return resolve([]);
+  }),
+  effects_UNSTABLE: [
+    args => args.onSet(async newValue => {
+      const txtValue = JSON.stringify(newValue);
+      await AsyncStorage.setItem(c.BOOK_MARKS, txtValue);
+    })
+  ]
+});

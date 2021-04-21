@@ -170,7 +170,7 @@ S.CM = styled(T.CM)`
     if (props.size === 'mid') return `font-size: 14px;`;
     if (props.size === 'big') return `font-size: 14px;`;
     if (props.size === 'xl') return `font-size: 14px;`;
-    if (props.size === 'xxl') return `font-size: 14px;`;
+    if (props.size === 'xxl') return `font-size: 22px; line-height: 30px;`;
     if (props.size === 'px') return `font-size: 30px; line-height: 40px;`;
     if (props.size === 'pxl') return `font-size: 35px; line-height: 45px;`;
     if (props.size === 'tx') return `font-size: 50px; line-height: 60px;`;

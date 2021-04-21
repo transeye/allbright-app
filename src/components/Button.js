@@ -31,9 +31,10 @@ export default function Button(props) {
       return <S.ActivityIndicator />;
     }
 
-    if (React.isValidElement(props.children)) {
+    if (React.isValidElement(props.children) || props.children.length) {
       return props.children;
     }
+
 
     if (props.isWhite || props.isTertiary) {
       return (
