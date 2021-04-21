@@ -450,6 +450,7 @@ export function EditPart() {
   return (
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="All"     component={Edit.All}     />
+      <Top.Screen name="Money"   component={Edit.Money} />
       <Top.Screen name="Believe" component={Edit.Believe} />
       <Top.Screen name="Build"   component={Edit.Build}   />
       <Top.Screen name="Become"  component={Edit.Become}  />
@@ -465,12 +466,14 @@ export function EditPart() {
 
     const TABS = [
       'All',
+      'Money',
       'Believe',
       'Build',
       'Become',
     ];
 
     return {
+      lazy: true,
       initialRouteName: 'All',
       tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
     };

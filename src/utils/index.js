@@ -37,6 +37,36 @@ export const pause = (time, message) => {
 
 
 /**
+ * Example:
+ *
+ * getPath(['one', 'two'], {one: {two: 'hello'}});
+ * => 'hello'
+ */
+export const getPath = (pathArr, target) => {
+
+  // if (arguments.length < 2) return target => inner(target);
+  return inner(target);
+
+  /**
+   *
+   *
+   *
+   */
+  function inner(target) {
+
+    let result = target;
+
+    for (let key of pathArr) {
+      if (result[key] === undefined) return undefined;
+      result = result[key];
+    }
+
+    return result;
+  }
+}
+
+
+/**
  *
  *
  *
