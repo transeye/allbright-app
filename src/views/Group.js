@@ -90,12 +90,16 @@ export default function Group(props) {
     if (isMember) {
       return (
         <S.ButtonContainer>
-          <Button isLoading={isLoading} style={{flex: 1}} isTertiary={true} onPress={onLeave}>
-            LEAVE
-          </Button>
+          <Button
+            isLoading={isLoading}
+            style={{flex: 1}}
+            isTertiary={true}
+            onPress={onLeave}
+            name={'LEAVE'}
+          />
           <U.Space width={10} />
           <Button onPress={() => nav.navigate('Group.Members')} style={{flex: 1}}>
-            VIEW MEMBERS
+            <T.C>VIEW MEMBERS</T.C>
             <U.Space width={5} />
             <I.Connect color={'white'} />
           </Button>
@@ -106,7 +110,7 @@ export default function Group(props) {
     if (!userState.isPaid) {
       return (
         <Button onPress={() => nav.navigate('Subscribe')}>
-          UPGRADE TO UNLOCK
+          <T.C color={'white'}>UPGRADE TO UNLOCK</T.C>
           <U.Space width={5} />
           <II.Lock fill={'white'} />
         </Button>
@@ -114,9 +118,13 @@ export default function Group(props) {
     }
 
     return (
-      <Button isLoading={isLoading} style={{flex: 1}} isTertiary={true} onPress={onJoin}>
-        JOIN
-      </Button>
+      <Button
+        isLoading={isLoading}
+        style={{flex: 1}}
+        isTertiary={true}
+        onPress={onJoin}
+        name={'JOIN'}
+      />
     );
   }
 
@@ -254,5 +262,5 @@ S.Image = styled(FastImage)`
 const II = {};
 
 II.Lock = styled(I.Lock)`
-  margin-top: -2px;
+  margin-top: -5px;
 `;

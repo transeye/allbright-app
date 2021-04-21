@@ -271,7 +271,7 @@ export function ReadingList(props) {
   return (
     <S.InnerContainer>
       <Markdown style={SS}>
-        {props?.lesson?.readingListUse}
+        {props?.lesson?.readingListUse ?? ''}
       </Markdown>
     </S.InnerContainer>
   );

@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import { ActivityIndicator, useColorScheme } from 'react-native';
+import * as R from 'ramda';
 import * as T from './Typography';
 
 
@@ -31,10 +32,10 @@ export default function Button(props) {
       return <S.ActivityIndicator />;
     }
 
-    if (React.isValidElement(props.children) || props.children.length) {
+    const arrayChildren = React.Children.toArray(props.children);
+    if (R.all(React.isValidElement, arrayChildren)) {
       return props.children;
     }
-
 
     if (props.isWhite || props.isTertiary) {
       return (
@@ -104,6 +105,7 @@ S.Container = styled.TouchableOpacity`
   width: 100%;
   height: 45px;
   border-radius: 50px;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   opacity: ${props => props.isDisable ? 0.4 : 1};
