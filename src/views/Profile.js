@@ -144,11 +144,9 @@ export default function Profile(props) {
 
     setIsLoading(true);
     await u.pause(1000);
-    const currConn = connIds[currInfo.id];
+    const currConn = {...connIds[currInfo.id], state: 'ACCEPTED'};
     await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
-    currConn.state = 'ACCEPTED';
     const nextConnsIds = { ...connIds, [currInfo.id]: currConn };
-    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(nextConnsIds));
     setConnsIds(nextConnsIds);
     setIsLoading(false);
   }

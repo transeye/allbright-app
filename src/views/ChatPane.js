@@ -49,18 +49,6 @@ const TIME_OPTS = {
 };
 
 
-/**
- *
- *
- *
- */
-const TIME_ONLINE = {
-  sameDay: '[today at] HH:mm',
-  lastDay: '[yesterday at] HH:mm',
-  lastWeek: 'dddd [at] HH:mm',
-  sameElse: 'DD/MM/YYYY',
-};
-
 
 /**
  *
@@ -74,21 +62,13 @@ const NOTCH = DeviceInfo.hasNotch();
  *
  *
  *
- */
-const IS_REVERSE = true;
-
-
-/**
- *
- *
- *
  *
  *
  */
 export default function ChatPane(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
-  const { channel, messages, isTyping, onSend } = H.useWatchChannel(props.route.params);
+  const { channel, messages, isTyping, onlineStatus } = H.useWatchChannel(props.route.params);
   const others = props.route.params.members.filter(e => e.id !== userState.id);
   const withDivider = React.useMemo(insertTimeDivider, [messages]);
 
@@ -103,7 +83,9 @@ export default function ChatPane(props) {
         </S.ImageWrapper>
         <S.InfoContainer onPress={onPressProfile}>
           <T.B4>{others?.reduce(getOthersName, []).join(', ')}</T.B4>
-          <T.CS>{getSeenTimeOrMembers()}</T.CS>
+          <T.CS opacity={0.7}>
+            {isTyping ? 'typing...' : onlineStatus}
+          </T.CS>
         </S.InfoContainer>
       </S.HeaderContainer>
       <S.AvoidingContainer>
@@ -211,21 +193,6 @@ export default function ChatPane(props) {
 
     if (self.length === 1) return [elm.name ?? 'undefined'];
     return acc.concat(elm.firstName);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function getSeenTimeOrMembers() {
-
-    if (isTyping) return 'Typing...';
-    if (others?.length > 1) return '';
-    const [ other = {} ] = others ?? [];
-    const unixTime = Math.floor(other?.lastSeenAt / 1000);
-    const timeSeen = dayjs.unix(unixTime).calendar(null, TIME_ONLINE);
-    return unixTime ? `last seen ${timeSeen}` : 'online';
   }
 
   /**

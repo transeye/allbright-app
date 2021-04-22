@@ -48,6 +48,7 @@ export default function Login(props) {
         <S.InnerContainer>
           <U.Space height={20} />
           <Button name={'RANDOM'} onPress={onPreSet} />
+          <Button name={'BRIGHT'} onPress={onBright} />
           <U.Space height={20} />
           <S.Input
             value={email}
@@ -80,6 +81,19 @@ export default function Login(props) {
       </S.Container>
     </S.SuperContainer>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function onBright() {
+
+    RN.unstable_batchedUpdates(() => {
+      setEmail('digital@allbright.co');
+      setPassword('AllBright101!');
+    });
+  }
 
   /**
    *

@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import config from '../config';
 import * as c from './constants';
+import * as H from  './utils/hooks';
 import * as Atoms from './atoms';
 import * as Theme from './components/Theme';
 import StackNavigator from './views/_index';
@@ -27,10 +28,11 @@ export function SubAppCheckBelow() {
   const routeRef = React.useRef();
   const isReadyRef = React.useRef();
   const currScheme = useColorScheme();
+  const appState = H.useAppState();
   const [ isLoading, setIsLoading ] = React.useState(true);
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
   const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
-  React.useEffect(() => { onConnect(); }, [userState]);
+  React.useEffect(() => { onConnect(); }, [userState, appState]);
   React.useEffect(() => { onInit(); }, []);
 
   const isDark = (currScheme === 'dark');
@@ -76,9 +78,8 @@ export function SubAppCheckBelow() {
     if (!userState) return;
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
-    if (client._user) return;
-    const connRes = await client.connectUser({id: userState.id}, token);
-    console.log('onConnect:', connRes.me.email);
+    if (appState === 'inactive' && client._user) return await client.disconnectUser();
+    if (appState === 'active' && !client._user) return await client.connectUser({id: userState.id}, token);
   }
 
   /**

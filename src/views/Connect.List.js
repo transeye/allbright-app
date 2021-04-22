@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { ActivityIndicator, Dimensions, StyleSheet } from 'react-native';
+import RN, { ActivityIndicator, Dimensions, FlatList, StyleSheet } from 'react-native';
 import * as R from 'ramda';
 
 import config from '../../config';
@@ -37,9 +37,11 @@ export default function ConnectList(props) {
   return (
     <S.Container>
       <BasicHeader name={name} {...props} />
-      <S.ScrollView>
-        {getInnerContent()}
-      </S.ScrollView>
+      <FlatList
+        renderItem={e => <Cards.List {...e.item} />}
+        keyExtractor={e => e.id}
+        data={users}
+      />
     </S.Container>
   );
 
@@ -52,7 +54,7 @@ export default function ConnectList(props) {
 
     const currIds = u.filterToArray(connIds, (key, elm) => elm.state === params.type);
     const currIdsSort = currIds.sort(elm => elm.isMe === false ? -1 : 1);
-    return { ids: currIdsSort.slice(offset, offset + 20), total: currIds.length };
+    return { ids: currIdsSort.slice(offset, offset + 50), total: currIds.length };
   }
 
   /**
@@ -67,18 +69,6 @@ export default function ConnectList(props) {
     const opts = { method: 'POST', body: JSON.stringify(currIds) };
     const response = await (await fetch(PATH_URL, opts)).json();
     setUsers(response);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function getInnerContent() {
-
-    return users.map(e => (
-      <Cards.List key={e.id} {...e} />
-    ));
   }
 }
 

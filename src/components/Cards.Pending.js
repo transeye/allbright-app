@@ -88,8 +88,7 @@ export default function Pending(props) {
 
     setIsLoading(true);
     await u.pause(1000);
-    const currConn = connIds.contents[props.user.id];
-    currConn.state = 'ACCEPTED';
+    const currConn = {...connIds.contents[props.user.id], state: 'ACCEPTED'};
     await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
     const nextConnsIds = { ...connIds.contents, [props.user.id]: currConn };
     setConnsIds(nextConnsIds);

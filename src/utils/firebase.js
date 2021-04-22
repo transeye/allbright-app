@@ -12,6 +12,7 @@
  */
 'use strict';
 
+import { Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import dayjs from 'dayjs';
 import * as utils from './index';
@@ -127,6 +128,20 @@ export const signup = async (email, password, extras) => {
  *
  *
  */
+export const onTokenExpired = () => {
+
+  const TITLE = 'Session expired';
+  const MSG = 'Your session has expired, to continue using the app login again';
+  Alert.alert(TITLE, MSG, {text: 'OK', onPress: onLogout});
+  async function onLogout() { await AsyncStorage.clear(); }
+};
+
+
+/**
+ *
+ *
+ *
+ */
 export const getAccessToken = async () => {
 
   const currTime = dayjs().unix();
@@ -142,6 +157,7 @@ export const getAccessToken = async () => {
   const body = utils.mapToArr(payload, (key, value) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`).join('&');
   const opts = { method: 'POST', headers, body };
   const authRes = await (await fetch(PATH_URL, opts)).json();
+  if (authRes?.error?.message === 'TOKEN_EXPIRED') return onTokenExpired();
 
   await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refresh_token);
   await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
@@ -236,7 +252,7 @@ export const query = async (collection, queryOpts) => {
 
   const raw = await (await fetch(PATH_URL, opts)).json();
   if (raw.error) console.log('query:raw.error', raw.error);
-  if (raw.length === 1 && !raw[0].documents) return [];
+  if (raw.length === 1 && !raw[0].documents && !raw[0].document) return [];
   return raw.map(elm => utils.mapObj(elm.document.fields, utils.fromRawFire))
 };
 
@@ -403,6 +419,7 @@ export const getConnections = async () => {
   ];
 
   const queryResult = (await Promise.all(queries.map(q => query('connections', q)))).flat();
+  // console.log(`getConnections:${currUserInfo.firstName}:${currUserInfo.id}`, JSON.stringify(queryResult, null, 2));
   return queryResult.reduce(byOthersInfo, {});
 
   /**

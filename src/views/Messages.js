@@ -130,11 +130,13 @@ export default function Messages(props) {
   async function onGetChannels() {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    const filter = { type: 'messaging', members: { $in: [userState.id] } };
-    const opts = { limit: 30, watch: true, message_limit: 500 };
-    const sort = [{ updated_at: -1 }];
+    const hasOneMessage = { last_message_at: { '$gt': '1970-01-01T00:00:00Z' }};
+    const hasMe = { type: 'messaging', members: { '$in': [userState.id] }};
+    const filter = { '$and': [ hasOneMessage, hasMe ]};
+    const opts = { limit: 30, watch: true, presence: true, message_limit: 500 };
+    const sort = [{ last_message_at: -1 }];
     const rawChannels = await client.queryChannels(filter, sort, opts);
-    setChannels(rawChannels.filter(e => !R.isEmpty(e.state?.messages)));
+    setChannels(rawChannels);
     setIsLoading(false);
   }
 }

@@ -100,7 +100,7 @@ export default function ChatList(props) {
   React.useEffect(onAttach, []);
 
   return (
-    <S.Container onPress={() => nav.push('ChatPane', {members, messages})}>
+    <S.Container onPress={() => nav.navigate('ChatPane', {members, messages})}>
       <ImageInitials size={'xl'} {...others[0]} />
       <S.InnerContainer>
         <S.InnerTop>

@@ -38,12 +38,14 @@ export const connIds = Recoil.atom({
   key: 'connectionsIds',
   default: new Promise(async resolve => {
     const data = await f.getConnections();
+    // console.log(`connIds:default`, JSON.stringify(data, null, 2));
     await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(data));
     return resolve(data);
   }),
   effects_UNSTABLE: [
     args => args.onSet(async newValue => {
-      const txtValue = JSON.stringify(newValue);
+      // console.log(`connIds:newValue`, JSON.stringify(newValue, null, 2));
+      const txtValue = JSON.stringify(newValue || []);
       await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, txtValue);
     })
   ]
@@ -64,7 +66,8 @@ export const bookmarks = Recoil.atom({
   }),
   effects_UNSTABLE: [
     args => args.onSet(async newValue => {
-      const txtValue = JSON.stringify(newValue);
+      // console.log(`bookmarks:newValue`, JSON.stringify(newValue, null, 2));
+      const txtValue = JSON.stringify(newValue || []);
       await AsyncStorage.setItem(c.BOOK_MARKS, txtValue);
     })
   ]

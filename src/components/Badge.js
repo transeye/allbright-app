@@ -64,7 +64,7 @@ export function Messages(props) {
      */
     function onCurrEvent(evt) {
 
-      // console.log(`onCurrEvent:evt`, JSON.stringify(evt, null, 2));
+      // console.log(`onCurrEvent:evt:${userState.firstName}`, JSON.stringify(evt, null, 2));
       if (evt.type === 'notification.message_new') return setCount(evt.total_unread_count);
       if (evt.type === 'notification.mark_read') return setCount(evt.total_unread_count);
       if (evt.type === 'health.check' && evt.me) return setCount(evt.me.total_unread_count);

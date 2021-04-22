@@ -11,7 +11,7 @@ import dayjs from 'dayjs';
 
 import config from '../../config';
 import * as c from '../constants';
-import * as firebase from '../utils/firebase';
+import * as f from '../utils/firebase';
 import * as u from '../utils';
 import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
@@ -32,15 +32,20 @@ import * as Cards from '../components/Cards';
  */
 export default function Connect(props) {
 
+  const [ connIds, setConnsIds ] = Recoil.useRecoilStateLoadable(Atoms.connIds);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ isRefresh, setIsRefresh ] = React.useState(false);
   const [ searchText, onChangeText ] = React.useState();
   const [ searchRes, setSearchRes ] = React.useState();
   React.useEffect(onSearchChange, [searchText]);
-  // refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}
 
   return (
-    <S.Scroll>
+    <S.Scroll refreshControl={
+      <RefreshControl
+        refreshing={isRefresh}
+        onRefresh={onRefresh}
+      />
+    }>
       <S.SearchContainer>
         <S.SearchInput onChangeText={onChangeText} value={searchText} />
         {!!searchText && (
@@ -71,6 +76,20 @@ export default function Connect(props) {
         <SectionAccept />
       </SC.ScrollView>
     );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onRefresh() {
+
+    setIsRefresh(true);
+    const data = await f.getConnections();
+    // console.log(`onRefresh:data`, JSON.stringify(data, null, 2));
+    setConnsIds({...data});
+    setIsRefresh(false);
   }
 
   /**
@@ -160,6 +179,8 @@ export function SectionPending(props) {
    *
    */
   function getBestOnes() {
+
+    if (connIds.then) return {}; // still loading
     const currIds = u.filterToArray(connIds, (key, elm) => elm.state === 'PENDING');
     const currIdsSort = currIds.sort(elm => elm.isMe === false ? -1 : 1);
     return { ids: currIdsSort.slice(0, 5), total: currIds.length };
@@ -182,6 +203,7 @@ export function SectionPending(props) {
    */
   async function getIdsData() {
 
+    if (!ids) return; // still loading
     const currIds = R.pluck('key', ids);
     const usersIds = users.map(elm => elm.user.id);
     const hasAlreadySubset = R.all(id => usersIds.includes(id), currIds);
@@ -323,8 +345,9 @@ export function SectionAccept(props) {
    */
   function getPagination() {
 
-    const currIds = u.filterToArray(connIds, (key, elm) => elm.state === 'ACCEPTED');
-    return { ids: currIds.slice(0, 20), total: currIds.length };
+    if (connIds.then) return {}; // still loading
+    const currIds = u.filterToArray(connIds, (key, elm) => elm?.state === 'ACCEPTED');
+    return { ids: currIds?.slice(0, 20), total: currIds?.length };
   }
 
   /**
@@ -334,6 +357,7 @@ export function SectionAccept(props) {
    */
   async function getIdsData() {
 
+    if (!ids) return; // still loading
     const currIds = R.pluck('key', ids);
     const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
     const opts = { method: 'POST', body: JSON.stringify(currIds) };

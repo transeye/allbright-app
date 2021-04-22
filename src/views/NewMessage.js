@@ -11,6 +11,7 @@ import config from '../../config';
 import * as c from '../constants';
 import * as firebase from '../utils/firebase';
 import * as u from '../utils';
+import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
@@ -28,21 +29,22 @@ import * as Cards from '../components/Cards';
  */
 export default function NewMessage(props) {
 
-  const userState = Recoil.useRecoilValue(Atoms.userState);
-  const TEST_ID = userState.id; // 'c69dc632d5a7524d3541c14634145232';
-  const [ isLoading, setIsLoading ] = React.useState(false);
-  const [ connections, setConnections ] = React.useState();
-  const [ text, onChangeText ] = React.useState();
-  const [ users, setUsers ] = React.useState();
-  const searcher = React.useMemo(getSearcher, [connections]);
-  React.useEffect(() => { onInit(); }, []);
+  const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
+  const ids = React.useMemo(getConnAccept, [connIds]);
+  const users = H.useGetInfoUsers(ids);
+  const searcher = React.useMemo(getSearcher, [users]);
+  const [ searchRes, setSearchRes ] = React.useState();
+  const [ text, setText ] = React.useState();
   React.useEffect(onSearchChange, [text]);
 
   return (
     <S.Container behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <BasicHeader {...props} name={'New Message'} />
       <S.SearchContainer>
-        <S.SearchInput value={text} onChangeText={onChangeText} />
+        <S.SearchInput
+          value={text}
+          onChangeText={setText}
+        />
       </S.SearchContainer>
       <S.ScrollView showsVerticalScrollIndicator={false}>
         {getSearchRes()}
@@ -55,75 +57,10 @@ export default function NewMessage(props) {
    *
    *
    */
-  async function onInit() {
-
-    const maybeCurrAccept = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_ACCEPTED);
-    if (maybeCurrAccept) return setConnections(JSON.parse(maybeCurrAccept ?? '[]'));
-
-    const queries = [
-      { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'requesterId' }, value: { stringValue: TEST_ID } } } },
-      { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'receiverId'  }, value: { stringValue: TEST_ID } } } },
-    ];
-
-    const data = (await Promise.all(queries.map(query => firebase.query('connections', query)))).flat();
-    const ids = data.map(toOtherInfo);
-    const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
-    const opts = { method: 'POST', body: JSON.stringify(ids) };
-    const usersRaw = await (await fetch(PATH_URL, opts)).json();
-    const usersMap = new Map(usersRaw.map(elm => ([elm.id, elm])));
-    const connsByState = data.reduce(byStateToUserInfo, {});
-
-    const currAccept = connsByState['ACCEPTED']?.map(toScoreProfile)?.sort(byRank) ?? [];
-    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_ACCEPTED, JSON.stringify(currAccept));
-    setConnections(currAccept);
-
-    /**
-     *
-     *
-     */
-    function byRank(a, b) { return b.score - a.score; }
-
-    /**
-     *
-     *
-     */
-    function toOtherInfo(elm) {
-      if (elm.requesterId === TEST_ID) return elm.receiverId;
-      return elm.requesterId;
-    }
-
-    /**
-     *
-     *
-     */
-    function byStateToUserInfo(acc, elm) {
-
-      const amRequester = elm.requesterId === TEST_ID;
-      const otherId = amRequester ? elm.receiverId : elm.requesterId;
-      const userInfo = usersMap.get(otherId);
-
-      if(!acc[elm.state]) acc[elm.state] = [];
-      const info = {isMe: amRequester, user: userInfo, message: elm.message};
-      acc[elm.state].push(info);
-      return acc;
-    }
-
-    /**
-     *
-     *
-     */
-    function toScoreProfile(elm) {
-
-      let score = 0;
-      if (elm.isMe) score -= 5;
-      if (elm.message) score += 5;
-      if (elm.user?.imageSrc) score += 5;
-      if (elm.user?.jobCompany) score += 1;
-      if (elm.user?.jobIndustry) score += 1;
-      if (elm.user?.jobLevel) score += 1;
-      if (elm.user?.jobTitle) score += 1;
-      return { ...elm, score };
-    }
+  function getConnAccept() {
+    if (connIds.then) return; // still loading
+    const currIds = u.filterToArray(connIds, (key, elm) => elm?.state === 'ACCEPTED');
+    return R.pluck('key', currIds);
   }
 
   /**
@@ -133,9 +70,9 @@ export default function NewMessage(props) {
    */
   function getSearcher() {
 
-    if (!connections) return;
-    const maybeName = elm => elm.user.name ?? elm.user.displayName ?? elm.user.email ?? console.log('elm', elm);
-    return new Searcher(connections, {keySelector: maybeName, threshold: 0.5});
+    if (!users) return;
+    const maybeName = elm => elm.user.name ?? elm.user.displayName ?? elm.user.email ?? '';
+    return new Searcher(users, {keySelector: maybeName, threshold: 0.5});
   }
 
   /**
@@ -145,10 +82,9 @@ export default function NewMessage(props) {
    */
   function getSearchRes() {
 
-    if (!connections) return null;
-    if (!users) return connections?.map(getUser);
-    if (!users.length) return null;
-    return users.map(getUser);
+    if (!users) return <S.ActivityIndicator />;
+    if (!text) return users?.map(getUser);
+    return searchRes?.map(getUser);
   }
 
   /**
@@ -177,7 +113,7 @@ export default function NewMessage(props) {
 
     if (!searcher) return;
     const data = searcher.search(text, {returnMatchData: true});
-    setTimeout(() => setUsers(data.map(elm => elm.item)), 1);
+    setTimeout(() => setSearchRes(data.map(elm => elm.item)), 1);
   }
 
   /**
@@ -207,6 +143,10 @@ S.Container = styled.KeyboardAvoidingView`
 
 S.ScrollView = styled.ScrollView`
   flex: 1;
+`;
+
+S.ActivityIndicator = styled.ActivityIndicator`
+  margin-top: 10px;
 `;
 
 S.SearchContainer = styled.View`

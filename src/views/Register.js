@@ -209,6 +209,7 @@ export default function Register(props) {
     const currOwnInfo = await firebase.create('users', authRes.localId, newUser);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
     await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(true));
+    await fetch(`${config.BASE_ANALYTICS}/refresh`);
 
     /**
      *
