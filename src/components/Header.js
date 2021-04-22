@@ -7,7 +7,7 @@ import * as U from './Utils';
 import * as T from './Typography';
 import * as I from './Icons';
 import ImageInitials from './ImageInitials';
-import Badge from './Badge';
+import * as Badge from './Badge';
 
 
 /**
@@ -29,16 +29,16 @@ export default function Header(props) {
       <S.InnerContainer>
         {getCurrentName()}
         <S.MenuContainer>
-          <Badge>
+          <Badge.Messages>
             <S.IconWrapper onPress={() => navigation.push('Messages')}>
               <I.Inbox width={25} height={25} />
             </S.IconWrapper>
-          </Badge>
-          <Badge>
+          </Badge.Messages>
+          <Badge.Notifications>
             <S.IconWrapper onPress={() => navigation.push('Notifications')}>
               <I.Bell width={25} height={25} />
             </S.IconWrapper>
-          </Badge>
+          </Badge.Notifications>
           <U.Space width={10} />
           <ImageInitials
             size={'big'}

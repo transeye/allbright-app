@@ -24,27 +24,6 @@ import * as Atoms from '../atoms';
 /**
  *
  *
- *
- */
-dayjs.extend(calendar);
-
-
-/**
- *
- *
- *
- */
-const TIME_OPTS = {
-  sameDay: 'HH:mm',
-  lastDay: '[yesterday]',
-  lastWeek: 'dddd',
-  sameElse: 'DD/MM/YYYY',
-};
-
-
-/**
- *
- *
   {
     cid: 'messaging:!members-w8lRgB4btL3VmD8OQsnlowffzijBKYThmwh2u6FAYWU',
     isTyping: false,
@@ -95,9 +74,9 @@ export default function Messages(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
-  const [ text, onChangeText ] = React.useState();
+  const [ text, setText ] = React.useState();
   const [ channels, setChannels ] = React.useState();
-  React.useEffect(() => { onInit(); }, []);
+  React.useEffect(() => { onGetChannels(); }, []);
   const onNewMessage = () => props.navigation.push('NewMessage');
 
   return (
@@ -109,7 +88,15 @@ export default function Messages(props) {
           </S.IconWrap>
         </S.Absolute>
       </BasicHeader>
-      {getInnerContent()}
+      <S.ScrollView nestedScrollEnabled={true}>
+        <S.SearchContainer>
+          <S.SearchInput
+            value={text}
+            onChangeText={setText}
+          />
+        </S.SearchContainer>
+        {getInnerContent()}
+      </S.ScrollView>
     </S.Container>
   );
 
@@ -120,57 +107,19 @@ export default function Messages(props) {
    */
   function getInnerContent() {
 
-    if (isLoading) {
-      return (
-        <S.Container>
-          <S.SearchContainer>
-            <S.SearchInput value={text} onChangeText={onChangeText} />
-          </S.SearchContainer>
-          <U.Space height={20} />
-          <ActivityIndicator />
-        </S.Container>
-      );
-    }
+    if (isLoading) return (<S.ActivityIndicator />);
 
-    if (!channels?.length) {
+    if (R.isEmpty(channels)) {
       return (
-        <S.Container>
-          <S.SearchContainer>
-            <S.SearchInput value={text} onChangeText={onChangeText} />
-          </S.SearchContainer>
-          <S.InnerContainer>
-            <U.Space height={20} />
-            <T.CM>No conversations.</T.CM>
-            <T.CM>Why you don't start a new one?</T.CM>
-          </S.InnerContainer>
-        </S.Container>
+        <S.InnerContainer>
+          <U.Space height={20} />
+          <T.CM>No conversations.</T.CM>
+          <T.CM>Why you don't start a new one?</T.CM>
+        </S.InnerContainer>
       );
     };
 
-    return (
-      <FlatList
-        showsVerticalScrollIndicator={false}
-        data={[{isSearch: true, id: '_'}, ...channels]}
-        renderItem={subRender}
-        keyExtractor={elm => elm.id}
-      />
-    );
-
-    /**
-     *
-     *
-     *
-     */
-    function subRender(elm) {
-
-      if (!elm.item.isSearch) return <ChatList {...elm.item} />;
-
-      return (
-        <S.SearchContainer>
-          <S.SearchInput value={text} onChangeText={onChangeText} />
-        </S.SearchContainer>
-      );
-    }
+    return channels.map(e => <ChatList key={e.id} {...e} />);
   }
 
   /**
@@ -178,42 +127,15 @@ export default function Messages(props) {
    *
    *
    */
-  async function onInit() {
+  async function onGetChannels() {
 
-    const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const filter = { type: 'messaging', members: { $in: [userState.id] } };
     const opts = { limit: 30, watch: true, message_limit: 500 };
-    const rawChannels = await getChannels();
-    setChannels(rawChannels.filter(hasMessages));
-    setIsLoading(false);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function getChannels(store=[], nextOffset=0, limit=90) {
-
     const sort = [{ updated_at: -1 }];
-    const filter = { type: 'messaging', members: { $in: [userState.id] } };
-    const opts = { limit: 30, offset: nextOffset, watch: true, message_limit: 500 };
-    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    const currChannels = await client.queryChannels(filter, sort, opts);
-    store.push(...currChannels);
-    console.log('QUERY OFFSET:', String(nextOffset).padStart(4, '0'), String(currChannels.length).padStart(2, '0'));
-    if (currChannels.length >= 30 && limit > nextOffset) return getChannels(store, nextOffset + 30, limit);
-    return store;
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function hasMessages(elm) {
-    return elm.state?.messages?.length;
+    const rawChannels = await client.queryChannels(filter, sort, opts);
+    setChannels(rawChannels.filter(e => !R.isEmpty(e.state?.messages)));
+    setIsLoading(false);
   }
 }
 
@@ -233,9 +155,11 @@ S.ScrollView = styled.ScrollView`
   flex: 1;
 `;
 
-S.SearchContainer = styled.View`
-
+S.ActivityIndicator = styled.ActivityIndicator`
+  margin-top: 20px;
 `;
+
+S.SearchContainer = styled.View``;
 
 S.SearchInput = styled.TextInput.attrs(p => ({
   selectionColor: p.theme.txt.primo,
@@ -262,75 +186,6 @@ S.InnerContainer = styled.View`
   display: flex;
   align-items: center;
   padding-top: 50px;
-`;
-
-S.ItemContainer = styled.TouchableOpacity`
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  padding-left: 15px;
-  height: 80px;
-`;
-
-S.ItemInnerMain = styled.View`
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  margin-left: 10px;
-  padding: 15px 0px;
-  border-color: ${p => p.theme.bg.due};
-  border-bottom-width: 0.5px;
-`;
-
-S.ItemInnerTop = styled.View`
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  padding-right: 15px;
-`;
-
-S.ItemInnerBottom = styled.View`
-  flex-grow: 1;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: stretch;
-  margin-top: 5px;
-`;
-
-S.MessageWrapper = styled.View`
-  flex: 1;
-`;
-
-S.CountContainer = styled.View`
-  width: 60px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-`;
-
-S.CountWrapper = styled.View`
-  height: 20px;
-  width: ${p => p.count < 10 ? 20 : p.count < 100 ? 25 : 30}px;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: red;
-`;
-
-S.GroupWrap = styled.View`
-  width: 55px;
-  height: 55px;
-  border-radius: 30px;
-  background: rgb(242, 231, 223);
-  display: flex;
-  justify-content: center;
-  align-items: center;
 `;
 
 S.Absolute = styled.View`

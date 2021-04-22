@@ -8,7 +8,7 @@ import * as Navi from '@react-navigation/native';
 
 import * as c from '../constants';
 import * as u from '../utils';
-import * as firebase from '../utils/firebase';
+import * as f from '../utils/firebase';
 import * as H from '../utils/hooks';
 import * as I from '../components/Icons';
 import * as U from '../components/Utils';
@@ -47,7 +47,6 @@ Pending.defaultProps = {
  */
 export default function Pending(props) {
 
-  // console.log(`Pending:props`, props);
   const nav = Navi.useNavigation();
   const onProfile = () => nav.navigate('Profile', props.user);
   const [ connIds, setConnsIds ] = Recoil.useRecoilStateLoadable(Atoms.connIds);
@@ -90,10 +89,9 @@ export default function Pending(props) {
     setIsLoading(true);
     await u.pause(1000);
     const currConn = connIds.contents[props.user.id];
-    await firebase.patch('connections', currConn.id, {state: 'ACCEPTED'});
     currConn.state = 'ACCEPTED';
+    await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
     const nextConnsIds = { ...connIds.contents, [props.user.id]: currConn };
-    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(nextConnsIds));
     setConnsIds(nextConnsIds);
     setIsLoading(false);
   }

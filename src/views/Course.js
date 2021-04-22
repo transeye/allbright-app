@@ -189,11 +189,10 @@ export function SubTabCourse(props) {
    */
   function getSubProps() {
 
-    const TABS = [
-      'Introduction',
-      'Author Bio',
-      'Reading List',
-    ];
+    const TABS = [];
+    if (props?.lesson?.lessonIntroductionText) TABS.push('Introduction');
+    if (props?.lesson?.lessonAuthor) TABS.push('Author Bio');
+    if (props?.lesson?.readingListUse) TABS.push('Reading List');
 
     return {
       initialRouteName: 'Introduction',
@@ -229,7 +228,7 @@ export function Introduction(props) {
 export function AuthorBio(props) {
 
   const authorName = props?.lesson?.lessonAuthor;
-  const inits = authorName?.split(' ').map(e => e.charAt(0)).join(' ');
+  const inits = authorName?.split(' ').map(e => e.charAt(0)).slice(0, 2).join(' ');
   const paragraphs = props?.lesson?.authorBiography?.json?.content;
 
   return (
@@ -237,7 +236,7 @@ export function AuthorBio(props) {
       <U.Row style={{height: 80}}>
         <ImageInitials size={'xxl'} inits={inits} />
         <S.InnerInfo>
-          <T.H3>{authorName}</T.H3>
+          <T.H3 numberOfLines={2}>{authorName}</T.H3>
           <T.CL>Author Bio</T.CL>
         </S.InnerInfo>
       </U.Row>
@@ -271,7 +270,7 @@ export function ReadingList(props) {
   return (
     <S.InnerContainer>
       <Markdown style={SS}>
-        {props?.lesson?.readingListUse ?? ''}
+        {props?.lesson?.readingListUse || ''}
       </Markdown>
     </S.InnerContainer>
   );
@@ -314,6 +313,7 @@ S.InnerContainer = styled.View`
 `;
 
 S.InnerInfo = styled.View`
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;

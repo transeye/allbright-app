@@ -1,5 +1,10 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import { StreamChat } from 'stream-chat';
+
+import config from '../../config';
+import * as Atoms from '../atoms';
 
 
 /**
@@ -7,7 +12,7 @@ import styled from 'styled-components/native';
  *
  *
  */
-export default function Badge(props) {
+export function Notifications(props) {
 
   return (
     <S.Container>
@@ -17,6 +22,54 @@ export default function Badge(props) {
       </S.SubContainer>
     </S.Container>
   );
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function Messages(props) {
+
+  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const [ count, setCount ] = React.useState();
+  React.useEffect(onAttach, []);
+
+  return (
+    <S.Container>
+      {props.children}
+      {!!count && (
+        <S.SubContainer isLarge={count > 9}>
+          <S.T>{count > 9 ? '9+' : count}</S.T>
+        </S.SubContainer>
+      )}
+    </S.Container>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function onAttach() {
+
+    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    client.on(onCurrEvent);
+    return () => client.off(onCurrEvent);
+
+    /**
+     *
+     *
+     */
+    function onCurrEvent(evt) {
+
+      // console.log(`onCurrEvent:evt`, JSON.stringify(evt, null, 2));
+      if (evt.type === 'notification.message_new') return setCount(evt.total_unread_count);
+      if (evt.type === 'notification.mark_read') return setCount(evt.total_unread_count);
+      if (evt.type === 'health.check' && evt.me) return setCount(evt.me.total_unread_count);
+    }
+  }
 }
 
 
@@ -35,7 +88,7 @@ S.SubContainer = styled.View`
   position: absolute;
   right: -5px;
   top: -5px;
-  width: 20px;
+  width: ${p => p.isLarge ? 28 : 20}px;
   height: 20px;
   justify-content: center;
   align-items: center;

@@ -67,16 +67,6 @@ const TIME_ONLINE = {
  *
  *
  */
-const COLORS = [
-  ''
-];
-
-
-/**
- *
- *
- *
- */
 const NOTCH = DeviceInfo.hasNotch();
 
 
@@ -99,7 +89,7 @@ export default function ChatPane(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const { channel, messages, isTyping, onSend } = H.useWatchChannel(props.route.params);
-  const others = props.route.params.members;
+  const others = props.route.params.members.filter(e => e.id !== userState.id);
   const withDivider = React.useMemo(insertTimeDivider, [messages]);
 
   return (
@@ -124,7 +114,7 @@ export default function ChatPane(props) {
           contentContainerStyle={{paddingHorizontal: 15}}
           inverted={true}
         />
-        <ChatInput />
+        <ChatInput channel={channel} />
       </S.AvoidingContainer>
     </S.BlurWrapper>
   );
@@ -137,8 +127,8 @@ export default function ChatPane(props) {
   function onPressProfile() {
 
     const { members } = props.route.params;
-    if (members.length > 1) return;
-    props.navigation.navigate('Profile', members[0]);
+    if (others.length > 1) return;
+    props.navigation.navigate('Profile', others[0]);
   }
 
   /**
@@ -165,52 +155,6 @@ export default function ChatPane(props) {
    *
    *
    */
-  function ChatInput(props) {
-
-    const [ text, setText ] = React.useState();
-    const hasText = !!text;
-
-    return (
-      <S.InputContainer>
-        <S.Input {...getInputProps()} />
-        {hasText && (
-          <S.Post onPress={onPressSubmit}>
-            <T.CMB>Send</T.CMB>
-          </S.Post>
-        )}
-      </S.InputContainer>
-    );
-
-    /**
-     *
-     *
-     *
-     */
-    function getInputProps() {
-      return {
-        value: text,
-        onChangeText: txt => { channel.keystroke(); setText(txt); },
-        onSubmitEditing: onPressSubmit,
-        blurOnSubmit: false,
-      };
-    }
-    /**
-     *
-     *
-     *
-     */
-    function onPressSubmit(evt) {
-      evt.preventDefault();
-      onSend(text);
-      setText();
-    }
-  }
-
-  /**
-   *
-   *
-   *
-   */
   function insertTimeDivider() {
 
     if (!messages) return;
@@ -226,11 +170,13 @@ export default function ChatPane(props) {
       const isOnlyOneMessage = (self.length === 1);
       const isFirstFromBottom = (idx === 0);
       const isLastFromBottom = (idx === (self.length - 1));
+      const prevElm = acc[acc.length - 1];
+      const prevTime = dayjs.unix(prevElm?.createdAt);
+      const currTime = dayjs.unix(elm?.createdAt);
+      const time = currTime.calendar(null, TIME_OPTS);
 
       if (self.length === 1) {
         acc.push(elm);
-
-        const time = dayjs.unix(elm.createdAt).calendar(null, TIME_OPTS);
         acc.push({_type: 'divider', time, id: 'divider-' + time});
         return acc;
       }
@@ -240,10 +186,6 @@ export default function ChatPane(props) {
         return acc;
       }
 
-      const prevElm = acc[acc.length - 1];
-      const prevTime = dayjs.unix(prevElm.createdAt);
-      const currTime = dayjs.unix(elm.createdAt);
-
       if (currTime.date() !== prevTime.date()) {
         const time = prevTime.calendar(null, TIME_OPTS);
         acc.push({_type: 'divider', id: `div-${time}`, time});
@@ -251,7 +193,6 @@ export default function ChatPane(props) {
 
       if (isLastFromBottom) {
         acc.push(elm);
-        const time = dayjs.unix(elm.createdAt).calendar(null, TIME_OPTS);
         acc.push({_type: 'divider', id: `div-${time}`, time});
         return acc;
       }
@@ -298,20 +239,53 @@ export default function ChatPane(props) {
     const [ other = {} ] = others ?? [];
     return <ImageInitials size={'mid'} {...other} />;
   }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+function ChatInput(props) {
+
+  const [ text, setText ] = React.useState();
+  const hasText = !!text;
+
+  return (
+    <S.InputContainer>
+      <S.Input {...getInputProps()} />
+      {hasText && (
+        <S.Post onPress={onPressSubmit}>
+          <T.CMB>Send</T.CMB>
+        </S.Post>
+      )}
+    </S.InputContainer>
+  );
 
   /**
    *
    *
    *
    */
-  function onFocus() {}
+  function getInputProps() {
+    return {
+      value: text,
+      onChangeText: txt => { props.channel.keystroke(); setText(txt); },
+      onSubmitEditing: onPressSubmit,
+    };
+  }
 
   /**
    *
    *
    *
    */
-  function onEndEditing() {}
+  async function onPressSubmit(evt) {
+    evt.preventDefault();
+    setText('');
+    await props.channel.sendMessage({text});
+  }
 }
 
 

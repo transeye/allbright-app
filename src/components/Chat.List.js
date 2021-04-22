@@ -100,7 +100,7 @@ export default function ChatList(props) {
   React.useEffect(onAttach, []);
 
   return (
-    <S.Container onPress={() => nav.navigate('ChatPane', {members, messages})}>
+    <S.Container onPress={() => nav.push('ChatPane', {members, messages})}>
       <ImageInitials size={'xl'} {...others[0]} />
       <S.InnerContainer>
         <S.InnerTop>
@@ -131,11 +131,27 @@ export default function ChatList(props) {
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const ids = R.pluck('id', members);
     const currChannel = client.channel('messaging', {members: ids});
-    // currChannel.watch().then(state => {});
-    currChannel.on('typing.start', () => setIsTyping(true));
-    currChannel.on('typing.stop', () => setIsTyping(false));
-    currChannel.on('message.new', evt => { setCount(evt.unread_count); setMessage(evt.message)});
-    currChannel.on('message.read', evt => (evt.user.id === userState.id) && setCount(0));
+    currChannel.on('typing.start', onTypingStart);
+    currChannel.on('typing.stop', onTypingStop);
+    currChannel.on('message.new', onNewMessage);
+    currChannel.on('message.read', onMessageRead);
+
+    return () => {
+      currChannel.off('typing.start', onTypingStart);
+      currChannel.off('typing.stop', onTypingStop);
+      currChannel.off('message.new', onNewMessage);
+      currChannel.off('message.read', onMessageRead);
+    };
+
+    /**
+     *
+     *
+     *
+     */
+    function onNewMessage(evt) { setMessage(evt.message); setCount(currChannel.countUnread()); }
+    function onMessageRead(evt) { setCount(currChannel.countUnread()); }
+    function onTypingStart(evt) { evt.user.id !== userState.id && setIsTyping(true); }
+    function onTypingStop(evt) { setIsTyping(false); }
   }
 
   /**

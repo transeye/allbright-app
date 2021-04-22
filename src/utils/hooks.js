@@ -36,7 +36,7 @@ export function useWatchChannel(opts) {
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isTyping, setIsTyping ] = React.useState(false);
   const [ onlineStatus, setOnlineStatus ] = React.useState();
-  const [ messages, setMessages ] = React.useState(opts.messages ?? []);
+  const [ messages, setMessages ] = React.useState(opts.messages.map(toChatPaneFormat));
   const [ channel, setChannel ] = React.useState();
   React.useEffect(onAttach, []);
 
@@ -45,7 +45,12 @@ export function useWatchChannel(opts) {
    *
    *
    */
-  return { isTyping, onlineStatus, channel, onSend, messages };
+  return {
+    isTyping,
+    onlineStatus,
+    channel,
+    messages
+  };
 
   /**
    *
@@ -55,40 +60,34 @@ export function useWatchChannel(opts) {
   function onAttach() {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    const currIds = R.pluck('id', [...opts.members, userState]);
+    const currIds = R.uniq(R.pluck('id', [...opts.members, userState]));
     const currChannel = client.channel('messaging', {members: currIds});
     setChannel(currChannel);
 
     (async function getChannelConnection() {
       const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
       if (!client._user) await client.connectUser({id: userState.id}, token);
-      const state = await currChannel.watch();
       await currChannel.markRead();
     })();
 
-    currChannel.on('typing.start', evt => evt.user.id !== userState.id && setIsTyping(true));
-    currChannel.on('typing.stop', () => setIsTyping(false));
-    currChannel.on('user.presence.changed', evt => console.log(`presence:evt`, evt));
+    currChannel.on('typing.start', onTypingStart);
+    currChannel.on('typing.stop', onTypingStop);
     currChannel.on('message.new', onNewMessage);
-  }
 
-  /**
-   *
-   *
-   *
-   */
-  function onNewMessage(evt) {
-    // console.log(`evt`, JSON.stringify(evt, null, 2));
-    setMessages(prev => prev.concat(toChatPaneFormat(evt.message)));
-  }
+    return () => {
+      currChannel.off('typing.start', onTypingStart);
+      currChannel.off('typing.stop', onTypingStop);
+      currChannel.off('message.new', onNewMessage);
+    };
 
-  /**
-   *
-   *
-   *
-   */
-  async function onSend(text) {
-    await channel.sendMessage({text});
+    /**
+     *
+     *
+     *
+     */
+    function onNewMessage(evt) { setMessages(prev => prev.concat(toChatPaneFormat(evt.message))); }
+    function onTypingStart(evt) { evt.user.id !== userState.id && setIsTyping(true); }
+    function onTypingStop(evt) { setIsTyping(false); }
   }
 
   /**

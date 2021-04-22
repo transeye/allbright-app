@@ -37,13 +37,16 @@ export const isBoarding = Recoil.atom({
 export const connIds = Recoil.atom({
   key: 'connectionsIds',
   default: new Promise(async resolve => {
-
-    const maybeConnIds = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
-    // if (maybeConnIds) resolve(JSON.parse(maybeConnIds));
     const data = await f.getConnections();
     await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(data));
     return resolve(data);
-  })
+  }),
+  effects_UNSTABLE: [
+    args => args.onSet(async newValue => {
+      const txtValue = JSON.stringify(newValue);
+      await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, txtValue);
+    })
+  ]
 });
 
 

@@ -47,7 +47,7 @@ export default function Login(props) {
         <BasicHeader {...props} name={'Login'} />
         <S.InnerContainer>
           <U.Space height={20} />
-          <Button name={'Generate Random'} onPress={onPreSet} />
+          <Button name={'RANDOM'} onPress={onPreSet} />
           <U.Space height={20} />
           <S.Input
             value={email}
@@ -74,7 +74,7 @@ export default function Login(props) {
         </S.InnerContainer>
         <S.SubContainer>
           <Button onPress={onLogin}>
-            {isLoading ? <ActivityIndicator color={'rgb(255, 255, 255)'} /> : 'LOGIN'}
+            {isLoading ? <ActivityIndicator color={'rgb(255, 255, 255)'} /> : <T.C color={'white'}>LOGIN</T.C>}
           </Button>
         </S.SubContainer>
       </S.Container>

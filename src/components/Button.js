@@ -33,7 +33,7 @@ export default function Button(props) {
     }
 
     const arrayChildren = React.Children.toArray(props.children);
-    if (R.all(React.isValidElement, arrayChildren)) {
+    if (!R.isEmpty(arrayChildren) && R.all(React.isValidElement, arrayChildren)) {
       return props.children;
     }
 

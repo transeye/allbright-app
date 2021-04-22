@@ -99,7 +99,7 @@ export default function Group(props) {
           />
           <U.Space width={10} />
           <Button onPress={() => nav.navigate('Group.Members')} style={{flex: 1}}>
-            <T.C>VIEW MEMBERS</T.C>
+            <T.C color={'white'}>VIEW MEMBERS</T.C>
             <U.Space width={5} />
             <I.Connect color={'white'} />
           </Button>
