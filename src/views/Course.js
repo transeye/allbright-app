@@ -73,7 +73,10 @@ export default function Course(props) {
         <S.InnerPadding>
           <T.H3>{title}</T.H3>
           <U.Space height={10} />
-          <T.CL>{info.lessonIntroductionText}</T.CL>
+          <T.CL opacity={0.7}>
+            {info.lessonIntroductionText}
+          </T.CL>
+          {/* <Markdown style={SS}>{info.lessonIntroductionText}</Markdown> */}
           <S.Activities>
             {info.lessonActivitiesCollection.items.map(getActivity)}
           </S.Activities>
@@ -283,6 +286,7 @@ export function ReadingList(props) {
  *
  */
 const SS = StyleSheet.create({
+  text: { fontFamily: 'HK Grotesk', fontSize: 16, lineHeight: 22 },
   link: { color: 'rgb(6, 189, 182)' }
 })
 

@@ -1,12 +1,18 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { Modal } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
+import * as Notifications from 'expo-notifications';
+import { StreamChat } from 'stream-chat';
 
+import config from '../../config';
+import * as f from '../utils/firebase';
 import * as U from './Utils';
 import * as I from './Icons';
 import * as T from './Typography';
 import SubMode from './SubMode';
+import * as Atoms from '../atoms';
 
 
 /**
@@ -57,6 +63,7 @@ const SECTIONS = [
  */
 export default function ToDoCheckList(props) {
 
+  const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isOpen, setIsOpen ] = React.useState(false);
 
   return (
@@ -74,7 +81,7 @@ export default function ToDoCheckList(props) {
               </T.H1B>
               <U.Space height={NOTCH ? 20 : 10} />
               {SECTIONS.map((elm, idx) => (
-                <S.SectionContainer key={idx}>
+                <S.SectionContainer key={idx} onPress={onPressType(elm.tick)}>
                   <U.Column>
                     <T.H4 color={'white'}>{elm.title}</T.H4>
                     {elm.sub && <T.CL color={'white'} opacity={0.7}>{elm.sub}</T.CL>}
@@ -96,6 +103,74 @@ export default function ToDoCheckList(props) {
       </S.Container>
     </React.Fragment>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function onPressType(currTick) {
+
+    return () => {
+
+      if (currTick === 'notifications') return onNotifications();
+    };
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onNotifications() {
+
+    const opts = { ios: { allowAlert: true, allowBadge: true, allowSound: true, allowAnnouncements: true } };
+    const resAction = await Notifications.requestPermissionsAsync(opts);
+    if (resAction.granted) return onPushToken();
+    return onShowDenyMessage();
+
+    /**
+     *
+     *
+     *
+     */
+    async function onPushToken() {
+
+      const { data, type } = await Notifications.getDevicePushTokenAsync();
+
+      const updateUser = {
+        update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
+        updateMask: { fieldPaths: [] },
+        currentDocument: { exists: true },
+        updateTransforms: [{
+          fieldPath: 'pushTokens',
+          appendMissingElements: {
+            values: [{
+              mapValue: {
+                fields: {
+                  data: { stringValue: data },
+                  type: { stringValue: type },
+                }
+              }
+            }]
+          }
+        }]
+      };
+
+      const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+      await client.addDevice(data, 'apn', userState.id);
+      await f.commit([updateUser]);
+    }
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onShowDenyMessage() {
+
+  }
 }
 
 

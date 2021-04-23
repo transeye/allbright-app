@@ -192,7 +192,6 @@ export function useWatchChannel(opts) {
     function onParseState(currState) {
 
       const [ { user } ] = currState.members.filter(e => e.user.id !== userState.id);
-      console.log(`user`, JSON.stringify(user, null, 2));
       if (user.online) return setOnlineStatus('online');
       if (user.last_active) return setOnlineStatus(dayjs(user.last_active).calendar(null, TIME_ONLINE));
       if (user.updated_at) return setOnlineStatus(dayjs(user.updated_at).calendar(null, TIME_ONLINE));

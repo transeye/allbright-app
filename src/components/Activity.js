@@ -46,7 +46,7 @@ export default function Activity(props) {
           </S.IconWrapper>
           <S.IconWrapper onPress={onPressComment}>
             <I.Write style={{marginRight: 5}} />
-            {count.comment && <T.CMB>{count.comment}</T.CMB>}
+            {count.comm && <T.CMB>{count.comm}</T.CMB>}
           </S.IconWrapper>
         </S.ActionContainer>
         {props.isShort || <ActivityComment {...props} />}
@@ -85,9 +85,9 @@ export default function Activity(props) {
             <T.Y>{getLikeText()}</T.Y>
           </S.View>
         )}
-        {count.comment && (
+        {count.comm && (
           <S.View style={{marginLeft: 'auto'}}>
-            <T.Y>{count.comment} comments</T.Y>
+            <T.Y>{count.comm} comments</T.Y>
           </S.View>
         )}
       </S.ReactionSummary>
@@ -104,9 +104,14 @@ export default function Activity(props) {
     if (hasMe && count?.like === 1) return 'You';
     const likes = props.latest_reactions?.like;
     const currUser = likes[0].user.data;
-    const fullName = currUser.name ?? currUser.firstName + ' ' + currUser.lastName;
+    const first = currUser.firstName;
+    const last = currUser.lastName.length > 20 ? '' : currUser.lastName;
+    const fullName = (first + ' ' + last).trim();
     if (count?.like === 1) return fullName;
-    return fullName + ' and ' + (count?.like - 1) + ' others';
+
+    if (hasMe && count?.like == 2) return `You and ${fullName}`;
+    if (hasMe && count?.like >= 3) return `You, ${fullName} and ${count?.like - 2} others`;
+    return `${fullName} and ${count?.like - 1} others`;
   }
 
   /**
@@ -117,8 +122,8 @@ export default function Activity(props) {
   function getSummary() {
 
     const like = props.reaction_counts?.like || undefined;
-    const comment = props.reaction_counts?.comment || undefined;
-    return { like, comment };
+    const comm = props.reaction_counts?.comm || undefined;
+    return { like, comm };
   }
 
   /**
@@ -130,7 +135,7 @@ export default function Activity(props) {
 
     const likes = props.latest_reactions?.like;
     if (!likes) return false;
-    const ids = likes.map(elm => elm.user.id);
+    const ids = likes.map(elm => elm?.user?.id);
     return ids.includes(currUser.id);
   }
 
@@ -140,7 +145,7 @@ export default function Activity(props) {
    *
    */
   function checkHasSummary() {
-    return !!(count.like ?? count.comment);
+    return !!(count.like ?? count.comm);
   }
 
   /**

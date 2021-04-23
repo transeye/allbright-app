@@ -51,13 +51,12 @@ dayjs.updateLocale('en', {
  */
 export default function ActivityComment(props) {
 
-  const comm = props.latest_reactions.comment;
-  const [ comments, setComments ] = React.useState(comm);
-  if (!comments) return null;
+  const comm = props.latest_reactions.comm;
+  if (!comm) return null;
 
   return (
     <S.Container>
-      {comments?.map(getComment)}
+      {comm?.map(getComment)}
     </S.Container>
   );
 

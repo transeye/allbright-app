@@ -431,8 +431,6 @@ function RsvpSubView(props) {
     const nextPerm = await onAskPermission();
     if (!nextPerm.granted) return;
 
-
-
     /**
      *
       {
@@ -497,6 +495,8 @@ function RsvpSubView(props) {
         }]
       };
 
+      const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+      await client.addDevice(data, 'apn', userState.id);
       await f.commit([updateUser]);
     }
 

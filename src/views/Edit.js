@@ -159,6 +159,8 @@ export function Become(props) {
  */
 function EditSingle(props) {
 
+  const nav = Navi.useNavigation();
+
   return (
     <S.InnerContainer onPress={() => nav.navigate('Edit.Article', props)}>
       <FastImage style={SS.img} source={{uri: props.img}} />

@@ -122,6 +122,7 @@ export default function EditArticle(props) {
       return (
         <FastImage
           style={SS.img}
+          key={idx}
           source={{uri: elm.url}}
         />
       );
