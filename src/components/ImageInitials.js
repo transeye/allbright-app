@@ -112,11 +112,11 @@ S.Container = styled.View`
     if (props.size === 'sml') return `width: 25px; height: 25px`;
     if (props.size === 'mid') return `width: 40px; height: 40px`;
     if (props.size === 'big') return `width: 50px; height: 50px`;
-    if (props.size === 'xl') return `width: 55px; height: 55px`;
+    if (props.size === 'xl')  return `width: 55px; height: 55px`;
     if (props.size === 'xxl') return `width: 75px; height: 75px`;
-    if (props.size === 'px') return `width: 120px; height: 120px`;
+    if (props.size === 'px')  return `width: 120px; height: 120px`;
     if (props.size === 'pxl') return `width: 135px; height: 135px`;
-    if (props.size === 'tx') return `width: 190px; height: 190px`;
+    if (props.size === 'tx')  return `width: 190px; height: 190px`;
   }}
 `;
 
@@ -135,11 +135,11 @@ S.TouchContainer = styled.TouchableOpacity.attrs(p => ({
     if (props.size === 'sml') return `width: 25px; height: 25px`;
     if (props.size === 'mid') return `width: 40px; height: 40px`;
     if (props.size === 'big') return `width: 50px; height: 50px`;
-    if (props.size === 'xl') return `width: 55px; height: 55px`;
+    if (props.size === 'xl')  return `width: 55px; height: 55px`;
     if (props.size === 'xxl') return `width: 75px; height: 75px`;
-    if (props.size === 'px') return `width: 120px; height: 120px`;
+    if (props.size === 'px')  return `width: 120px; height: 120px`;
     if (props.size === 'pxl') return `width: 135px; height: 135px`;
-    if (props.size === 'tx') return `width: 190px; height: 190px`;
+    if (props.size === 'tx')  return `width: 190px; height: 190px`;
   }}
 `;
 
@@ -154,11 +154,11 @@ S.Image = styled(FastImage)`
     if (props.size === 'sml') return `width: 25px; height: 25px`;
     if (props.size === 'mid') return `width: 40px; height: 40px`;
     if (props.size === 'big') return `width: 50px; height: 50px`;
-    if (props.size === 'xl') return `width: 55px; height: 55px`;
+    if (props.size === 'xl')  return `width: 55px; height: 55px`;
     if (props.size === 'xxl') return `width: 75px; height: 75px`;
-    if (props.size === 'px') return `width: 120px; height: 120px`;
+    if (props.size === 'px')  return `width: 120px; height: 120px`;
     if (props.size === 'pxl') return `width: 135px; height: 135px`;
-    if (props.size === 'tx') return `width: 190px; height: 190px`;
+    if (props.size === 'tx')  return `width: 190px; height: 190px`;
   }}
 `;
 
@@ -166,13 +166,13 @@ S.CM = styled(T.CM)`
   color: ${p => p.theme.txt.primo};
   ${props => {
     if (!props.size) return '';
-    if (props.size === 'sml') return `font-size: 14px;`;
+    if (props.size === 'sml') return `font-size: 12px;`;
     if (props.size === 'mid') return `font-size: 14px;`;
-    if (props.size === 'big') return `font-size: 14px;`;
-    if (props.size === 'xl') return `font-size: 14px;`;
+    if (props.size === 'big') return `font-size: 18px; line-height: 24px;`;
+    if (props.size === 'xl')  return `font-size: 18px; line-height: 24px;`;
     if (props.size === 'xxl') return `font-size: 22px; line-height: 30px;`;
-    if (props.size === 'px') return `font-size: 30px; line-height: 40px;`;
+    if (props.size === 'px')  return `font-size: 30px; line-height: 50px;`;
     if (props.size === 'pxl') return `font-size: 35px; line-height: 45px;`;
-    if (props.size === 'tx') return `font-size: 50px; line-height: 60px;`;
+    if (props.size === 'tx')  return `font-size: 60px; line-height: 90px;`;
   }}
 `;

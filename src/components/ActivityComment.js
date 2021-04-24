@@ -90,7 +90,7 @@ export function Comment(props) {
 
   return (
     <S.InnerContainer>
-      <ImageInitials {...actor} />
+      <ImageInitials size={'mid'} {...actor} />
       <S.InnerInfo>
         <T.CMB>{actor.name}</T.CMB>
         <T.CM>{props.data.text}</T.CM>
