@@ -1,10 +1,11 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { Platform, Keyboard, ActivityIndicator, StyleSheet } from 'react-native';
+import RN, { StatusBar, Platform, Keyboard, ActivityIndicator, StyleSheet, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
 import dayjs from 'dayjs';
+import * as R from 'ramda';
 
 import config from '../../config';
 import * as utils from '../utils/index';
@@ -22,6 +23,7 @@ import { BasicHeader } from '../components/Header';
  *
  *
  */
+const NOTCH = DeviceInfo.hasNotch();
 const VERSION = DeviceInfo.getVersion();
 const BUILD = DeviceInfo.getBuildNumber();
 const APP_NUM = VERSION + '.' + BUILD;
@@ -38,28 +40,38 @@ export default function Login(props) {
   const setUserState = Recoil.useSetRecoilState(Atoms.userState);
   const setConnIds = Recoil.useSetRecoilState(Atoms.connIds);
   const [ isLoading, setIsLoading ] = React.useState();
+  const [ hasErrors, setHasErrors ] = React.useState({});
   const [ password, setPassword ] = React.useState();
   const [ email, setEmail ] = React.useState();
 
   return (
     <S.SuperContainer>
+      <StatusBar animated={true} hidden={false} />
       <S.Container onPress={Keyboard.dismiss} activeOpacity={1}>
         <BasicHeader {...props} name={'Login'} />
         <S.InnerContainer>
-          <U.Space height={20} />
+          {/*
+          <U.Space height={10} />
           <Button name={'RANDOM'} onPress={onPreSet} />
+          <U.Space height={10} />
           <Button name={'BRIGHT'} onPress={onBright} />
-          <U.Space height={20} />
+          */}
+          <U.Space height={10} />
           <S.Input
             value={email}
             onChangeText={txt => setEmail(txt)}
             placeholder={'Email address'}
+            hasError={hasErrors['email']}
             keyboardType={'email-address'}
+            autoCapitalize={'none'}
+            autoCompleteType={'email'}
+            autoCorrect={false}
           />
           <U.Space height={10} />
           <S.Input
             value={password}
             onChangeText={txt => setPassword(txt)}
+            hasError={hasErrors['password']}
             placeholder={'Password'}
             secureTextEntry={true}
           />
@@ -74,9 +86,11 @@ export default function Login(props) {
           </S.InnerBottom>
         </S.InnerContainer>
         <S.SubContainer>
-          <Button onPress={onLogin}>
-            {isLoading ? <ActivityIndicator color={'rgb(255, 255, 255)'} /> : <T.C color={'white'}>LOGIN</T.C>}
-          </Button>
+          <Button
+            name={'LOGIN'}
+            isLoading={isLoading}
+            onPress={onLogin}
+          />
         </S.SubContainer>
       </S.Container>
     </S.SuperContainer>
@@ -126,7 +140,7 @@ export default function Login(props) {
    */
   async function onLogin() {
 
-    if (isLoading) return;
+    if (isLoading || checkHasErrors()) return;
     setIsLoading(true);
 
     /**
@@ -135,6 +149,7 @@ export default function Login(props) {
      *
      */
     const authRes = await firebase.login(email, password);
+    if (authRes.error) return onAuthError(authRes);
 
     /**
      *
@@ -184,6 +199,37 @@ export default function Login(props) {
       setIsLoading(false);
     });
   }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onAuthError(currAuthRes) {
+
+    Alert.alert('Error', [
+      'Incorrect email or password entered.',
+      'Please check your details and try again.',
+    ].join(' '));
+
+    setIsLoading(false);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function checkHasErrors() {
+
+    const maybeErrors = {};
+    if (!password) maybeErrors['password'] = 'Password is required';
+    if (!email) maybeErrors['email'] = 'Email is required';
+    if (R.isEmpty(maybeErrors)) return;
+    setHasErrors(maybeErrors);
+    setIsLoading(false);
+    return true;
+  }
 }
 
 
@@ -205,7 +251,7 @@ const SS = StyleSheet.create({
 const S = {};
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
-  keyboardVerticalOffset: DeviceInfo.hasNotch() ? -30 : -10,
+  keyboardVerticalOffset: NOTCH ? -30 : -10,
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
 }))`
   flex: 1;
@@ -232,7 +278,7 @@ S.SubContainer = styled.View`
   justify-content: flex-start;
   align-items: center;
   width: 100%;
-  height: ${() => DeviceInfo.hasNotch() ? 100 : 80}px;
+  height: ${NOTCH ? 100 : 80}px;
   padding: 10px 15px;
   border-top-width: 1px;
   background: ${p => p.theme.bg.primo};
@@ -246,7 +292,7 @@ S.Input = styled.TextInput`
   font-size: 16px;
   color: ${p => p.theme.txt.primo};
   background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.due};
   border-radius: 4px;
   padding-left: 15px;
 `;

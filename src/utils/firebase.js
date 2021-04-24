@@ -88,6 +88,33 @@ export const login = async (email, password) => {
 /**
  *
  *
+ *
+ */
+export const reset = async email => {
+
+  const PATH_URL = [
+    `${baseAuth}/v1/accounts`,
+    `sendOobCode?key=${config.apiKey}`
+  ].join(':');
+
+  const payload = {
+    requestType: 'PASSWORD_RESET',
+    email: email,
+  };
+
+  const opts = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  };
+
+  return await (await fetch(PATH_URL, opts)).json();
+};
+
+
+/**
+ *
+ *
  *  {
  *    kind: 'identitytoolkit#SignupNewUserResponse',
  *    localId: 'f6effedad55debd98fbdc801cf03a407',
@@ -147,17 +174,19 @@ export const getAccessToken = async () => {
   const currTime = dayjs().unix();
   const expireTime = +(await AsyncStorage.getItem(c.ACCESS_TOKEN_TIME));
   const accessToken = await AsyncStorage.getItem(c.ACCESS_TOKEN);
+  const refreshToken = await AsyncStorage.getItem(c.REFRESH_TOKEN);
   const isExpire = (currTime - expireTime) > 3600;
   if (!isExpire) return accessToken;
 
-  const refreshToken = await AsyncStorage.getItem(c.REFRESH_TOKEN);
   const PATH_URL = `https://securetoken.googleapis.com/v1/token?key=${config.apiKey}`;
   const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
   const payload = {grant_type: 'refresh_token', refresh_token: refreshToken};
   const body = utils.mapToArr(payload, (key, value) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`).join('&');
   const opts = { method: 'POST', headers, body };
   const authRes = await (await fetch(PATH_URL, opts)).json();
+  console.log(`authRes`, JSON.stringify(authRes, null, 2));
   if (authRes?.error?.message === 'TOKEN_EXPIRED') return onTokenExpired();
+  if (authRes?.error?.message === 'INVALID_REFRESH_TOKEN') return onTokenExpired();
 
   await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refresh_token);
   await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
@@ -436,6 +465,76 @@ export const getConnections = async () => {
     return acc;
   }
 }
+
+
+/**
+ *
+ *
+ *  removeAllFromArray vs appendMissingElements
+ */
+export const joinEvent = async (evt, user) => {
+
+  const updateToEvents = {
+    update: { name: 'projects/allbright-496e8/databases/(default)/documents/events/' + evt.id },
+    updateMask: { fieldPaths: [] },
+    currentDocument: { exists: true },
+    updateTransforms: [{
+      fieldPath: 'attendees',
+      appendMissingElements: {
+        values: [{stringValue: user.id }]
+      }
+    }]
+  };
+
+  const updateToUser = {
+    update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + user.id },
+    updateMask: { fieldPaths: [] },
+    currentDocument: { exists: true },
+    updateTransforms: [{
+      fieldPath: 'events',
+      appendMissingElements: {
+        values: [{stringValue: evt.id }]
+      }
+    }]
+  };
+
+  return await commit([updateToEvents, updateToUser]);
+};
+
+
+/**
+ *
+ *
+ *  removeAllFromArray vs appendMissingElements
+ */
+export const leaveEvent = async (evt, user) => {
+
+  const updateToEvents = {
+    update: { name: 'projects/allbright-496e8/databases/(default)/documents/events/' + evt.id },
+    updateMask: { fieldPaths: [] },
+    currentDocument: { exists: true },
+    updateTransforms: [{
+      fieldPath: 'attendees',
+      removeAllFromArray: {
+        values: [{stringValue: user.id }]
+      }
+    }]
+  };
+
+  const updateToUser = {
+    update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + user.id },
+    updateMask: { fieldPaths: [] },
+    currentDocument: { exists: true },
+    updateTransforms: [{
+      fieldPath: 'events',
+      removeAllFromArray: {
+        values: [{stringValue: evt.id }]
+      }
+    }]
+  };
+
+  return await commit([updateToEvents, updateToUser]);
+};
 
 
 /**

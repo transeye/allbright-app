@@ -48,7 +48,7 @@ export default function CreatePost(props) {
           </S.HeaderContainer>
           <S.ScrollView>
             <S.PreviewTop>
-              <ImageInitials size={'mid'} isMe={true} />
+              <ImageInitials size={'big'} isMe={true} />
               <S.PreviewInfo>
                 <T.CMB>{currUser.name}</T.CMB>
                 <T.CS>{props.postingTo ?? 'Posting to Feed'}</T.CS>
@@ -245,7 +245,7 @@ S.TextArea = styled.TextInput.attrs(p => ({
   placeholderTextColor: p.theme.isDark ? 'rgba(185, 185, 187, 0.5)' : 'rgba(65, 65, 67, 0.5)',
 }))`
   margin-top: 10px;
-  min-height: 110px;
+  min-height: 130px;
   border-width: 0.5px;
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};

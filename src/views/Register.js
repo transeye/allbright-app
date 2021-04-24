@@ -1,13 +1,14 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { Keyboard, Modal, Platform, TouchableWithoutFeedback } from 'react-native';
+import RN, { Alert, Keyboard, Modal, Platform, TouchableWithoutFeedback, StatusBar } from 'react-native';
 import { StreamChat } from 'stream-chat';
 import * as stream from 'getstream';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
 import * as Haptic from 'expo-haptics';
 import { Chance } from 'chance';
+import * as R from 'ramda';
 import dayjs from 'dayjs';
 
 import config from '../../config';
@@ -34,6 +35,7 @@ export default function Register(props) {
   const setUserState = Recoil.useSetRecoilState(Atoms.userState);
   const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
   const [ isLoading, setIsLoading ] = React.useState();
+  const [ hasErrors, setHasErrors ] = React.useState({});
   const [ isLocOpen, setIsLocOpen ] = React.useState(false);
   const [ firstName, setFirstName ] = React.useState();
   const [ lastName, setLastName ] = React.useState();
@@ -47,6 +49,7 @@ export default function Register(props) {
 
   return (
     <S.Container isLocOpen={isLocOpen}>
+      <StatusBar animated={true} hidden={false} />
       {isLocOpen && (
         <SubMode onClose={() => setIsLocOpen(false)}>
           <React.Fragment>
@@ -65,10 +68,7 @@ export default function Register(props) {
       <BasicHeader name={'Register'} />
       <S.KeyboardAvoidingView>
         <S.ScrollView>
-          <U.Space height={10} />
-          <Button onPress={onSetRandom}>
-            Generate Random
-          </Button>
+          {/* <Button name={'RANDOM'} onPress={onSetRandom} /> */}
           <U.Space height={10} />
           <T.H3>Account set-up</T.H3>
           <U.Space height={10} />
@@ -80,6 +80,7 @@ export default function Register(props) {
           <S.Input
             value={firstName}
             onChangeText={txt => setFirstName(txt)}
+            hasError={hasErrors['firstName']}
             placeholder={'First name'}
             autoCapitalize={'words'}
           />
@@ -87,6 +88,7 @@ export default function Register(props) {
           <S.Input
             value={lastName}
             onChangeText={txt => setLastName(txt)}
+            hasError={hasErrors['lastName']}
             placeholder={'Last name'}
             autoCapitalize={'words'}
           />
@@ -94,14 +96,18 @@ export default function Register(props) {
           <S.Input
             value={email}
             onChangeText={txt => setEmail(txt)}
+            hasError={hasErrors['email']}
             placeholder={'Email address'}
             keyboardType={'email-address'}
+            autoCapitalize={'none'}
+            autoCompleteType={'email'}
+            autoCorrect={false}
           />
           <TouchableWithoutFeedback onPress={onOpenLocation}>
-            <S.InnerView>
-              <T.CXL opacity={location?.Name ? 1 : 0.3}>
+            <S.InnerView hasError={hasErrors['location']}>
+              <TT.CXL opacity={location?.Name ? 1 : 0.3}>
                 {location?.Name || 'Location'}
-              </T.CXL>
+              </TT.CXL>
               <I.ShortArrow
                 width={20}
                 height={20}
@@ -112,12 +118,14 @@ export default function Register(props) {
           <S.Input
             value={phone}
             onChangeText={txt => setPhone(txt)}
+            hasError={hasErrors['phone']}
             placeholder={'Phone number (optional)'}
             keyboardType={'phone-pad'}
           />
           <U.Space height={10} />
           <S.Input
             value={password}
+            hasError={hasErrors['password']}
             onChangeText={txt => setPassword(txt)}
             placeholder={'Set password'}
             secureTextEntry={true}
@@ -127,8 +135,8 @@ export default function Register(props) {
             By creating an account with AllBright you agree to our Terms
             of Use and acknowledge that you’ve read our Privacy Policy.
           </T.CS>
-          <S.TickContainer onPress={() => { Haptic.impactAsync('light'); setCommunityRuleAgree(!communityRuleAgree); }}>
-            <S.TickWrapper>
+          <S.TickContainer onPress={() => setCommunityRuleAgree(!communityRuleAgree)}>
+            <S.TickWrapper hasError={hasErrors['communityRuleAgree']}>
               {communityRuleAgree && <I.Tick />}
             </S.TickWrapper>
             <T.CS>
@@ -140,7 +148,7 @@ export default function Register(props) {
             Keep me updated with the latest AllBright news and updates via
             email. It is possible to unsubscribe from these emails at any time.
           </T.CS>
-          <S.TickContainer onPress={() => { Haptic.impactAsync('light'); setRegisterMarketing(!registerMarketing); }}>
+          <S.TickContainer onPress={() => setRegisterMarketing(!registerMarketing)}>
             <S.TickWrapper>
               {registerMarketing && <I.Tick />}
             </S.TickWrapper>
@@ -168,9 +176,17 @@ export default function Register(props) {
      *
      *
      */
+    if (isLoading || checkHasErrors()) return;
     setIsLoading(true);
+
+    /**
+     *
+     *
+     *
+     */
     const extras = { displayName: `${firstName} ${lastName}`, phoneNumber: phone };
     const authRes = await firebase.signup(email, password, extras);
+    if (authRes.error) return onAuthError(authRes);
 
     /**
      *
@@ -297,6 +313,42 @@ export default function Register(props) {
       </SM.TouchOption>
     );
   }
+
+  /**
+   *
+   *
+   *
+   */
+  function checkHasErrors() {
+
+    const maybeErrors = {};
+    if (!firstName) maybeErrors['firstName'] = 'First name is required';
+    if (!lastName) maybeErrors['lastName'] = 'Last name is required';
+    if (!email) maybeErrors['email'] = 'Email is required';
+    if (!location) maybeErrors['location'] = 'Location is required';
+    if (!password) maybeErrors['password'] = 'Password is required';
+    if (!communityRuleAgree) maybeErrors['communityRuleAgree'] = 'Community rules are required';
+    if (R.isEmpty(maybeErrors)) return;
+    setHasErrors(maybeErrors);
+    setIsLoading(false);
+    return true;
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onAuthError(currAuthRes) {
+
+    if (currAuthRes.error.message === 'EMAIL_EXISTS') {
+      Alert.alert('Error', 'Email already exists');
+      setHasErrors({ email: 'Email already exists' });
+      return setIsLoading(false);
+    }
+
+    return setIsLoading(false);
+  }
 }
 
 
@@ -342,12 +394,13 @@ S.SubContainer = styled.View`
 
 S.Input = styled.TextInput`
   height: 50px;
+  font-family: 'HK Grotesk';
   font-style: normal;
   font-weight: normal;
   font-size: 16px;
   color: ${p => p.theme.txt.primo};
   background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.due};
   border-radius: 4px;
   padding-left: 15px;
 `;
@@ -356,7 +409,7 @@ S.InnerView = styled.View`
   margin: 10px 0px;
   height: 50px;
   background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.due};
   padding: 0px 15px;
   border-radius: 4px;
   display: flex;
@@ -377,12 +430,24 @@ S.TickWrapper = styled.View`
   height: 20px;
   border-radius: 2px;
   background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.due};
   margin-right: 10px;
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const TT = {};
+
+TT.CXL = styled(T.CXL)`
+  font-size: 16px;
 `;
 
 

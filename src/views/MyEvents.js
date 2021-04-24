@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import dayjs from 'dayjs';
+import * as R from 'ramda';
 
 import * as c from '../constants';
 import * as f from '../utils/firebase';
@@ -28,19 +29,27 @@ export default function MyEvents(props) {
 
   return (
     <S.ScrollView>
-      <S.SectionContainer>
-        <T.H4>Upcoming Events</T.H4>
-      </S.SectionContainer>
-      {future?.slice(0, 30)?.map(e => (
-        <EventCard key={e.id} {...e} />
-      ))}
-      <S.Separator />
-      <S.SectionContainer>
-        <T.H4>Past Events</T.H4>
-      </S.SectionContainer>
-      {past?.slice(0, 30)?.map(e => (
-        <EventCard key={e.id} {...e} />
-      ))}
+      {!R.isEmpty(future) && (
+        <React.Fragment>
+          <S.SectionContainer>
+            <T.H4>Upcoming Events</T.H4>
+          </S.SectionContainer>
+          {future?.slice(0, 30)?.map(e => (
+            <EventCard key={e.id} {...e} />
+          ))}
+        </React.Fragment>
+      )}
+      {!R.isEmpty(past) && (
+        <React.Fragment>
+          <S.Separator />
+          <S.SectionContainer>
+            <T.H4>Past Events</T.H4>
+          </S.SectionContainer>
+          {past?.slice(0, 30)?.map(e => (
+            <EventCard key={e.id} {...e} />
+          ))}
+        </React.Fragment>
+      )}
     </S.ScrollView>
   );
 
@@ -71,7 +80,7 @@ export default function MyEvents(props) {
     if (!myEvents) return [];
     return myEvents?.reduce((acc, elm) => {
       const isFuture = Number(elm.startTime) > dayjs().unix();
-      isFuture ? acc[0].push(elm) : acc[1].push(elm);
+      isFuture ? acc[0].unshift(elm) : acc[1].push(elm);
       return acc;
     }, [[], []]);
   }

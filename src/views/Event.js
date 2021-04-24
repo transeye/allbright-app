@@ -76,9 +76,9 @@ const MAX_LETTER = NOTCH ? 30 : 25;
  */
 export default function Event(props) {
 
-  const info = props.route.params;
   const nav = Navi.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
+  const [ info, setInfo ] = React.useState(props.route.params)
   const [ isRsvpLoading, setIsRsvpLoading ] = React.useState(false);
   const [ isSubViewOpen, setIsSubViewOpen ] = React.useState(false);
   const [ users, setUsers ] = React.useState();
@@ -114,7 +114,7 @@ export default function Event(props) {
           <U.Space height={NOTCH ? 5 : 3} />
           <T.CMB color={'#06BDB6'}>{info.location}</T.CMB>
           <U.Space height={20} />
-          <T.CL opacity={1} color={'rgb(0, 0, 0)'}>
+          <T.CL opacity={1}>
             {info.description}
           </T.CL>
         </S.InnerContainer>
@@ -295,40 +295,16 @@ export default function Event(props) {
   /**
    *
    *
-   *  removeAllFromArray vs appendMissingElements
+   *
    */
   async function onRsvp() {
 
-    const updateToEvents = {
-      update: { name: 'projects/allbright-496e8/databases/(default)/documents/events/' + info.id },
-      updateMask: { fieldPaths: [] },
-      currentDocument: { exists: true },
-      updateTransforms: [{
-        fieldPath: 'attendees',
-        appendMissingElements: {
-          values: [{stringValue: userState.id }]
-        }
-      }]
-    };
-
-    const updateToUser = {
-      update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
-      updateMask: { fieldPaths: [] },
-      currentDocument: { exists: true },
-      updateTransforms: [{
-        fieldPath: 'events',
-        appendMissingElements: {
-          values: [{stringValue: info.id }]
-        }
-      }]
-    };
-
     setIsRsvpLoading(true);
-    await f.commit([updateToEvents, updateToUser]);
+    await f.joinEvent(info, userState);
     const nextUserState = await f.get('users', userState.id);
-    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(nextUserState));
-
+    const nextInfo = await f.get('events', info.id);
     RN.unstable_batchedUpdates(() => {
+      setInfo(nextInfo);
       setIsRsvpLoading(false);
       setIsSubViewOpen(true);
       setUserState(nextUserState);
@@ -342,36 +318,12 @@ export default function Event(props) {
    */
   async function onLeave() {
 
-    const updateToEvents = {
-      update: { name: 'projects/allbright-496e8/databases/(default)/documents/events/' + info.id },
-      updateMask: { fieldPaths: [] },
-      currentDocument: { exists: true },
-      updateTransforms: [{
-        fieldPath: 'attendees',
-        removeAllFromArray: {
-          values: [{stringValue: userState.id }]
-        }
-      }]
-    };
-
-    const updateToUser = {
-      update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
-      updateMask: { fieldPaths: [] },
-      currentDocument: { exists: true },
-      updateTransforms: [{
-        fieldPath: 'events',
-        removeAllFromArray: {
-          values: [{stringValue: info.id }]
-        }
-      }]
-    };
-
     setIsRsvpLoading(true);
-    await f.commit([updateToEvents, updateToUser]);
+    await f.leaveEvent(info, userState);
     const nextUserState = await f.get('users', userState.id);
-    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(nextUserState));
-
+    const nextInfo = await f.get('events', info.id);
     RN.unstable_batchedUpdates(() => {
+      setInfo(nextInfo);
       setIsRsvpLoading(false);
       setIsSubViewOpen(false);
       setUserState(nextUserState);

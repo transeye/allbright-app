@@ -1,8 +1,11 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { Platform, Keyboard, StatusBar } from 'react-native';
+import { Alert, Platform, Keyboard, StatusBar } from 'react-native';
+import DeviceInfo from 'react-native-device-info';
 
 import config from '../../config';
+import * as u from '../utils';
+import * as f from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Icons from '../components/Icons';
@@ -15,19 +18,27 @@ import Input from '../components/Input';
  *
  *
  *
+ */
+const NOTCH = DeviceInfo.hasNotch();
+
+
+/**
+ *
+ *
+ *
  *  Resources:
  *  - https://reactnative.dev/docs/keyboardavoidingview
  *  - https://github.com/facebook/react-native/issues/13393
  */
-export default function ResetPassword() {
+export default function ResetPassword(props) {
 
   const [ isLoading, setIsLoading ] = React.useState();
   const [ email, setEmail ] = React.useState();
 
   return (
     <S.SuperContainer>
-      <BasicHeader name={'Reset Password'} />
       <S.Container onPress={Keyboard.dismiss} activeOpacity={1}>
+        <BasicHeader {...props} name={'Reset Password'} />
         <S.InnerContainer>
           <U.Space height={30} />
           <T.H3>Reset your password</T.H3>
@@ -42,12 +53,17 @@ export default function ResetPassword() {
             onChangeText={txt => setEmail(txt)}
             placeholder={'Email address'}
             keyboardType={'email-address'}
+            autoCapitalize={'none'}
+            autoCompleteType={'email'}
+            autoCorrect={false}
           />
         </S.InnerContainer>
         <S.SubContainer>
-          <Button onPress={onSubmit}>
-            SUBMIT
-          </Button>
+          <Button
+            name={'SUBMIT'}
+            isLoading={isLoading}
+            onPress={onSubmit}
+          />
         </S.SubContainer>
       </S.Container>
     </S.SuperContainer>
@@ -60,10 +76,19 @@ export default function ResetPassword() {
    */
   async function onSubmit() {
 
-    console.log('HELLO');
+    setIsLoading(true);
+    await u.pause(1000);
+    await f.reset(email);
+    setEmail(undefined);
+    Keyboard.dismiss();
+    setIsLoading(false);
+
+    Alert.alert('Success', [
+      'We’ve sent you an email with instructions',
+      'to reset your password.',
+    ].join(' '));
   }
 }
-
 
 /**
  *
@@ -73,7 +98,7 @@ export default function ResetPassword() {
 const S = {};
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
-  keyboardVerticalOffset: 70,
+  keyboardVerticalOffset: NOTCH ? -30 : -10,
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
 }))`
   flex: 1;
@@ -84,14 +109,15 @@ S.Container = styled.TouchableOpacity`
 `;
 
 S.InnerContainer = styled.View`
-  flex: 1;
   position: relative;
-  padding: 0px 16px;
+  flex: 1;
+  padding: 0px 15px;
 `;
 
 S.InnerBottom = styled.View`
   position: absolute;
   bottom: 10px;
+  width: 100%;
 `;
 
 S.SubContainer = styled.View`
@@ -99,9 +125,8 @@ S.SubContainer = styled.View`
   justify-content: flex-start;
   align-items: center;
   width: 100%;
-  height: 100px;
-  padding: 0px 16px;
-  padding-top: 10px;
+  height: ${NOTCH ? 100 : 80}px;
+  padding: 10px 15px;
   border-top-width: 1px;
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};

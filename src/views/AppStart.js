@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { StyleSheet, Animated, Easing } from 'react-native';
+import { StatusBar, StyleSheet, Animated, Easing } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
 import { BlurView } from 'expo-blur';
@@ -29,23 +29,41 @@ const SCALE = NOTCH ? 1.2 : 1;
  *
  *
  */
-const STORE = [
-  { img: Imgs.FB, xyc: [ '42%',  '7%', 80 * SCALE ] },
-  { img: Imgs.FC, xyc: [ '78%', '14%', 50 * SCALE ] },
-  { img: Imgs.FD, xyc: [ '18%', '18%', 60 * SCALE ] },
-  { img: Imgs.FE, xyc: [ '5%',  '28%', 60 * SCALE ] },
-  { img: Imgs.FF, xyc: [ '37%', '28%', 55 * SCALE ] },
-  { img: Imgs.FG, xyc: [ '82%', '30%', 45 * SCALE ] },
-  { img: Imgs.FH, xyc: [ '4%',  '12%', 40 * SCALE ] },
-  { img: Imgs.FI, xyc: [ '62%', '23%', 65 * SCALE ] },
-  { img: Imgs.FJ, xyc: [ '81%', '63%', 50 * SCALE ] },
+const STORE = NOTCH ? [
+  { img: Imgs.FB, xyc: [ '42%',  '5%', 80 * SCALE ] },
+  { img: Imgs.FC, xyc: [ '78%', '12%', 50 * SCALE ] },
+  { img: Imgs.FD, xyc: [ '18%', '15%', 60 * SCALE ] },
+  { img: Imgs.FE, xyc: [ '4%',  '27%', 70 * SCALE ] },
+  { img: Imgs.FF, xyc: [ '37%', '26%', 55 * SCALE ] },
+  { img: Imgs.FG, xyc: [ '82%', '28%', 45 * SCALE ] },
+  { img: Imgs.FH, xyc: [ '4%',   '9%', 40 * SCALE ] },
+  { img: Imgs.FI, xyc: [ '62%', '21%', 65 * SCALE ] },
+  // ------------------------------------------------
+  { img: Imgs.FJ, xyc: [ '78%', '58%', 70 * SCALE ] },
   { img: Imgs.GA, xyc: [ '72%', '74%', 65 * SCALE ] },
   { img: Imgs.GB, xyc: [ '55%', '61%', 65 * SCALE ] },
   // { img: Imgs.GC, xyc: [ '56%', '71%', 50 * SCALE ] },
-  { img: Imgs.GD, xyc: [ '36%', '74%', 78 * SCALE ] },
+  { img: Imgs.GF, xyc: [ '36%', '76%', 80 * SCALE ] },
   { img: Imgs.GE, xyc: [ '32%', '65%', 50 * SCALE ] },
-  { img: Imgs.GF, xyc: [ '11%', '75%', 50 * SCALE ] },
   { img: Imgs.GG, xyc: [  '5%', '59%', 65 * SCALE ] },
+  { img: Imgs.GD, xyc: [ '11%', '75%', 50 * SCALE ] },
+] : [
+  { img: Imgs.FB, xyc: [ '42%',  '5%', 80 * SCALE ] },
+  { img: Imgs.FC, xyc: [ '78%', '12%', 50 * SCALE ] },
+  { img: Imgs.FD, xyc: [ '18%', '15%', 60 * SCALE ] },
+  { img: Imgs.FE, xyc: [ '4%',  '27%', 70 * SCALE ] },
+  { img: Imgs.FF, xyc: [ '37%', '26%', 55 * SCALE ] },
+  { img: Imgs.FG, xyc: [ '82%', '28%', 45 * SCALE ] },
+  { img: Imgs.FH, xyc: [ '4%',   '9%', 40 * SCALE ] },
+  { img: Imgs.FI, xyc: [ '62%', '21%', 65 * SCALE ] },
+  // ------------------------------------------------
+  { img: Imgs.FJ, xyc: [ '78%', '58%', 70 * SCALE ] },
+  { img: Imgs.GA, xyc: [ '72%', '74%', 65 * SCALE ] },
+  { img: Imgs.GB, xyc: [ '55%', '61%', 65 * SCALE ] },
+  { img: Imgs.GF, xyc: [ '36%', '74%', 80 * SCALE ] },
+  { img: Imgs.GE, xyc: [ '32%', '65%', 50 * SCALE ] },
+  { img: Imgs.GG, xyc: [  '5%', '59%', 65 * SCALE ] },
+  { img: Imgs.GD, xyc: [ '11%', '75%', 50 * SCALE ] },
 ];
 
 
@@ -61,17 +79,18 @@ export default function AppStart(props) {
   const nameAnim = React.useRef(new Animated.Value(0)).current;
   React.useEffect(() => onInit(), []);
   const { push } = props.navigation;
-  const size = DeviceInfo.hasNotch() ? {h: 50, w: 320} : {h: 35, w: 260};
+
   const animY = nameAnim.interpolate({inputRange: [0, 1], outputRange: [5, -15]});
 
   return (
     <S.Container>
+      <StatusBar animated={true} hidden={true} />
       {STORE.map(getImage)}
       <S.BlurWrapper>
-        <U.Space height={NOTCH ? 0 : 50} />
+        <U.Space height={NOTCH ? 15 : 50} />
         <Animated.View style={{opacity: nameAnim, transform: [{translateY: animY}]}}>
           <T.H1B textAlign={'center'}>
-            Welcome to{'\n'}AllBright.
+            Welcome to AllBright.
           </T.H1B>
           <U.Space height={10} />
           <T.CXL textAlign={'center'}>
@@ -79,21 +98,23 @@ export default function AppStart(props) {
             {'\n'} smart-minded women
           </T.CXL>
         </Animated.View>
-        <S.SubContainer>
-          <Button onPress={() => push('Register')}>
-            JOIN ALLBRIGHT
-          </Button>
-          <U.Space height={10} />
-          <Button
-            background={'rgb(58, 59, 61)'}
-            isTertiary={true}
-            onPress={() => push('Login')}
-          >
-            <T.C color={'rgb(228, 230, 235)'}>
-              LOGIN
-            </T.C>
-          </Button>
-        </S.SubContainer>
+          <S.SubContainer>
+            <Animated.View style={{opacity: nameAnim, width: '100%'}}>
+              <Button onPress={() => push('Register')}>
+                JOIN ALLBRIGHT
+              </Button>
+              <U.Space height={10} />
+              <Button
+                background={'rgb(58, 59, 61)'}
+                isTertiary={true}
+                onPress={() => push('Login')}
+              >
+                <T.C color={'rgb(228, 230, 235)'}>
+                  LOGIN
+                </T.C>
+              </Button>
+            </Animated.View>
+          </S.SubContainer>
       </S.BlurWrapper>
     </S.Container>
   );
@@ -182,7 +203,7 @@ S.SubContainer = styled.View`
   justify-content: flex-start;
   align-items: center;
   padding: 0px 15px;
-  margin-bottom: 20px;
+  margin-bottom: ${NOTCH ? 10 : 20}px;
 `;
 
 S.BlurWrapper = styled.View`

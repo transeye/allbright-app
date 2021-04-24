@@ -1,10 +1,12 @@
 import React from 'react';
 import * as Recoil from 'recoil';
-import RN, { StatusBar, useColorScheme } from 'react-native';
+import RN, { StatusBar } from 'react-native';
 import { ThemeProvider } from 'styled-components/native';
 import { StreamChat } from 'stream-chat';
+import DeviceInfo from 'react-native-device-info';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as R from 'ramda';
 
 import config from '../config';
 import * as c from './constants';
@@ -27,7 +29,7 @@ export function SubAppCheckBelow() {
   const navRef = React.useRef();
   const routeRef = React.useRef();
   const isReadyRef = React.useRef();
-  const currScheme = useColorScheme();
+  const currScheme = RN.useColorScheme();
   const appState = H.useAppState();
   const [ isLoading, setIsLoading ] = React.useState(true);
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
@@ -62,7 +64,7 @@ export function SubAppCheckBelow() {
     RN.unstable_batchedUpdates(() => {
       // console.log(`JSON.parse(maybeIsBoarding)`, JSON.parse(maybeIsBoarding));
       // console.log(`JSON.parse(maybeUser)`, JSON.parse(maybeUser));
-      if (maybeUser) setUserState(JSON.parse(maybeUser));
+      if (maybeUser && !R.isEmpty(JSON.parse(maybeUser))) setUserState(JSON.parse(maybeUser));
       if (maybeIsBoarding) setIsBoarding(JSON.parse(maybeIsBoarding));
       setTimeout(() => { setIsLoading(false); }, 0);
     });
