@@ -47,7 +47,7 @@ export default function Groups(props) {
         </React.Fragment>
       )}
       <S.GroupsContainer>
-        <T.H4 style={{marginLeft: 15}}>All Groups</T.H4>
+        {hasGroups && <T.H4 style={{marginLeft: 15}}>All Groups</T.H4>}
         <U.Space height={10} />
         {groups?.slice(0, 20).map(getGroup)}
       </S.GroupsContainer>

@@ -166,7 +166,6 @@ const SS = StyleSheet.create({
  */
 const S = {};
 
-
 S.Container = styled.View`
   flex: 1;
 `;

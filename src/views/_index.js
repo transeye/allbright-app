@@ -205,7 +205,7 @@ export function PostAuthStack() {
       <Stack.Screen name="Group"           component={Group}          options={{headerShown: false}} />
       <Stack.Screen name="Group.Members"   component={GroupMembers}   options={{headerShown: false}} />
       <Stack.Screen name="Profile"         component={Profile}        options={{headerShown: false}} />
-      <Stack.Screen name="ProfileEdit"     component={ProfileEdit}    options={{headerShown: false}} />
+      <Stack.Screen name="Profile.Edit"    component={ProfileEdit}    options={{headerShown: false}} />
       <Stack.Screen name="Test"            component={Test}           options={{headerShown: false}} />
       <Stack.Screen name="Connect.List"    component={ConnectList}    options={{headerShown: false}} />
       <Stack.Screen name="Event.Attendees" component={EventAttendees} options={{headerShown: false}} />

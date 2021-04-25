@@ -107,7 +107,7 @@ const S = {};
 S.Container = styled.TouchableOpacity`
   width: 200px;
   height: 300px;
-  padding: 20px 10px 10px 10px;
+  padding: 20px 10px 15px 10px;
   display: flex;
   position: relative;
   flex-direction: column;

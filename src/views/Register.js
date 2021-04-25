@@ -367,6 +367,12 @@ S.Container = styled.TouchableOpacity.attrs(props => ({
   flex: 1;
 `;
 
+S.KeyboardAvoidingView = styled.KeyboardAvoidingView.attrs(props => ({
+  behavior: Platform.OS === 'ios' ? 'padding' : 'height',
+}))`
+  flex: 1;
+`;
+
 S.ContainerOpacity = styled.View`
   position: absolute;
   top: 0;
@@ -476,13 +482,6 @@ SM.InnerTop = styled.View`
   padding: 0px 15px;
   border-bottom-width: 0.5px;
   border-color: ${p => p.theme.bg.due};
-`;
-
-S.KeyboardAvoidingView = styled.KeyboardAvoidingView.attrs(props => ({
-  keyboardVerticalOffset: 20,
-  behavior: Platform.OS === 'ios' ? 'padding' : 'height',
-}))`
-  flex: 1;
 `;
 
 SM.ScrollView = styled.ScrollView`

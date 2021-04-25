@@ -1,8 +1,10 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import RN, { Alert } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Navi from '@react-navigation/native';
 
 import * as u from '../utils';
 import * as c from '../constants';
@@ -48,21 +50,22 @@ const COPY_TEXT = [
  */
 export default function Subscribe(props) {
 
+  const nav = Navi.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ currSel, setCurrSel ] = React.useState('HIGH');
 
   return (
     <S.Container>
-      <S.BasicHeader {...props} />
+      <S.BasicHeader {...props} name={'Subscribe'} />
       <S.InnerContainer>
         <T.H2 style={{textAlign: 'center'}}>
           Join AllBright Digital today
         </T.H2>
         {COPY_TEXT.map(getCopyLine)}
         <S.RowOptions>
-          <S.HighValue>
-            <S.HighValueTitle>
+          <S.HighValue onPress={() => setCurrSel('HIGH')} isSel={currSel === 'HIGH'}>
+            <S.HighValueTitle isSel={currSel === 'HIGH'}>
               <T.C>BEST VALUE</T.C>
             </S.HighValueTitle>
             <S.HighValueInner>
@@ -74,7 +77,7 @@ export default function Subscribe(props) {
             </S.HighValueInner>
           </S.HighValue>
           <U.Space width={10} />
-          <S.LowValue>
+          <S.LowValue onPress={() => setCurrSel('LOW')} isSel={currSel === 'LOW'}>
             <T.C>3 MONTHS</T.C>
             <U.Space height={5} />
             <T.H2>£40</T.H2>
@@ -118,7 +121,12 @@ export default function Subscribe(props) {
     const nextState = await f.patch('users', userState.id, {isPaid: true});
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(nextState));
     setUserState(nextState);
+    await u.pause(1500);
     setIsLoading(false);
+
+    Alert.alert('Success', 'You have upgraded successfully', [{
+      text: 'OK', onPress: () => nav.pop()
+    }]);
   }
 }
 
@@ -170,8 +178,8 @@ S.RowOptions = styled.View`
 
 S.HighValue = styled.TouchableOpacity`
   flex: 1;
-  border: 2px solid rgb(6, 189, 182);
   border-radius: 4px;
+  border: 2px solid ${p => p.isSel ? 'rgb(6, 189, 182)' : p.theme.bg.due};
   background: ${p => p.theme.bg.primo};
 `;
 
@@ -181,7 +189,7 @@ S.HighValueTitle = styled.View`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  background: rgb(6, 189, 182);
+  background: ${p => p.isSel ? 'rgb(6, 189, 182)' : p.theme.bg.due};
 `;
 
 S.HighValueInner = styled.View`
@@ -199,7 +207,7 @@ S.LowValue = styled.TouchableOpacity`
   justify-content: center;
   align-items: center;
   padding: 10px 0px;
-  border: 2px solid ${p => p.theme.bg.due};
+  border: 2px solid ${p => p.isSel ? 'rgb(6, 189, 182)' : p.theme.bg.due};
   background: ${p => p.theme.bg.primo};
   border-radius: 4px;
 `;

@@ -20,6 +20,7 @@ import ImageInitials from '../components/ImageInitials';
  *
  *
  */
+const NOTCH = DeviceInfo.hasNotch();
 const VERSION = DeviceInfo.getVersion();
 const BUILD = DeviceInfo.getBuildNumber();
 const APP_NUM = VERSION + '.' + BUILD;
@@ -36,8 +37,8 @@ export default function Settings(props) {
   const [ currUser, setCurrUser ] = Recoil.useRecoilState(Atoms.userState);
   const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
   const setConnIds = Recoil.useSetRecoilState(Atoms.connIds);
+  const imgSize = NOTCH ? 'tx' : 'px';
   const opts = getOptions();
-  const imgSize = DeviceInfo.hasNotch() ? 'tx' : 'px';
 
   return (
     <S.Container>
@@ -122,8 +123,9 @@ export default function Settings(props) {
 const S = {};
 
 S.Container = styled.View`
-  position: relative;
   flex: 1;
+  position: relative;
+  padding-top: ${NOTCH ? 30 : 20}px;
 `;
 
 S.Header = styled.View`
@@ -132,7 +134,7 @@ S.Header = styled.View`
   top: 0;
   left: 0;
   right: 0;
-  height: ${p => DeviceInfo.hasNotch() ? 90 : 60}px;
+  height: ${NOTCH ? 90 : 60}px;
   padding-top: 55px;
   display: flex;
   flex-direction: row;
@@ -140,7 +142,7 @@ S.Header = styled.View`
 `;
 
 S.ScrollView = styled.ScrollView`
-  padding-top: ${p => DeviceInfo.hasNotch() ? 80 : 60}px;
+  padding-top: ${NOTCH ? 40 : 30}px;
 `;
 
 S.IconWrapper = styled.TouchableOpacity`
@@ -180,7 +182,7 @@ S.Option = styled.TouchableOpacity`
 S.InnerBottom = styled.View`
   width: 100%;
   margin-top: 60px;
-  margin-bottom: ${p => DeviceInfo.hasNotch() ? 0 : 100}px;
+  margin-bottom: ${NOTCH ? 0 : 100}px;
   display: flex;
   flex-direction: row;
   justify-content: center;

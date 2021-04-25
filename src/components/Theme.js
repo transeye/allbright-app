@@ -42,7 +42,7 @@ export const light = {
     msg: { me: 'rgb(6, 189, 182)', em: 'rgb(243, 233, 226)'},
   },
   txt: {
-    primo: 'rgb(65, 65, 67)'
+    primo: 'rgb(45, 45, 47)'
   },
   isDark: false,
 };

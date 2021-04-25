@@ -16,7 +16,7 @@ import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import * as Atoms from '../atoms';
-import Button from '../components/Button';
+import Button, { TinyButton } from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 import Example from '../assets/images/41.png';
 
@@ -27,6 +27,7 @@ import Example from '../assets/images/41.png';
  *
  */
 const NOTCH = DeviceInfo.hasNotch();
+const IMG_HEIGHT = 220;
 
 
 /**
@@ -62,6 +63,7 @@ export default function Profile(props) {
   const [ currInfo, setCurrInfo ] = React.useState(params || {});
   const [ isLoading, setIsLoading ] = React.useState(false);
   React.useEffect(() => { onInit(); }, []);
+  const isMe = (currInfo.id === userState.id);
 
   return (
     <S.ScrollView>
@@ -70,9 +72,14 @@ export default function Profile(props) {
           <I.ShortArrow />
         </S.IconWrapper>
         <T.H1C>{u.trimStr(currInfo?.name, 18)}</T.H1C>
+        {isMe && <S.TinyButton onPress={() => nav.push('Profile.Edit')} name={'EDIT'} />}
       </S.Header>
       <S.InfoContainer>
-        <FastImage resizeMode={'cover'} source={Example} style={SS.image} />
+        <FastImage
+          resizeMode={'cover'}
+          source={Example}
+          style={SS.image}
+        />
         <S.ImageWrapper>
           <ImageInitials size={'tx'} {...currInfo} />
         </S.ImageWrapper>
@@ -82,13 +89,15 @@ export default function Profile(props) {
         {currInfo?.name}
       </T.H2>
       <U.Space height={10} />
-      <S.ActionContainer>
-        {getActionBtn()}
-        <U.Space width={10} />
-        <Button isTertiary={true} onPress={onOptions} style={SS.sml}>
-          <I.ThreeDots />
-        </Button>
-      </S.ActionContainer>
+      {isMe || (
+        <S.ActionContainer>
+          {getActionBtn()}
+          <U.Space width={10} />
+          <Button isTertiary={true} onPress={onOptions} style={SS.sml}>
+            <I.ThreeDots />
+          </Button>
+        </S.ActionContainer>
+      )}
       {SECTIONS.reduce(getSection, [])}
     </S.ScrollView>
   );
@@ -278,7 +287,7 @@ export default function Profile(props) {
 const SS = StyleSheet.create({
   image: {
     width: '100%',
-    height: 220,
+    height: IMG_HEIGHT,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10
   },
@@ -298,7 +307,7 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
   showsHorizontalScrollIndicator: false,
   contentContainerStyle: [{paddingHorizontal: 15, paddingBottom: 80}]
 }))`
-  margin-top: ${NOTCH ? 40 : 20}px;
+  margin-top: ${NOTCH ? 35 : 20}px;
 `;
 
 S.Header = styled.View`
@@ -308,13 +317,12 @@ S.Header = styled.View`
   align-items: center;
 `;
 
-
 S.InfoContainer = styled.View`
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 220px;
+  height: ${IMG_HEIGHT}px;
   background: rgb(0, 200, 0);
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
@@ -348,6 +356,11 @@ S.ActionContainer = styled.View`
 
 S.Section = styled.View`
   margin-top: 25px;
+`;
+
+S.TinyButton = styled(TinyButton)`
+  margin-left: auto;
+
 `;
 
 
