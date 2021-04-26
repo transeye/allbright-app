@@ -66,40 +66,42 @@ export default function Profile(props) {
   const isMe = (currInfo.id === userState.id);
 
   return (
-    <S.ScrollView>
-      <S.Header>
-        <S.IconWrapper onPress={onBack}>
-          <I.ShortArrow />
-        </S.IconWrapper>
-        <T.H1C>{u.trimStr(currInfo?.name, 18)}</T.H1C>
-        {isMe && <S.TinyButton onPress={() => nav.push('Profile.Edit')} name={'EDIT'} />}
-      </S.Header>
-      <S.InfoContainer>
-        <FastImage
-          resizeMode={'cover'}
-          source={Example}
-          style={SS.image}
-        />
-        <S.ImageWrapper>
-          <ImageInitials size={'tx'} {...currInfo} />
-        </S.ImageWrapper>
-      </S.InfoContainer>
-      <U.Space height={120} />
-      <T.H2 style={{textAlign: 'center'}}>
-        {currInfo?.name}
-      </T.H2>
-      <U.Space height={10} />
-      {isMe || (
-        <S.ActionContainer>
-          {getActionBtn()}
-          <U.Space width={10} />
-          <Button isTertiary={true} onPress={onOptions} style={SS.sml}>
-            <I.ThreeDots />
-          </Button>
-        </S.ActionContainer>
-      )}
-      {SECTIONS.reduce(getSection, [])}
-    </S.ScrollView>
+    <S.Container>
+      <S.ScrollView>
+        <S.Header>
+          <S.IconWrapper onPress={onBack}>
+            <I.ShortArrow />
+          </S.IconWrapper>
+          <T.H1C>{u.trimStr(currInfo?.name, 18)}</T.H1C>
+          {isMe && <S.TinyButton onPress={() => nav.push('Profile.Edit')} name={'EDIT'} />}
+        </S.Header>
+        <S.InfoContainer>
+          <FastImage
+            resizeMode={'cover'}
+            source={Example}
+            style={SS.image}
+          />
+          <S.ImageWrapper>
+            <ImageInitials size={'tx'} {...currInfo} />
+          </S.ImageWrapper>
+        </S.InfoContainer>
+        <U.Space height={120} />
+        <T.H2 style={{textAlign: 'center'}}>
+          {currInfo?.name}
+        </T.H2>
+        <U.Space height={10} />
+        {isMe || (
+          <S.ActionContainer>
+            {getActionBtn()}
+            <U.Space width={10} />
+            <Button isTertiary={true} onPress={onOptions} style={SS.sml}>
+              <I.ThreeDots />
+            </Button>
+          </S.ActionContainer>
+        )}
+        {SECTIONS.reduce(getSection, [])}
+      </S.ScrollView>
+    </S.Container>
   );
 
   /**
@@ -303,15 +305,23 @@ const SS = StyleSheet.create({
  */
 const S = {};
 
+S.Container = styled.View`
+  margin-top: ${NOTCH ? 50 : 25}px;
+  /* border-top-width: 0.5; */
+  /* border-color: ${p => p.theme.bg.due}; */
+`;
+
 S.ScrollView = styled.ScrollView.attrs(p => ({
   showsHorizontalScrollIndicator: false,
-  contentContainerStyle: [{paddingHorizontal: 15, paddingBottom: 80}]
+  contentContainerStyle: [{
+    paddingHorizontal: 15,
+    paddingBottom: 80
+  }]
 }))`
-  margin-top: ${NOTCH ? 35 : 20}px;
 `;
 
 S.Header = styled.View`
-  height: 60px;
+  height: 50px;
   display: flex;
   flex-direction: row;
   align-items: center;

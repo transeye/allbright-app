@@ -169,7 +169,10 @@ export default function CreatePost(props) {
     const opts = { verb: 'post', post: textValue || '', object: '{}' };
     if (currentPhotos) opts.assets = await getCurrImages();
     await currBase.addActivity(opts);
+
+    await u.pause(5000);
     setIsLoading(false);
+    props.onClose();
   }
 
   /**

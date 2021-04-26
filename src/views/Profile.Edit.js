@@ -3,14 +3,17 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { StyleSheet, Platform, TouchableWithoutFeedback } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import ImagePicker from 'react-native-image-crop-picker';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
+import { StreamChat } from 'stream-chat';
 
 import config from '../../config';
 import * as c from '../constants';
-import * as f from '../utils/firebase';
 import * as u from '../utils';
+import * as s from '../utils/stream';
+import * as f from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
@@ -29,6 +32,20 @@ import Example from '../assets/images/41.png';
  */
 const NOTCH = DeviceInfo.hasNotch();
 const IMG_HEIGHT = 120;
+
+
+/**
+ *
+ *
+ *
+ */
+const OPTS_PICKER = {
+  cropperCircleOverlay: true,
+  width: 600,
+  height: 600,
+  cropping: true,
+  forceJpg: true,
+};
 
 
 /**
@@ -109,7 +126,6 @@ const INDUSTRIES = [
 ];
 
 
-
 /**
  *
  *
@@ -117,8 +133,12 @@ const INDUSTRIES = [
  */
 export default function Profile(props) {
 
+  const nav = Navi.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState();
+  const [ maybeFileImg, setMaybeFileImg ] = React.useState();
+  const [ firstName, setFirstName ] = React.useState(userState.firstName);
+  const [ lastName, setLastName ] = React.useState(userState.lastName);
   const [ jobTitle, setJobTitle ] = React.useState(userState.jobTitle);
   const [ jobCompany, setJobCompany ] = React.useState(userState.jobCompany);
   const [ jobLevel, setJobLevel ] = React.useState(userState.jobLevel);
@@ -129,6 +149,7 @@ export default function Profile(props) {
   const [ website, setWebsite ] = React.useState(userState.website);
   const [ linkedin, setLinkedin ] = React.useState(userState.linkedin);
   const [ bio, setBio ] = React.useState(userState.bio);
+  const subProps = { ...userState, imageSrc: maybeFileImg?.path || userState.profileImageUrl };
 
   return (
     <S.Container>
@@ -142,13 +163,23 @@ export default function Profile(props) {
       <S.KeyboardAvoidingView>
         <S.ScrollView>
           <S.InnerContainer>
-            <ImageInitials size={'px'} {...userState} />
-            <U.Space height={10} />
-            <T.H2 style={{textAlign: 'center'}}>
-              {userState?.name}
-            </T.H2>
+            <ImageInitials
+              {...subProps}
+              onPress={onOpenPicker}
+              size={'px'}
+            />
           </S.InnerContainer>
           <U.Line height={0.5} />
+          <S.Input
+            value={firstName}
+            onChangeText={setFirstName}
+            placeholder={'First Name'}
+          />
+          <S.Input
+            value={lastName}
+            onChangeText={setLastName}
+            placeholder={'Last Name'}
+          />
           <S.Input
             value={jobTitle}
             onChangeText={setJobTitle}
@@ -246,9 +277,39 @@ export default function Profile(props) {
    *
    *
    */
+  async function onOpenPicker() {
+
+    const file = await ImagePicker.openPicker(OPTS_PICKER);
+    setMaybeFileImg(file);
+  }
+
+  /**
+   *
+   *
+   *
+   */
   async function onDone() {
 
+    /**
+     *
+     *
+     *
+     */
+    setIsLoading(true);
+    const maybeRes = maybeFileImg ? await f.upload(maybeFileImg) : undefined;
+    const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_400x400?alt=media` : undefined;
+    const name = [firstName, lastName].filter(e => e).join(' ').trim();
+
+    /**
+     *
+     *
+     *
+     */
     const payload = u.clean({
+      firstName,
+      lastName,
+      name,
+      profileImageUrl,
       jobTitle,
       jobCompany,
       jobLevel,
@@ -261,11 +322,34 @@ export default function Profile(props) {
       linkedin,
     });
 
-    setIsLoading(true);
+    /**
+     *
+     *
+     *
+     */
     await f.patch('users', userState.id, payload);
     const newUserState = await f.get('users', userState.id);
+
+    /**
+     *
+     *
+     *
+     */
+    const clientChat = StreamChat.getInstance(config.STREAM_PUBLIC);
+    const clientFeed = await s.connect();
+    const { data } = await clientFeed.user(userState.id).get();
+    await clientFeed.user(userState.id).update({...data, ...payload});
+    await clientChat.partialUpdateUser({id: userState.id, set: payload});
+
+    /**
+     *
+     *
+     *
+     */
+    await u.pause(5000);
     setUserState(newUserState);
     setIsLoading(false);
+    nav.goBack();
   }
 }
 
