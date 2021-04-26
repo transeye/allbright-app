@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
 
+import * as s from '../utils/stream';
 import * as U from './Utils';
 import * as T from './Typography';
 import * as I from './Icons';
@@ -22,11 +23,13 @@ import * as AuthContext from './AuthContext';
  */
 export default function Activity(props) {
 
-  const navigation = Navi.useNavigation();
-  const currUser = Recoil.useRecoilValue(Atoms.userState);
-  const count = React.useMemo(getSummary, [props]);
-  const hasMe = React.useMemo(checkHasMe, [props]);
-  const hasSummary = React.useMemo(checkHasSummary, [props]);
+  const nav = Navi.useNavigation();
+  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const [ likes, setLikes ] = React.useState(props.latest_reactions?.like);
+  const [ comms, setComms ] = React.useState(props.latest_reactions?.comm);
+  const count = React.useMemo(getSummary, [likes]);
+  const hasMe = React.useMemo(checkHasMe, [likes]);
+  const hasSummary = !!(count.like ?? count.comm);
   const dataObj = JSON.parse(props?.object ?? '{}');
   const urls = props.assets.map(elm => elm.url);
 
@@ -44,7 +47,7 @@ export default function Activity(props) {
             {hasMe ? <I.HeartActive style={{marginRight: 5}} /> : <I.Heart style={{marginRight: 5}} />}
             {count.like && <T.CMB>{count.like}</T.CMB>}
           </S.IconWrapper>
-          <S.IconWrapper onPress={onPressComment}>
+          <S.IconWrapper onPress={() => nav.push('Activity', props)}>
             <I.Write style={{marginRight: 5}} />
             {count.comm && <T.CMB>{count.comm}</T.CMB>}
           </S.IconWrapper>
@@ -102,7 +105,6 @@ export default function Activity(props) {
   function getLikeText() {
 
     if (hasMe && count?.like === 1) return 'You';
-    const likes = props.latest_reactions?.like;
     const currUser = likes[0].user.data;
     const first = currUser.firstName;
     const last = currUser.lastName.length > 20 ? '' : currUser.lastName;
@@ -121,8 +123,8 @@ export default function Activity(props) {
    */
   function getSummary() {
 
-    const like = props.reaction_counts?.like || undefined;
-    const comm = props.reaction_counts?.comm || undefined;
+    const like = Math.max(likes?.length || 0, props.reaction_counts?.like || 0) || undefined;
+    const comm = Math.max(comms?.length || 0, props.reaction_counts?.comm || 0) || undefined;
     return { like, comm };
   }
 
@@ -133,10 +135,9 @@ export default function Activity(props) {
    */
   function checkHasMe() {
 
-    const likes = props.latest_reactions?.like;
     if (!likes) return false;
     const ids = likes.map(elm => elm?.user?.id);
-    return ids.includes(currUser.id);
+    return ids.includes(userState.id);
   }
 
   /**
@@ -144,23 +145,24 @@ export default function Activity(props) {
    *
    *
    */
-  function checkHasSummary() {
-    return !!(count.like ?? count.comm);
+  async function onPressLike() {
+
+    const client = await s.connect();
+
+    if (hasMe) {
+      const isMe = elm => elm.user_id === userState.id;
+      const [ reaction ] = likes.filter(isMe);
+      await client.reactions.delete(reaction.id);
+    } else {
+      const targetFeeds = ['notification:' + props.actor.id];
+      const args = ['like', props.id, null, {targetFeeds}];
+      await client.reactions.add(...args);
+    }
+
+    const opts = {activity_id: props.id, kind: 'like', limit: 50};
+    const rawRes = await client.reactions.filter(opts);
+    setLikes(rawRes.results);
   }
-
-  /**
-   *
-   *
-   *
-   */
-  function onPressLike() {}
-
-  /**
-   *
-   *
-   *
-   */
-  function onPressComment() {}
 
   /**
    *
@@ -169,7 +171,7 @@ export default function Activity(props) {
    */
   function onPressActivity() {
     if (props.noLink) return;
-    navigation.push('Activity', props);
+    nav.push('Activity', props);
   }
 }
 

@@ -1,9 +1,12 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StreamChat } from 'stream-chat';
+import * as stream from 'getstream';
 
 import config from '../../config';
+import * as c from '../constants';
 import * as Atoms from '../atoms';
 
 
@@ -14,6 +17,10 @@ import * as Atoms from '../atoms';
  */
 export function Notifications(props) {
 
+  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const [ count, setCount ] = React.useState();
+  React.useEffect(onAttach, []);
+
   return (
     <S.Container>
       {props.children}
@@ -22,6 +29,40 @@ export function Notifications(props) {
       </S.SubContainer>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function onAttach() {
+
+    let notification;
+
+    (async function() {
+      const token = await AsyncStorage.getItem(c.FEED_TOKEN);
+      const client = stream.connect(config.STREAM_PUBLIC, token, config.STREAM_APP_ID);
+      notification = client.feed('notification', userState.id);
+      notification.subscribe(onUpdate).then(onSuccess, onError);
+    }());
+
+    return () => notification.unsubscribe();
+
+    /**
+     *
+     *
+     *
+     */
+    function onSuccess() { console.log(`onAttach:onSuccess`); }
+    function onError() { console.log(`onAttach:onError`); }
+
+    /**
+     *
+     *
+     *
+     */
+    function onUpdate(data) { console.log(`onUpdate:data`, data); }
+  }
 }
 
 

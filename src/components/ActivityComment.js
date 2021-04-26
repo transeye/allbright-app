@@ -1,8 +1,9 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import * as Navi from '@react-navigation/native';
+import updateLocalePlugin from 'dayjs/plugin/updateLocale';
+import relativeTimePlugin from 'dayjs/plugin/relativeTime';
 import dayjs from 'dayjs';
-import updateLocale from 'dayjs/plugin/updateLocale';
-import relativeTime from 'dayjs/plugin/relativeTime';
 
 import * as U from './Utils';
 import * as T from './Typography';
@@ -15,8 +16,8 @@ import { TinyButton } from './Button';
  *
  *
  */
-dayjs.extend(updateLocale);
-dayjs.extend(relativeTime);
+dayjs.extend(updateLocalePlugin);
+dayjs.extend(relativeTimePlugin);
 
 
 /**
@@ -26,22 +27,20 @@ dayjs.extend(relativeTime);
  *  Resources:
  *  - https://day.js.org/docs/en/customization/relative-time
  */
-dayjs.updateLocale('en', {
-  relativeTime: {
-    past: '%s',
-    s:    '%ds',
-    m:    '%dm',
-    mm:   '%dm',
-    h:    '1h',
-    hh:   '%dh',
-    d:    '1d',
-    dd:   '%dd',
-    M:    '%dd',
-    MM:   '%dm',
-    y:    '%dy',
-    yy:   '%dy',
-  }
-});
+const relativeTime = {
+  past: '%s',
+  s:    '%ds',
+  m:    '%dm',
+  mm:   '%dm',
+  h:    '1h',
+  hh:   '%dh',
+  d:    '1d',
+  dd:   '%dd',
+  M:    '%dd',
+  MM:   '%dm',
+  y:    '%dy',
+  yy:   '%dy',
+};
 
 
 /**
@@ -80,19 +79,24 @@ export default function ActivityComment(props) {
  */
 export function Comment(props) {
 
+  dayjs.updateLocale('en', {relativeTime});
+  const nav = Navi.useNavigation();
   const [ replies, setReplies ] = React.useState(props.latest_children?.reply);
   const [ likes, setLikes ] = React.useState(props.latest_children?.like);
   const [ isView, setIsView ] = React.useState(false);
   const time = dayjs(props.created_at).fromNow(true);
-  const actor = props.user.data;
+  const actor = {...props.user, ...props.user.data};
+  const onProfile = () => nav.push('Profile', actor);
   const numReplies = replies?.length;
   const numLikes = likes?.length;
 
   return (
     <S.InnerContainer>
-      <ImageInitials size={'mid'} {...actor} />
+      <ImageInitials onPress={onProfile} size={'mid'} {...actor} />
       <S.InnerInfo>
-        <T.CMB>{actor.name}</T.CMB>
+        <T.CMB onPress={onProfile}>
+          {actor.name}
+        </T.CMB>
         <T.CM>{props.data.text}</T.CM>
         <S.SubInnerInfo>
           <T.CS>{time}</T.CS>
@@ -116,7 +120,6 @@ export function Comment(props) {
     if (!numReplies) return null;
 
     const subProps = {
-
       onPress: () => setIsView(true),
     };
 

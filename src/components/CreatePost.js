@@ -247,6 +247,7 @@ S.TextArea = styled.TextInput.attrs(p => ({
   margin-top: 10px;
   min-height: 130px;
   border-width: 0.5px;
+  color: ${p => p.theme.txt.primo};
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};
   border-radius: 4px;

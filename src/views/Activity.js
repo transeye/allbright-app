@@ -6,7 +6,7 @@ import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as R from 'ramda';
 
-import * as stream from '../utils/stream';
+import * as s from '../utils/stream';
 import * as Atoms from '../atoms';
 import * as T from '../components/Typography';
 import { TinyButton } from '../components/Button';
@@ -33,23 +33,28 @@ export default function ActivityPage(props) {
 
   const params = props.route.params;
   const [ store, setStore ] = React.useState(params);
+  const [ textValue, setText ] = React.useState();
   React.useEffect(() => { onMountUpdate(); }, []);
 
   return (
     <S.SuperContainer>
       <BasicHeader {...props} name={'Post'} />
       <S.ScrollView>
-        {getIsDataOnlyId() ? (
-          <ActivityLoading />
-        ) : (
-          <Activity
-            {...store}
-            noLink={true}
-            isShort={false}
-          />
-        )}
+        {getInnerContent()}
       </S.ScrollView>
-      <SubTextArea />
+      <S.TextAreaContainer>
+        <S.TextArea
+          onChangeText={setText}
+          value={textValue}
+        />
+        <S.PostWrapper>
+          <TinyButton
+            name={'POST'}
+            onPress={onPost}
+            width={55}
+          />
+        </S.PostWrapper>
+      </S.TextAreaContainer>
     </S.SuperContainer>
   );
 
@@ -58,10 +63,12 @@ export default function ActivityPage(props) {
    *
    *
    */
-  function getIsDataOnlyId() {
+  function getInnerContent() {
 
     const { id, ...info } = store;
-    return R.isEmpty(info);
+    if (R.isEmpty(info)) return <ActivityLoading />;
+    const subProps = { ...store, noLink: true, isShort: false };
+    return <Activity {...subProps} />;
   }
 
   /**
@@ -69,32 +76,10 @@ export default function ActivityPage(props) {
    *
    *
    */
-  function SubTextArea() {
-
-    return (
-      <S.TextAreaContainer>
-        <S.TextArea
-          placeholder={'Write a comment...'}
-          multiline={true}
-        />
-        <S.PostWrapper>
-          <TinyButton width={55} onPress={onPressPost}>
-            <T.C>POST</T.C>
-          </TinyButton>
-        </S.PostWrapper>
-      </S.TextAreaContainer>
-    );
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function onMountUpdate() {
+  async function onMountUpdate(isForce) {
 
     const { id, ...info } = store;
-    if (!R.isEmpty(info)) return;
+    if (!R.isEmpty(info) && !isForce) return;
 
     const reactions = {
       own: true,
@@ -109,7 +94,7 @@ export default function ActivityPage(props) {
       reactions,
     };
 
-    const client = await stream.connect();
+    const client = await s.connect();
     const ref = client.feed('public', 'base');
     const [ data = {} ] = (await ref.get(opts)).results;
     setStore(data);
@@ -120,7 +105,16 @@ export default function ActivityPage(props) {
    *
    *
    */
-  async function onPressPost() {}
+  async function onPost() {
+
+    const client = await s.connect();
+    const targetFeeds = ['notification:' + store.actor.id];
+    const args = ['comm', store.id, {text: textValue}, {targetFeeds}];
+    await client.reactions.add(...args);
+    Keyboard.dismiss();
+    setText(undefined);
+    return await onMountUpdate(true);
+  }
 }
 
 
@@ -130,10 +124,6 @@ export default function ActivityPage(props) {
  *
  */
 const S = {};
-
-S.WaitContainer = styled.View`
-  flex: 1
-`;
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
   keyboardVerticalOffset: NOTCH ? -30 : 0,
@@ -146,25 +136,30 @@ S.InnerContainer = styled.TouchableOpacity`
   flex: 1;
 `;
 
-S.ScrollView = styled.ScrollView`
+S.ScrollView = styled.ScrollView.attrs(p => ({
+  showsVerticalScrollIndicator: false,
+}))`
 
 `;
 
 S.TextAreaContainer = styled.View`
   margin-top: auto;
+  display: flex;
+  flex-direction: row;
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};
   border-top-width: 0.5px;
-  display: flex;
-  flex-direction: row;
 `;
 
 S.TextArea = styled.TextInput.attrs(p => ({
-  placeholderTextColor: p.theme.txt.primo,
+  placeholderTextColor: p.theme.isDark ? 'rgba(185, 185, 187, 0.5)' : 'rgba(65, 65, 67, 0.5)',
+  placeholder: 'Write a comment...',
+  multiline: true,
 }))`
   flex: 1;
   min-height: 30px;
   padding: 10px 10px;
+  color: ${p => p.theme.txt.primo};
   margin-bottom: ${NOTCH ? 40 : 10}px;
   font-style: normal;
   font-weight: normal;

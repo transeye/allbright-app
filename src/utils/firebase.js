@@ -184,7 +184,6 @@ export const getAccessToken = async () => {
   const body = utils.mapToArr(payload, (key, value) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`).join('&');
   const opts = { method: 'POST', headers, body };
   const authRes = await (await fetch(PATH_URL, opts)).json();
-  console.log(`authRes`, JSON.stringify(authRes, null, 2));
   if (authRes?.error?.message === 'TOKEN_EXPIRED') return onTokenExpired();
   if (authRes?.error?.message === 'INVALID_REFRESH_TOKEN') return onTokenExpired();
 

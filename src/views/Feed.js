@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import RN, { RefreshControl } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 
@@ -25,19 +26,30 @@ import ToDoCheckList from '../components/ToDoCheckList';
 export default function Feed(props) {
 
   const [ feed, setFeed ] = React.useState();
+  const [ isRefresh, setIsRefresh ] = React.useState(false);
   React.useEffect(() => { getFeed(); }, []);
 
   return (
-    <S.Container showsVerticalScrollIndicator={false}>
-      <U.Space height={15} />
+    <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
       <ToDoCheckList />
       <U.Space height={5} />
       <WhatsYourMind />
       {/* <SisterBanner noLine={true} /> */}
       <U.Space height={5} />
       {feed?.reduce(getSingleFeed, []) ?? <Placeholders />}
-    </S.Container>
+    </S.ScrollView>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  async function onRefresh() {
+    setIsRefresh(true);
+    await getFeed();
+    setIsRefresh(false);
+  }
 
   /**
    *
@@ -82,6 +94,12 @@ export default function Feed(props) {
  */
 const S = {};
 
-S.Container = styled.ScrollView`
+
+S.ScrollView = styled.ScrollView.attrs(p => ({
+  showsVerticalScrollIndicator: false,
+  contentContainerStyle: [{
+    paddingTop: 15
+  }]
+}))`
   flex: 1;
 `;
