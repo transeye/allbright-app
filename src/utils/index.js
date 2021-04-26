@@ -218,6 +218,25 @@ export const mapObjectAsArray = (obj) => {
  *
  *
  */
+export const mapAsync = async (array=[], asyncFun) => {
+
+  const store = [];
+
+  for (let i = 0; i < array.length; i++) {
+    const currElm = array[i];
+    const nextElm = await asyncFun(currElm, i);
+    store.push(nextElm);
+  }
+
+  return store;
+}
+
+
+/**
+ *
+ *
+ *
+ */
 export const reduceToArr = (obj, callback, acc) => {
 
   return Object.keys(obj).reduce((acc, key, idx) => {

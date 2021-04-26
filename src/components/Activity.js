@@ -1,18 +1,28 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import { StyleSheet, Dimensions } from 'react-native';
 import * as Navi from '@react-navigation/native';
+import FastImage from 'react-native-fast-image';
 
 import * as s from '../utils/stream';
 import * as U from './Utils';
 import * as T from './Typography';
 import * as I from './Icons';
-import Image from  './Image';
+import Image from './Image';
 import * as Atoms from '../atoms';
 import ActivityHeader from './ActivityHeader';
 import ActivityComment from './ActivityComment';
 import RichText from './RichText';
 import * as AuthContext from './AuthContext';
+
+
+/**
+ *
+ *
+ *
+ */
+const { width: WIDTH } = Dimensions.get('window');
 
 
 /**
@@ -31,7 +41,7 @@ export default function Activity(props) {
   const hasMe = React.useMemo(checkHasMe, [likes]);
   const hasSummary = !!(count.like ?? count.comm);
   const dataObj = JSON.parse(props?.object ?? '{}');
-  const urls = props.assets.map(elm => elm.url);
+  const urls = props?.assets?.map(elm => elm.url);
 
   return (
     <S.Container activeOpacity={props.noLink ? 1 : 0.8} onPress={onPressActivity}>
@@ -64,11 +74,35 @@ export default function Activity(props) {
    */
   function getImages() {
 
-    const [ one, two, three, ...rest ] = urls;
+    const [ one, two, tre, ...rest ] = urls;
     const num = urls.length;
 
-    if (num === 1) return <Image key={one} uri={one} />;
-    // if (num === 2) return ...
+    if (num === 1) {
+      return (<Image uri={one} />);
+    }
+
+    if (num === 2) {
+      return (
+        <S.ImagesContainer >
+          <Image style={SS.due} resizeMode={'cover'} uri={one} />
+          <Image style={SS.due} resizeMode={'cover'} uri={two} />
+        </S.ImagesContainer>
+      );
+    }
+
+    if (num === 3) {
+      return (
+        <React.Fragment>
+          <Image style={SS.one} resizeMode={'cover'} uri={one} />
+          <U.Space height={5} />
+          <S.ImagesContainer>
+            <Image style={SS.due} resizeMode={'cover'} uri={two} />
+            <Image style={SS.due} resizeMode={'cover'} uri={tre} />
+          </S.ImagesContainer>
+        </React.Fragment>
+      );
+    }
+
     return null;
   }
 
@@ -175,6 +209,16 @@ export default function Activity(props) {
   }
 }
 
+/**
+ *
+ *
+ *
+ */
+const SS = StyleSheet.create({
+  one: { height: 150, borderRadius: 5, marginHorizontal: 3 },
+  due: { width: (WIDTH / 2) - 5, height: 150, borderRadius: 4 },
+});
+
 
 /**
  *
@@ -190,6 +234,13 @@ S.Container = styled.TouchableOpacity`
 
 S.InnerContainer = styled.View`
 
+`;
+
+S.ImagesContainer = styled.View`
+  display: flex;
+  flex-direction: row;
+  /* justify-content: space-between; */
+  justify-content: space-around;
 `;
 
 S.ReactionSummary = styled.View`

@@ -12,8 +12,10 @@ import * as I from './Icons';
  *
  *
  */
-const LIMIT = 350;
 const NOTCH = DeviceInfo.hasNotch();
+const { width: WIDTH } = Dimensions.get('window');
+const FULL = {width: '100%', height: '100%'};
+const LIMIT = 350;
 
 /**
  *
@@ -25,40 +27,26 @@ export default function Image(props) {
   const [ size, setSize ] = React.useState();
   const [ isOpen, setIsOpen ] = React.useState(false);
   const { width, height } = React.useMemo(getFitSize, [size]);
-  const style = { width, height };
+  const resizeMode = props.resizeMode ?? 'contain';
+  const isCover = (resizeMode === 'cover');
+  const style = [{ width, height }, props.style];
   const imgUrl = {uri: props.uri};
 
   return (
     <React.Fragment>
-      <StatusBar animated={true} />
-      {isOpen && (
-        <S.Modal>
-          <S.InnerModal>
+      {isOpen && getFullSize()}
+      <S.Container onPress={() => setIsOpen(true)}>
+        <FastImage style={style} source={imgUrl} resizeMode={'cover'} />
+        {isCover || (
+          <S.BlurWrapper tint="dark" intensity={95}>
             <FastImage
-              style={{width: '100%', height: '100%'}}
+              onLoad={onFinish}
+              style={style}
+              resizeMode={resizeMode}
               source={imgUrl}
-              resizeMode={'contain'}
             />
-            <S.CloseWrapper onPress={onClose}>
-              <I.Cross />
-            </S.CloseWrapper>
-          </S.InnerModal>
-        </S.Modal>
-      )}
-      <S.Container onPress={onOpen}>
-        <FastImage
-          style={style}
-          source={imgUrl}
-          resizeMode={'cover'}
-        />
-        <S.BlurWrapper tint="dark" intensity={95}>
-          <FastImage
-            onLoad={onFinish}
-            style={style}
-            source={imgUrl}
-            resizeMode={'contain'}
-          />
-        </S.BlurWrapper>
+          </S.BlurWrapper>
+        )}
       </S.Container>
     </React.Fragment>
   );
@@ -68,21 +56,23 @@ export default function Image(props) {
    *
    *
    */
-  function onOpen() {
+  function getFullSize() {
 
-    StatusBar.setHidden(true);
-    setIsOpen(true);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function onClose() {
-
-    StatusBar.setHidden(false);
-    setIsOpen(false);
+    return (
+      <S.Modal>
+        <StatusBar hidden={isOpen} animated={true} />
+        <S.InnerModal>
+          <FastImage
+            style={FULL}
+            source={imgUrl}
+            resizeMode={'contain'}
+          />
+          <S.CloseWrapper onPress={() => setIsOpen(false)}>
+            <I.Cross />
+          </S.CloseWrapper>
+        </S.InnerModal>
+      </S.Modal>
+    );
   }
 
   /**
@@ -104,10 +94,9 @@ export default function Image(props) {
   function getFitSize() {
 
     if (!size) return {};
-    const winWidth = Dimensions.get('window').width;
-    const ratio = winWidth / size.width;
+    const ratio = WIDTH / size.width;
     const maxHeight = Math.min(size.height * ratio, LIMIT);
-    return { width: winWidth, height: maxHeight };
+    return { width: WIDTH, height: maxHeight };
   }
 }
 
@@ -121,7 +110,6 @@ const S = {};
 
 S.Container = styled.TouchableOpacity`
   position: relative;
-
 `;
 
 S.BlurWrapper = styled(BlurView)`
@@ -146,13 +134,13 @@ S.InnerModal = styled.View`
 
 S.CloseWrapper = styled.TouchableOpacity`
   z-index: 1;
-  position: absolute;
-  top: ${NOTCH ? 50 : 10}px;
-  left: 10px;
-  background: ${p => p.theme.bg.due};
-  width: ${NOTCH ? 30 : 25}px;
-  height: ${NOTCH ? 30 : 25}px;
+  left: 15px;
+  top: ${NOTCH ? 50 : 15}px;
   border-radius: 20px;
+  position: absolute;
+  background: ${p => p.theme.bg.due};
+  width: ${NOTCH ? 35 : 30}px;
+  height: ${NOTCH ? 35 : 30}px;
   display: flex;
   flex-direction: row;
   justify-content: center;

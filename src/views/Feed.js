@@ -33,7 +33,7 @@ export default function Feed(props) {
     <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
       <ToDoCheckList />
       <U.Space height={5} />
-      <WhatsYourMind />
+      <WhatsYourMind toFeed={'public:base'} />
       {/* <SisterBanner noLine={true} /> */}
       <U.Space height={5} />
       {feed?.reduce(getSingleFeed, []) ?? <Placeholders />}

@@ -274,7 +274,7 @@ export function Welcome(props) {
           <U.Space height={20} />
           <T.CXL style={{textAlign: 'center'}}>
             Let’s find out a bit more about you to help
-            you get the most out your experience.
+            you get the most out of your experience.
           </T.CXL>
         </Animated.View>
       </S.Container>

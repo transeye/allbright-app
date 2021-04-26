@@ -7,6 +7,9 @@ import * as MediaLibrary from 'expo-media-library';
 import FastImage from 'react-native-fast-image';
 import ImagePicker from 'react-native-image-crop-picker';
 
+import * as u from '../utils';
+import * as s from '../utils/stream';
+import * as f from '../utils/firebase';
 import * as U from './Utils';
 import * as I from './Icons';
 import * as T from './Typography';
@@ -52,6 +55,7 @@ export default function CreatePost(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ textValue, setText ] = React.useState();
+  const [ isLoading, setIsLoading ] = React.useState(false);
   const [ hasPermission, setHasPermission ] = React.useState();
   const [ previewPhotos, setPreviewPhotos ] = React.useState();
   const [ currentPhotos, setCurrentPhotos ] = React.useState();
@@ -66,7 +70,7 @@ export default function CreatePost(props) {
               <I.Cross width={30} height={30} />
             </S.CloseWrapper>
             <T.H3>Create post</T.H3>
-            <Button onPress={onPost} style={{width: 70, borderRadius: 20, height: 32}}>
+            <Button isLoading={isLoading} onPress={onPost} style={{width: 70, borderRadius: 20, height: 32}}>
               <TT.H4>Post</TT.H4>
             </Button>
           </U.ThreeColumns>
@@ -112,12 +116,13 @@ export default function CreatePost(props) {
    */
   function getCurrentPhoto(elm) {
 
+    console.log(`elm`, JSON.stringify(elm, null, 2));
     const style = { width: '100%', height: 200, borderRadius: 4 };
     const onRemove = () => setCurrentPhotos(prev => prev.filter(sub => sub !== elm));
 
     return (
-      <S.ImageContainer key={elm.sourceURL}>
-        <Image style={style} source={{uri: elm.sourceURL}} />
+      <S.ImageContainer key={elm.path}>
+        <Image style={style} source={{uri: elm.path}} />
         <S.RemoveWrapper onPress={onRemove}>
           <I.Cross width={30} height={30} />
         </S.RemoveWrapper>
@@ -148,6 +153,7 @@ export default function CreatePost(props) {
   async function onOpenPicker() {
 
     const files = await ImagePicker.openPicker(OPTS_PICKER);
+    console.log(`files`, JSON.stringify(files, null, 2));
     setCurrentPhotos(files);
   }
 
@@ -156,7 +162,28 @@ export default function CreatePost(props) {
    *
    *
    */
-  function onPost() {}
+  async function onPost() {
+
+    setIsLoading(true);
+    const [ name, id ] = props.toFeed.split(':');
+    const client = await s.connect();
+    const currBase = client.feed(name, id);
+    const opts = { verb: 'post', post: textValue || '', object: '{}' };
+    if (currentPhotos) opts.assets = await getCurrImages();
+    await currBase.addActivity(opts);
+    setIsLoading(false);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function getCurrImages() {
+
+    const res = await u.mapAsync(currentPhotos, async file => await f.upload(file));
+    return res.map(e => ({type: 'image', url:  `${f.baseImage}/${e.name}_400x400?alt=media`}));
+  }
 
   /**
    *

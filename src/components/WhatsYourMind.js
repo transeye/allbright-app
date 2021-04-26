@@ -26,6 +26,7 @@ export default function WhatsYourMind(props) {
         <CreatePost
           postingTo={props.postingTo}
           onClose={() => setIsOpen(false)}
+          toFeed={props.toFeed}
         />
       )}
       <ImageInitials size={'mid'} isMe />
