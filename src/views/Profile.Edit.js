@@ -119,21 +119,25 @@ export default function Profile(props) {
 
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState();
-  const [ jobTitle, setJobTitle ] = React.useState();
-  const [ companyName, setCompanyName ] = React.useState();
-  const [ location, setLocation ] = React.useState();
-  const [ aboutMe, setAboutMe ] = React.useState();
-  const [ jobLevel, setJobLevel ] = React.useState();
-  const [ industry, setIndustry ] = React.useState();
+  const [ jobTitle, setJobTitle ] = React.useState(userState.jobTitle);
+  const [ jobCompany, setJobCompany ] = React.useState(userState.jobCompany);
+  const [ jobLevel, setJobLevel ] = React.useState(userState.jobLevel);
+  const [ jobIndustry, setJobIndustry ] = React.useState(userState.jobIndustry);
+  const [ location, setLocation ] = React.useState(userState.location);
   const [ goals, setGoals ] = React.useState(userState?.goals);
-  const [ instagram, setInstagram ] = React.useState();
-  const [ website, setWebsite ] = React.useState();
-  const [ linkedin, setLinkedin ] = React.useState();
+  const [ instagram, setInstagram ] = React.useState(userState.instagram);
+  const [ website, setWebsite ] = React.useState(userState.website);
+  const [ linkedin, setLinkedin ] = React.useState(userState.linkedin);
+  const [ bio, setBio ] = React.useState(userState.bio);
 
   return (
     <S.Container>
       <BasicHeader name={'Edit profile'}>
-        <S.TinyButton onPress={onDone} name={'DONE'} />
+        <S.TinyButton
+          name={'DONE'}
+          isLoading={isLoading}
+          onPress={onDone}
+        />
       </BasicHeader>
       <S.KeyboardAvoidingView>
         <S.ScrollView>
@@ -147,35 +151,35 @@ export default function Profile(props) {
           <U.Line height={0.5} />
           <S.Input
             value={jobTitle}
-            onChangeText={txt => setJobTitle(txt)}
+            onChangeText={setJobTitle}
             placeholder={'Job Title'}
           />
           <S.Input
-            value={companyName}
-            onChangeText={txt => setCompanyName(txt)}
+            value={jobCompany}
+            onChangeText={setJobCompany}
             placeholder={'Company Name'}
           />
           <S.Input
             value={location}
-            onChangeText={txt => setLocation(txt)}
+            onChangeText={setLocation}
             placeholder={'Location'}
           />
           <S.TextArea
-            value={aboutMe}
-            onChangeText={txt => setAboutMe(txt)}
+            value={bio}
+            onChangeText={setBio}
             placeholder={'About me'}
             multiline={true}
           />
           <Select
             value={jobLevel}
             options={LEVEL}
-            onSelect={txt => setJobLevel(txt)}
+            onSelect={setJobLevel}
             placeholder={'Job Level'}
           />
           <Select
-            value={industry}
+            value={jobIndustry}
             options={INDUSTRIES}
-            onSelect={txt => setIndustry(txt)}
+            onSelect={setJobIndustry}
             placeholder={'Industry'}
           />
           <S.GoalsContainer>
@@ -187,27 +191,27 @@ export default function Profile(props) {
             <Select
               values={goals ?? []}
               options={GOALS}
-              onSelect={opts => setGoals(opts)}
+              onSelect={setGoals}
               placeholder={'Add goal...'}
               isMulti={true}
-              style={{marginTop: 0}}
+              style={{marginTop: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0}}
             />
           </S.GoalsContainer>
           <S.Input
             value={instagram}
-            onChangeText={txt => setInstagram(txt)}
+            onChangeText={setInstagram}
             placeholder={'Instagram'}
             autoCapitalize={'none'}
           />
           <S.Input
             value={website}
-            onChangeText={txt => setWebsite(txt)}
+            onChangeText={setWebsite}
             placeholder={'Website'}
             autoCapitalize={'none'}
           />
           <S.Input
             value={linkedin}
-            onChangeText={txt => setLinkedin(txt)}
+            onChangeText={setLinkedin}
             placeholder={'Linkedin'}
             autoCapitalize={'none'}
           />
@@ -246,18 +250,22 @@ export default function Profile(props) {
 
     const payload = u.clean({
       jobTitle,
-      companyName,
-      location,
-      aboutMe,
+      jobCompany,
       jobLevel,
-      industry,
+      jobIndustry,
+      location,
       goals,
+      bio,
       instagram,
       website,
       linkedin,
     });
 
-    console.log(`payload`, JSON.stringify(payload, null, 2));
+    setIsLoading(true);
+    await f.patch('users', userState.id, payload);
+    const newUserState = await f.get('users', userState.id);
+    setUserState(newUserState);
+    setIsLoading(false);
   }
 }
 
@@ -276,6 +284,7 @@ S.Container = styled.View`
 S.TinyButton = styled(TinyButton)`
   position: absolute;
   right: 10px;
+  width: 80px;
 `;
 
 S.ScrollView = styled.ScrollView.attrs(p => ({

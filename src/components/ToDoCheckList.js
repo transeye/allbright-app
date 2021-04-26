@@ -30,10 +30,6 @@ const NOTCH = DeviceInfo.hasNotch();
  */
 const SECTIONS = [
   {
-    title: 'Create your account',
-    tick: 'create'
-  },
-  {
     title: 'Enable Notifications',
     sub: 'Get alerted when you receive a new message, connection request, when events are about to start and more.',
     tick: 'notifications',

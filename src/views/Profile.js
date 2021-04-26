@@ -62,7 +62,7 @@ export default function Profile(props) {
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ currInfo, setCurrInfo ] = React.useState(params || {});
   const [ isLoading, setIsLoading ] = React.useState(false);
-  React.useEffect(() => { onInit(); }, []);
+  React.useEffect(() => { onInit(); }, [userState]);
   const isMe = (currInfo.id === userState.id);
 
   return (

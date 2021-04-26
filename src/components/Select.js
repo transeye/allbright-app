@@ -36,7 +36,7 @@ export default function Select(props) {
         </Modal>
       )}
       <TouchableWithoutFeedback>
-        <S.Container onPress={() => setIsOpen(true)} props={props.style}>
+        <S.Container onPress={() => setIsOpen(true)} style={props.style}>
           <TT.CXL opacity={props.isMulti ? 0.3 : props.value ? 1 : 0.3}>
             {props.isMulti ? props.placeholder : props.value ?? props.placeholder}
           </TT.CXL>

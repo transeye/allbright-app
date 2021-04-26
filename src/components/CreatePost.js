@@ -88,7 +88,7 @@ export default function CreatePost(props) {
           <S.CameraContainer>
             <U.SpaceBetween>
               <T.H3>Choose photos</T.H3>
-              <T.H4>See All</T.H4>
+              <T.H4 onPress={onSee}>See All</T.H4>
             </U.SpaceBetween>
             <U.Space height={10} />
             {getMaybePreview()}
@@ -116,7 +116,6 @@ export default function CreatePost(props) {
    */
   function getCurrentPhoto(elm) {
 
-    console.log(`elm`, JSON.stringify(elm, null, 2));
     const style = { width: '100%', height: 200, borderRadius: 4 };
     const onRemove = () => setCurrentPhotos(prev => prev.filter(sub => sub !== elm));
 
@@ -153,7 +152,6 @@ export default function CreatePost(props) {
   async function onOpenPicker() {
 
     const files = await ImagePicker.openPicker(OPTS_PICKER);
-    console.log(`files`, JSON.stringify(files, null, 2));
     setCurrentPhotos(files);
   }
 
@@ -201,6 +199,18 @@ export default function CreatePost(props) {
 
     setHasPermission(true);
     setPreviewPhotos(list.assets);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onSee() {
+
+    if (hasPermission) return onOpenPicker();
+    const res = await MediaLibrary.requestPermissionsAsync();
+    if (res.granted) return setHasPermission(true);
   }
 
   /**
@@ -260,7 +270,7 @@ export function Preview(props) {
     const isLast = (idx === 2);
     const style = {height: 150, borderRadius: 10, borderColor: 'rgb(220, 220, 220)', borderWidth: .5};
     const winWidth = Dimensions.get('window').width;
-    const currWidth = winWidth - 50 - 10;
+    const currWidth = winWidth - 30 - 10;
     style.width = (currWidth / 3);
     style.height = (currWidth / 3);
     const subProps = { key: elm.id, onPress: () => props.onPress(), isLast };
@@ -391,7 +401,7 @@ S.PreviewContainer = styled.View`
 `;
 
 S.PreviewOne = styled.TouchableOpacity`
-  margin-right: ${props => props.isLast ? 0 : 15}px;
+  margin-right: ${props => props.isLast ? 0 : 5}px;
 `;
 
 S.Option = styled.TouchableOpacity`
