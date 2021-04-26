@@ -33,7 +33,7 @@ import * as c from '../src/constants';
 // import CurrStory from './22.Group';
 // import CurrStory from './23.On.Welcome';
 // import CurrStory from './24.Profile';
-// import CurrStory from './25.CreatePost';
+import CurrStory from './25.CreatePost';
 // import CurrStory from './26.CameraRoll';
 // import CurrStory from './27.WhatsYourMind';
 // import CurrStory from './28.Notifications';
@@ -60,7 +60,7 @@ import * as c from '../src/constants';
 // import CurrStory from './49.Membership';
 // import CurrStory from './50.Cards';
 // import CurrStory from './51.ToDoCheckList';
-import CurrStory from './52.Profile.Edit';
+// import CurrStory from './52.Profile.Edit';
 // import CurrStory from './99.Bench.Firebase';
 // import CurrStory from './99.Bench.Navigator';
 
