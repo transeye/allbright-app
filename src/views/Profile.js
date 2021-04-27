@@ -312,7 +312,7 @@ S.Container = styled.View`
 `;
 
 S.ScrollView = styled.ScrollView.attrs(p => ({
-  showsHorizontalScrollIndicator: false,
+  showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
     paddingHorizontal: 15,
     paddingBottom: 80

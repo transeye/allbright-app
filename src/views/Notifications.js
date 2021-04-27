@@ -10,7 +10,9 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 
 import config from '../../config';
 import * as c from '../constants';
-import * as T from '../components/Typography'
+import * as s from '../utils/stream';
+import * as H from '../utils/hooks';
+import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
 import { BasicHeader } from '../components/Header';
 import ImageInitials from '../components/ImageInitials';
@@ -31,7 +33,7 @@ dayjs.extend(relativeTime);
  */
 const COLORS = {
   'like': 'rgba(230, 0, 70, 0.95)',
-  'comment': 'rgba(45, 210, 82, 0.95)',
+  'comm': 'rgba(45, 210, 82, 0.95)',
   'reply': 'rgba(90, 90, 90, 0.95)',
 };
 
@@ -43,38 +45,18 @@ const COLORS = {
  */
 export default function Notifications(props) {
 
+  const opts = { mark_seen: true };
   const userState = Recoil.useRecoilValue(Atoms.userState);
-  const [ store, setStore ] = React.useState([]);
-  React.useEffect(() => { onMountUpdate(); }, []);
+  const store = H.useStreamFeed('notification', userState.id, opts);
 
   return (
     <S.Container>
       <BasicHeader {...props} name={'Notifications'} />
       <S.ScrollView showsVerticalScrollIndicator={false}>
-        {store?.map(elm => <Notification key={elm.id} {...elm} />)}
+        {store?.results?.map(elm => <Notification key={elm.id} {...elm} />)}
       </S.ScrollView>
     </S.Container>
   );
-
-  /**
-   *
-   *
-   *
-   */
-  async function onMountUpdate() {
-
-    const tokenFeed = await AsyncStorage.getItem(c.FEED_TOKEN);
-    const maybeCache = await AsyncStorage.getItem(c.CACHE_NOTIFICATIONS);
-    if (maybeCache) setStore(JSON.parse(maybeCache));
-
-    const client = stream.connect(config.STREAM_PUBLIC, tokenFeed, config.STREAM_APP_ID);
-    const params = { limit: 20, mark_seen: true };
-    const data = await client.feed('notification', userState.id).get(params);
-    setStore(data?.results);
-
-    const writeCache = JSON.stringify(data?.results);
-    await AsyncStorage.setItem(c.CACHE_NOTIFICATIONS, writeCache);
-  }
 }
 
 
@@ -85,8 +67,8 @@ export default function Notifications(props) {
  */
 export function Notification(props) {
 
-  const navigation = Nav.useNavigation();
-  const auth = React.useContext(AuthContext.Context);
+  const nav = Nav.useNavigation();
+  const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isRead, setIsRead ] = React.useState(props.is_read);
   const ago = dayjs(props.updated_at).fromNow();
   const actor = R.head(props.activities)?.actor.data;
@@ -95,7 +77,7 @@ export function Notification(props) {
     <S.InnerContainer key={props.id} onPress={onPress}>
       <S.ImageContainer>
         <ImageInitials size={'xl'} {...actor} />
-        <S.Cirlce background={COLORS[props.verb]} />
+        <S.Cirlce bg={COLORS[props.verb]} />
       </S.ImageContainer>
       <S.InfoContainer>
         <TT.T numberOfLines={3}>
@@ -118,11 +100,10 @@ export function Notification(props) {
    */
   async function onPress() {
 
-    const currId = props.id.split(':').pop();
-    navigation.push('Activity', {id: currId});
-    const { STREAM_TOKEN, STREAM_KEY, STREAM_APP, USER } = auth.info;
-    const client = stream.connect(STREAM_KEY, STREAM_TOKEN, STREAM_APP);
-    const ref = client.feed('notification', USER.id);
+    const currId = R.head(props.activities)?.object?.id;
+    nav.push('Activity', {id: currId});
+    const client = await s.connect();
+    const ref = client.feed('notification', userState.id);
     const res = await ref.get({mark_read: [props.id]});
     setIsRead(true);
   }
@@ -141,7 +122,7 @@ export function Notification(props) {
     const [ name, ...others ] = R.pluck('name', actors);
 
     const isLike = (props.verb === 'like');
-    const isComment = (props.verb === 'comment');
+    const isComm = (props.verb === 'comm');
     const isReply = (props.verb === 'reply');
     const isMention = (props.verb === 'mention');
     const isOne = (activity_count === 1);
@@ -154,7 +135,7 @@ export function Notification(props) {
       return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} liked your post: "{preview}"</>;
     }
 
-    if (isComment) {
+    if (isComm) {
       // verb "comment" notifications
       if (isOne) return <><TT.TB>{name}</TT.TB> commented on your post: "{preview}"</>;
       if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> commented on your post: "{preview}"</>;
@@ -217,7 +198,7 @@ S.Cirlce = styled.View`
   height: 26px;
   border-radius: 14px;
   z-index: 1;
-  background: ${props => props.background};
+  ${p => p.bg && `background: ${p.bg};`}
 `;
 
 S.InfoContainer = styled.View`

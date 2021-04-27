@@ -297,7 +297,7 @@ export default function Profile(props) {
      */
     setIsLoading(true);
     const maybeRes = maybeFileImg ? await f.upload(maybeFileImg) : undefined;
-    const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_400x400?alt=media` : undefined;
+    const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_400x400?alt=media` : userState.profileImageUrl;
     const name = [firstName, lastName].filter(e => e).join(' ').trim();
 
     /**
@@ -329,6 +329,11 @@ export default function Profile(props) {
      */
     await f.patch('users', userState.id, payload);
     const newUserState = await f.get('users', userState.id);
+    const authUserRes = await f.authUpdate({displayName: name, photoUrl: profileImageUrl});
+    const token = await f.getAccessToken();
+    const opts = { headers: { authorization: `Bearer ${token}` } };
+    await fetch(`${config.BASE_PATH}/api/user.firebase`, opts);
+    await fetch(`${config.BASE_ANALYTICS}/refresh`);
 
     /**
      *

@@ -38,7 +38,7 @@ export default function ActivityPage(props) {
 
   return (
     <S.SuperContainer>
-      <BasicHeader {...props} name={'Post'} />
+      <BasicHeader name={'Post'} />
       <S.ScrollView>
         {getInnerContent()}
       </S.ScrollView>
@@ -95,9 +95,8 @@ export default function ActivityPage(props) {
     };
 
     const client = await s.connect();
-    const ref = client.feed('public', 'base');
-    const [ data = {} ] = (await ref.get(opts)).results;
-    setStore(data);
+    const data = await client.feed('public', 'base').get(opts);
+    // setStore(R.head(data?.results));
   }
 
   /**
