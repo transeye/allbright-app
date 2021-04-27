@@ -24,6 +24,8 @@ const NOTCH = DeviceInfo.hasNotch();
 const VERSION = DeviceInfo.getVersion();
 const BUILD = DeviceInfo.getBuildNumber();
 const APP_NUM = VERSION + '.' + BUILD;
+const LINK_POLICY = `${config.BASE_PATH}/privacy`;
+const LINK_TERMS = `${config.BASE_PATH}/terms-conditions`;
 
 
 /**
@@ -89,8 +91,8 @@ export default function Settings(props) {
       { name: 'ACCOUNT DETAILS',    onPress: () => nav.push('AccountDetails')    },
       { name: 'MEMBERSHIP',         onPress: () => nav.push('Membership')        },
       { name: 'SUPPORT',            onPress: () => nav.push('Support')           },
-      { name: 'PRIVACY POLICY',     onPress: () => nav.push('Policy')            },
-      { name: 'TERMS & CONDITIONS', onPress: () => nav.push('Terms')             },
+      { name: 'PRIVACY POLICY',     onPress: () => RN.Linking.openURL(LINK_POLICY)  },
+      { name: 'TERMS & CONDITIONS', onPress: () => RN.Linking.openURL(LINK_TERMS)   },
       { name: 'LOG OUT',            onPress: () => { onLogout(); }               },
     ];
   }

@@ -3,7 +3,7 @@
  *
  *
  */
-import { Dimensions, Platform } from 'react-native';
+import RN, { Dimensions, Platform } from 'react-native';
 const { height, width } = Dimensions.get('window');
 
 
@@ -21,6 +21,37 @@ export const smallScreen = width <= 374;
  *
  */
 export const iPhoneX = Platform.OS === 'ios' && width === 375 && height === 812;
+
+
+/**
+ *
+ *
+ *
+ */
+export const openLink = txt => {
+
+  if ((/^@/i).test(txt)) {
+    const name = txt.replace('@', '');
+    const base = 'https://www.instagram.com/';
+    return RN.Linking.openURL(base + name);
+  }
+
+  if ((/^http/i).test(txt)) {
+    return RN.Linking.openURL(txt);
+  }
+
+  if ((/^www/i).test(txt)) {
+    const base = 'http://';
+    const name = txt.trim();
+    return RN.Linking.openURL(base + name);
+  }
+
+  if ((/^linkedin/i).test(txt)) {
+    const base = 'https://www.';
+    const name = txt.trim();
+    return RN.Linking.openURL(base + name);
+  }
+};
 
 
 /**

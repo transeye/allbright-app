@@ -1,10 +1,12 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { StyleSheet } from 'react-native';
+import RN, { StyleSheet, Dimensions, Modal } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import DeviceInfo from 'react-native-device-info';
 import * as Nav from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
+import * as R from 'ramda';
 
 import config from '../../config';
 import * as c from '../constants';
@@ -12,8 +14,9 @@ import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
-import Button from '../components/Button';
+import Button, { TinyButton } from '../components/Button';
 import CourseCard from '../components/Course.Card';
+import SubMode from '../components/SubMode';
 
 
 /**
@@ -21,7 +24,40 @@ import CourseCard from '../components/Course.Card';
  *
  *
  */
-const KEY = '@COURSES';
+const NOTCH = DeviceInfo.hasNotch();
+
+
+/**
+ *
+ *
+ *
+ */
+const OPTS_A = [
+  'All Courses',
+  'Diversity & Inclusion',
+  'Personal Development',
+  'Pivoting',
+  'Business Toolkit',
+  'Leadership',
+  'Networking',
+  'Confidence',
+  'Financial Wellness',
+  'Negotiation',
+  'Resilience',
+  'Mindfulness',
+];
+
+
+/**
+ *
+ *
+ *
+ */
+const OPTS_B = [
+  'All Tourse Types',
+  'Short Courses',
+  'Be Inspired',
+];
 
 
 /**
@@ -34,13 +70,34 @@ export default function Courses(props) {
   const navigation = Nav.useNavigation();
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
+  const [ isOpen, setIsOpen ] = React.useState(false);
+  const [ opts, setOpts ] = React.useState();
   const [ courses, setCourses ] = React.useState();
+  const [ subCourses, setSubCourses ] = React.useState();
   React.useEffect(() => { onGetCourses(); }, []);
+  React.useEffect(() => { onSubCourses(); }, [opts]);
 
   return (
-    <S.ScrollView>
-      {getInnerContent()}
-    </S.ScrollView>
+    <S.Container>
+      <S.ScrollView>
+        {getInnerContent()}
+      </S.ScrollView>
+      <S.Button onPress={() => setIsOpen(true)}>
+        <T.C color={'white'}>FILTER</T.C>
+        <S.IconWrapper>
+          {subCourses && <S.Cirlce />}
+          <I.Filter color={'white'} />
+        </S.IconWrapper>
+      </S.Button>
+      {isOpen && (
+        <ModeFilter
+          onClear={onClear}
+          setIsOpen={setIsOpen}
+          setOpts={setOpts}
+          opts={opts}
+        />
+      )}
+    </S.Container>
   );
 
   /**
@@ -51,7 +108,41 @@ export default function Courses(props) {
   function getInnerContent() {
 
     if (isLoading) return <S.ActivityIndicator />;
+    if (subCourses) return subCourses?.lessonCollection?.items?.slice(0, 15)?.map(getCourse);
     return courses?.lessonCollection?.items?.slice(0, 15)?.map(getCourse);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onClear() {
+
+    return RN.unstable_batchedUpdates(() => {
+      setOpts(undefined);
+      setIsOpen(false);
+      setSubCourses(undefined);
+    });
+  }
+
+  /**
+   *
+   *
+   *  /api/content?courses=true&clause=["Mindfulness"]
+   */
+  async function onSubCourses() {
+
+    if (!opts || R.isEmpty(opts)) return;
+    setIsLoading(true);
+
+    const currOpts = opts?.filter(e => ![OPTS_A[0], OPTS_B[0]].includes(e));
+    const clause = JSON.stringify(currOpts);
+    const query = `courses=true&clause=${clause}`;
+    const PATH_URL = config.BASE_PATH + '/api/content?' + query;
+    const data = await (await fetch(PATH_URL)).json();
+    setSubCourses(data);
+    setIsLoading(false);
   }
 
   /**
@@ -61,7 +152,7 @@ export default function Courses(props) {
    */
   async function onGetCourses() {
 
-    const maybeCache = await AsyncStorage.getItem(KEY);
+    const maybeCache = await AsyncStorage.getItem(c.CACHE_COURSES);
     if (maybeCache) setCourses(JSON.parse(maybeCache));
 
     const PATH_URL = config.BASE_PATH + '/api/content?courses=true';
@@ -70,7 +161,7 @@ export default function Courses(props) {
     setIsLoading(false);
 
     const writeCache = JSON.stringify(data);
-    await AsyncStorage.setItem(KEY, writeCache);
+    await AsyncStorage.setItem(c.CACHE_COURSES, writeCache);
   }
 
   /**
@@ -91,12 +182,225 @@ export default function Courses(props) {
  *
  *
  */
+export function ModeFilter(props) {
+
+  const initOpts = props.opts ?? [OPTS_A[0], OPTS_B[0]];
+  const [ opts, setOpts ] = React.useState(initOpts);
+
+  return (
+    <Modal animationType={'slide'}>
+      <SA.Container>
+        <SA.InnerTop>
+          <T.H2>Filter</T.H2>
+          <SA.TinyButton name={'CLEAR'} onPress={() => props.onClear()} />
+          <SA.TouchClose onPress={() => props.setIsOpen(false)}>
+            <I.Cross size={32} />
+          </SA.TouchClose>
+        </SA.InnerTop>
+        <SA.ScrollView>
+          <U.Space height={20} />
+          <T.H3>Categories</T.H3>
+          <SA.OptionsContainer>
+            {OPTS_A.map(getOption)}
+          </SA.OptionsContainer>
+          <U.Space height={20} />
+          <T.H3>Course type</T.H3>
+          <SA.OptionsContainer>
+            {OPTS_B.map(getOption)}
+          </SA.OptionsContainer>
+        </SA.ScrollView>
+        <SA.InnerBottom>
+          <Button
+            onPress={onSearch}
+            name={'SHOW RESULTS'}
+          />
+        </SA.InnerBottom>
+      </SA.Container>
+    </Modal>
+  );
+
+  /**
+   *
+   *
+   *
+   */
+  function onSearch() {
+
+    const byExclude = e => ![OPTS_A[0], OPTS_B[0]].includes(e);
+    const currOpts = opts?.filter(byExclude);
+    props.setIsOpen(false);
+    if (R.isEmpty(currOpts)) return props.setOpts();
+    props.setOpts(currOpts);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getOption(elm) {
+
+    const isSelect = opts.includes(elm);
+    const onPress = () => setOpts(onChange);
+    const subProps = { key: elm, onPress, isSelect };
+    const color = isSelect ? 'rgb(255, 255, 255)' : '';
+
+    return (
+      <SA.Option {...subProps}>
+        <T.CMX weight={'bold'} color={color}>
+          {elm.toUpperCase()}
+        </T.CMX>
+      </SA.Option>
+    );
+
+    /**
+     *
+     *
+     *
+     */
+    function onChange(prev) {
+      const noElm = e => e !== elm;
+      if (!prev.includes(elm)) return prev.concat(elm);
+      return prev.filter(noElm);
+    }
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
 const S = {};
 
-S.ScrollView = styled.ScrollView`
-  padding-top: 10px;
+S.Container = styled.View`
+  position: relative;
+  flex: 1;
 `;
 
-S.ActivityIndicator = styled.ActivityIndicator`
-  margin-top: 10px;
+S.ScrollView = styled.ScrollView.attrs(p => ({
+  showsVerticalScrollIndicator: false,
+  contentContainerStyle: [{
+    paddingTop: 10
+  }]
+}))`
+`;
+
+S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
+  // size: 'large'
+}))`
+  margin-top: 15px;
+`;
+
+S.Button = styled(Button)`
+  position: absolute;
+  bottom: 15px;
+  z-index: 1;
+  width: 110px;
+  height: 40px;
+  align-self: center;
+`;
+
+S.IconWrapper = styled.View`
+  position: relative;
+  margin-left: 3px;
+  margin-top: -2px
+`;
+
+S.Cirlce = styled.View`
+  position: absolute;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  border-radius: 10px;
+  background: rgb(250, 150, 0);
+  top: 2px;
+  right: 0px;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const SA = {};
+
+SA.Container = styled.View`
+  flex: 1;
+  padding-top: ${NOTCH ? 40 : 20}px;
+  background: ${p => p.theme.bg.primo};
+`;
+
+SA.InnerTop = styled.View`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 65px;
+  padding: 0px 15px;
+  border-bottom-width: 0.5px;
+  border-color: ${p => p.theme.bg.due};
+`;
+
+SA.TinyButton = styled(TinyButton)`
+  margin-left: auto;
+  margin-right: 10px;
+`;
+
+SA.TouchClose = styled.TouchableOpacity`
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background: ${p => p.theme.bg.due};
+  width: 35px;
+  height: 35px;
+  border-radius: 20px;
+`;
+
+SA.ScrollView = styled.ScrollView.attrs(p => ({
+  contentContainerStyle: [{
+    paddingHorizontal: 15
+  }]
+}))`
+`;
+
+SA.InnerBottom = styled.View`
+  margin-top: auto;
+  height: ${NOTCH ? 90 : 70}px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10px 15px;
+  border-top-width: 0.5px;
+  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.due};
+`;
+
+SA.OptionsContainer = styled.View`
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+`;
+
+SA.Option = styled.TouchableOpacity`
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 15px;
+  border-radius: 20px;
+  margin: 10px 10px 0px 0px;
+  border: 0.5px solid rgba(85, 85, 87, 0.3);
+  background: ${p => p.theme.bg.due};
+  ${p => p.isSelect && `
+    background: rgb(6, 189, 182);
+    border: 0.5px solid rgba(6, 189, 182, 0.3);
+  `}
 `;

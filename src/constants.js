@@ -29,6 +29,7 @@ export const FEED_TOKEN = '@FEED_TOKEN';
 export const CACHE_FEED = '@CACHE_FEED';
 export const CACHE_CHANNELS = '@CACHE_CHANNELS';
 export const CACHE_GROUPS = '@CACHE_GROUPS';
+export const CACHE_COURSES = '@CACHE_COURSES';
 export const CACHE_EVENTS = '@CACHE_EVENTS';
 export const CACHE_EVENTS_VIDEO = '@CACHE_EVENTS_VIDEO';
 export const CACHE_NOTIFICATIONS = '@CACHE_NOTIFICATIONS';

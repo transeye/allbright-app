@@ -9,7 +9,7 @@ import * as Theme from '../src/components/Theme';
 import * as c from '../src/constants';
 
 
-// import CurrStory from './01.Icons';
+import CurrStory from './01.Icons';
 // import CurrStory from './02.Button';
 // import CurrStory from './03.Input';
 // import CurrStory from './04.Reset';
@@ -33,7 +33,7 @@ import * as c from '../src/constants';
 // import CurrStory from './22.Group';
 // import CurrStory from './23.On.Welcome';
 // import CurrStory from './24.Profile';
-import CurrStory from './25.CreatePost';
+// import CurrStory from './25.CreatePost';
 // import CurrStory from './26.CameraRoll';
 // import CurrStory from './27.WhatsYourMind';
 // import CurrStory from './28.Notifications';

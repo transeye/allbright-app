@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { StyleSheet, ActionSheetIOS } from 'react-native';
+import RN, { StyleSheet, ActionSheetIOS } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
@@ -36,16 +36,16 @@ const IMG_HEIGHT = 220;
  *
  */
 const SECTIONS = [
-  { key: 'bio',           txt: 'About Me' },
-  { key: 'jobTitle',      txt: 'Job Title' },
-  { key: 'jobLevel',      txt: 'Job Level' },
-  { key: 'jobCompany',    txt: 'Company' },
-  { key: 'jobIndustry',   txt: 'Industry' },
-  { key: 'talkToMeAbout', txt: 'Talk to me about' },
-  { key: 'goals',         txt: 'My Goals' },
-  { key: 'instagram',     txt: 'Instagram' },
-  { key: 'website',       txt: 'Website' },
-  { key: 'linkedin',      txt: 'Linkedin' },
+  { key: 'bio',           txt: 'About Me'                       },
+  { key: 'jobTitle',      txt: 'Job Title'                      },
+  { key: 'jobLevel',      txt: 'Job Level'                      },
+  { key: 'jobCompany',    txt: 'Company'                        },
+  { key: 'jobIndustry',   txt: 'Industry'                       },
+  { key: 'talkToMeAbout', txt: 'Talk to me about'               },
+  { key: 'goals',         txt: 'My Goals'                       },
+  { key: 'instagram',     txt: 'Instagram', onPress: u.openLink },
+  { key: 'website',       txt: 'Website',   onPress: u.openLink },
+  { key: 'linkedin',      txt: 'Linkedin',  onPress: u.openLink },
 ];
 
 
@@ -183,21 +183,19 @@ export default function Profile(props) {
         <S.Section key={elm.key}>
           <T.XS>{elm.txt}</T.XS>
           <SO.Container>
-            {currInfo[elm.key].map(elm => (
-              <SO.Option key={elm}>
-                <T.CMX color={'white'} weight={'bold'}>
-                  {elm}
-                </T.CMX>
-              </SO.Option>
-            ))}
+            {currInfo[elm.key].map(getOption)}
           </SO.Container>
         </S.Section>
       );
     } else {
+
+      const subProps = {opacity: 1};
+      if (elm.onPress) subProps.onPress = () => elm.onPress(currInfo[elm.key]);
+
       acc.push(
         <S.Section key={elm.key}>
           <T.XS>{elm.txt}</T.XS>
-          <T.CL opacity={1}>
+          <T.CL {...subProps}>
             {currInfo[elm.key].trim()}
           </T.CL>
         </S.Section>
@@ -205,6 +203,22 @@ export default function Profile(props) {
     }
 
     return acc;
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getOption(elm) {
+
+    return (
+      <SO.Option key={elm}>
+        <T.CMX color={'white'} weight={'bold'}>
+          {elm}
+        </T.CMX>
+      </SO.Option>
+    )
   }
 
   /**

@@ -55,7 +55,7 @@ export default function SisterMatching(props) {
           you with members of our global sisterhood.
         </T.CL>
         <U.Space height={10} />
-        <S.Button onPress={() => nav.navigate('ProfileEdit')}>
+        <S.Button onPress={() => nav.navigate('Profile.Edit')}>
           UPDATE YOUR PROFILE
           <U.Space width={5} />
           <I.UserProfile />
