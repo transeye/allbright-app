@@ -139,9 +139,9 @@ export default function Activity(props) {
   function getLikeText() {
 
     if (hasMe && count?.like === 1) return 'You';
-    const currUser = likes[0].user.data;
-    const first = currUser.firstName;
-    const last = currUser?.lastName?.length > 20 ? '' : currUser.lastName;
+    const currUser = likes[0]?.user?.data;
+    const first = currUser?.firstName;
+    const last = currUser?.lastName?.length > 20 ? '' : currUser?.lastName;
     const fullName = (first + ' ' + last).trim();
     if (count?.like === 1) return fullName;
 
