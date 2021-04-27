@@ -262,7 +262,7 @@ export function SectionRecommend(props) {
   function getSideScrollContent() {
 
     if (userState.isPaid) {
-      return sisters?.slice(0, 10).map(elm => (
+      return sisters?.filter(byNoConn).slice(0, 10).map(elm => (
         <Cards.Sister key={elm.id} {...elm} />
       ));
     } else {
@@ -270,6 +270,15 @@ export function SectionRecommend(props) {
         <Cards.Blur key={idx} idx={idx} />
       ));
     }
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function byNoConn(elm) {
+    return !connIds[elm.id];
   }
 
   /**

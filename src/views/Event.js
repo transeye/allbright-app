@@ -10,6 +10,7 @@ import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import { BlurView } from 'expo-blur';
+import { Video } from 'expo-av';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
 
@@ -17,6 +18,7 @@ import config from '../../config';
 import * as utils from '../utils';
 import * as c from '../constants';
 import * as f from '../utils/firebase';
+import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
@@ -26,6 +28,7 @@ import { BasicHeader } from '../components/Header';
 import Button, { TinyButton } from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 import SubMode from '../components/SubMode';
+import * as Cards from '../components/Cards';
 
 
 /**
@@ -77,32 +80,23 @@ const MAX_LETTER = NOTCH ? 30 : 25;
 export default function Event(props) {
 
   const nav = Navi.useNavigation();
+  const videoRef = React.useRef(null);
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
-  const [ info, setInfo ] = React.useState(props.route.params)
+  const [ info, setInfo ] = React.useState(props.route.params);
+  const [ videoUrl, setVideoUrl ] = React.useState();
   const [ isRsvpLoading, setIsRsvpLoading ] = React.useState(false);
   const [ isSubViewOpen, setIsSubViewOpen ] = React.useState(false);
   const [ users, setUsers ] = React.useState();
   React.useEffect(() => { getUsers(); }, []);
+  React.useEffect(() => { getVideoRaw(); }, []);
 
   return (
     <S.SafeArea>
       {isSubViewOpen && <RsvpSubView setIsOpen={setIsSubViewOpen} />}
       <BasicHeader name={utils.trimStr(info.title, MAX_LETTER)} />
+      {info.recordedEventVideoUrl && getMaybeVideoComp()}
       <S.ScrollView>
-        <S.ImageContainer>
-          <FastImage
-            style={SS.img}
-            resizeMode={'cover'}
-            source={{uri: info.cardImage ?? info.heroImage}}
-          />
-          <S.BlurWrapper tint="dark" intensity={90}>
-            <FastImage
-              style={SS.img}
-              resizeMode={'contain'}
-              source={{uri: info.cardImage ?? info.heroImage}}
-            />
-          </S.BlurWrapper>
-        </S.ImageContainer>
+        {!info.recordedEventVideoUrl && getMaybeCoverComp()}
         <S.InnerContainer>
           <T.H3>{info.title}</T.H3>
           <U.Space height={NOTCH ? 20 : 15} />
@@ -139,26 +133,73 @@ export default function Event(props) {
    *
    *
    */
-  function getUserInfo(elm) {
+  function getMaybeVideoComp() {
+
+    const subProps = {
+      key: videoUrl,
+      ref: videoRef,
+      source: {uri: videoUrl},
+      useNativeControls: true,
+      resizeMode: 'contain'
+    };
 
     return (
-      <SU.Container key={elm.id} onPress={() => nav.navigate('Profile', elm)}>
-        <ImageInitials size={'pxl'} {...elm} />
-        <U.Space height={10} />
-        <T.H4 style={SS.center}>
-          {elm.displayName}
-        </T.H4>
-        <U.Space height={5} />
-        <T.C style={SS.center} color={'rgb(65, 65, 67)'} opacity={0.7}>
-          {elm.jobTitle}
-        </T.C>
-        <U.Space height={5} />
-        <T.C style={SS.center} color={'rgb(65, 65, 67)'} opacity={0.7}>
-          {elm.jobCompany?.toUpperCase()}
-        </T.C>
-        <U.Space height={30} />
-      </SU.Container>
+      <S.VideoContainer>
+        <ActivityIndicator />
+        {videoUrl && <S.Video {...subProps} />}
+      </S.VideoContainer>
     );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getMaybeCoverComp() {
+
+    return (
+      <S.ImageContainer>
+        <FastImage
+          style={SS.img}
+          resizeMode={'cover'}
+          source={{uri: info.cardImage ?? info.heroImage}}
+        />
+        <S.BlurWrapper tint="dark" intensity={90}>
+          <FastImage
+            style={SS.img}
+            resizeMode={'contain'}
+            source={{uri: info.cardImage ?? info.heroImage}}
+          />
+        </S.BlurWrapper>
+      </S.ImageContainer>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getUserInfo(elm) {
+
+    const subProps = { key: elm.id, ...elm };
+    return (<Cards.Sister {...subProps} />);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function getVideoRaw() {
+
+    if (!info.recordedEventVideoUrl) return;
+    const [ , VIMEO_ID ] = info.recordedEventVideoUrl.match(/https:\/\/vimeo.com\/(\d*)\//);
+    const PATH_URL = `https://player.vimeo.com/video/${VIMEO_ID}/config`;
+    const data = await (await fetch(PATH_URL)).json();
+    const HLS = data.request.files.hls;
+    setVideoUrl(HLS.cdns[HLS.default_cdn].url);
   }
 
   /**
@@ -168,13 +209,12 @@ export default function Event(props) {
    */
   function getButtonState() {
 
-    dayjs.updateLocale('en', {relativeTime});
     const now = dayjs().unix();
+    dayjs.updateLocale('en', {relativeTime});
     const isStarted = now > Number(info.startTime);
     const isFinished = now > Number(info.endTime);
     const inProgress = isStarted && !isFinished;
-    const amAttendee = info.attendees.includes(userState.id) && userState.events.includes(info.id);
-    // console.log(`amAttendee`, amAttendee);
+    const amAttendee = userState?.events?.includes(info.id);
 
     if (amAttendee && !isStarted) {
       const text = `EVENT LIVE IN: ${dayjs.unix(info.startTime).fromNow(true)}`;
@@ -511,7 +551,27 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
     paddingBottom: NOTCH ? 120 : 100,
   }]
 }))`
+`;
 
+S.VideoContainer = styled.View`
+  position: relative;
+  height: 200px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background: ${p => p.theme.bg.primo};
+`;
+
+// S.Video = styled.View`
+S.Video = styled(Video)`
+  position: absolute;
+  top: 0;
+  height: 200px;
+  width: 100%;
+  background: ${p => p.theme.bg.primo};
+  background: transparent;
 `;
 
 S.PlaceContainer = styled.View`

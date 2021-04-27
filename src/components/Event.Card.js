@@ -22,7 +22,14 @@ export default function EventCard(elm) {
 
   return (
     <S.Container {...subProps}>
-      <FastImage style={SS.img} source={{uri: elm.cardImage}} />
+      <S.ImageContainer>
+          {elm.recordedEventVideoUrl && (
+            <S.IconWrapper>
+              <I.Play size={60} />
+            </S.IconWrapper>
+          )}
+        <FastImage style={SS.img} source={{uri: elm.cardImage}} />
+      </S.ImageContainer>
       <S.InfoContainer>
         <T.C color={'rgb(6, 189, 182)'}>
           {dayjs.unix(+elm.startTime).format('ddd D MMM | h:mmA')} GMT
@@ -75,6 +82,23 @@ S.Container = styled.TouchableOpacity`
   border-radius: 4px;
   background: ${p => p.theme.bg.primo};
   border-color: ${p => p.theme.bg.due};
+`;
+
+S.ImageContainer = styled.View`
+  position: relative;
+`;
+
+S.IconWrapper = styled.View`
+  z-index: 1;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.2);
+  box-shadow: 10px 5px 5px rgba(0, 0, 0, 0.2);
 `;
 
 S.InfoContainer = styled.View`

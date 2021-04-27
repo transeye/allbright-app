@@ -40,8 +40,10 @@ export default function Groups(props) {
       {hasGroups && (
         <React.Fragment>
           <U.Space height={15} />
-          <T.H4 style={{marginLeft: 15}}>My Groups ({userState?.groups?.length})</T.H4>
-          <S.MyGroupsContainer showsHorizontalScrollIndicator={false} horizontal={true}>
+          <T.H4 style={{marginLeft: 15}}>
+            My Groups ({userState?.groups?.length})
+          </T.H4>
+          <S.MyGroupsContainer>
             {groups && userState?.groups?.map(getMyGroup)}
           </S.MyGroupsContainer>
         </React.Fragment>
@@ -61,10 +63,14 @@ export default function Groups(props) {
    */
   async function onGetGroups() {
 
+    const byCustom = (a, b) => Number(b.order ?? 0) - Number(a.order ?? 0);
+    const byDelete = elm => !elm?.deleted;
+
     const maybeCache = await AsyncStorage.getItem(c.CACHE_GROUPS);
     if (maybeCache) setGroups(JSON.parse(maybeCache));
 
-    const data = await firebase.list('groups');
+    const rawData = await firebase.list('groups');
+    const data = rawData.filter(byDelete).sort(byCustom);
     setGroups(data);
 
     const writeCache = JSON.stringify(data);
@@ -154,11 +160,16 @@ export default function Groups(props) {
  */
 const S = {};
 
-S.Container = styled.ScrollView`
+S.Container = styled.ScrollView.attrs(p => ({
+  showsVerticalScrollIndicator: false,
+}))`
   flex: 1;
 `;
 
-S.MyGroupsContainer = styled.ScrollView`
+S.MyGroupsContainer = styled.ScrollView.attrs(p => ({
+  showsHorizontalScrollIndicator: false,
+  horizontal: true,
+}))`
   margin-top: 10px;
   margin-bottom: 15px;
   padding-left: 15px;

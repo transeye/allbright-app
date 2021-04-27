@@ -264,7 +264,7 @@ export const get = async (collection, doc) => {
 export const query = async (collection, queryOpts) => {
 
   const name = `projects/${config.projectId}/databases/(default)/documents`;
-  const PATH_URL = `${baseFirestore}/v1beta1/${name}:runQuery`;
+  const PATH_URL = `${baseFirestore}/v1/${name}:runQuery`;
   const accessToken = await getAccessToken();
   const structuredQuery = { ...queryOpts, from: [{collectionId: collection}] };
 
@@ -279,7 +279,7 @@ export const query = async (collection, queryOpts) => {
   };
 
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw.error) console.log('query:raw.error', raw.error);
+  if (raw.error || raw[0]?.error) console.log('query:raw.error', raw.error || raw[0]?.error);
   if (raw.length === 1 && !raw[0].documents && !raw[0].document) return [];
   return raw.map(elm => utils.mapObj(elm.document.fields, utils.fromRawFire))
 };
@@ -464,6 +464,26 @@ export const getConnections = async () => {
     return acc;
   }
 }
+
+/**
+ *
+ *
+ *
+ */
+export const onFetchOnDemandEvents = async () => {
+
+  const opts = {
+    where: {
+      fieldFilter: {
+        value: { booleanValue: false },
+        field: { fieldPath: 'recordedEventVideoUrl' },
+        op: 'NOT_EQUAL',
+      }
+    }
+  };
+
+  return await query('events', opts);
+};
 
 
 /**

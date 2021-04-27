@@ -47,7 +47,7 @@ export default function Notifications(props) {
 
   const opts = { mark_seen: true };
   const userState = Recoil.useRecoilValue(Atoms.userState);
-  const store = H.useStreamFeed('notification', userState.id, opts);
+  const { store } = H.useStreamFeed('notification', userState.id, opts);
 
   return (
     <S.Container>

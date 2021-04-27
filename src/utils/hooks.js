@@ -16,6 +16,7 @@ import config from '../../config';
 import * as u from './index';
 import * as c from '../constants';
 import * as s from '../utils/stream';
+import * as f from '../utils/firebase';
 import * as Atoms from '../atoms';
 
 
@@ -223,11 +224,12 @@ export function useWatchChannel(opts) {
  */
 export function useStreamFeed(name, id, topOpts={}) {
 
+  const [ isLoading, setIsLoading ] = React.useState(false);
   const [ data, setData ] = React.useState();
   const [ client, setClient ] = React.useState();
   React.useEffect(() => { onGetInitData(); }, []);
   React.useEffect(onAttach, [client]);
-  return data;
+  return { isLoading, store: data, onRefresh: onGetInitData };
 
   /**
    *
@@ -257,15 +259,47 @@ export function useStreamFeed(name, id, topOpts={}) {
    */
   async function onGetInitData() {
 
+    setIsLoading(true);
+    const currSubKey = `${name}:${id}`.toUpperCase();
+    const currKey = `${c.CACHE_FEED}:${currSubKey}`;
+    const maybeCache = await AsyncStorage.getItem(currKey);
+    if (maybeCache) { setData(JSON.parse(maybeCache)); setIsLoading(false); }
+
     const currClient = await s.connect();
     const baseOpts = {limit: 10, reactions: { recent: true, counts: true }};
     const currOpts = R.mergeDeepRight(baseOpts, topOpts);
-    console.log(`currOpts`, currOpts);
     const currRes = await currClient?.feed(name, id).get(currOpts);
+    await AsyncStorage.setItem(currKey, JSON.stringify(currRes));
 
     RN.unstable_batchedUpdates(() => {
       setData(currRes);
       setClient(currClient);
+      setIsLoading(false);
     });
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function useFireDoc(col, id) {
+
+  const [ data, setData ] = React.useState();
+  React.useEffect(onAttach, []);
+  return data;
+
+  /**
+   *
+   *
+   *
+   */
+  function onAttach() {
+
+    const ref = f.firestore().collection(col).doc(id);
+    const observer = ref.onSnapshot(d => setData(d.data()));
+    return () => observer();
   }
 }

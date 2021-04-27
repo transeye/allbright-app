@@ -1,6 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import { RefreshControl } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
@@ -9,6 +10,7 @@ import * as c from '../constants';
 import config from '../../config';
 import * as f from '../utils/firebase';
 import * as stream from '../utils/stream';
+import * as H from '../utils/hooks';
 import * as I from '../components/Icons';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -31,15 +33,14 @@ export default function Group(props) {
   const nav = Navi.useNavigation();
   const info = props.route.params;
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
-  const [ isLoading, setIsLoading ] = React.useState(false);
-  const [ feed, setFeed ] = React.useState();
-  React.useEffect(() => { onGetGroupFeed(); }, []);
+  const [ isBtnLoading, setIsBtnLoading ] = React.useState(false);
+  const { isLoading, onRefresh, store } = H.useStreamFeed('public', info.id);
   const isMember = userState?.groups?.includes(info.id);
 
   return (
     <S.Container>
       <BasicHeader noBorder={true} name={info.name} />
-      <S.InnerContainer showsVerticalScrollIndicator={false}>
+      <S.ScrollView refreshControl={<RefreshControl refreshing={isLoading} onRefresh={onRefresh} />}>
         <S.InnerInfo>
           <S.Image source={{uri: info.imageSrc ?? info.headerImageUrl}} />
           <T.H3>{info.name}</T.H3>
@@ -49,8 +50,8 @@ export default function Group(props) {
           {getButtonAction()}
         </S.InnerInfo>
         <WhatsYourMind postingTo={`Posting to ${info.name}`} />
-        {userState.isPaid ? feed?.reduce(getSingleFeed, []) : <Placeholders />}
-      </S.InnerContainer>
+        {userState.isPaid ? store?.results?.reduce(getSingleFeed, []) : <Placeholders />}
+      </S.ScrollView>
     </S.Container>
   );
 
@@ -75,23 +76,13 @@ export default function Group(props) {
    *
    *
    */
-  async function onGetGroupFeed() {
-    const data = await stream.getPublic(info.id);
-    setFeed(data?.results);
-  }
-
-  /**
-   *
-   *
-   *
-   */
   function getButtonAction() {
 
     if (isMember) {
       return (
         <S.ButtonContainer>
           <Button
-            isLoading={isLoading}
+            isLoading={isBtnLoading}
             style={{flex: 1}}
             isTertiary={true}
             onPress={onLeave}
@@ -119,7 +110,7 @@ export default function Group(props) {
 
     return (
       <Button
-        isLoading={isLoading}
+        isLoading={isBtnLoading}
         style={{flex: 1}}
         isTertiary={true}
         onPress={onJoin}
@@ -159,12 +150,12 @@ export default function Group(props) {
       }]
     };
 
-    setIsLoading(true);
+    setIsBtnLoading(true);
     await f.commit([updateToGroups, updateToUser]);
     const currUserState =  await f.get('users', userState.id);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
     setUserState(currUserState);
-    setIsLoading(false);
+    setIsBtnLoading(false);
   }
 
   /**
@@ -198,12 +189,12 @@ export default function Group(props) {
       }]
     };
 
-    setIsLoading(true);
+    setIsBtnLoading(true);
     await f.commit([updateToGroups, updateToUser]);
     const currUserState =  await f.get('users', userState.id);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
     setUserState(currUserState);
-    setIsLoading(false);
+    setIsBtnLoading(false);
   }
 }
 
@@ -223,8 +214,10 @@ S.BackWrapper = styled.TouchableOpacity`
   width: 50px;
 `;
 
-S.InnerContainer = styled.ScrollView`
-  display: flex;
+S.ScrollView = styled.ScrollView.attrs(p => ({
+  showsVerticalScrollIndicator: false,
+}))`
+  flex: 1;
 `;
 
 S.InnerInfo = styled.View`

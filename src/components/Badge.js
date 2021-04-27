@@ -19,7 +19,7 @@ import * as A from '../atoms';
 export function Notifications(props) {
 
   const userState = Recoil.useRecoilValue(A.userState);
-  const store = H.useStreamFeed('notification', userState.id);
+  const { store } = H.useStreamFeed('notification', userState.id);
 
   return (
     <S.Container>

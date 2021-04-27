@@ -7,7 +7,8 @@ import * as Navi from '@react-navigation/native';
 import * as c from '../constants';
 import * as firebase from '../utils/firebase';
 import config from '../../config';
-import * as stream from '../utils/stream';
+import * as stream from '../utils/stream'
+import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import WhatsYourMind from '../components/WhatsYourMind';
@@ -25,49 +26,17 @@ import ToDoCheckList from '../components/ToDoCheckList';
  */
 export default function Feed(props) {
 
-  const [ feed, setFeed ] = React.useState();
-  const [ isRefresh, setIsRefresh ] = React.useState(false);
-  React.useEffect(() => { getFeed(); }, []);
+  const { isLoading, onRefresh, store } = H.useStreamFeed('public', 'base');
 
   return (
-    <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
+    <S.ScrollView refreshControl={<RefreshControl refreshing={isLoading} onRefresh={onRefresh} />}>
       <ToDoCheckList />
       <U.Space height={5} />
       <WhatsYourMind toFeed={'public:base'} />
-      {/* <SisterBanner noLine={true} /> */}
       <U.Space height={5} />
-      {feed?.reduce(getSingleFeed, []) ?? <Placeholders />}
+      {store?.results?.reduce(getSingleFeed, []) ?? <Placeholders />}
     </S.ScrollView>
   );
-
-  /**
-   *
-   *
-   *
-   */
-  async function onRefresh() {
-    setIsRefresh(true);
-    await getFeed();
-    setIsRefresh(false);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function getFeed() {
-
-    const maybeCache = await AsyncStorage.getItem(c.CACHE_FEED);
-    if (maybeCache) setFeed(JSON.parse(maybeCache));
-
-    const data = await stream.getPublic('base');
-    setFeed(data?.results);
-
-    if (!data?.results) return;
-    const writeCache = JSON.stringify(data?.results);
-    await AsyncStorage.setItem(c.CACHE_FEED, writeCache);
-  }
 
   /**
    *

@@ -205,12 +205,12 @@ export default function Register(props) {
      */
     const newUser = {
       id: authRes.localId,
-      firstName: firstName,
-      lastName: lastName,
-      name: `${firstName} ${lastName}`,
-      email: email,
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      name: `${firstName.trim()} ${lastName.trim()}`,
+      email: email.trim(),
       country: location?.Code,
-      phoneNumber: phone,
+      phoneNumber: phone.trim(),
       communityRulesAgreed: communityRuleAgree,
       registerForMarketingEmails: registerMarketing,
       createdAt: dayjs().unix(),
