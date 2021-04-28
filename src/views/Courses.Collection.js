@@ -36,7 +36,7 @@ export default function CourseCollection(props) {
    */
   function getCourse(elm) {
 
-    const subProps = { key: elm.sys.id, ...elm };
+    const subProps = { key: elm?.sys?.id, ...elm };
     return <CourseCard {...subProps} />;
   }
 }

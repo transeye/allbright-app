@@ -28,12 +28,13 @@ export default function CourseCard(props) {
   const [ marks, setMarks ] = Recoil.useRecoilStateLoadable(A.bookmarks);
   const isMarked = marks.contents?.find(elm => elm.sys.id === props.sys.id);
   const onPress = () => nav.navigate('Course', props);
+  const currTag = (props?.courseTags || [])[0]?.toUpperCase()
 
   return (
     <S.Container onPress={onPress}>
       <S.TagContainer>
         <T.C color={'rgb(228, 230, 235)'}>
-          {props.courseTags[0].toUpperCase()}
+          {currTag}
         </T.C>
       </S.TagContainer>
       <S.VideoContainer>
@@ -46,7 +47,7 @@ export default function CourseCard(props) {
       <S.BookmarkContainer onPress={onBookMark}>
         <I.Bookmark size={13} fill={isMarked ? 'rgb(250, 125, 0)' : 'white'} />
       </S.BookmarkContainer>
-      <FastImage style={SS.img} source={{uri: props.coverImage.url}} />
+      <FastImage style={SS.img} source={{uri: props.coverImage?.url}} />
       <S.InfoContainer>
         <T.H3>{props.lessonName}</T.H3>
         <U.Space height={5} />

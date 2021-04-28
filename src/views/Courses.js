@@ -72,7 +72,7 @@ export default function Courses(props) {
   const [ isLoading, setIsLoading ] = React.useState(true);
   const [ isOpen, setIsOpen ] = React.useState(false);
   const [ opts, setOpts ] = React.useState();
-  const [ currOff, setCurrOff ] = React.useState(5);
+  const [ currOff, setCurrOff ] = React.useState({a: 5, b: 5});
   const [ courses, setCourses ] = React.useState();
   const [ subCourses, setSubCourses ] = React.useState();
   React.useEffect(() => { onGetCourses(); }, []);
@@ -108,17 +108,19 @@ export default function Courses(props) {
    */
   function getInnerContent() {
 
-    const currWin = [0, currOff];
+    const currWinA = [0, currOff.a];
+    const currWinB = [0, currOff.b];
     if (isLoading) return <S.ActivityIndicator />;
     const currData = subCourses ? subCourses : courses;
-    const currPage = currData?.lessonCollection?.items?.slice(...currWin);
-    const currColl = currData.courseCollection?.items;
-    const onMore = () => setCurrOff(prev => prev + 5);
+    const currPage = currData?.lessonCollection?.items?.slice(...currWinA);
+    const currColl = currData.courseCollection?.items?.slice(...currWinB);
+    const onMoreA = () => setCurrOff(prev => ({...prev, a: prev.a + 5}));
+    const onMoreB = () => setCurrOff(prev => ({...prev, b: prev.b + 5}));
 
     return (
       <React.Fragment>
         {currPage?.map(getCourse)}
-        <S.MoreButton onPress={onMore} name={'SHOW MORE'} />
+        <S.MoreButton onPress={onMoreA} name={'SHOW MORE'} />
         {currColl && (
           <React.Fragment>
             <S.Separator />
@@ -126,7 +128,7 @@ export default function Courses(props) {
               <T.H4>Collections</T.H4>
             </S.SectionContainer>
             {currColl.map(getCollection)}
-            <S.MoreButton name={'SHOW MORE'} />
+            <S.MoreButton onPress={onMoreB} name={'SHOW MORE'} />
           </React.Fragment>
         )}
       </React.Fragment>
@@ -176,8 +178,11 @@ export default function Courses(props) {
     const maybeCache = await AsyncStorage.getItem(c.CACHE_COURSES);
     // if (maybeCache) { setCourses(JSON.parse(maybeCache)); setIsLoading(false); }
 
-    const PATH_URL = config.BASE_PATH + '/api/content?courses=true';
-    const data = await (await fetch(PATH_URL)).json();
+    const PATH_URL_A = config.BASE_PATH + '/api/content?courses=true';
+    const PATH_URL_B = config.BASE_PATH + '/api/content?collections=true';
+    const dataA = await (await fetch(PATH_URL_A)).json();
+    const dataB = await (await fetch(PATH_URL_B)).json();
+    const data = {...dataA, ...dataB};
     setCourses(data);
     setIsLoading(false);
 
