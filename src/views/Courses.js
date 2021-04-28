@@ -67,11 +67,12 @@ const OPTS_B = [
  */
 export default function Courses(props) {
 
-  const navigation = Nav.useNavigation();
+  const nav = Nav.useNavigation();
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
   const [ isOpen, setIsOpen ] = React.useState(false);
   const [ opts, setOpts ] = React.useState();
+  const [ currOff, setCurrOff ] = React.useState(5);
   const [ courses, setCourses ] = React.useState();
   const [ subCourses, setSubCourses ] = React.useState();
   React.useEffect(() => { onGetCourses(); }, []);
@@ -107,9 +108,29 @@ export default function Courses(props) {
    */
   function getInnerContent() {
 
+    const currWin = [0, currOff];
     if (isLoading) return <S.ActivityIndicator />;
-    if (subCourses) return subCourses?.lessonCollection?.items?.slice(0, 15)?.map(getCourse);
-    return courses?.lessonCollection?.items?.slice(0, 15)?.map(getCourse);
+    const currData = subCourses ? subCourses : courses;
+    const currPage = currData?.lessonCollection?.items?.slice(...currWin);
+    const currColl = currData.courseCollection?.items;
+    const onMore = () => setCurrOff(prev => prev + 5);
+
+    return (
+      <React.Fragment>
+        {currPage?.map(getCourse)}
+        <S.MoreButton onPress={onMore} name={'SHOW MORE'} />
+        {currColl && (
+          <React.Fragment>
+            <S.Separator />
+            <S.SectionContainer>
+              <T.H4>Collections</T.H4>
+            </S.SectionContainer>
+            {currColl.map(getCollection)}
+            <S.MoreButton name={'SHOW MORE'} />
+          </React.Fragment>
+        )}
+      </React.Fragment>
+    );
   }
 
   /**
@@ -153,7 +174,7 @@ export default function Courses(props) {
   async function onGetCourses() {
 
     const maybeCache = await AsyncStorage.getItem(c.CACHE_COURSES);
-    if (maybeCache) setCourses(JSON.parse(maybeCache));
+    // if (maybeCache) { setCourses(JSON.parse(maybeCache)); setIsLoading(false); }
 
     const PATH_URL = config.BASE_PATH + '/api/content?courses=true';
     const data = await (await fetch(PATH_URL)).json();
@@ -171,8 +192,32 @@ export default function Courses(props) {
    */
   function getCourse(elm) {
 
-    const subProps = { key: elm.sys.id, ...elm };
+    const subProps = { key: elm?.sys?.id, ...elm };
     return <CourseCard {...subProps} />;
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getCollection(elm) {
+
+    const onPress = () => nav.navigate('Courses.Collection', elm);
+    const subProps = { key: elm.sys?.id, onPress };
+
+    return (
+      <S.Collection {...subProps}>
+        <FastImage style={SS.img} source={{uri: elm.courseCardImage?.url}} />
+        <S.InfoContainer>
+          <T.H3>{elm.courseName}</T.H3>
+          <U.Space height={5} />
+          <T.CS opacity={0.7}>
+            {elm.coursesCollection.total} courses
+          </T.CS>
+        </S.InfoContainer>
+      </S.Collection>
+    );
   }
 }
 
@@ -272,6 +317,17 @@ export function ModeFilter(props) {
  *
  *
  */
+const SS = StyleSheet.create({
+  img: { height: 380 }
+});
+
+
+
+/**
+ *
+ *
+ *
+ */
 const S = {};
 
 S.Container = styled.View`
@@ -282,7 +338,8 @@ S.Container = styled.View`
 S.ScrollView = styled.ScrollView.attrs(p => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
-    paddingTop: 10
+    paddingTop: 10,
+    paddingBottom: 60
   }]
 }))`
 `;
@@ -302,6 +359,10 @@ S.Button = styled(Button)`
   align-self: center;
 `;
 
+S.MoreButton = styled(TinyButton)`
+  margin: 10px auto;
+`;
+
 S.IconWrapper = styled.View`
   position: relative;
   margin-left: 3px;
@@ -317,6 +378,32 @@ S.Cirlce = styled.View`
   background: rgb(250, 150, 0);
   top: 2px;
   right: 0px;
+`;
+
+S.Separator = styled.View`
+  width: 60%;
+  margin: 15px auto;
+  border-bottom-width: 3px;
+  border-color: ${p => p.theme.bg.due};
+`;
+
+S.SectionContainer = styled.View`
+  padding: 0px 15px;
+  margin-bottom: 10px;
+`;
+
+S.Collection = styled.TouchableOpacity`
+  position: relative;
+  border-width: 1px;
+  margin: 0px 15px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
+`;
+
+S.InfoContainer = styled.View`
+  padding: 15px;
 `;
 
 

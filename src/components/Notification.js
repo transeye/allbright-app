@@ -48,7 +48,6 @@ export default function Notification(props) {
     // console.log(`props.navRef.current`, props.navRef.current);
     // if (!props.isReadyRef.current) return;
     // props.navRef.current.navigate('Events', { screen: 'On-demand'});
-
     Notifications.addNotificationReceivedListener(onReceive);
     Notifications.addNotificationResponseReceivedListener(onResponse);
 

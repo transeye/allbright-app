@@ -9,10 +9,10 @@ import * as R from 'ramda';
 
 import config from '../../config';
 import * as c from '../constants';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
-import * as Atoms from '../atoms';
 import Button from '../components/Button';
 
 
@@ -25,9 +25,9 @@ export default function CourseCard(props) {
 
   const nav = Navi.useNavigation();
   const nums = props?.lessonActivitiesCollection?.items?.length;
-  const [ marks, setMarks ] = Recoil.useRecoilStateLoadable(Atoms.bookmarks);
-  const onPress = () => nav.navigate('Course', props);
+  const [ marks, setMarks ] = Recoil.useRecoilStateLoadable(A.bookmarks);
   const isMarked = marks.contents?.find(elm => elm.sys.id === props.sys.id);
+  const onPress = () => nav.navigate('Course', props);
 
   return (
     <S.Container onPress={onPress}>

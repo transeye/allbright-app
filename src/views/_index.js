@@ -72,6 +72,7 @@ import ProfileEdit from './Profile.Edit';
 import Labs from './Labs';
 import Activity from './Activity';
 import Courses from './Courses';
+import CoursesCollection from './Courses.Collection';
 import Course from './Course';
 import MyCourses from './MyCourses';
 import Test from './Test';
@@ -190,29 +191,30 @@ export function PostAuthStack() {
 
   return (
     <Stack.Navigator {...getSubProps()}>
-      <Stack.Screen name="TabNavigator"    component={TabNavigator}   options={getHeader} />
-      <Stack.Screen name="Messages"        component={Messages}       options={{headerShown: false}} />
-      <Stack.Screen name="NewMessage"      component={NewMessage}     options={{headerShown: false}} />
-      <Stack.Screen name="ChatPane"        component={ChatPane}       options={{headerShown: false}} />
-      <Stack.Screen name="Notifications"   component={Notifications}  options={{headerShown: false}} />
-      <Stack.Screen name="Settings"        component={Settings}       options={{headerShown: false}} />
-      <Stack.Screen name="Support"         component={Support}        options={{headerShown: false}} />
-      <Stack.Screen name="Membership"      component={Membership}     options={{headerShown: false}} />
-      <Stack.Screen name="AccountDetails"  component={AccountDetails} options={{headerShown: false}} />
-      <Stack.Screen name="Activity"        component={Activity}       options={{headerShown: false}} />
-      <Stack.Screen name="Event"           component={Event}          options={{headerShown: false}} />
-      <Stack.Screen name="Course"          component={Course}         options={{headerShown: false}} />
-      <Stack.Screen name="Group"           component={Group}          options={{headerShown: false}} />
-      <Stack.Screen name="Group.Members"   component={GroupMembers}   options={{headerShown: false}} />
-      <Stack.Screen name="Profile"         component={Profile}        options={{headerShown: false}} />
-      <Stack.Screen name="Profile.Edit"    component={ProfileEdit}    options={{headerShown: false}} />
-      <Stack.Screen name="Test"            component={Test}           options={{headerShown: false}} />
-      <Stack.Screen name="Connect.List"    component={ConnectList}    options={{headerShown: false}} />
-      <Stack.Screen name="Event.Attendees" component={EventAttendees} options={{headerShown: false}} />
-      <Stack.Screen name="Subscribe"       component={Subscribe}      options={{headerShown: false}} />
-      <Stack.Screen name="Report"          component={Report}         options={{headerShown: false}} />
-      <Stack.Screen name="SisterMatching"  component={SisterMatching} options={{headerShown: false}} />
-      <Stack.Screen name="Edit.Article"    component={EditArticle}    options={{headerShown: false}} />
+      <Stack.Screen name="TabNavigator"       component={TabNavigator}      options={getHeader} />
+      <Stack.Screen name="Messages"           component={Messages}          options={{headerShown: false}} />
+      <Stack.Screen name="NewMessage"         component={NewMessage}        options={{headerShown: false}} />
+      <Stack.Screen name="ChatPane"           component={ChatPane}          options={{headerShown: false}} />
+      <Stack.Screen name="Notifications"      component={Notifications}     options={{headerShown: false}} />
+      <Stack.Screen name="Settings"           component={Settings}          options={{headerShown: false}} />
+      <Stack.Screen name="Support"            component={Support}           options={{headerShown: false}} />
+      <Stack.Screen name="Membership"         component={Membership}        options={{headerShown: false}} />
+      <Stack.Screen name="AccountDetails"     component={AccountDetails}    options={{headerShown: false}} />
+      <Stack.Screen name="Activity"           component={Activity}          options={{headerShown: false}} />
+      <Stack.Screen name="Event"              component={Event}             options={{headerShown: false}} />
+      <Stack.Screen name="Courses.Collection" component={CoursesCollection} options={{headerShown: false}} />
+      <Stack.Screen name="Course"             component={Course}            options={{headerShown: false}} />
+      <Stack.Screen name="Group"              component={Group}             options={{headerShown: false}} />
+      <Stack.Screen name="Group.Members"      component={GroupMembers}      options={{headerShown: false}} />
+      <Stack.Screen name="Profile"            component={Profile}           options={{headerShown: false}} />
+      <Stack.Screen name="Profile.Edit"       component={ProfileEdit}       options={{headerShown: false}} />
+      <Stack.Screen name="Test"               component={Test}              options={{headerShown: false}} />
+      <Stack.Screen name="Connect.List"       component={ConnectList}       options={{headerShown: false}} />
+      <Stack.Screen name="Event.Attendees"    component={EventAttendees}    options={{headerShown: false}} />
+      <Stack.Screen name="Subscribe"          component={Subscribe}         options={{headerShown: false}} />
+      <Stack.Screen name="Report"             component={Report}            options={{headerShown: false}} />
+      <Stack.Screen name="SisterMatching"     component={SisterMatching}    options={{headerShown: false}} />
+      <Stack.Screen name="Edit.Article"       component={EditArticle}       options={{headerShown: false}} />
     </Stack.Navigator>
   );
 

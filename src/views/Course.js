@@ -43,7 +43,7 @@ dayjs.extend(duration);
 export default function Course(props) {
 
   const params = props.route.params;
-  const paramsLesson = R.head(params.lessonActivitiesCollection.items);
+  const paramsLesson = R.head(params.lessonActivitiesCollection?.items ?? []);
   const videoRef = React.useRef(null);
   const navigation = Nav.useNavigation();
   const setHasWatch = Recoil.useSetRecoilState(A.hasWatch);
@@ -77,11 +77,11 @@ export default function Course(props) {
           <T.H3>{title}</T.H3>
           <U.Space height={10} />
           <T.CL opacity={0.7}>
-            {info.lessonIntroductionText}
+            {info?.lessonIntroductionText}
           </T.CL>
           {/* <Markdown style={SS}>{info.lessonIntroductionText}</Markdown> */}
           <S.Activities>
-            {info.lessonActivitiesCollection.items.map(getActivity)}
+            {info?.lessonActivitiesCollection?.items?.map(getActivity)}
           </S.Activities>
           {worksheet && (
             <S.Button onPress={async () => await Linking.openURL(worksheet)}>
