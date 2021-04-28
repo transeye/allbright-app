@@ -16,7 +16,7 @@ export const userState = Recoil.atom({
   key: 'userState',
   default: undefined,
   effects_UNSTABLE: [ args => args.onSet(async newValue => {
-    const txtValue = JSON.stringify(newValue || []);
+    const txtValue = JSON.stringify(newValue);
     await AsyncStorage.setItem(c.USER_INFO, txtValue);
   })]
 });
@@ -70,7 +70,7 @@ export const connIds = Recoil.atom({
   // }),
   effects_UNSTABLE: [ args => args.onSet(async newValue => {
     // console.log(`connIds:newValue`, JSON.stringify(newValue, null, 2));
-    const txtValue = JSON.stringify(newValue || {});
+    const txtValue = JSON.stringify(newValue);
     await AsyncStorage.setItem(c.CONNECTIONS_IDS, txtValue);
   })]
 });

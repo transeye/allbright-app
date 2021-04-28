@@ -144,16 +144,6 @@ export default function Register(props) {
               as female or non-binary
             </T.CS>
           </S.TickContainer>
-          <T.CS>
-            Keep me updated with the latest AllBright news and updates via
-            email. It is possible to unsubscribe from these emails at any time.
-          </T.CS>
-          <S.TickContainer onPress={() => setRegisterMarketing(!registerMarketing)}>
-            <S.TickWrapper>
-              {registerMarketing && <I.Tick />}
-            </S.TickWrapper>
-            <T.CS>Sign me up to receive news and updates via email</T.CS>
-          </S.TickContainer>
         </S.ScrollView>
       </S.KeyboardAvoidingView>
       <S.SubContainer>

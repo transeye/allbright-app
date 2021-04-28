@@ -15,7 +15,7 @@ import { StreamChat } from 'stream-chat';
 import config from '../../config';
 import * as firebase from '../utils/firebase';
 import * as utils from '../utils';
-import * as stream from '../utils/stream';
+import * as s from '../utils/stream';
 import * as c from '../constants';
 import * as Atoms from '../atoms';
 import * as U from '../components/Utils';
@@ -461,11 +461,7 @@ export function Photo(props) {
     const response = await firebase.upload(file);
     const IMAGE_URL = `${firebase.baseImage}/${response.name}_400x400?alt=media`;
     await firebase.patch('users', currUser.id, {profileImageUrl: IMAGE_URL});
-
-    const chatClient = StreamChat.getInstance(config.STREAM_PUBLIC);
-    const feedClient = await stream.connect();
-    const chatResponse = await chatClient.partialUpdateUser({id: currUser.id, set: { profileImageUrl: IMAGE_URL }});
-    await feedClient.user(currUser.id).update({ profileImageUrl: IMAGE_URL });
+    await s.userUpdate(currUser.id, {profileImageUrl: IMAGE_URL});
     await utils.pause(4000);
 
     RN.unstable_batchedUpdates(() => {

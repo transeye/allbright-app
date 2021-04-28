@@ -32,6 +32,7 @@ const NOTCH = DeviceInfo.hasNotch();
 export default function ActivityPage(props) {
 
   const params = props.route.params;
+  const [ isLoading, setIsLoading ] = React.useState(false);
   const [ store, setStore ] = React.useState();
   const [ textValue, setText ] = React.useState();
   React.useEffect(() => { onMountUpdate(); }, []);
@@ -50,6 +51,7 @@ export default function ActivityPage(props) {
         <S.PostWrapper>
           <TinyButton
             name={'POST'}
+            isLoading={isLoading}
             onPress={onPost}
             width={55}
           />
@@ -82,22 +84,7 @@ export default function ActivityPage(props) {
     const { id, ...info } = params;
     const hasSomeInfo = !R.isEmpty(info);
     if (hasSomeInfo || store) return;
-
-    const reactions = {
-      own: true,
-      counts: true,
-      recent: true
-    };
-
-    const opts = {
-      enrich: true,
-      id_gte: id,
-      id_lte: id,
-      reactions,
-    };
-
-    const client = await s.connect();
-    const data = await client.feed('public', 'base').get(opts);
+    const data = await getActivity();
     setStore(R.head(data?.results));
   }
 
@@ -108,13 +95,41 @@ export default function ActivityPage(props) {
    */
   async function onPost() {
 
+    setIsLoading(true);
     const client = await s.connect();
-    const targetFeeds = ['notification:' + store.actor.id];
-    const args = ['comm', store.id, {text: textValue}, {targetFeeds}];
+    const currStore = store || params;
+    const targetFeeds = ['notification:' + currStore.actor.id];
+    const args = ['comm', currStore.id, {text: textValue}, {targetFeeds}];
     await client.reactions.add(...args);
-    Keyboard.dismiss();
+    const data = await getActivity();
+    setStore(R.head(data?.results));
     setText(undefined);
-    return await onMountUpdate(true);
+    setIsLoading(false);
+    Keyboard.dismiss();
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function getActivity() {
+
+    const reactions = {
+      own: true,
+      counts: true,
+      recent: true
+    };
+
+    const opts = {
+      enrich: true,
+      id_gte: params.id,
+      id_lte: params.id,
+      reactions,
+    };
+
+    const client = await s.connect();
+    return await client.feed('public', 'base').get(opts);
   }
 }
 

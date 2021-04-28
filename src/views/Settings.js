@@ -8,7 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StreamChat } from 'stream-chat';
 
 import config from '../../config';
-import * as Atoms from '../atoms';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
@@ -36,9 +36,10 @@ const LINK_TERMS = `${config.BASE_PATH}/terms-conditions`;
 export default function Settings(props) {
 
   const nav = Navi.useNavigation();
-  const [ currUser, setCurrUser ] = Recoil.useRecoilState(Atoms.userState);
-  const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
-  const setConnIds = Recoil.useSetRecoilState(Atoms.connIds);
+  const [ currUser, setCurrUser ] = Recoil.useRecoilState(A.userState);
+  const setIsBoarding = Recoil.useSetRecoilState(A.isBoarding);
+  const setConnIds = Recoil.useSetRecoilState(A.connIds);
+  const setHasWatch = Recoil.useSetRecoilState(A.hasWatch);
   const imgSize = NOTCH ? 'tx' : 'px';
   const opts = getOptions();
 
@@ -105,14 +106,16 @@ export default function Settings(props) {
   async function onLogout() {
 
     await AsyncStorage.clear();
-    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    if (client._user) client.disconnect();
 
     RN.unstable_batchedUpdates(() => {
       setIsBoarding(false);
       setCurrUser(undefined);
       setConnIds(undefined);
+      setHasWatch(false);
     });
+
+    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    if (client._user) client.disconnect();
   }
 }
 

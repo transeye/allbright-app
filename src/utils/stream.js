@@ -42,6 +42,21 @@ export const getPublic = async id => {
  *
  *
  */
+export const userUpdate = async (id, payload) => {
+
+  const clientChat = StreamChat.getInstance(config.STREAM_PUBLIC);
+  const clientFeed = await connect();
+  const { data } = await clientFeed.user(id).get();
+  await clientFeed.user(id).update({...data, ...payload});
+  await clientChat.partialUpdateUser({id: id, set: payload});
+};
+
+
+/**
+ *
+ *
+ *
+ */
 export const getChannels = async () => {
 
 
