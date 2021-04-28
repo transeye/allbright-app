@@ -65,12 +65,13 @@ export default function Groups(props) {
 
     const byCustom = (a, b) => Number(b.order ?? 0) - Number(a.order ?? 0);
     const byDelete = elm => !elm?.deleted;
+    const isPrivate = elm => elm.members.includes(userState.id) || !elm.isPrivate;
 
     const maybeCache = await AsyncStorage.getItem(c.CACHE_GROUPS);
     if (maybeCache) setGroups(JSON.parse(maybeCache));
 
     const rawData = await firebase.list('groups');
-    const data = rawData.filter(byDelete).sort(byCustom);
+    const data = rawData.filter(byDelete).filter(isPrivate).sort(byCustom);
     setGroups(data);
 
     const writeCache = JSON.stringify(data);

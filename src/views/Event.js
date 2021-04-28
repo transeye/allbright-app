@@ -68,6 +68,7 @@ const relativeTime = {
 const NOTCH = DeviceInfo.hasNotch();
 const IMAGE_HEIGHT = NOTCH ? 210 : 170;
 const MAX_LETTER = NOTCH ? 30 : 25;
+const IS_EMULATOR = DeviceInfo.isEmulator();
 
 
 /**
@@ -421,8 +422,10 @@ function RsvpSubView(props) {
    */
   async function onAcceptNotify() {
 
+    if (IS_EMULATOR) return setHasNotify(!hasNotify);
     const nextPerm = await onAskPermission();
     if (!nextPerm.granted) return;
+    setHasNotify(true);
 
     /**
      *

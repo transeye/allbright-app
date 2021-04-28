@@ -68,13 +68,11 @@ export const connIds = Recoil.atom({
   //   await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(data));
   //   return resolve(data);
   // }),
-  effects_UNSTABLE: [
-    args => args.onSet(async newValue => {
-      // console.log(`connIds:newValue`, JSON.stringify(newValue, null, 2));
-      const txtValue = JSON.stringify(newValue || {});
-      await AsyncStorage.setItem(c.CONNECTIONS_IDS, txtValue);
-    })
-  ]
+  effects_UNSTABLE: [ args => args.onSet(async newValue => {
+    // console.log(`connIds:newValue`, JSON.stringify(newValue, null, 2));
+    const txtValue = JSON.stringify(newValue || {});
+    await AsyncStorage.setItem(c.CONNECTIONS_IDS, txtValue);
+  })]
 });
 
 
@@ -90,11 +88,9 @@ export const bookmarks = Recoil.atom({
   //   if (maybeBookmarks) return resolve(JSON.parse(maybeBookmarks));
   //   return resolve([]);
   // }),
-  effects_UNSTABLE: [
-    args => args.onSet(async newValue => {
-      // console.log(`bookmarks:newValue`, JSON.stringify(newValue, null, 2));
-      const txtValue = JSON.stringify(newValue || []);
-      await AsyncStorage.setItem(c.BOOK_MARKS, txtValue);
-    })
-  ]
+  effects_UNSTABLE: [ args => args.onSet(async newValue => {
+    // console.log(`bookmarks:newValue`, JSON.stringify(newValue, null, 2));
+    const txtValue = JSON.stringify(newValue || []);
+    await AsyncStorage.setItem(c.BOOK_MARKS, txtValue);
+  })]
 });

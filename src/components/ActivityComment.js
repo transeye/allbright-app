@@ -146,7 +146,13 @@ export function Comment(props) {
    *
    *
    */
-  function onPressReply() {}
+  function onPressReply() {
+
+    if (props.onPressReply) props.onPressReply();
+    // const data = { text: text };
+    // const opts = { targetFeeds: ['notification:' + props.user.id] };
+    // const reply = await client.reactions.addChild('reply', props.id, data, opts);
+  }
 }
 
 
