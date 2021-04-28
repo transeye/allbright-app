@@ -32,7 +32,7 @@ const NOTCH = DeviceInfo.hasNotch();
 export default function ActivityPage(props) {
 
   const params = props.route.params;
-  const [ store, setStore ] = React.useState(params);
+  const [ store, setStore ] = React.useState();
   const [ textValue, setText ] = React.useState();
   React.useEffect(() => { onMountUpdate(); }, []);
 
@@ -65,9 +65,10 @@ export default function ActivityPage(props) {
    */
   function getInnerContent() {
 
-    const { id, ...info } = store;
-    if (R.isEmpty(info)) return <ActivityLoading />;
-    const subProps = { ...store, noLink: true, isShort: false };
+    const { id, ...info } = params;
+    if (R.isEmpty(info) && !store) return <ActivityLoading />;
+    const currStore = store || params;
+    const subProps = { ...currStore, noLink: true, isShort: false };
     return <Activity {...subProps} />;
   }
 
@@ -78,8 +79,9 @@ export default function ActivityPage(props) {
    */
   async function onMountUpdate(isForce) {
 
-    const { id, ...info } = store;
-    if (!R.isEmpty(info) && !isForce) return;
+    const { id, ...info } = params;
+    const hasSomeInfo = !R.isEmpty(info);
+    if (hasSomeInfo || store) return;
 
     const reactions = {
       own: true,
@@ -96,7 +98,7 @@ export default function ActivityPage(props) {
 
     const client = await s.connect();
     const data = await client.feed('public', 'base').get(opts);
-    // setStore(R.head(data?.results));
+    setStore(R.head(data?.results));
   }
 
   /**

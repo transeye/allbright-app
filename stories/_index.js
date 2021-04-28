@@ -100,7 +100,7 @@ export function SubStory() {
   async function onInit() {
 
     const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
-    const maybeConnsIds = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
+    const maybeConnsIds = await AsyncStorage.getItem(c.CONNECTIONS_IDS);
     if (maybeUser) setUserState(JSON.parse(maybeUser));
     if (maybeConnsIds) setConnIds(JSON.parse(maybeConnsIds));
     setTimeout(() => { setIsLoading(false); }, 0);

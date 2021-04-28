@@ -184,7 +184,6 @@ export default function Login(props) {
      *
      */
     const connIds = await firebase.getConnections();
-    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(connIds));
     setConnIds(connIds);
 
     /**

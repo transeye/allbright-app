@@ -51,7 +51,7 @@ export default function Notifications(props) {
 
   return (
     <S.Container>
-      <BasicHeader {...props} name={'Notifications'} />
+      <BasicHeader name={'Notifications'} />
       <S.ScrollView showsVerticalScrollIndicator={false}>
         {store?.results?.map(elm => <Notification key={elm.id} {...elm} />)}
       </S.ScrollView>
@@ -72,6 +72,7 @@ export function Notification(props) {
   const [ isRead, setIsRead ] = React.useState(props.is_read);
   const ago = dayjs(props.updated_at).fromNow();
   const actor = R.head(props.activities)?.actor.data;
+  const currId = React.useMemo(getActivity, []);
 
   return (
     <S.InnerContainer key={props.id} onPress={onPress}>
@@ -100,12 +101,22 @@ export function Notification(props) {
    */
   async function onPress() {
 
-    const currId = R.head(props.activities)?.object?.id;
     nav.push('Activity', {id: currId});
     const client = await s.connect();
     const ref = client.feed('notification', userState.id);
     const res = await ref.get({mark_read: [props.id]});
     setIsRead(true);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getActivity() {
+
+    const ids = props.activities.map(elm => elm?.object?.id);
+    return ids[0];
   }
 
   /**

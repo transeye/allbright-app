@@ -8,10 +8,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import config from '../../config';
 import * as c from '../constants';
 import * as u from '../utils';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
-import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 
@@ -24,10 +24,10 @@ import ImageInitials from '../components/ImageInitials';
 export default function MembersSearch(props) {
 
   const nav = Navi.useNavigation();
-  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const userState = Recoil.useRecoilValue(A.userState);
+  const connIds = Recoil.useRecoilValue(A.connIds);
   const [ isLoading, setIsLoading ] = React.useState(true);
   const [ baseUsers, setBaseUsers ] = React.useState();
-  const [ connsId, setConnsIds ] = React.useState();
   const [ searchText, onChangeText ] = React.useState();
   const [ searchRes, setSearchRes ] = React.useState();
   React.useEffect(() => { onInit(); }, []);
@@ -65,15 +65,12 @@ export default function MembersSearch(props) {
    */
   async function onInit() {
 
-    var maybeConnsId = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
-    if (maybeConnsId) maybeConnsId = JSON.parse(maybeConnsId);
     const PATH_URL = `${config.BASE_ANALYTICS}/topUsers`;
     const topUsers = await (await fetch(PATH_URL)).json();
     // console.log(`topUsers`, JSON.stringify(topUsers, null, 2));
 
     RN.unstable_batchedUpdates(() => {
       setBaseUsers(topUsers);
-      setConnsIds(maybeConnsId ?? {});
       setIsLoading(false);
     });
   }
@@ -151,7 +148,7 @@ export default function MembersSearch(props) {
      */
     function getInnerAction() {
 
-      const { state, isMe } = connsId[id] ?? {};
+      const { state, isMe } = connIds[id] ?? {};
 
       if (state === 'ACCEPTED') {
         return (
