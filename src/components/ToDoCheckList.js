@@ -81,12 +81,11 @@ const PROFILE_KEYS = [
 export default function ToDoCheckList(props) {
 
   const nav = Navi.useNavigation();
-  const userState = Recoil.useRecoilValue(A.userState);
+  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const connIds = Recoil.useRecoilValue(A.connIds);
   const hasWatch = Recoil.useRecoilValue(A.hasWatch);
   const [ isOpen, setIsOpen ] = React.useState(false);
-  const [ dones, setDones ] = React.useState([]);
-  React.useState(() => { onCheckDone(); }, [userState, hasWatch, connIds]);
+  const dones = React.useMemo(onCheckDone, [userState, hasWatch, connIds]);
   const isNotComplete = (dones.length < 4);
 
   return (
@@ -148,14 +147,14 @@ export default function ToDoCheckList(props) {
    *
    *
    */
-  async function onCheckDone() {
+   function onCheckDone() {
 
     const currDones = [];
     if (!R.isEmpty(userState.pushTokens || [])) currDones.push('notifications');
     if (!R.isEmpty(connIds)) currDones.push('connect');
     if (Object.keys(userState).some(k => PROFILE_KEYS.includes(k))) currDones.push('profile');
     if (hasWatch) currDones.push('academy');
-    setDones(currDones);
+    return currDones;
   }
 
   /**
@@ -168,6 +167,7 @@ export default function ToDoCheckList(props) {
     return () => {
       if (currTick === 'notifications') return onNotifications();
       if (currTick === 'connect') return onGoConnect();
+      if (currTick === 'profile') return onProfile();
       if (currTick === 'academy') return onGoAcademy();
     };
   }
@@ -184,6 +184,17 @@ export default function ToDoCheckList(props) {
     nav.navigate('Connect');
   }
 
+  /**
+   *
+   *
+   *
+   */
+  async function onProfile() {
+
+    setIsOpen(false);
+    await u.pause(500);
+    nav.navigate('Profile.Edit');
+  }
 
   /**
    *
@@ -241,6 +252,8 @@ export default function ToDoCheckList(props) {
       const client = StreamChat.getInstance(config.STREAM_PUBLIC);
       await client.addDevice(data, 'apn', userState.id);
       await f.commit([updateUser]);
+      const nextUserState = await f.get('users', userState.id);
+      setUserState(nextUserState);
     }
   }
 

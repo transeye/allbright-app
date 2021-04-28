@@ -66,7 +66,8 @@ export default function ActivityComment(props) {
    */
   function getComment(elm) {
 
-    const subProps = {key: elm.id, ...elm};
+    const setCurrReply = props.setCurrReply;
+    const subProps = {key: elm.id, setCurrReply, ...elm};
     return <Comment {...subProps} />;
   }
 }
@@ -81,9 +82,9 @@ export function Comment(props) {
 
   dayjs.updateLocale('en', {relativeTime});
   const nav = Navi.useNavigation();
-  const [ replies, setReplies ] = React.useState(props.latest_children?.reply);
-  const [ likes, setLikes ] = React.useState(props.latest_children?.like);
   const [ isView, setIsView ] = React.useState(false);
+  const replies = props.latest_children?.reply;
+  const likes = props.latest_children?.like;
   const time = dayjs(props.created_at).fromNow(true);
   const actor = {...props.user, ...props.user.data};
   const onProfile = () => nav.push('Profile', actor);
@@ -100,7 +101,7 @@ export function Comment(props) {
         <T.CM>{props.data.text}</T.CM>
         <S.SubInnerInfo>
           <T.CS>{time}</T.CS>
-          <T.C style={{marginLeft: 20, color: 'rgb(65, 65, 67)'}} onPress={onPressReply}>
+          <T.C style={{marginLeft: 20, color: 'rgb(65, 65, 67)'}} onPress={onStartReply}>
             REPLY
           </T.C>
         </S.SubInnerInfo>
@@ -146,12 +147,10 @@ export function Comment(props) {
    *
    *
    */
-  function onPressReply() {
+  function onStartReply() {
 
-    if (props.onPressReply) props.onPressReply();
-    // const data = { text: text };
-    // const opts = { targetFeeds: ['notification:' + props.user.id] };
-    // const reply = await client.reactions.addChild('reply', props.id, data, opts);
+    if (!props.setCurrReply) return;
+    props.setCurrReply(props);
   }
 }
 

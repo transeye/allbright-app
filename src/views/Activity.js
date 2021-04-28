@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { Platform, Keyboard } from 'react-native';
+import RN, { Platform, Keyboard } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as R from 'ramda';
@@ -34,6 +34,7 @@ export default function ActivityPage(props) {
   const params = props.route.params;
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ store, setStore ] = React.useState();
+  const [ currReply, setCurrReply ] = React.useState();
   const [ textValue, setText ] = React.useState();
   React.useEffect(() => { onMountUpdate(); }, []);
 
@@ -43,6 +44,7 @@ export default function ActivityPage(props) {
       <S.ScrollView>
         {getInnerContent()}
       </S.ScrollView>
+      {getMaybeReplyPreview()}
       <S.TextAreaContainer>
         <S.TextArea
           onChangeText={setText}
@@ -50,9 +52,9 @@ export default function ActivityPage(props) {
         />
         <S.PostWrapper>
           <TinyButton
-            name={'POST'}
+            name={currReply ? 'REPLY' : 'POST'}
             isLoading={isLoading}
-            onPress={onPost}
+            onPress={currReply ? onReply : onPost}
             width={55}
           />
         </S.PostWrapper>
@@ -70,8 +72,27 @@ export default function ActivityPage(props) {
     const { id, ...info } = params;
     if (R.isEmpty(info) && !store) return <ActivityLoading />;
     const currStore = store || params;
-    const subProps = { ...currStore, noLink: true, isShort: false };
+    const subProps = { ...currStore, noLink: true, isShort: false, setCurrReply };
     return <Activity {...subProps} />;
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getMaybeReplyPreview() {
+
+    if (!currReply) return null;
+    const name = currReply?.user?.data?.name;
+
+    return (
+      <S.ReplyPreview>
+        <T.CM opacity={0.5}>
+          Replying to {name}...
+        </T.CM>
+      </S.ReplyPreview>
+    );
   }
 
   /**
@@ -106,6 +127,29 @@ export default function ActivityPage(props) {
     setText(undefined);
     setIsLoading(false);
     Keyboard.dismiss();
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onReply() {
+
+    setIsLoading(true);
+    const client = await s.connect();
+    const targetFeeds = ['notification:' + currReply.user_id];
+    const args = ['reply', currReply.id, {text: textValue}, {targetFeeds}];
+    const reply = await client.reactions.addChild(...args);
+    const data = await getActivity();
+
+    RN.unstable_batchedUpdates(() => {
+      setStore(R.head(data?.results));
+      setText(undefined);
+      setCurrReply(undefined);
+      setIsLoading(false);
+      Keyboard.dismiss();
+    });
   }
 
   /**
@@ -155,7 +199,18 @@ S.InnerContainer = styled.TouchableOpacity`
 S.ScrollView = styled.ScrollView.attrs(p => ({
   showsVerticalScrollIndicator: false,
 }))`
+`;
 
+S.ReplyPreview = styled.View`
+  height: 50px;
+  width: 100%;
+  background: rgb(243, 233, 226);
+  box-shadow: 0px -2px 5px rgb(243, 233, 226);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 10px;
 `;
 
 S.TextAreaContainer = styled.View`

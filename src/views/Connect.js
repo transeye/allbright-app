@@ -123,7 +123,7 @@ export default function Connect(props) {
       const url = `${config.BASE_ANALYTICS}/user?search=${searchText}`;
       const data = await (await fetch(url)).json();
       RN.unstable_batchedUpdates(() => {
-        setSearchRes(data.slice(0, 20));
+        setSearchRes(data.slice(0, 30));
         setIsLoading(false);
       });
     }, 100);
