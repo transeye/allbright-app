@@ -34,11 +34,13 @@ const { width: WIDTH } = Dimensions.get('window');
 export default function Activity(props) {
 
   const nav = Navi.useNavigation();
+  const rawComms = props.latest_reactions?.comm;
+  const rawLikes = props.latest_reactions?.like;
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ likes, setLikes ] = React.useState(props.latest_reactions?.like);
-  const [ comms, setComms ] = React.useState(props.latest_reactions?.comm);
-  const count = React.useMemo(getSummary, [likes]);
-  const hasMe = React.useMemo(checkHasMe, [likes]);
+  React.useEffect(() => { setLikes(rawLikes); }, [rawLikes]);
+  const count = React.useMemo(getSummary, [rawLikes, rawComms]);
+  const hasMe = React.useMemo(checkHasMe, [rawLikes, rawComms]);
   const hasSummary = !!(count.like ?? count.comm);
   const dataObj = JSON.parse(props?.object ?? '{}');
   const urls = props?.assets?.map(elm => elm.url);
@@ -157,8 +159,8 @@ export default function Activity(props) {
    */
   function getSummary() {
 
-    const like = Math.max(likes?.length || 0, props.reaction_counts?.like || 0) || undefined;
-    const comm = Math.max(comms?.length || 0, props.reaction_counts?.comm || 0) || undefined;
+    const like = Math.max(rawLikes?.length || 0, props.reaction_counts?.like || 0) || undefined;
+    const comm = Math.max(rawComms?.length || 0, props.reaction_counts?.comm || 0) || undefined;
     return { like, comm };
   }
 

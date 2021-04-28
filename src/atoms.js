@@ -1,6 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import* as R from 'ramda';
 
 import * as c from './constants';
 import * as u from './utils';
@@ -63,16 +64,7 @@ export const hasWatch = Recoil.atom({
 export const connIds = Recoil.atom({
   key: 'connectionsIds',
   default: undefined,
-  // new Promise(async resolve => {
-  //   const refreshToken = await AsyncStorage.getItem(c.REFRESH_TOKEN);
-  //   if (!refreshToken) return resolve([]);
-  //   const data = await f.getConnections();
-  //   // console.log(`connIds:default`, JSON.stringify(data, null, 2));
-  //   await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(data));
-  //   return resolve(data);
-  // }),
   effects_UNSTABLE: [ args => args.onSet(async newValue => {
-    // console.log(`connIds:newValue`, JSON.stringify(newValue, null, 2));
     if (!newValue) return await AsyncStorage.removeItem(c.CONNECTIONS_IDS);
     const txtValue = JSON.stringify(newValue);
     await AsyncStorage.setItem(c.CONNECTIONS_IDS, txtValue);
@@ -87,13 +79,8 @@ export const connIds = Recoil.atom({
  */
 export const bookmarks = Recoil.atom({
   key: 'bookmarks',
-  // default: new Promise(async resolve => {
-  //   const maybeBookmarks = await AsyncStorage.getItem(c.BOOK_MARKS);
-  //   if (maybeBookmarks) return resolve(JSON.parse(maybeBookmarks));
-  //   return resolve([]);
-  // }),
+  default: undefined,
   effects_UNSTABLE: [ args => args.onSet(async newValue => {
-    // console.log(`bookmarks:newValue`, JSON.stringify(newValue, null, 2));
     if (!newValue) return await AsyncStorage.removeItem(c.BOOK_MARKS);
     const txtValue = JSON.stringify(newValue);
     await AsyncStorage.setItem(c.BOOK_MARKS, txtValue);
