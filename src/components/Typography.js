@@ -148,11 +148,12 @@ export const C = styled.Text`
  *
  */
 export const CMX = styled.Text`
-  font-family: 'HK Grotesk';
-  letter-spacing: 1px;
+  /* font-family: 'HK Grotesk'; */
+  /* letter-spacing: 1px; */
+  /* font-size: 14px; */
+  font-size: 15px;
   font-style: normal;
   font-weight: ${p => p?.weight ?? 'normal'};
-  font-size: 14px;
   line-height: 21px;
   color: ${p => p.color || p.theme.txt.primo};
 `;

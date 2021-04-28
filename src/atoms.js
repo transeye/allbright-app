@@ -15,12 +15,10 @@ import * as f from './utils/firebase';
 export const userState = Recoil.atom({
   key: 'userState',
   default: undefined,
-  effects_UNSTABLE: [
-    args => args.onSet(async newValue => {
-      const txtValue = JSON.stringify(newValue || []);
-      await AsyncStorage.setItem(c.USER_INFO, txtValue);
-    })
-  ]
+  effects_UNSTABLE: [ args => args.onSet(async newValue => {
+    const txtValue = JSON.stringify(newValue || []);
+    await AsyncStorage.setItem(c.USER_INFO, txtValue);
+  })]
 });
 
 
@@ -31,7 +29,26 @@ export const userState = Recoil.atom({
  */
 export const isBoarding = Recoil.atom({
   key: 'isBoarding',
-  default: false
+  default: false,
+  effects_UNSTABLE: [ args => args.onSet(async newValue => {
+    const txtValue = JSON.stringify(newValue);
+    await AsyncStorage.setItem(c.IS_BOARDING, txtValue);
+  })]
+});
+
+
+/**
+ *
+ *
+ *
+ */
+export const hasWatch = Recoil.atom({
+  key: 'hasWatch',
+  default: false,
+  effects_UNSTABLE: [ args => args.onSet(async newValue => {
+    const txtValue = JSON.stringify(newValue);
+    await AsyncStorage.setItem(c.HAS_WATCH, txtValue);
+  })]
 });
 
 
@@ -42,19 +59,20 @@ export const isBoarding = Recoil.atom({
  */
 export const connIds = Recoil.atom({
   key: 'connectionsIds',
-  default: new Promise(async resolve => {
-    const refreshToken = await AsyncStorage.getItem(c.REFRESH_TOKEN);
-    if (!refreshToken) return resolve([]);
-    const data = await f.getConnections();
-    // console.log(`connIds:default`, JSON.stringify(data, null, 2));
-    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(data));
-    return resolve(data);
-  }),
+  default: undefined,
+  // new Promise(async resolve => {
+  //   const refreshToken = await AsyncStorage.getItem(c.REFRESH_TOKEN);
+  //   if (!refreshToken) return resolve([]);
+  //   const data = await f.getConnections();
+  //   // console.log(`connIds:default`, JSON.stringify(data, null, 2));
+  //   await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(data));
+  //   return resolve(data);
+  // }),
   effects_UNSTABLE: [
     args => args.onSet(async newValue => {
       // console.log(`connIds:newValue`, JSON.stringify(newValue, null, 2));
-      const txtValue = JSON.stringify(newValue || []);
-      await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, txtValue);
+      const txtValue = JSON.stringify(newValue || {});
+      await AsyncStorage.setItem(c.CONNECTIONS_IDS, txtValue);
     })
   ]
 });
@@ -67,11 +85,11 @@ export const connIds = Recoil.atom({
  */
 export const bookmarks = Recoil.atom({
   key: 'bookmarks',
-  default: new Promise(async resolve => {
-    const maybeBookmarks = await AsyncStorage.getItem(c.BOOK_MARKS);
-    if (maybeBookmarks) return resolve(JSON.parse(maybeBookmarks));
-    return resolve([]);
-  }),
+  // default: new Promise(async resolve => {
+  //   const maybeBookmarks = await AsyncStorage.getItem(c.BOOK_MARKS);
+  //   if (maybeBookmarks) return resolve(JSON.parse(maybeBookmarks));
+  //   return resolve([]);
+  // }),
   effects_UNSTABLE: [
     args => args.onSet(async newValue => {
       // console.log(`bookmarks:newValue`, JSON.stringify(newValue, null, 2));

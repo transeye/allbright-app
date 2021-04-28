@@ -9,7 +9,7 @@ import * as u from '../utils';
 import * as f from '../utils/firebase';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
-import * as Atoms from '../atoms';
+import * as A from '../atoms';
 import ImageInitials from '../components/ImageInitials';
 import Button, { TinyButton } from '../components/Button';
 
@@ -22,8 +22,8 @@ import Button, { TinyButton } from '../components/Button';
 export default function List(props) {
 
   const nav = Navi.useNavigation();
-  const userState = Recoil.useRecoilValue(Atoms.userState);
-  const [ connIds, setConnsIds ] = Recoil.useRecoilStateLoadable(Atoms.connIds);
+  const userState = Recoil.useRecoilValue(A.userState);
+  const [ connIds, setConnsIds ] = Recoil.useRecoilState(A.connIds);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const onPressInfo = () => nav.navigate('Profile', props);
   const desc = [props.jobTitle, props.jobCompany].filter(e => e).join(' - ');
@@ -50,7 +50,7 @@ export default function List(props) {
   function getInnerAction() {
 
     const id = props.uid ?? props.id;
-    const { state, isMe } = connIds.contents[id] ?? {};
+    const { state, isMe } = connIds[id] ?? {};
     const onPressChat = () => nav.navigate('ChatPane', {members: [props]});
     if (state === 'ACCEPTED') return (<TinyButton name={'MESSAGE'} onPress={onPressChat} />);
     if (state === 'PENDING' && isMe) return (<TinyButton name={'REQUESTED'} />);
@@ -67,9 +67,9 @@ export default function List(props) {
 
     setIsLoading(true);
     const id = props.uid ?? props.id;
-    const currConn = {...connIds.contents[id], state: 'ACCEPTED'};
+    const currConn = {...connIds[id], state: 'ACCEPTED'};
     await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
-    setConnsIds({ ...connIds.contents, [id]: currConn });
+    setConnsIds({ ...connIds, [id]: currConn });
     setIsLoading(false);
   }
 
@@ -90,7 +90,7 @@ export default function List(props) {
 
     setIsLoading(true);
     const result = await f.create('connections', payload.id, payload);
-    const nextConnsIds = { ...connIds.contents, [payload.receiverId]: { isMe: true, state: 'PENDING', id: payload.id } };
+    const nextConnsIds = { ...connIds, [payload.receiverId]: { isMe: true, state: 'PENDING', id: payload.id } };
     setConnsIds(nextConnsIds);
     setIsLoading(false);
   }

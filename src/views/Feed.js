@@ -67,7 +67,7 @@ const S = {};
 S.ScrollView = styled.ScrollView.attrs(p => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
-    paddingTop: 15
+    paddingTop: 0
   }]
 }))`
   flex: 1;

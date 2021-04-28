@@ -20,6 +20,7 @@ import * as I from '../components/Icons';
 import * as Imgs from '../assets/example/_index.js';
 import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
+import ConnectButton from '../components/ConnectButton';
 import ImageInitials from '../components/ImageInitials';
 import SisterBanner from '../components/SisterBanner';
 import * as Cards from '../components/Cards';
@@ -221,8 +222,9 @@ export function SectionPending(props) {
    *
    */
   function getPendingCard(elm, idx) {
-    const subProps = { key: idx, ...elm };
-    return (<Cards.Pending {...subProps} />);
+
+    const subProps = { key: idx, ...elm, ...elm.user };
+    return (<Cards.Sister {...subProps} />);
   }
 }
 
@@ -326,7 +328,7 @@ export function SectionRecommend(props) {
 export function SectionAccept(props) {
 
   const nav = Navi.useNavigation();
-  const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
+  const connIds = Recoil.useRecoilValue(Atoms.connIds);
   const [ users, setUsers ] = React.useState([]);
   const { ids, total } = React.useMemo(getPagination, [connIds]);
   React.useEffect(() => { getIdsData(); }, [ids]);
@@ -398,9 +400,7 @@ export function SectionAccept(props) {
           {elm.user?.jobIndustry}
         </T.C>
         <U.Space height={15} />
-        <TinyButton onPress={() => nav.push('ChatPane', {members: [elm.user]})}>
-          MESSAGE
-        </TinyButton>
+        <SA.ConnectButton id={elm.user?.id} />
       </SA.Container>
     );
   }
@@ -548,4 +548,8 @@ SA.Container = styled.View`
   flex-direction: column;
   justify-content: center;
   align-items: center;
+`;
+
+SA.ConnectButton = styled(ConnectButton)`
+  width: 120px;
 `;

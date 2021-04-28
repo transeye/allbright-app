@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { StyleSheet, Linking, ActivityIndicator } from 'react-native';
 import * as Nav from '@react-navigation/native';
@@ -12,6 +13,7 @@ import dayjs from 'dayjs';
 
 import config from '../../config';
 import * as utils from '../utils';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
@@ -44,6 +46,7 @@ export default function Course(props) {
   const paramsLesson = R.head(params.lessonActivitiesCollection.items);
   const videoRef = React.useRef(null);
   const navigation = Nav.useNavigation();
+  const setHasWatch = Recoil.useSetRecoilState(A.hasWatch);
   const [ rawData, setRawData ] = React.useState();
   const [ info, setInfo ] = React.useState(params);
   const [ currLesson, setCurrLesson ] = React.useState(paramsLesson);
@@ -128,6 +131,7 @@ export default function Course(props) {
     const data = await (await fetch(PATH_URL)).json();
     const HLS = data.request.files.hls;
     setVideoUrl(HLS.cdns[HLS.default_cdn].url);
+    setTimeout(() => setHasWatch(true));
   }
 
   /**

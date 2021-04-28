@@ -17,6 +17,7 @@ import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
+import ConnectButton from '../components/ConnectButton';
 import ImageInitials from '../components/ImageInitials';
 import Example from '../assets/images/41.png';
 
@@ -92,7 +93,7 @@ export default function Profile(props) {
         <U.Space height={10} />
         {isMe || (
           <S.ActionContainer>
-            {getActionBtn()}
+            <S.ConnectButton id={currInfo.id} />
             <U.Space width={10} />
             <Button isTertiary={true} onPress={onOptions} style={SS.sml}>
               <I.ThreeDots />
@@ -103,71 +104,6 @@ export default function Profile(props) {
       </S.ScrollView>
     </S.Container>
   );
-
-  /**
-   *
-   *
-   *
-   */
-  function getActionBtn() {
-
-    const { state, isMe } = connIds[currInfo?.id] ?? {};
-
-    if (state === 'PENDING' && isMe) return (
-      <Button name={'REQUESTED'} style={SS.btn} isTertiary={true} />
-    );
-
-    if (state === 'PENDING' && !isMe) return (
-      <React.Fragment>
-        <Button name={'ACCEPT'} style={SS.btn} onPress={onAccept} />
-        <U.Space width={10} />
-        <Button name={'REMOVE'} style={SS.btn} onPress={onRemove} isTertiary={true} />
-      </React.Fragment>
-    );
-
-    if (state === 'ACCEPTED') return (
-      <React.Fragment>
-        <Button isTertiary={true} style={SS.btn}>
-          CONNECTED
-        </Button>
-        <U.Space width={10} />
-        <Button onPress={onMessage} style={SS.btn}>
-          MESSAGE
-        </Button>
-      </React.Fragment>
-    );
-
-    return (
-      <Button isLoading={isLoading} style={SS.btn} onPress={onConnect}>
-        <T.C color={'rgb(255, 255, 255)'}>CONNECT</T.C>
-        <U.Space width={5} />
-        <I.Profile fill={'rgb(255, 255, 255)'} />
-      </Button>
-    );
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function onAccept() {
-
-    setIsLoading(true);
-    await u.pause(1000);
-    const currConn = {...connIds[currInfo.id], state: 'ACCEPTED'};
-    await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
-    const nextConnsIds = { ...connIds, [currInfo.id]: currConn };
-    setConnsIds(nextConnsIds);
-    setIsLoading(false);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function onRemove() {}
 
   /**
    *
@@ -237,41 +173,8 @@ export default function Profile(props) {
    *
    *
    */
-  async function onConnect() {
-
-    const payload = {
-      id: u.getRandomStr(28),
-      createdAt: dayjs().unix(),
-      receiverId: currInfo.id,
-      requesterId: userState.id,
-      state: 'PENDING',
-    };
-
-    setIsLoading(true);
-    const result = await f.create('connections', payload.id, payload);
-    const nextConnsIds = { ...connIds, [currInfo.id]: { isMe: true, state: 'PENDING', id: payload.id } };
-    await AsyncStorage.setItem(c.CACHE_CONNECTIONS_IDS, JSON.stringify(nextConnsIds));
-    setConnsIds(nextConnsIds);
-    setIsLoading(false);
-  }
-
-  /**
-   *
-   *
-   *
-   */
   function onBack() {
     props.navigation.goBack();
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function onMessage() {
-    const params = { members: [currInfo] };
-    nav.navigate('ChatPane', params);
   }
 
   /**
@@ -384,7 +287,11 @@ S.Section = styled.View`
 
 S.TinyButton = styled(TinyButton)`
   margin-left: auto;
+`;
 
+S.ConnectButton = styled(ConnectButton)`
+  flex: 1;
+  height: 45px;
 `;
 
 

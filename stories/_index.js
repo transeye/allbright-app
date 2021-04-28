@@ -9,7 +9,7 @@ import * as Theme from '../src/components/Theme';
 import * as c from '../src/constants';
 
 
-import CurrStory from './01.Icons';
+// import CurrStory from './01.Icons';
 // import CurrStory from './02.Button';
 // import CurrStory from './03.Input';
 // import CurrStory from './04.Reset';
@@ -61,6 +61,7 @@ import CurrStory from './01.Icons';
 // import CurrStory from './50.Cards';
 // import CurrStory from './51.ToDoCheckList';
 // import CurrStory from './52.Profile.Edit';
+import CurrStory from './53.Connect.Button';
 // import CurrStory from './99.Bench.Firebase';
 // import CurrStory from './99.Bench.Navigator';
 
@@ -78,6 +79,7 @@ export function SubStory() {
   const currTheme = isDark ? Theme.dark : Theme.light;
   const navTheme = isDark ? Theme.NavDark : Theme.NavLight;
   const setUserState = Recoil.useSetRecoilState(Atoms.userState);
+  const setConnIds = Recoil.useSetRecoilState(Atoms.connIds);
   const [ isLoading, setIsLoading ] = React.useState(true);
   React.useEffect(() => { onInit(); }, []);
   if (isLoading) return null;
@@ -98,7 +100,9 @@ export function SubStory() {
   async function onInit() {
 
     const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
+    const maybeConnsIds = await AsyncStorage.getItem(c.CACHE_CONNECTIONS_IDS);
     if (maybeUser) setUserState(JSON.parse(maybeUser));
+    if (maybeConnsIds) setConnIds(JSON.parse(maybeConnsIds));
     setTimeout(() => { setIsLoading(false); }, 0);
   }
 }

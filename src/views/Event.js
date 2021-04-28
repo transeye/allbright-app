@@ -277,8 +277,9 @@ export default function Event(props) {
    */
   async function getUsers() {
 
+    const ids = info.attendees.slice(0, 100);
     const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
-    const opts = { method: 'POST', body: JSON.stringify(info.attendees) };
+    const opts = { method: 'POST', body: JSON.stringify(ids) };
     const usersRaw = await (await fetch(PATH_URL, opts)).json();
     const users = usersRaw?.filter(e => e)?.map(toScoreProfile)?.sort(byRank);
     setUsers(users);

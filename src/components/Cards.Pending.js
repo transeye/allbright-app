@@ -17,6 +17,7 @@ import * as Imgs from '../assets/example/_index.js';
 import * as Atoms from '../atoms';
 import ImageInitials from '../components/ImageInitials';
 import Button, { TinyButton } from '../components/Button';
+import ConnectButton from './ConnectButton';
 
 
 /**
@@ -70,12 +71,7 @@ export default function Pending(props) {
       <T.C numberOfLines={1} textAlign={'center'} color={'rgb(65, 65, 67)'} opacity={0.7}>
         {props.user?.jobCompany?.toUpperCase()}
       </T.C>
-      <U.Space height={20} />
-      {props.isMe ? (
-        <S.FadeButton name={'REQUESTED'} />
-      ) : (
-        <S.Button isLoading={isLoading} name={'ACCEPT'} onPress={onAccept} />
-      )}
+      <S.ConnectButton id={props.user.id} />
     </S.Container>
   );
 
@@ -133,15 +129,6 @@ S.Close = styled.TouchableOpacity`
   top: 2px;
 `;
 
-S.Button = styled(Button)`
-  margin-top: auto;
-  width: 100px;
-  height: 35px;
-`;
-
-S.FadeButton = styled(Button)`
-  margin-top: auto;
-  width: 110px;
-  height: 35px;
-  background: rgb(137, 137, 137);
+S.ConnectButton = styled(ConnectButton)`
+  margin-top: 20px;
 `;

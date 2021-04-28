@@ -10,11 +10,11 @@ import * as R from 'ramda';
 
 import config from '../config';
 import * as c from './constants';
-import * as H from  './utils/hooks';
-import * as Atoms from './atoms';
+import * as H from './utils/hooks';
+import * as A from './atoms';
 import * as Theme from './components/Theme';
 import StackNavigator from './views/_index';
-import * as AuthContext from './components/AuthContext';
+import AsyncAtoms from './components/AsyncAtoms';
 import Notification from './components/Notification';
 
 
@@ -26,49 +26,30 @@ import Notification from './components/Notification';
  */
 export function SubAppCheckBelow() {
 
+  console.log(`SubAppCheckBelow:render`);
   const navRef = React.useRef();
   const routeRef = React.useRef();
   const isReadyRef = React.useRef();
   const currScheme = RN.useColorScheme();
   const appState = H.useAppState();
   const [ isLoading, setIsLoading ] = React.useState(true);
-  const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
-  const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
+  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   React.useEffect(() => { onConnect(); }, [userState, appState]);
-  React.useEffect(() => { onInit(); }, []);
 
   const isDark = (currScheme === 'dark');
   const currTheme = isDark ? Theme.dark : Theme.light;
   const currBar = isDark ? 'light-content' : 'dark-content';
-  if (isLoading) return null;
 
   return (
     <ThemeProvider theme={currTheme}>
       <StatusBar barStyle={currBar} />
+      <AsyncAtoms setIsLoading={setIsLoading} />
       <NavigationContainer {...getNavProps()}>
         <Notification {...getSubProps()} />
-        <StackNavigator />
+        {!isLoading && <StackNavigator />}
       </NavigationContainer>
     </ThemeProvider>
   );
-
-  /**
-   *
-   *
-   *
-   */
-  async function onInit() {
-
-    const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
-    const maybeIsBoarding = await AsyncStorage.getItem(c.IS_BOARDING);
-    RN.unstable_batchedUpdates(() => {
-      // console.log(`JSON.parse(maybeIsBoarding)`, JSON.parse(maybeIsBoarding));
-      // console.log(`JSON.parse(maybeUser)`, JSON.parse(maybeUser));
-      if (maybeUser && !R.isEmpty(JSON.parse(maybeUser))) setUserState(JSON.parse(maybeUser));
-      if (maybeIsBoarding) setIsBoarding(JSON.parse(maybeIsBoarding));
-      setTimeout(() => { setIsLoading(false); }, 0);
-    });
-  }
 
   /**
    *
@@ -106,7 +87,7 @@ export function SubAppCheckBelow() {
    */
   function onReady() {
     isReadyRef.current = true;
-    routeRef.current = navRef.current.getCurrentRoute().name;
+    routeRef.current = navRef?.current?.getCurrentRoute()?.name;
   }
 
   /**
@@ -117,7 +98,7 @@ export function SubAppCheckBelow() {
   async function onStateChange() {
 
     const prevName = routeRef.current;
-    const currName = navRef.current.getCurrentRoute().name;
+    const currName = navRef?.current?.getCurrentRoute()?.name;
     // if (prevName !== currName) console.log('currName:', currName);
     routeRef.current = currName;
   }

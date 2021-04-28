@@ -4,15 +4,18 @@ import styled from 'styled-components/native';
 import { Modal } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Notifications from 'expo-notifications';
+import * as Navi from '@react-navigation/native';
 import { StreamChat } from 'stream-chat';
+import * as R from 'ramda';
 
 import config from '../../config';
+import * as u from '../utils';
 import * as f from '../utils/firebase';
 import * as U from './Utils';
 import * as I from './Icons';
 import * as T from './Typography';
+import * as A from '../atoms';
 import SubMode from './SubMode';
-import * as Atoms from '../atoms';
 
 
 /**
@@ -57,10 +60,34 @@ const SECTIONS = [
  *
  *
  */
+const PROFILE_KEYS = [
+  'bio',
+  'jobTitle',
+  'jobLevel',
+  'jobCompany',
+  'jobIndustry',
+  'talkToMeAbout',
+  'instagram',
+  'website',
+  'linkedin',
+];
+
+
+/**
+ *
+ *
+ *
+ */
 export default function ToDoCheckList(props) {
 
-  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const nav = Navi.useNavigation();
+  const userState = Recoil.useRecoilValue(A.userState);
+  const connIds = Recoil.useRecoilValue(A.connIds);
+  const hasWatch = Recoil.useRecoilValue(A.hasWatch);
   const [ isOpen, setIsOpen ] = React.useState(false);
+  const [ dones, setDones ] = React.useState([]);
+  React.useState(() => { onCheckDone(); }, [userState, hasWatch, connIds]);
+  const isNotComplete = (dones.length < 4);
 
   return (
     <React.Fragment>
@@ -76,29 +103,60 @@ export default function ToDoCheckList(props) {
                 To do list:
               </T.H1B>
               <U.Space height={NOTCH ? 20 : 10} />
-              {SECTIONS.map((elm, idx) => (
-                <S.SectionContainer key={idx} onPress={onPressType(elm.tick)}>
-                  <U.Column>
-                    <T.H4 color={'white'}>{elm.title}</T.H4>
-                    {elm.sub && <T.CL color={'white'} opacity={0.7}>{elm.sub}</T.CL>}
-                  </U.Column>
-                  <S.TickWrapper />
-                </S.SectionContainer>
-              ))}
+              {SECTIONS.map(getSection)}
             </S.InnerContainer>
           </S.SuperContainer>
         </Modal>
       )}
-      <S.Container onPress={() => setIsOpen(true)}>
-        <T.H4 color={'white'}>
-          Your AllBright to do list
-        </T.H4>
-        <T.CS color={'white'}>
-          1/4 Complete
-        </T.CS>
-      </S.Container>
+      {isNotComplete && (
+        <S.Container onPress={() => setIsOpen(true)}>
+          <T.H4 color={'white'}>
+            Your AllBright to do list
+          </T.H4>
+          <T.CS color={'white'}>
+            {dones.length}/4 Complete
+          </T.CS>
+        </S.Container>
+      )}
     </React.Fragment>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getSection(elm, idx) {
+
+    const isDone = dones.includes(elm.tick);
+
+    return (
+      <S.SectionContainer key={idx} onPress={onPressType(elm.tick)}>
+        <U.Column>
+          <T.H4 color={'white'}>{elm.title}</T.H4>
+          {elm.sub && <T.CL color={'white'} opacity={0.7}>{elm.sub}</T.CL>}
+        </U.Column>
+        <S.TickWrapper isDone={isDone}>
+          {isDone && <I.Tick color={'rgba(250, 125, 0)'} />}
+        </S.TickWrapper>
+      </S.SectionContainer>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onCheckDone() {
+
+    const currDones = [];
+    if (!R.isEmpty(userState.pushTokens || [])) currDones.push('notifications');
+    if (!R.isEmpty(connIds)) currDones.push('connect');
+    if (Object.keys(userState).some(k => PROFILE_KEYS.includes(k))) currDones.push('profile');
+    if (hasWatch) currDones.push('academy');
+    setDones(currDones);
+  }
 
   /**
    *
@@ -108,10 +166,37 @@ export default function ToDoCheckList(props) {
   function onPressType(currTick) {
 
     return () => {
-
       if (currTick === 'notifications') return onNotifications();
+      if (currTick === 'connect') return onGoConnect();
+      if (currTick === 'academy') return onGoAcademy();
     };
   }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onGoConnect() {
+
+    setIsOpen(false);
+    await u.pause(500);
+    nav.navigate('Connect');
+  }
+
+
+  /**
+   *
+   *
+   *
+   */
+  async function onGoAcademy() {
+
+    setIsOpen(false);
+    await u.pause(500);
+    nav.navigate('Academy');
+  }
+
 
   /**
    *
@@ -183,6 +268,7 @@ S.Container = styled.TouchableOpacity`
   background: rgb(6, 189, 182);
   border-radius: 8px;
   margin: 0px 15px;
+  margin-top: 15px;
 `;
 
 
@@ -237,4 +323,8 @@ S.TickWrapper = styled.TouchableOpacity`
   height: 30px;
   border-radius: 20px;
   margin-left: 12px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 `;
