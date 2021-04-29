@@ -552,6 +552,8 @@ export function HeartActive(props) {
  */
 export function Heart(props) {
 
+  if (props.isActive) return <HeartActive {...props} />
+
   return (
     <Svg width="20" height="20" viewBox="0 0 20 20" fill="none" {...props}>
       <S.Path

@@ -4,17 +4,17 @@ import styled from 'styled-components/native';
 import { StyleSheet, Dimensions } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
+import * as R from 'ramda';
 
 import * as s from '../utils/stream';
+import * as A from '../atoms';
 import * as U from './Utils';
 import * as T from './Typography';
 import * as I from './Icons';
 import Image from './Image';
-import * as Atoms from '../atoms';
 import ActivityHeader from './ActivityHeader';
 import ActivityComment from './ActivityComment';
 import RichText from './RichText';
-import * as AuthContext from './AuthContext';
 
 
 /**
@@ -34,37 +34,36 @@ const { width: WIDTH } = Dimensions.get('window');
 export default function Activity(props) {
 
   const nav = Navi.useNavigation();
-  const rawComms = props.latest_reactions?.comm;
-  const rawLikes = props.latest_reactions?.like;
-  const userState = Recoil.useRecoilValue(Atoms.userState);
-  const [ likes, setLikes ] = React.useState(props.latest_reactions?.like);
-  React.useEffect(() => { setLikes(rawLikes); }, [rawLikes]);
-  const count = React.useMemo(getSummary, [rawLikes, rawComms]);
-  const hasMe = React.useMemo(checkHasMe, [rawLikes, rawComms]);
+  const currAtom = A.onActivityWithId(props.id);
+  const userState = Recoil.useRecoilValue(A.userState);
+  const [ activity, setActivity ] = Recoil.useRecoilState(currAtom);
+  React.useEffect(() => { setActivity(props); }, []);
+  const likes = activity?.latest_reactions?.like;
+  const count = React.useMemo(getSummary, [activity]);
+  const hasMe = React.useMemo(checkHasMe, [activity]);
   const hasSummary = !!(count.like ?? count.comm);
-  const dataObj = JSON.parse(props?.object ?? '{}');
-  const urls = props?.assets?.map(elm => elm.url);
+  const urls = activity?.assets?.map(elm => elm.url);
 
   return (
     <S.Container activeOpacity={props.noLink ? 1 : 0.8} onPress={onPressActivity}>
-      <ActivityHeader {...props} />
+      <ActivityHeader {...activity} />
       <S.InnerContainer>
-        <RichText {...props} />
+        <RichText {...activity} />
         <U.Space height={10} />
         {urls && getImages()}
         <U.Space height={10} />
         {hasSummary && getReactionSummary()}
         <S.ActionContainer isShort={props.isShort}>
           <S.IconWrapper onPress={onPressLike}>
-            {hasMe ? <I.HeartActive style={{marginRight: 5}} /> : <I.Heart style={{marginRight: 5}} />}
+            <I.Heart isActive={hasMe} style={SS.mrg} />
             {count.like && <T.CMB>{count.like}</T.CMB>}
           </S.IconWrapper>
-          <S.IconWrapper onPress={() => nav.push('Activity', props)}>
-            <I.Write style={{marginRight: 5}} />
+          <S.IconWrapper onPress={() => nav.push('Activity', activity)}>
+            <I.Write style={SS.mrg} />
             {count.comm && <T.CMB>{count.comm}</T.CMB>}
           </S.IconWrapper>
         </S.ActionContainer>
-        {props.isShort || <ActivityComment {...props} />}
+        {props.isShort || <ActivityComment id={activity.id} setCurrReply={props.setCurrReply} />}
       </S.InnerContainer>
     </S.Container>
   );
@@ -140,8 +139,11 @@ export default function Activity(props) {
    */
   function getLikeText() {
 
+    const byNotMe = e => e.user_id !== userState.id;
+
     if (hasMe && count?.like === 1) return 'You';
-    const currUser = likes[0]?.user?.data;
+    const [ currLike ] = likes.filter(byNotMe);
+    const currUser = currLike?.user?.data;
     const first = currUser?.firstName;
     const last = currUser?.lastName?.length > 20 ? '' : currUser?.lastName;
     const fullName = (first + ' ' + last).trim();
@@ -158,9 +160,8 @@ export default function Activity(props) {
    *
    */
   function getSummary() {
-
-    const like = Math.max(rawLikes?.length || 0, props.reaction_counts?.like || 0) || undefined;
-    const comm = Math.max(rawComms?.length || 0, props.reaction_counts?.comm || 0) || undefined;
+    const like = Math.max(activity?.reaction_counts?.like || 0) || undefined;
+    const comm = Math.max(activity?.reaction_counts?.comm || 0) || undefined;
     return { like, comm };
   }
 
@@ -190,14 +191,13 @@ export default function Activity(props) {
       const [ reaction ] = likes.filter(isMe);
       await client.reactions.delete(reaction.id);
     } else {
-      const targetFeeds = ['notification:' + props.actor.id];
-      const args = ['like', props.id, null, {targetFeeds}];
+      const targetFeeds = ['notification:' + activity.actor.id];
+      const args = ['like', activity.id, null, {targetFeeds}];
       await client.reactions.add(...args);
     }
 
-    const opts = {activity_id: props.id, kind: 'like', limit: 50};
-    const rawRes = await client.reactions.filter(opts);
-    setLikes(rawRes.results);
+    const data = await getActivity();
+    return setActivity(R.head(data.results));
   }
 
   /**
@@ -207,7 +207,31 @@ export default function Activity(props) {
    */
   function onPressActivity() {
     if (props.noLink) return;
-    nav.push('Activity', props);
+    nav.push('Activity', activity);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function getActivity() {
+
+    const reactions = {
+      own: true,
+      counts: true,
+      recent: true
+    };
+
+    const opts = {
+      enrich: true,
+      id_gte: activity.id,
+      id_lte: activity.id,
+      reactions,
+    };
+
+    const client = await s.connect();
+    return await client.feed('public', 'base').get(opts);
   }
 }
 
@@ -217,6 +241,7 @@ export default function Activity(props) {
  *
  */
 const SS = StyleSheet.create({
+  mrg: { marginRight: 5 },
   one: { height: 150, borderRadius: 5, marginHorizontal: 3 },
   due: { width: (WIDTH / 2) - 5, height: 150, borderRadius: 4 },
 });

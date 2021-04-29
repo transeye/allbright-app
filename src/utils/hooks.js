@@ -266,7 +266,7 @@ export function useStreamFeed(name, id, topOpts={}) {
     if (maybeCache) { setData(JSON.parse(maybeCache)); setIsLoading(false); }
 
     const currClient = await s.connect();
-    const baseOpts = {limit: 10, reactions: { recent: true, counts: true }};
+    const baseOpts = {limit: 20, reactions: { recent: true, counts: true }};
     const currOpts = R.mergeDeepRight(baseOpts, topOpts);
     const currRes = await currClient?.feed(name, id).get(currOpts);
     await AsyncStorage.setItem(currKey, JSON.stringify(currRes));

@@ -86,3 +86,14 @@ export const bookmarks = Recoil.atom({
     await AsyncStorage.setItem(c.BOOK_MARKS, txtValue);
   })]
 });
+
+
+/**
+ *
+ *
+ *
+ */
+export const onActivityWithId = R.memoizeWith(R.identity, id => Recoil.atom({
+  key: `activity:${id}`,
+  default: undefined,
+}));

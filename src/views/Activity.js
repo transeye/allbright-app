@@ -7,7 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as R from 'ramda';
 
 import * as s from '../utils/stream';
-import * as Atoms from '../atoms';
+import * as A from '../atoms';
 import * as T from '../components/Typography';
 import { TinyButton } from '../components/Button';
 import { BasicHeader } from '../components/Header';
@@ -32,8 +32,8 @@ const NOTCH = DeviceInfo.hasNotch();
 export default function ActivityPage(props) {
 
   const params = props.route.params;
+  const [ activity, setActivity ] = Recoil.useRecoilState(A.onActivityWithId(params.id));
   const [ isLoading, setIsLoading ] = React.useState(false);
-  const [ store, setStore ] = React.useState();
   const [ currReply, setCurrReply ] = React.useState();
   const [ textValue, setText ] = React.useState();
   React.useEffect(() => { onMountUpdate(); }, []);
@@ -69,10 +69,8 @@ export default function ActivityPage(props) {
    */
   function getInnerContent() {
 
-    const { id, ...info } = params;
-    if (R.isEmpty(info) && !store) return <ActivityLoading />;
-    const currStore = store || params;
-    const subProps = { ...currStore, noLink: true, isShort: false, setCurrReply };
+    if (!activity) return <ActivityLoading />;
+    const subProps = { ...activity, noLink: true, isShort: false, setCurrReply };
     return <Activity {...subProps} />;
   }
 
@@ -100,13 +98,11 @@ export default function ActivityPage(props) {
    *
    *
    */
-  async function onMountUpdate(isForce) {
+  async function onMountUpdate() {
 
-    const { id, ...info } = params;
-    const hasSomeInfo = !R.isEmpty(info);
-    if (hasSomeInfo || store) return;
+    if (activity) return console.log('NO RENDER');
     const data = await getActivity();
-    setStore(R.head(data?.results));
+    setActivity(R.head(data?.results));
   }
 
   /**
@@ -118,12 +114,11 @@ export default function ActivityPage(props) {
 
     setIsLoading(true);
     const client = await s.connect();
-    const currStore = store || params;
-    const targetFeeds = ['notification:' + currStore.actor.id];
-    const args = ['comm', currStore.id, {text: textValue}, {targetFeeds}];
+    const targetFeeds = ['notification:' + activity.actor.id];
+    const args = ['comm', activity.id, {text: textValue}, {targetFeeds}];
     await client.reactions.add(...args);
     const data = await getActivity();
-    setStore(R.head(data?.results));
+    setActivity(R.head(data?.results));
     setText(undefined);
     setIsLoading(false);
     Keyboard.dismiss();
@@ -144,7 +139,7 @@ export default function ActivityPage(props) {
     const data = await getActivity();
 
     RN.unstable_batchedUpdates(() => {
-      setStore(R.head(data?.results));
+      setActivity(R.head(data?.results));
       setText(undefined);
       setCurrReply(undefined);
       setIsLoading(false);

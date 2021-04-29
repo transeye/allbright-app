@@ -1,10 +1,13 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import { StyleSheet } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import updateLocalePlugin from 'dayjs/plugin/updateLocale';
 import relativeTimePlugin from 'dayjs/plugin/relativeTime';
 import dayjs from 'dayjs';
 
+import * as A from '../atoms';
 import * as U from './Utils';
 import * as T from './Typography';
 import ImageInitials from './ImageInitials';
@@ -50,7 +53,9 @@ const relativeTime = {
  */
 export default function ActivityComment(props) {
 
-  const comm = props.latest_reactions.comm;
+  const currAtom = A.onActivityWithId(props.id);
+  const activity = Recoil.useRecoilValue(currAtom);
+  const comm = activity?.latest_reactions?.comm;
   if (!comm) return null;
 
   return (
@@ -101,9 +106,9 @@ export function Comment(props) {
         <T.CM>{props.data.text}</T.CM>
         <S.SubInnerInfo>
           <T.CS>{time}</T.CS>
-          <T.C style={{marginLeft: 20, color: 'rgb(65, 65, 67)'}} onPress={onStartReply}>
+          <TT.C onPress={onStartReply}>
             REPLY
-          </T.C>
+          </TT.C>
         </S.SubInnerInfo>
         {getMaybeMore()}
       </S.InnerInfo>
@@ -119,10 +124,8 @@ export function Comment(props) {
 
     if (isView) return replies?.map(getReply);
     if (!numReplies) return null;
-
-    const subProps = {
-      onPress: () => setIsView(true),
-    };
+    const onPress = () => setIsView(true);
+    const subProps = { onPress };
 
     return (
       <S.TinyButton {...subProps}>
@@ -239,4 +242,17 @@ SR.Container = styled.View`
 SR.InnerInfo = styled.View`
   flex-shrink: 1;
   margin-left: 10px;
+`;
+
+
+/**
+ *
+ *
+ *
+ */
+const TT = {};
+
+TT.C = styled(T.C)`
+  margin-left: 20px;
+  color: rgb(65, 65, 67);
 `;
