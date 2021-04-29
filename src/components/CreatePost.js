@@ -70,9 +70,9 @@ export default function CreatePost(props) {
               <I.Cross width={30} height={30} />
             </S.CloseWrapper>
             <T.H3>Create post</T.H3>
-            <Button isLoading={isLoading} onPress={onPost} style={{width: 70, borderRadius: 20, height: 32}}>
+            <S.Button isLoading={isLoading} onPress={onPost}>
               <TT.H4>Post</TT.H4>
-            </Button>
+            </S.Button>
           </U.ThreeColumns>
         </S.HeaderContainer>
         <S.ScrollView>
@@ -183,7 +183,7 @@ export default function CreatePost(props) {
   async function getCurrImages() {
 
     const res = await u.mapAsync(currentPhotos, async file => await f.upload(file));
-    return res.map(e => ({type: 'image', url:  `${f.baseImage}/${e.name}_400x400?alt=media`}));
+    return res.map(e => ({type: 'image', url: `${f.baseImage}/${e.name}_400x400?alt=media`}));
   }
 
   /**
@@ -412,6 +412,12 @@ S.Option = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
+`;
+
+S.Button = styled(Button)`
+  width: 70px;
+  border-radius: 20px;
+  height: 32px;
 `;
 
 
