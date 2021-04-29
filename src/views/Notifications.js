@@ -14,6 +14,7 @@ import * as c from '../constants';
 import * as s from '../utils/stream';
 import * as A from '../atoms';
 import * as H from '../utils/hooks';
+import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import { BasicHeader } from '../components/Header';
@@ -57,16 +58,37 @@ export default function Notifications(props) {
 
   const opts = { mark_seen: true };
   const userState = Recoil.useRecoilValue(A.userState);
-  const { store } = H.useStreamFeed('notification', userState.id, opts);
+  const { isLoading, store } = H.useStreamFeed('notification', userState.id, opts);
 
   return (
     <S.Container>
       <BasicHeader name={'Notifications'} />
       <S.ScrollView showsVerticalScrollIndicator={false}>
-        {store?.results?.map(elm => <Notification key={elm.id} {...elm} />)}
+        {getInnerContent()}
       </S.ScrollView>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getInnerContent() {
+
+    if (isLoading) return (<S.ActivityIndicator />);
+
+    if (R.isEmpty(store?.results)) {
+      return (
+        <S.EmptyContainer>
+          <U.Space height={20} />
+          <T.CM>No notifications.</T.CM>
+        </S.EmptyContainer>
+      );
+    };
+
+    return store?.results?.map(elm => <Notification key={elm.id} {...elm} />);
+  }
 }
 
 
@@ -202,6 +224,16 @@ const S = {};
 
 S.Container = styled.View`
   flex: 1;
+`;
+
+S.ActivityIndicator = styled.ActivityIndicator`
+  margin-top: 20px;
+`;
+
+S.EmptyContainer = styled.View`
+  display: flex;
+  align-items: center;
+  padding-top: 50px;
 `;
 
 S.ScrollView = styled.ScrollView`

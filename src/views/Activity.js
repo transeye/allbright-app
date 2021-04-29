@@ -100,7 +100,7 @@ export default function ActivityPage(props) {
    */
   async function onMountUpdate() {
 
-    if (activity) return console.log('NO RENDER');
+    if (activity) return console.log('ActivityPage:noRender');
     const data = await getActivity();
     setActivity(R.head(data?.results));
   }

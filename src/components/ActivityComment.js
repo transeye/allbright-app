@@ -33,7 +33,7 @@ dayjs.extend(relativeTimePlugin);
 const relativeTime = {
   past: '%s',
   s:    '%ds',
-  m:    '%dm',
+  m:    '%ds',
   mm:   '%dm',
   h:    '1h',
   hh:   '%dh',

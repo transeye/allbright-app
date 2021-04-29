@@ -56,6 +56,7 @@ export default function Course(props) {
   const title = currLesson?.activityTitle ?? info?.activityTitle;
   const maxLetter = DeviceInfo.hasNotch() ? 30 : 25;
   const worksheet = rawData?.lesson?.courseWorksheet?.url;
+  const lessonTxt = currLesson?.activityIntroduction?.json?.content?.map(onOnlyText)?.join('\n\n')?.trim();
 
   return (
     <S.Container>
@@ -76,9 +77,7 @@ export default function Course(props) {
         <S.InnerPadding>
           <T.H3>{title}</T.H3>
           <U.Space height={10} />
-          <T.CL opacity={0.7}>
-            {info?.lessonIntroductionText}
-          </T.CL>
+          <T.CL opacity={0.7}>{lessonTxt ?? info?.lessonIntroductionText}</T.CL>
           {/* <Markdown style={SS}>{info.lessonIntroductionText}</Markdown> */}
           <S.Activities>
             {info?.lessonActivitiesCollection?.items?.map(getActivity)}
@@ -98,6 +97,16 @@ export default function Course(props) {
       </S.ScrollView>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function onOnlyText(elm) {
+
+    return elm.content.map(e => e?.value || '');
+  }
 
   /**
    *
@@ -248,9 +257,8 @@ export function AuthorBio(props) {
         </S.InnerInfo>
       </U.Row>
       <U.Space height={10} />
-      <T.CL opacity={1}>
-        {paragraphs?.map(onOnlyText)}
-      </T.CL>
+      <T.CL opacity={1}>{paragraphs?.map(onOnlyText)}</T.CL>
+      {/* <Markdown style={SS}>{paragraphs?.map(onOnlyText) ?? ''}</Markdown> */}
       <U.Space height={10} />
     </S.InnerContainer>
   );
@@ -262,7 +270,7 @@ export function AuthorBio(props) {
    */
   function onOnlyText(elm) {
 
-    return elm.content.map(e => e.value);
+    return elm.content.map(e => e?.value || '');
   }
 }
 

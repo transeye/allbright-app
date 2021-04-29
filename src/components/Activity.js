@@ -58,7 +58,7 @@ export default function Activity(props) {
             <I.Heart isActive={hasMe} style={SS.mrg} />
             {count.like && <T.CMB>{count.like}</T.CMB>}
           </S.IconWrapper>
-          <S.IconWrapper onPress={() => nav.push('Activity', activity)}>
+          <S.IconWrapper onPress={onPressActivity}>
             <I.Write style={SS.mrg} />
             {count.comm && <T.CMB>{count.comm}</T.CMB>}
           </S.IconWrapper>
