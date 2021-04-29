@@ -127,7 +127,8 @@ export function useWatchChannel(opts) {
   const [ onlineStatus, setOnlineStatus ] = React.useState();
   const [ messages, setMessages ] = React.useState(opts?.messages?.map(toChatPaneFormat) ?? []);
   const [ channel, setChannel ] = React.useState();
-  React.useEffect(onAttach, []);
+  React.useEffect(() => { onInitChannel(); }, []);
+  React.useEffect(onAttach, [channel]);
 
   /**
    *
@@ -146,33 +147,37 @@ export function useWatchChannel(opts) {
    *
    *
    */
-  function onAttach() {
+  async function onInitChannel() {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
+    if (!client._user) await client.connectUser({id: userState.id}, token);
     const currIds = R.uniq(R.pluck('id', [...opts.members, userState]));
     const currChannel = client.channel('messaging', {members: currIds});
-    setChannel(currChannel);
+    const state = await currChannel.watch({presence: true});
+    await currChannel.markRead();
+    RN.unstable_batchedUpdates(() => { onParseState(state); setChannel(currChannel); });
+  }
 
-    // const queries = currIds.map(elm => ({members: { '$in': [ elm ]}}));
-    // client.queryChannels({'$and': queries}).then(maybe => console.log(maybe));
+  /**
+   *
+   *
+   *
+   */
+  function onAttach() {
 
-    (async function getChannelConnection() {
-      const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
-      if (!client._user) await client.connectUser({id: userState.id}, token);
-      currChannel.watch({presence: true}).then(onParseState);
-      await currChannel.markRead();
-    })();
-
+    if (!channel) return; // wait to load
+    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     client.on('user.presence.changed', onPresence);
-    currChannel.on('typing.start', onTypingStart);
-    currChannel.on('typing.stop', onTypingStop);
-    currChannel.on('message.new', onNewMessage);
+    channel.on('typing.start', onTypingStart);
+    channel.on('typing.stop', onTypingStop);
+    channel.on('message.new', onNewMessage);
 
     return () => {
       client.off('user.presence.changed', onPresence);
-      currChannel.off('typing.start', onTypingStart);
-      currChannel.off('typing.stop', onTypingStop);
-      currChannel.off('message.new', onNewMessage);
+      channel.off('typing.start', onTypingStart);
+      channel.off('typing.stop', onTypingStop);
+      channel.off('message.new', onNewMessage);
     };
 
     /**
@@ -184,20 +189,20 @@ export function useWatchChannel(opts) {
     function onTypingStart(evt) { evt.user.id !== userState.id && setIsTyping(true); }
     function onTypingStop(evt) { setIsTyping(false); }
     function onPresence(evt) { onParseState({members: [evt]}); }
+  }
 
-    /**
-     *
-     *
-     *
-     */
-    function onParseState(currState) {
+  /**
+   *
+   *
+   *
+   */
+  function onParseState(currState) {
 
-      const [ { user } ] = currState.members.filter(e => e.user.id !== userState.id);
-      if (user.online) return setOnlineStatus('online');
-      if (user.last_active) return setOnlineStatus(dayjs(user.last_active).calendar(null, TIME_ONLINE));
-      if (user.updated_at) return setOnlineStatus(dayjs(user.updated_at).calendar(null, TIME_ONLINE));
-      setOnlineStatus(dayjs(user.created_at).calendar(null, TIME_ONLINE));
-    }
+    const [ { user } ] = currState.members.filter(e => e.user.id !== userState.id);
+    if (user.online) return setOnlineStatus('online');
+    if (user.last_active) return setOnlineStatus(dayjs(user.last_active).calendar(null, TIME_ONLINE));
+    if (user.updated_at) return setOnlineStatus(dayjs(user.updated_at).calendar(null, TIME_ONLINE));
+    setOnlineStatus(dayjs(user.created_at).calendar(null, TIME_ONLINE));
   }
 
   /**

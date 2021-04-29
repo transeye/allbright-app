@@ -2,6 +2,7 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import DeviceInfo from 'react-native-device-info';
 import * as Nav from '@react-navigation/native';
 import * as stream from 'getstream';
 import * as R from 'ramda';
@@ -11,9 +12,10 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import config from '../../config';
 import * as c from '../constants';
 import * as s from '../utils/stream';
+import * as A from '../atoms';
 import * as H from '../utils/hooks';
+import * as I from '../components/Icons';
 import * as T from '../components/Typography';
-import * as Atoms from '../atoms';
 import { BasicHeader } from '../components/Header';
 import ImageInitials from '../components/ImageInitials';
 
@@ -24,6 +26,14 @@ import ImageInitials from '../components/ImageInitials';
  *
  */
 dayjs.extend(relativeTime);
+
+
+/**
+ *
+ *
+ *
+ */
+const NOTCH = DeviceInfo.hasNotch();
 
 
 /**
@@ -46,7 +56,7 @@ const COLORS = {
 export default function Notifications(props) {
 
   const opts = { mark_seen: true };
-  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const userState = Recoil.useRecoilValue(A.userState);
   const { store } = H.useStreamFeed('notification', userState.id, opts);
 
   return (
@@ -68,17 +78,21 @@ export default function Notifications(props) {
 export function Notification(props) {
 
   const nav = Nav.useNavigation();
-  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ isRead, setIsRead ] = React.useState(props.is_read);
   const ago = dayjs(props.updated_at).fromNow();
   const actor = R.head(props.activities)?.actor.data;
   const currId = React.useMemo(getActivity, []);
+  const isLike = (props.verb === 'like');
+  const isComm = (props.verb === 'comm');
+  const isRepl = (props.verb === 'reply');
+  const isMent = (props.verb === 'mention');
 
   return (
     <S.InnerContainer key={props.id} onPress={onPress}>
       <S.ImageContainer>
         <ImageInitials size={'xl'} {...actor} />
-        <S.Cirlce bg={COLORS[props.verb]} />
+        <S.Cirlce>{getActionIcon()}</S.Cirlce>
       </S.ImageContainer>
       <S.InfoContainer>
         <TT.T numberOfLines={3}>
@@ -93,6 +107,19 @@ export function Notification(props) {
       </S.UnreadContainer>
     </S.InnerContainer>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getActionIcon() {
+
+    if (isLike) return <I.HeartActive size={14} />;
+    if (isComm) return <I.Comm size={16} />;
+    if (isRepl) return <I.Comm size={16} />;
+    return null;
+  }
 
   /**
    *
@@ -131,11 +158,6 @@ export function Notification(props) {
     const preview = object[object.verb].replace(/\n/g, ' ');
     const actors = props.activities.map(elm => elm.actor.data);
     const [ name, ...others ] = R.pluck('name', actors);
-
-    const isLike = (props.verb === 'like');
-    const isComm = (props.verb === 'comm');
-    const isReply = (props.verb === 'reply');
-    const isMention = (props.verb === 'mention');
     const isOne = (activity_count === 1);
     const isTwo = (activity_count === 2);
 
@@ -153,13 +175,13 @@ export function Notification(props) {
       return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} commented your post: "{preview}"</>;
     }
 
-    if (isReply) {
+    if (isRepl) {
       if (isOne) return <><TT.TB>{name}</TT.TB> replied to your comment: "{preview}"</>;
       if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> replied to your comment: "{preview}"</>;
       return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} commented your post: "{preview}"</>;
     }
 
-    if (isMention) {
+    if (isMent) {
       if (isOne) return <><TT.TB>{name}</TT.TB> mentioned you in their post: "{preview}"</>;
       if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> mentioned you: "{preview}"</>;
     }
@@ -203,13 +225,20 @@ S.ImageContainer = styled.View`
 
 S.Cirlce = styled.View`
   position: absolute;
-  top: 35px;
+  top: 30px;
   right: -5px;
-  width: 26px;
-  height: 26px;
-  border-radius: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 20px;
   z-index: 1;
-  ${p => p.bg && `background: ${p.bg};`}
+  background: ${p => p.theme.bg.primo};
+  border: 1px solid ${p => p.theme.bg.due};
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding-top: ${NOTCH ? 3 : 0}px;
+  padding-left: ${NOTCH ? 1 : 0}px;
 `;
 
 S.InfoContainer = styled.View`

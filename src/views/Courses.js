@@ -176,7 +176,7 @@ export default function Courses(props) {
   async function onGetCourses() {
 
     const maybeCache = await AsyncStorage.getItem(c.CACHE_COURSES);
-    // if (maybeCache) { setCourses(JSON.parse(maybeCache)); setIsLoading(false); }
+    if (maybeCache) { setCourses(JSON.parse(maybeCache)); setIsLoading(false); }
 
     const PATH_URL_A = config.BASE_PATH + '/api/content?courses=true';
     const PATH_URL_B = config.BASE_PATH + '/api/content?collections=true';

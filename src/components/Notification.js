@@ -3,8 +3,6 @@ import styled from 'styled-components/native';
 import * as Nav from '@react-navigation/native';
 import * as Notifications from 'expo-notifications';
 
-import * as AuthContext from './AuthContext';
-
 
 /**
  *
@@ -33,9 +31,7 @@ Notifications.setNotificationHandler({
  */
 export default function Notification(props) {
 
-  const auth = React.useContext(AuthContext.Context);
   React.useEffect(onReadyMount, [props.isReadyRef]);
-
   return null;
 
   /**

@@ -535,7 +535,7 @@ export function ThreeDots(props) {
 export function HeartActive(props) {
 
   return (
-    <Svg width="20" height="20" viewBox="0 0 20 20" fill="none" {...props}>
+    <Svg width={props.size || 20} height={props.size || 20} viewBox="0 0 20 20" fill="none" {...props}>
       <Path
         d="M14.5 0.825195C12.76 0.825195 11.09 1.6352 10 2.9152C8.91 1.6352 7.24 0.825195 5.5 0.825195C2.42 0.825195 0 3.2452 0 6.3252C0 10.1052 3.4 13.1852 8.55 17.8652L10 19.1752L11.45 17.8552C16.6 13.1852 20 10.1052 20 6.3252C20 3.2452 17.58 0.825195 14.5 0.825195Z"
         fill="#EB5757"
@@ -581,6 +581,26 @@ export function Write(props) {
         fillRule="evenodd"
         clipRule="evenodd"
         d="M4 2h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H6l-4 4V4c0-1.1.9-2 2-2zm2 14h14V4H4v14l2-2z"
+      />
+    </Svg>
+  );
+}
+
+
+/**
+ *
+ *
+ *
+ */
+export function Comm(props) {
+
+  const currSize = props.size || 18;
+
+  return (
+    <Svg width={currSize} height={currSize} viewBox="0 0 18 18" {...props}>
+      <Path
+        d="M1.5075 3C1.5075 2.175 2.175 1.5 3 1.5H15C15.825 1.5 16.5 2.175 16.5 3V12C16.5 12.825 15.825 13.5 15 13.5H4.5L1.5 16.5L1.5075 3Z"
+        fill="#06BDB6"
       />
     </Svg>
   );

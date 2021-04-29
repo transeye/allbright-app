@@ -231,6 +231,7 @@ export default function Activity(props) {
     };
 
     const client = await s.connect();
+    const args = activity?.from?.split(':');
     return await client.feed('public', 'base').get(opts);
   }
 }

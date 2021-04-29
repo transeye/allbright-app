@@ -10,6 +10,7 @@ import * as c from '../constants';
 import config from '../../config';
 import * as f from '../utils/firebase';
 import * as stream from '../utils/stream';
+import * as A from '../atoms';
 import * as H from '../utils/hooks';
 import * as I from '../components/Icons';
 import * as U from '../components/Utils';
@@ -19,7 +20,6 @@ import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import { BasicHeader } from '../components/Header';
 import Activity from '../components/Activity';
-import * as Atoms from '../atoms';
 
 
 /**
@@ -32,7 +32,7 @@ export default function Group(props) {
 
   const nav = Navi.useNavigation();
   const info = props.route.params;
-  const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
+  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const [ isBtnLoading, setIsBtnLoading ] = React.useState(false);
   const { isLoading, onRefresh, store } = H.useStreamFeed('public', info.id);
   const isMember = userState?.groups?.includes(info.id);
