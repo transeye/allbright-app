@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import RN, { Alert } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Purchases, { PURCHASE_TYPE } from 'react-native-purchases';
 import * as Navi from '@react-navigation/native';
 
 import config from '../../config';
@@ -67,6 +68,7 @@ export default function Subscribe(props) {
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ currSel, setCurrSel ] = React.useState('HIGH');
   const onTerms = () => RN.Linking.openURL(LINK_TERMS);
+  React.useEffect(() => { onInit(); }, []);
 
   return (
     <S.Container>
@@ -121,6 +123,17 @@ export default function Subscribe(props) {
         <T.CM>{text}</T.CM>
       </S.RowContainer>
     );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onInit() {
+
+    const STR = JSON.stringify(Object.keys(Purchases), null, 2);
+    console.log(`Object.keys(Purchases)`, STR);
   }
 
   /**
