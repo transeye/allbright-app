@@ -3,11 +3,12 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
 
+import * as u from '../utils';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import { BasicHeader } from '../components/Header';
-import * as Atoms from '../atoms';
 
 
 /**
@@ -18,11 +19,12 @@ import * as Atoms from '../atoms';
 export default function Membership(props) {
 
   const nav = Navi.useNavigation();
-  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
+  const [ isLoading, setIsLoading ] = React.useState(false);
 
   return (
     <S.Container>
-      <BasicHeader {...props} name={'Membership'} />
+      <BasicHeader name={'Membership'} />
       <S.Section>
         <T.XS>Membership status</T.XS>
         <U.Row>
@@ -62,9 +64,11 @@ export default function Membership(props) {
    *
    *
    */
-  function onPressAction() {
+  async function onPressAction() {
 
     if (!userState.isPaid) return nav.navigate('Subscribe');
+    await u.pause(1500);
+    setUserState({...userState, isPaid: false});
   }
 }
 

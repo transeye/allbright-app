@@ -6,13 +6,14 @@ import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 
+import config from '../../config';
 import * as u from '../utils';
 import * as c from '../constants';
 import * as f from '../utils/firebase';
+import * as A from '../atoms';
 import * as I from '../components/Icons';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Atoms from '../atoms';
 import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
 
@@ -23,6 +24,18 @@ import { BasicHeader } from '../components/Header';
  *
  */
 const NOTCH = DeviceInfo.hasNotch();
+const LINK_TERMS = `${config.BASE_PATH}/terms-conditions`;
+
+
+/**
+ *
+ *
+ *
+ */
+const PRICE = {
+  H: { a: '£99.99', b:  '£8.33/MONTH' },
+  L: { a: '£39.99', b: '£13.33/MONTH' },
+};
 
 
 /**
@@ -31,7 +44,6 @@ const NOTCH = DeviceInfo.hasNotch();
  *
  */
 const COPY_TEXT = [
-  '14 day free trial - cancel any time',
   'Access to 150+ Academy training courses',
   'Advice from industry leaders and top coaches',
   'Weekly curated digital events',
@@ -51,9 +63,10 @@ const COPY_TEXT = [
 export default function Subscribe(props) {
 
   const nav = Navi.useNavigation();
-  const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
+  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ currSel, setCurrSel ] = React.useState('HIGH');
+  const onTerms = () => RN.Linking.openURL(LINK_TERMS);
 
   return (
     <S.Container>
@@ -71,21 +84,21 @@ export default function Subscribe(props) {
             <S.HighValueInner>
               <T.C>12 MONTHS</T.C>
               <U.Space height={5} />
-              <T.H2>£100</T.H2>
+              <T.H2>{PRICE.H.a}</T.H2>
               <U.Space height={5} />
-              <T.C>£8.33/Month</T.C>
+              <T.C>{PRICE.H.b}</T.C>
             </S.HighValueInner>
           </S.HighValue>
           <U.Space width={10} />
           <S.LowValue onPress={() => setCurrSel('LOW')} isSel={currSel === 'LOW'}>
             <T.C>3 MONTHS</T.C>
             <U.Space height={5} />
-            <T.H2>£40</T.H2>
+            <T.H2>{PRICE.L.a}</T.H2>
             <U.Space height={5} />
-            <T.C>£13.33/Month</T.C>
+            <T.C>{PRICE.L.b}</T.C>
           </S.LowValue>
         </S.RowOptions>
-        <T.CS style={{textAlign: 'center'}}>
+        <T.CS onPress={onTerms} style={{textAlign: 'center'}}>
           Terms & Conditions
         </T.CS>
         <S.Button isLoading={isLoading} onPress={onTrySubscribe}>
