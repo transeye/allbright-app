@@ -315,7 +315,7 @@
 						TestTargetID = 13B07F861A680F5B00A75B9A;
 					};
 					13B07F861A680F5B00A75B9A = {
-						DevelopmentTeam = 37976B27YL;
+						DevelopmentTeam = 942W94A2GU;
 						LastSwiftMigration = 1120;
 					};
 					2D02E47A1E0B4A5D006451C7 = {
@@ -690,17 +690,18 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = TestyTest/TestyTest.entitlements;
-				CURRENT_PROJECT_VERSION = 94;
-				DEVELOPMENT_TEAM = 37976B27YL;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 942W94A2GU;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = TestyTest/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 11;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.besart.allbright.test;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mightybell.allbright;
 				PRODUCT_NAME = TestyTest;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -716,16 +717,17 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = TestyTest/TestyTest.entitlements;
-				CURRENT_PROJECT_VERSION = 94;
-				DEVELOPMENT_TEAM = 37976B27YL;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 942W94A2GU;
 				INFOPLIST_FILE = TestyTest/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 11;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.besart.allbright.test;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mightybell.allbright;
 				PRODUCT_NAME = TestyTest;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
