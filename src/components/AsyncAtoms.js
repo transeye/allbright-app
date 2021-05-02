@@ -2,7 +2,9 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import RN from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Purchases, { PURCHASE_TYPE } from 'react-native-purchases';
 
+import config from '../../config';
 import * as c from '../constants';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
@@ -55,9 +57,11 @@ export default function AsyncAtoms(props) {
    */
   async function onUserChange() {
 
-    console.log('AsyncAtoms:onUserChange');
     if (!userState?.id) return;
     const connsIds = await f.getConnections();
+    await Purchases.setup(config.REVENUE_CAT, userState?.id);
+    const payInfo = await Purchases.getPurchaserInfo();
+    console.log(`payInfo`, JSON.stringify(payInfo, null, 2));
 
     RN.unstable_batchedUpdates(() => {
       setConnIds(connsIds)

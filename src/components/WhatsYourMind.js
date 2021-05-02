@@ -5,7 +5,6 @@ import * as U from './Utils';
 import * as T from './Typography';
 import * as I from  './Icons';
 import ImageInitials from './ImageInitials';
-import * as AuthContext from './AuthContext';
 import CreatePost from './CreatePost';
 
 

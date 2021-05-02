@@ -10,7 +10,6 @@ import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import Button from '../components/Button';
 import Input from '../components/Input';
-import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -282,7 +281,6 @@ export function Industry(props) {
  */
 export function Picture(props) {
 
-  const auth = React.useContext(AuthContext.Context);
   const nav = props.navigation;
 
   return (
@@ -306,15 +304,6 @@ export function Picture(props) {
       </S.SubContainer>
     </S.Container>
   );
-
-  /**
-   *
-   *
-   *
-   */
-  function onContinue() {
-    auth.onRegister();
-  }
 }
 
 

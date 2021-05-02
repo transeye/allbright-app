@@ -1,7 +1,5 @@
 import React from 'react';
 import styled from 'styled-components/native';
-
-import * as AuthContext from '../src/components/AuthContext';
 import WhatsYourMind from '../src/components/WhatsYourMind';
 
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import RN, { RefreshControl } from 'react-native';
+import RN, { RefreshControl, FlatList } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 
@@ -26,16 +26,18 @@ import ToDoCheckList from '../components/ToDoCheckList';
  */
 export default function Feed(props) {
 
-  const { isLoading, onRefresh, store } = H.useStreamFeed('public', 'base');
+  const { store, onNext } = H.useStreamFeed('public', 'base');
 
   return (
-    <S.ScrollView refreshControl={<RefreshControl refreshing={isLoading} onRefresh={onRefresh} />}>
-      <ToDoCheckList />
-      <U.Space height={5} />
-      <WhatsYourMind toFeed={'public:base'} />
-      <U.Space height={5} />
-      {store?.results?.reduce(getSingleFeed, []) ?? <Placeholders />}
-    </S.ScrollView>
+    <S.FlatList
+      ListHeaderComponent={renderHeader()}
+      ListEmptyComponent={<Placeholders />}
+      onEndReached={onNext}
+      onEndReachedThreshold={0.8}
+      data={store?.results}
+      renderItem={renderItem}
+      keyExtractor={e => e.id}
+    />
   );
 
   /**
@@ -43,15 +45,31 @@ export default function Feed(props) {
    *
    *
    */
-  function getSingleFeed(acc, elm, idx) {
+  function renderHeader() {
+
+    return (
+      <S.Header>
+        <ToDoCheckList />
+        <U.Space height={5} />
+        <WhatsYourMind toFeed={'public:base'} />
+        <U.Space height={5} />
+      </S.Header>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function renderItem(elm, idx) {
 
     // if (idx > 0 && idx % 2 === 0) {
     //   acc.push(<FeedCarousel key={idx} />);
     // }
 
-    const subProps = { key: elm.id, isShort: true, ...elm };
-    acc.push(<Activity {...subProps} />);
-    return acc;
+    const subProps = { isShort: true, ...elm.item };
+    return <Activity {...subProps} />;
   }
 }
 
@@ -64,11 +82,15 @@ export default function Feed(props) {
 const S = {};
 
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
+S.FlatList = styled.FlatList.attrs(p => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
     paddingTop: 0
   }]
 }))`
   flex: 1;
+`;
+
+S.Header = styled.View`
+  height: 175px;
 `;

@@ -61,6 +61,33 @@ const COPY_TEXT = [
  *
  *
  */
+const FAKE_USERS = [
+  'AAAA',
+  'BBBB',
+];
+
+
+/**
+ *
+ *
+ *
+ */
+const IDS = [
+  'DIGITAL',
+  'APPSTORE_DIGITAL_MONTHLY',
+  'APPSTORE_DIGITAL_YEARLY',
+  'APPSTORE_DIGITAL_QUARTERLY',
+];
+
+
+/**
+ *
+ *
+ *
+ *  Resources:
+ *  - https://app.revenuecat.com/overview
+ *  - https://docs.revenuecat.com/docs/ios-products
+ */
 export default function Subscribe(props) {
 
   const nav = Navi.useNavigation();
@@ -104,7 +131,7 @@ export default function Subscribe(props) {
           Terms & Conditions
         </T.CS>
         <S.Button isLoading={isLoading} onPress={onTrySubscribe}>
-          TRY FREE THEN SUBSCRIBE
+          SUBSCRIBE
         </S.Button>
       </S.InnerContainer>
     </S.Container>
@@ -128,31 +155,120 @@ export default function Subscribe(props) {
   /**
    *
    *
+
+    {
+      "allPurchasedProductIdentifiers": [],
+      "firstSeen": "2021-04-30T14:01:45Z",
+      "originalAppUserId": "BBBB",
+      "allExpirationDates": {},
+      "originalApplicationVersion": null,
+      "activeSubscriptions": [],
+      "allExpirationDatesMillis": {},
+      "requestDateMillis": 1619791305000,
+      "originalPurchaseDateMillis": null,
+      "latestExpirationDate": null,
+      "allPurchaseDates": {},
+      "managementURL": null,
+      "nonSubscriptionTransactions": [],
+      "originalPurchaseDate": null,
+      "latestExpirationDateMillis": null,
+      "entitlements": { "active": {}, "all": {} },
+      "requestDate": "2021-04-30T14:01:45Z",
+      "firstSeenMillis": 1619791305000,
+      "allPurchaseDatesMillis": {}
+    }
+
    *
    */
-  function onInit() {
+  async function onInit() {
 
-    const STR = JSON.stringify(Object.keys(Purchases), null, 2);
-    console.log(`Object.keys(Purchases)`, STR);
+    Purchases.setDebugLogsEnabled(true);
+    const setup = await Purchases.setup('FXYprPgMuzuzcFITzgQqPeMYOfyvxdCH', FAKE_USERS[1]);
+    const offerings = await Purchases.getOfferings();
+    const products = await Purchases.getProducts(IDS, PURCHASE_TYPE.SUBS);
+    const currInfo = await Purchases.getPurchaserInfo();
+    console.log(`currInfo`, JSON.stringify(currInfo, null, 2));
+
+    // console.log(`Object.keys(Purchases)`, JSON.stringify(Object.keys(Purchases), null, 2));
+    // console.log(`setup`, JSON.stringify(setup, null, 2));
+    // console.log(`Object.keys(offerings)`, JSON.stringify(Object.keys(offerings), null, 2));
+    // console.log(`offerings`, JSON.stringify(offerings, null, 2));
+    // console.log(`products`, JSON.stringify(products, null, 2));
+
+    // console.log(`offerings.current.threeMonth`, JSON.stringify(Object.keys(offerings.current.threeMonth, null, 2)));
+    // console.log(`offerings.current.threeMonth`, JSON.stringify(offerings.current.threeMonth, null, 2));
   }
 
   /**
    *
-   *
+
+    {
+      "productIdentifier": "APPSTORE_DIGITAL_QUARTERLY",
+      "purchaserInfo": {
+        "allPurchaseDatesMillis": {
+          "APPSTORE_DIGITAL_QUARTERLY": 1619789314000
+        },
+        "firstSeenMillis": 1619776870000,
+        "requestDate": "2021-04-30T13:28:44Z",
+        "entitlements": {
+          "all": {},
+          "active": {}
+        },
+        "latestExpirationDateMillis": 1619789554000,
+        "originalPurchaseDate": "2013-08-01T07:00:00Z",
+        "nonSubscriptionTransactions": [],
+        "managementURL": "itms-apps://apps.apple.com/account/subscriptions",
+        "allPurchaseDates": {
+          "APPSTORE_DIGITAL_QUARTERLY": "2021-04-30T13:28:34Z"
+        },
+        "latestExpirationDate": "2021-04-30T13:32:34Z",
+        "originalPurchaseDateMillis": 1375340400000,
+        "requestDateMillis": 1619789324000,
+        "allExpirationDatesMillis": {
+          "APPSTORE_DIGITAL_QUARTERLY": 1619789554000
+        },
+        "activeSubscriptions": [
+          "APPSTORE_DIGITAL_QUARTERLY"
+        ],
+        "originalApplicationVersion": "1.0",
+        "allExpirationDates": {
+          "APPSTORE_DIGITAL_QUARTERLY": "2021-04-30T13:32:34Z"
+        },
+        "originalAppUserId": "AAAA",
+        "firstSeen": "2021-04-30T10:01:10Z",
+        "allPurchasedProductIdentifiers": [
+          "APPSTORE_DIGITAL_QUARTERLY"
+        ]
+      }
+    }
+
    *
    */
   async function onTrySubscribe() {
 
-    setIsLoading(true);
-    const nextState = await f.patch('users', userState.id, {isPaid: true});
-    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(nextState));
-    setUserState(nextState);
-    await u.pause(1500);
-    setIsLoading(false);
+    // setIsLoading(true);
+    // const nextState = await f.patch('users', userState.id, {isPaid: true});
+    // await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(nextState));
+    // setUserState(nextState);
+    // await u.pause(1500);
+    // setIsLoading(false);
 
-    Alert.alert('Success', 'You have upgraded successfully', [{
-      text: 'OK', onPress: () => nav.pop()
-    }]);
+    // const opts = [{text: 'OK', onPress: () => nav.pop()}];
+    // Alert.alert('Success', 'You have upgraded successfully', opts);
+
+    try {
+      const opts = { identifier: '$rc_three_month', offeringIdentifier: 'DIGITAL' };
+      const resPurchase = await Purchases.purchasePackage(opts, null, PURCHASE_TYPE.SUBS);
+      console.log(`resPurchase`, JSON.stringify(resPurchase, null, 2));
+    } catch(error) {
+      console.log('ERR:', Object.keys(error));
+      console.log(`error.code`, error.code);
+      console.log(`error.message`, error.message);
+      console.log(`error.domain`, error.domain);
+      console.log(`error.userInfo`, error.userInfo);
+      console.log(`error.nativeStackIOS`, error.nativeStackIOS);
+      console.log(`error.userCancelled`, error.userCancelled);
+    }
   }
 }
 

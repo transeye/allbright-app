@@ -13,7 +13,6 @@ import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
-import * as AuthContext from '../components/AuthContext';
 
 
 /**
@@ -28,7 +27,6 @@ import * as AuthContext from '../components/AuthContext';
  */
 export default function Test(props) {
 
-  const auth = React.useContext(AuthContext.Context);
   const navigation = Nav.useNavigation();
   const [ checkInfo, setCheckInfo ] = React.useState();
   const [ askInfo, setAskInfo ] = React.useState();
@@ -194,8 +192,6 @@ export default function Test(props) {
   async function onFireStore() {
 
     const data = {okok: 'boom', hello: ['one', 'two', 222]};
-    const response = await firebase.patch('users', auth.info.USER.id, data);
-    console.log(`response`, response);
   }
 }
 

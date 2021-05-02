@@ -21,7 +21,6 @@ import * as I from '../components/Icons';
 import * as Atoms from '../atoms';
 import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
-import * as AuthContext from '../components/AuthContext';
 import ImageWhite from '../assets/images/chat-pane.bright.png';
 import ImageDark from '../assets/images/chat-pane.dark.png';
 import * as Theme from '../components/Theme';

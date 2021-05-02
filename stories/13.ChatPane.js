@@ -2,7 +2,6 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { Chance } from 'chance';
 import ChatPane from '../src/views/ChatPane';
-import * as AuthContext from '../src/components/AuthContext';
 
 
 /**

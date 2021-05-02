@@ -165,11 +165,17 @@ export function Comment(props) {
  */
 export function Reply(props) {
 
+  const nav = Navi.useNavigation();
+  const actor = {...props.user, ...props.user.data };
+  const onProfile = () => nav.push('Profile', actor);
+
   return (
     <SR.Container>
       <ImageInitials {...props.user.data} size={'sml'} />
       <SR.InnerInfo>
-        <T.CMB>{props.user.data.name}</T.CMB>
+        <T.CMB onPress={onProfile}>
+          {props.user.data.name}
+        </T.CMB>
         <T.CM>{props.data.text}</T.CM>
       </SR.InnerInfo>
     </SR.Container>

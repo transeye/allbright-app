@@ -27,6 +27,13 @@ export default {
   /**
    *
    *
+   *
+   */
+  REVENUE_CAT: 'FXYprPgMuzuzcFITzgQqPeMYOfyvxdCH',
+
+  /**
+   *
+   *
    *  Resources:
    *  - https://dashboard.stripe.com/test/apikeys
    */

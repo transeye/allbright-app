@@ -4,7 +4,6 @@ import { createStackNavigator } from '@react-navigation/stack';
 
 import * as T from '../src/components/Typography';
 import Button from '../src/components/Button';
-import * as AuthContext from '../src/components/AuthContext';
 import { Onboarding, MyStack } from '../src/views/_index';
 
 

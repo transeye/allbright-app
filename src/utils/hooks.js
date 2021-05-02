@@ -234,7 +234,7 @@ export function useStreamFeed(name, id, topOpts={}) {
   const [ client, setClient ] = React.useState();
   React.useEffect(() => { onGetInitData(); }, []);
   React.useEffect(onAttach, [client]);
-  return { isLoading, store: data, onRefresh: onGetInitData };
+  return { isLoading, store: data, onRefresh: onGetInitData, onNext };
 
   /**
    *
@@ -281,6 +281,21 @@ export function useStreamFeed(name, id, topOpts={}) {
       setClient(currClient);
       setIsLoading(false);
     });
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onNext() {
+
+    const currClient = await s.connect();
+    const baseOpts = { offset: data.results.length, limit: 20, reactions: { recent: true, counts: true }};
+    const currOpts = R.mergeDeepRight(baseOpts, topOpts);
+    const currRes = await currClient?.feed(name, id).get(currOpts);
+    currRes.results = [...data.results, ...currRes.results];
+    setData(currRes);
   }
 }
 
