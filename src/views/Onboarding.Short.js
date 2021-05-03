@@ -11,13 +11,14 @@ import FastImage from 'react-native-fast-image';
 import * as MediaLibrary from 'expo-media-library';
 import ImagePicker from 'react-native-image-crop-picker';
 import { StreamChat } from 'stream-chat';
+import * as R from 'ramda';
 
 import config from '../../config';
 import * as firebase from '../utils/firebase';
 import * as utils from '../utils';
 import * as s from '../utils/stream';
 import * as c from '../constants';
-import * as Atoms from '../atoms';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
@@ -126,8 +127,8 @@ export function CustomTabBar(props) {
 
   const idx = props.state.index;
   const subKey = (Math.random() * 10000).toFixed(0);
-  const [ authUser, setAuthUser ] = Recoil.useRecoilState(Atoms.userState);
-  const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
+  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
+  const setIsBoarding = Recoil.useSetRecoilState(A.isBoarding);
   const currImage = Recoil.useRecoilValue(currImageState);
   const currGoals = Recoil.useRecoilValue(currGoalsState);
   const [ isLoading, setIsLoading ] = React.useState(false);
@@ -198,8 +199,9 @@ export function CustomTabBar(props) {
    */
   async function onConfirmGoals() {
 
+    if (R.isEmpty(currGoals)) return;
     setIsLoading(true);
-    const currUser = await firebase.patch('users', authUser.id, {goals: currGoals});
+    const currUser = await firebase.patch('users', userState.id, {goals: currGoals});
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
     props.navigation.navigate('Photo');
     setIsLoading(false);
@@ -212,13 +214,14 @@ export function CustomTabBar(props) {
    */
   async function onConfirmPhoto() {
 
-    const currUser = await firebase.get('users', authUser.id);
+    if (!currImage) return;
+    const currUser = await firebase.get('users', userState.id);
     const newAuthUser = await firebase.authUpdate({ photoURL: currUser.profileImageUrl });
     await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(false));
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
     RN.unstable_batchedUpdates(() => {
       setIsBoarding(false);
-      setAuthUser(currUser);
+      setUserState(currUser);
     });
   }
 
@@ -250,7 +253,7 @@ export function Welcome(props) {
   const textAnim = React.useRef(new Animated.Value(0)).current;
   const nameY = nameAnim.interpolate({inputRange: [0, 1], outputRange: [5, -10]});
   const textY = textAnim.interpolate({inputRange: [0, 1], outputRange: [5, -10]});
-  const currUser = Recoil.useRecoilValue(Atoms.userState);
+  const userState = Recoil.useRecoilValue(A.userState);
   React.useEffect(() => onInit(), []);
 
   return (
@@ -263,13 +266,13 @@ export function Welcome(props) {
         />
         <U.Space height={NOTCH ? 50 : 30} />
         <Animated.View style={{opacity: nameAnim, transform: [{translateY: nameY}]}}>
-          <T.H1>Hi {currUser.firstName}!</T.H1>
+          <T.H1>Hi {userState.firstName}!</T.H1>
         </Animated.View>
         <U.Space height={20} />
         <Animated.View style={{opacity: textAnim, transform: [{translateY: textY}]}}>
           <T.CXL style={{textAlign: 'center'}}>
-            Welcome to AllBright {currUser.firstName}! You’ve
-            just made the AllBright Sisterhood stronger.
+            Welcome to AllBright! You’ve just made
+            the AllBright Sisterhood stronger.
           </T.CXL>
           <U.Space height={20} />
           <T.CXL style={{textAlign: 'center'}}>
@@ -313,7 +316,7 @@ export function Welcome(props) {
 export function Goals(props) {
 
   const isFocused = Navi.useIsFocused();
-  const authUser = Recoil.useRecoilValue(Atoms.userState);
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ currGoals, setCurrGoals ] = React.useState([]);
   const setRecoilGoals = Recoil.useSetRecoilState(currGoalsState);
   React.useEffect(() => { setRecoilGoals(currGoals); }, [currGoals]);
@@ -349,7 +352,7 @@ export function Goals(props) {
   async function getMaybeSaved() {
 
     if (!isFocused) return;
-    const maybeUser = await firebase.get('users', authUser.id);
+    const maybeUser = await firebase.get('users', userState.id);
     if (maybeUser.goals) setCurrGoals(maybeUser.goals);
   }
 
@@ -389,7 +392,7 @@ export function Goals(props) {
  */
 export function Photo(props) {
 
-  const currUser = Recoil.useRecoilValue(Atoms.userState);
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ isLoading, setIsLoading ] = React.useState();
   const [ hasPermission, setHasPermission ] = React.useState();
   const [ imageUrl, setImageUrl ] = React.useState();
@@ -438,7 +441,7 @@ export function Photo(props) {
    */
   async function onInit() {
 
-    const maybeUser = await firebase.get('users', currUser.id);
+    const maybeUser = await firebase.get('users', userState.id);
     if (maybeUser.profileImageUrl) RN.unstable_batchedUpdates(() => {
       setImageUrl(maybeUser.profileImageUrl);
       setCurrImage(maybeUser.profileImageUrl);
@@ -460,8 +463,8 @@ export function Photo(props) {
     const file = await ImagePicker.openPicker(OPTS_PICKER);
     const response = await firebase.upload(file);
     const IMAGE_URL = `${firebase.baseImage}/${response.name}_400x400?alt=media`;
-    await firebase.patch('users', currUser.id, {profileImageUrl: IMAGE_URL});
-    await s.userUpdate(currUser.id, {profileImageUrl: IMAGE_URL});
+    await firebase.patch('users', userState.id, {profileImageUrl: IMAGE_URL});
+    await s.userUpdate(userState.id, {profileImageUrl: IMAGE_URL});
     await utils.pause(4000);
 
     RN.unstable_batchedUpdates(() => {

@@ -92,5 +92,5 @@ S.FlatList = styled.FlatList.attrs(p => ({
 `;
 
 S.Header = styled.View`
-  height: 175px;
+
 `;

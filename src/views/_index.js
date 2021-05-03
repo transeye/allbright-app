@@ -59,6 +59,7 @@ import Notifications from './Notifications';
 import Settings from './Settings';
 import Support from './Support';
 import Membership from './Membership';
+import MembershipCancel from './Membership.Cancel';
 import AccountDetails from './AccountDetails';
 import Feed from './Feed';
 import Groups from './Groups';
@@ -199,6 +200,7 @@ export function PostAuthStack() {
       <Stack.Screen name="Settings"           component={Settings}          options={{headerShown: false}} />
       <Stack.Screen name="Support"            component={Support}           options={{headerShown: false}} />
       <Stack.Screen name="Membership"         component={Membership}        options={{headerShown: false}} />
+      <Stack.Screen name="Membership.Cancel"  component={MembershipCancel}  options={{headerShown: false}} />
       <Stack.Screen name="AccountDetails"     component={AccountDetails}    options={{headerShown: false}} />
       <Stack.Screen name="Activity"           component={Activity}          options={{headerShown: false}} />
       <Stack.Screen name="Event"              component={Event}             options={{headerShown: false}} />

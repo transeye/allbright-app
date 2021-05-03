@@ -277,7 +277,8 @@ const S = {};
 
 S.Container = styled.TouchableOpacity`
   flex: 1;
-  padding: 15px 10px;
+  flex-grow: 0;
+  padding: 10px 10px;
   background: rgb(6, 189, 182);
   border-radius: 8px;
   margin: 0px 15px;

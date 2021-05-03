@@ -62,7 +62,8 @@ import * as c from '../src/constants';
 // import CurrStory from './51.ToDoCheckList';
 // import CurrStory from './52.Profile.Edit';
 // import CurrStory from './53.Connect.Button';
-import CurrStory from './54.Subscribe';
+// import CurrStory from './54.Subscribe';
+import CurrStory from './55.Membership.Cancel';
 // import CurrStory from './99.Bench.Firebase';
 // import CurrStory from './99.Bench.Navigator';
 

@@ -156,7 +156,7 @@ export default function Subscribe(props) {
    *
    *
 
-    {
+    @getPurchaserInfo() --> {
       "allPurchasedProductIdentifiers": [],
       "firstSeen": "2021-04-30T14:01:45Z",
       "originalAppUserId": "BBBB",
@@ -178,23 +178,68 @@ export default function Subscribe(props) {
       "allPurchaseDatesMillis": {}
     }
 
+    {
+      "all": {
+        "DIGITAL": {
+          "serverDescription": "Digital Membership",
+          "identifier": "DIGITAL",
+          "annual": @Offering,
+          "threeMonth": @Offering,
+          "monthly": @Offering,
+        }
+      },
+      "current": {}
+    }
+
+    @Offering --> {
+      "identifier": "$rc_annual",
+      "packageType": "ANNUAL",
+      "offeringIdentifier": "DIGITAL",
+      "product": @Product
+    }
+
+    @Product --> {
+      "description": "AllBright Digital Membership (1 Year)",
+      "intro_price_period_unit": "WEEK",
+      "intro_price": 0,
+      "currency_code": "GBP",
+      "price": 99.98999786376953,
+      "title": "AllBright Digital (1 Year)",
+      "intro_price_period": "P2W",
+      "price_string": "£99.99",
+      "intro_price_cycles": 1,
+      "identifier": "APPSTORE_DIGITAL_YEARLY",
+      "intro_price_period_number_of_units": 2,
+      "intro_price_string": "£0.00",
+      "discounts": [],
+      "introPrice": {
+        "cycles": 1,
+        "periodNumberOfUnits": 2,
+        "priceString": "£0.00",
+        "periodUnit": "WEEK",
+        "period": "P2W",
+        "price": 0,
+      }
+    }
+
    *
    */
   async function onInit() {
 
     Purchases.setDebugLogsEnabled(true);
-    const setup = await Purchases.setup('FXYprPgMuzuzcFITzgQqPeMYOfyvxdCH', FAKE_USERS[1]);
+    await Purchases.setup(config.REVENUE_CAT, userState?.id);
     const offerings = await Purchases.getOfferings();
     const products = await Purchases.getProducts(IDS, PURCHASE_TYPE.SUBS);
     const currInfo = await Purchases.getPurchaserInfo();
-    console.log(`currInfo`, JSON.stringify(currInfo, null, 2));
 
     // console.log(`Object.keys(Purchases)`, JSON.stringify(Object.keys(Purchases), null, 2));
     // console.log(`setup`, JSON.stringify(setup, null, 2));
     // console.log(`Object.keys(offerings)`, JSON.stringify(Object.keys(offerings), null, 2));
     // console.log(`offerings`, JSON.stringify(offerings, null, 2));
     // console.log(`products`, JSON.stringify(products, null, 2));
+    console.log(`currInfo`, JSON.stringify(currInfo, null, 2));
 
+    // console.log(`offerings.all`, JSON.stringify(offerings.all, null, 2));
     // console.log(`offerings.current.threeMonth`, JSON.stringify(Object.keys(offerings.current.threeMonth, null, 2)));
     // console.log(`offerings.current.threeMonth`, JSON.stringify(offerings.current.threeMonth, null, 2));
   }
@@ -246,20 +291,20 @@ export default function Subscribe(props) {
    */
   async function onTrySubscribe() {
 
-    // setIsLoading(true);
-    // const nextState = await f.patch('users', userState.id, {isPaid: true});
-    // await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(nextState));
-    // setUserState(nextState);
-    // await u.pause(1500);
-    // setIsLoading(false);
-
-    // const opts = [{text: 'OK', onPress: () => nav.pop()}];
-    // Alert.alert('Success', 'You have upgraded successfully', opts);
+    const optsPayLow = { identifier: '$rc_three_month', offeringIdentifier: 'DIGITAL' };
+    const optsPayHigh = { identifier: '$rc_annual', offeringIdentifier: 'DIGITAL' };
+    const optsPay = currSel === 'HIGH' ? optsPayHigh : optsPayLow;
 
     try {
-      const opts = { identifier: '$rc_three_month', offeringIdentifier: 'DIGITAL' };
-      const resPurchase = await Purchases.purchasePackage(opts, null, PURCHASE_TYPE.SUBS);
-      console.log(`resPurchase`, JSON.stringify(resPurchase, null, 2));
+      setIsLoading(true);
+      await u.pause(1500);
+      const resPurchase = await Purchases.purchasePackage(optsPay, null, PURCHASE_TYPE.SUBS);
+      const nextState = await f.patch('users', userState.id, {isPaid: true});
+      setUserState(nextState);
+      setIsLoading(false);
+      const optsAlert = [{text: 'OK', onPress: () => nav.pop()}];
+      Alert.alert('Success', 'You have upgraded successfully', optsAlert);
+      return nav.goBack();
     } catch(error) {
       console.log('ERR:', Object.keys(error));
       console.log(`error.code`, error.code);

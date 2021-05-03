@@ -2,7 +2,8 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import RN from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Purchases, { PURCHASE_TYPE } from 'react-native-purchases';
+import Purchases from 'react-native-purchases';
+import * as R from 'ramda';
 
 import config from '../../config';
 import * as c from '../constants';

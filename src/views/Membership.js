@@ -2,6 +2,7 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
+import Purchases from 'react-native-purchases';
 
 import * as u from '../utils';
 import * as A from '../atoms';
@@ -20,7 +21,9 @@ export default function Membership(props) {
 
   const nav = Navi.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
+  const [ currPayInfo, setCurrPayInfo ] = React.useState();
   const [ isLoading, setIsLoading ] = React.useState(false);
+  React.useEffect(() => { onInit(); }, []);
 
   return (
     <S.Container>
@@ -67,8 +70,18 @@ export default function Membership(props) {
   async function onPressAction() {
 
     if (!userState.isPaid) return nav.navigate('Subscribe');
-    await u.pause(1500);
-    setUserState({...userState, isPaid: false});
+    return nav.navigate('Membership.Cancel');
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onInit() {
+
+    const currInfo = await Purchases.getPurchaserInfo();
+    setCurrPayInfo(currInfo);
   }
 }
 

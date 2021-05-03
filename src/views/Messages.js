@@ -11,6 +11,7 @@ import * as R from 'ramda';
 import config from '../../config';
 import * as c from '../constants';
 import * as u from '../utils/index.js';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
@@ -18,7 +19,6 @@ import Button from '../components/Button';
 import ChatList from '../components/Chat.List';
 import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
-import * as Atoms from '../atoms';
 
 
 /**
@@ -72,9 +72,9 @@ import * as Atoms from '../atoms';
  */
 export default function Messages(props) {
 
-  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
-  const [ text, setText ] = React.useState();
+  const [ searchText, setText ] = React.useState();
   const [ channels, setChannels ] = React.useState();
   React.useEffect(() => { onGetChannels(); }, []);
   const onNewMessage = () => props.navigation.push('NewMessage');
@@ -88,15 +88,7 @@ export default function Messages(props) {
           </S.IconWrap>
         </S.Absolute>
       </BasicHeader>
-      <S.ScrollView nestedScrollEnabled={true}>
-        <S.SearchContainer>
-          <S.SearchInput
-            value={text}
-            onChangeText={setText}
-          />
-        </S.SearchContainer>
-        {getInnerContent()}
-      </S.ScrollView>
+      {getInnerContent()}
     </S.Container>
   );
 
@@ -107,7 +99,9 @@ export default function Messages(props) {
    */
   function getInnerContent() {
 
-    if (isLoading) return (<S.ActivityIndicator />);
+    if (isLoading) {
+      return <S.ActivityIndicator />;
+    }
 
     if (R.isEmpty(channels)) {
       return (
@@ -119,7 +113,33 @@ export default function Messages(props) {
       );
     };
 
-    return channels.map(e => <ChatList key={e.id} {...e} />);
+    return (
+      <S.FlatList
+        ListHeaderComponent={renderHeader()}
+        onEndReachedThreshold={0.8}
+        onEndReached={onNext}
+        renderItem={e => <ChatList {...e.item} />}
+        keyExtractor={e => e.id}
+        data={channels}
+      />
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function renderHeader() {
+
+    return (
+      <S.SearchContainer>
+        <S.SearchInput
+          value={searchText}
+          onChangeText={setText}
+        />
+      </S.SearchContainer>
+    );
   }
 
   /**
@@ -139,6 +159,23 @@ export default function Messages(props) {
     setChannels(rawChannels);
     setIsLoading(false);
   }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onNext() {
+
+    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    const hasOneMessage = { last_message_at: { '$gt': '1970-01-01T00:00:00Z' }};
+    const hasMe = { type: 'messaging', members: { '$in': [userState.id] }};
+    const filter = { '$and': [ hasOneMessage, hasMe ]};
+    const opts = { offset: channels.length, limit: 30, watch: true, presence: true, message_limit: 500 };
+    const sort = [{ last_message_at: -1 }];
+    const rawChannels = await client.queryChannels(filter, sort, opts);
+    setChannels([ ...channels, ...rawChannels ]);
+  }
 }
 
 
@@ -153,7 +190,7 @@ S.Container = styled.View`
   flex: 1;
 `;
 
-S.ScrollView = styled.ScrollView`
+S.FlatList = styled.FlatList`
   flex: 1;
 `;
 
