@@ -102,10 +102,10 @@ const NOTCH = DeviceInfo.hasNotch();
  */
 export default function AppNavigator() {
 
-  const currUser = Recoil.useRecoilValue(Atoms.userState);
-  const currIsBoarding = Recoil.useRecoilValue(Atoms.isBoarding);
-  if (currUser && !currIsBoarding) return <PostAuthStack />;
-  if (currUser && currIsBoarding) return <OnShortStack />;
+  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const isBoarding = Recoil.useRecoilValue(Atoms.isBoarding);
+  if (userState && !isBoarding) return <PostAuthStack />;
+  if (userState && isBoarding) return <OnShortStack />;
   return <PreAuthStack />;
 }
 

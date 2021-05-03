@@ -45,6 +45,8 @@ const GOALS = [
   'Looking for a new role',
   'Expand my network',
   'Start my own business',
+  'Be inspired by other women',
+  'Explore opportunities to pivot',
   'Grow my business',
   'Raising capital',
   'Make new friends',
@@ -56,10 +58,38 @@ const GOALS = [
   'Connect with other parents',
   'Raise my hand more',
   'Find a mentee',
+  'Become a better negotiator',
   'Pay it forward to the sisterhood',
+  'Develop my business toolkit',
   'Connect with other founders',
   'Build a support system',
   'Find a mentor'
+];
+
+
+/**
+ *
+ *
+ *
+ */
+const GOALS_B = [
+  'Expand my network',
+  'Explore opportunities to pivot',
+  'Work on my entrepreneurial mindset',
+  'Work on my work-life balance',
+  'Be inspired by other women',
+  'Become more confident',
+  'Explore my values and motivations',
+  'Develop my business toolkit',
+  'Work on my personal brand',
+  'Become a better negotiator',
+  'Grow my business',
+  'Connect with other founders',
+  'Start my own business',
+  'Become more resilient',
+  'Find a mentor',
+  'Pay it forward to the sisterhood',
+  'Find a mentee',
 ];
 
 

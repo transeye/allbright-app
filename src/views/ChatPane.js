@@ -203,7 +203,8 @@ export default function ChatPane(props) {
 
     if (others?.length > 1) return <I.Group width={40} height={40} />;
     const [ other = {} ] = others ?? [];
-    return <ImageInitials size={'mid'} {...other} />;
+    const subProps = { onPress: onPressProfile, size: 'mid', ...other };
+    return <ImageInitials {...subProps} />;
   }
 }
 

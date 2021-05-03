@@ -121,6 +121,7 @@ export default function EditArticle(props) {
     if (elm.url) {
       return (
         <FastImage
+          resizeMode={'contain'}
           style={SS.img}
           key={idx}
           source={{uri: elm.url}}
