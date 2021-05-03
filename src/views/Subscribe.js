@@ -232,12 +232,12 @@ export default function Subscribe(props) {
     const products = await Purchases.getProducts(IDS, PURCHASE_TYPE.SUBS);
     const currInfo = await Purchases.getPurchaserInfo();
 
-    // console.log(`Object.keys(Purchases)`, JSON.stringify(Object.keys(Purchases), null, 2));
+    console.log(`Object.keys(Purchases)`, JSON.stringify(Object.keys(Purchases), null, 2));
     // console.log(`setup`, JSON.stringify(setup, null, 2));
     // console.log(`Object.keys(offerings)`, JSON.stringify(Object.keys(offerings), null, 2));
     // console.log(`offerings`, JSON.stringify(offerings, null, 2));
     // console.log(`products`, JSON.stringify(products, null, 2));
-    console.log(`currInfo`, JSON.stringify(currInfo, null, 2));
+    // console.log(`currInfo`, JSON.stringify(currInfo, null, 2));
 
     // console.log(`offerings.all`, JSON.stringify(offerings.all, null, 2));
     // console.log(`offerings.current.threeMonth`, JSON.stringify(Object.keys(offerings.current.threeMonth, null, 2)));

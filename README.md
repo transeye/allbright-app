@@ -49,6 +49,11 @@ export JAVA_HOME="/Library/Java/JavaVirtualMachines/adoptopenjdk-8.jdk/Contents/
 ```
 
 
+
+https://github.com/facebook/react-native/issues/31179
+https://github.com/facebook/flipper/issues/2215#issuecomment-827422023
+
+
 ## Resources
 - https://reactnative.dev
 - https://reactnative.dev/docs/environment-setup

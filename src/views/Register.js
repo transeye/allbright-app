@@ -6,6 +6,7 @@ import { StreamChat } from 'stream-chat';
 import * as stream from 'getstream';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
+import Purchases from 'react-native-purchases';
 import * as Haptic from 'expo-haptics';
 import { Chance } from 'chance';
 import * as R from 'ramda';
@@ -229,6 +230,15 @@ export default function Register(props) {
     const tokens = await (await fetch(PATH_URL, opts)).json();
     await AsyncStorage.setItem(c.FEED_TOKEN, tokens.feed);
     await AsyncStorage.setItem(c.CHAT_TOKEN, tokens.chat);
+
+    /**
+     *
+     *
+     *
+     */
+    await Purchases.setup(config.REVENUE_CAT, currOwnInfo?.id);
+    const currPayInfo = await Purchases.getPurchaserInfo();
+    console.log(`onLogin:currPayInfo`, JSON.stringify(currPayInfo, null, 2));
 
     /**
      *

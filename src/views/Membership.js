@@ -80,6 +80,7 @@ export default function Membership(props) {
    */
   async function onInit() {
 
+    console.log(`Object.keys(Purchases)`, JSON.stringify(Object.keys(Purchases), null, 2));
     const currInfo = await Purchases.getPurchaserInfo();
     setCurrPayInfo(currInfo);
   }

@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { StatusBar, Platform, Keyboard, ActivityIndicator, StyleSheet, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Purchases from 'react-native-purchases';
 import DeviceInfo from 'react-native-device-info';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
@@ -166,6 +167,15 @@ export default function Login(props) {
      */
     const currOwnInfo = await firebase.get('users', authRes.localId);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
+
+    /**
+     *
+     *
+     *
+     */
+    await Purchases.setup(config.REVENUE_CAT, currOwnInfo?.id);
+    const currPayInfo = await Purchases.getPurchaserInfo();
+    console.log(`onLogin:currPayInfo`, JSON.stringify(currPayInfo, null, 2));
 
     /**
      *
