@@ -61,8 +61,8 @@ export default function Sister(props) {
    */
   function getSomeJob() {
 
-    const ini = (props.jobTitle ?? props.jobLevel).trim();
-    const end = (props.jobIndustry ?? props.jobCompany).trim();
+    const ini = (props?.jobTitle || props?.jobLevel || '').trim();
+    const end = (props?.jobIndustry || props?.jobCompany|| '').trim();
     return [ini, end].join(' · ');
   }
 }
