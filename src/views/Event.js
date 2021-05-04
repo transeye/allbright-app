@@ -345,12 +345,34 @@ export default function Event(props) {
     await f.joinEvent(info, userState);
     const nextUserState = await f.get('users', userState.id);
     const nextInfo = await f.get('events', info.id);
+    await onDotDigital();
+
     RN.unstable_batchedUpdates(() => {
       setInfo(nextInfo);
       setIsRsvpLoading(false);
       setIsSubViewOpen(true);
       setUserState(nextUserState);
     });
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onDotDigital() {
+
+    const body = JSON.stringify({
+      email: userState.email,
+      userFirstName: userState.firstName,
+      eventName: info.title,
+      eventLocation: info.location,
+      eventLink: info.linkUrl,
+      startTime: info.startTime,
+    });
+
+    const opts = { method: 'POST', 'Content-Type': 'application/json', body };
+    await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-confirmation`, opts);
   }
 
   /**

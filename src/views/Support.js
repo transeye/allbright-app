@@ -5,6 +5,7 @@ import RN, { Platform, TouchableWithoutFeedback } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 
+import config from '../../config';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
@@ -31,6 +32,70 @@ const TYPES = [
   'Academy',
   'Press',
   'Other',
+];
+
+
+/**
+ *
+ *
+ *
+ */
+const requestOptions = [
+  {
+    title: 'Club Membership Inquiry',
+    email: 'membership@allbright.co',
+  },
+  {
+    title: 'Digital Membership Inquiry',
+    email: 'digital@allbright.co',
+  },
+  {
+    title: 'Events',
+    email: 'programming@allbright.co'},
+  {
+    title: 'Technical Support',
+    email: 'digital@allbright.co',
+  },
+  {
+    title: 'Mayfair Reservations',
+    email: 'mayfairreservations@allbright.co',
+  },
+  {
+    title: 'Diversity & Inclusion',
+    email: 'D&I@allbright.co',
+  },
+  {
+    title: 'London Memberships',
+    email: 'membership@allbright.co',
+  },
+  {
+    title: 'Events & Private Hire',
+    email: 'events@allbright.co',
+  },
+  {
+    title: 'Cultural Programming',
+    email: 'programming@allbright.co',
+  },
+  {
+    title: 'Partnerships',
+    email: 'partnerships@allbright.co',
+  },
+  {
+    title: 'Academy',
+    email: 'academy@allbright.co',
+  },
+  {
+    title: 'Press',
+    email: 'TheAllbright@wcommunications.co.uk',
+  },
+  {
+    title: 'Other',
+    email: 'membership@allbright.co',
+  },
+  {
+    title: 'Corporate Enquiry',
+    email: 'membership@allbright.co',
+  },
 ];
 
 
@@ -84,7 +149,7 @@ export default function Support(props) {
             <TouchableWithoutFeedback onPress={() => setIsTypeOpen(true)}>
               <S.InnerView>
                 <T.CL opacity={reqType ? 1 : 0.5}>
-                  Request type
+                  {reqType ? reqType : 'Request type'}
                 </T.CL>
                 <I.ShortArrow width={20} height={20} transform={[{rotate: '-90deg'}]} />
               </S.InnerView>
@@ -98,7 +163,10 @@ export default function Support(props) {
           </S.ScrollView>
         </S.AvoidingContainer>
       <S.BottomContainer>
-        <Button name={'SUBMIT REQUEST'} />
+        <Button
+          onPress={onPressAction}
+          name={'SUBMIT REQUEST'}
+        />
       </S.BottomContainer>
     </S.Container>
   );
@@ -132,9 +200,22 @@ export default function Support(props) {
    *
    *
    */
-  function onPressAction() {
+  async function onPressAction() {
 
-    if (!userState.isPaid) return nav.navigate('Subscribe');
+    const testAddress = 'besartshyti@gmail.com';
+    const currOpts = requestOptions.find(elm => elm.title === reqType);
+
+    const body = JSON.stringify({
+      name: userState.name,
+      phone: userState.phoneNumber,
+      email: userState.email,
+      type: reqType,
+      message: text,
+      toAddress: currOpts.email,
+    }, null, 2);
+
+    const opts = { method: 'POST', 'Content-Type': 'application/json', body };
+    await fetch(`${config.BASE_PATH}/api/dot-digital/email/contact-allbright`, opts);
   }
 }
 

@@ -51,7 +51,7 @@ export default function Login(props) {
       <S.Container onPress={Keyboard.dismiss} activeOpacity={1}>
         <BasicHeader {...props} name={'Login'} />
         <S.InnerContainer>
-          {/* <Button name={'BRIGHT'} onPress={onBright} /> */}
+          {__DEV__ && <Button name={'BRIGHT'} onPress={onBright} />}
           <U.Space height={10} />
           <S.Input
             value={email}

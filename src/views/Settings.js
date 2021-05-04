@@ -86,8 +86,7 @@ export default function Settings(props) {
    */
   function getOptions() {
 
-    return [
-      // { name: 'TEST',               onPress: () => nav.push('Test')              },
+    const curr = [
       { name: 'VIEW PROFILE',       onPress: () => nav.push('Profile', currUser) },
       { name: 'ACCOUNT DETAILS',    onPress: () => nav.push('AccountDetails')    },
       { name: 'MEMBERSHIP',         onPress: () => nav.push('Membership')        },
@@ -96,6 +95,9 @@ export default function Settings(props) {
       { name: 'TERMS & CONDITIONS', onPress: () => RN.Linking.openURL(LINK_TERMS)   },
       { name: 'LOG OUT',            onPress: () => { onLogout(); }               },
     ];
+
+    if (__DEV__) curr.unshift({name: 'TEST', onPress: () => nav.push('Test')});
+    return curr;
   }
 
   /**

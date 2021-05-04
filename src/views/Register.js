@@ -69,7 +69,7 @@ export default function Register(props) {
       <BasicHeader name={'Register'} />
       <S.KeyboardAvoidingView>
         <S.ScrollView>
-        {/* <Button name={'RANDOM'} onPress={onSetRandom} /> */}
+          {__DEV__ && <Button name={'RANDOM'} onPress={onSetRandom} />}
           <U.Space height={10} />
           <T.H3>Account set-up</T.H3>
           <U.Space height={10} />

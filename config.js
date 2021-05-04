@@ -37,10 +37,7 @@ export default {
    *  Resources:
    *  - https://dashboard.stripe.com/test/apikeys
    */
-  // STRIPE_PUBLIC: '***REMOVED***',
-  // STRIPE_SECRET: '***REMOVED***',
-  STRIPE_PUBLIC: '***REMOVED***',
-  STRIPE_SECRET: '***REMOVED***',
+  STRIPE_PUBLIC: 'pk_live_253akUoUacK8ftpI4Upi1lLB',
   CLUB_PRODUCT_ID: 'prod_IrqMyyfUgWRpD2',
   DIGIAL_PRODUCT_ID: 'prod_IrqSF0cmCS7dEI',
 

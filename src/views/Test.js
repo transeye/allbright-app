@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { SafeAreaView, Appearance, StatusBar } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -8,6 +9,7 @@ import * as Nav from '@react-navigation/native';
 import config from '../../config';
 import * as firebase from '../utils/firebase';
 import * as c from '../constants';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
@@ -28,6 +30,7 @@ import { BasicHeader } from '../components/Header';
 export default function Test(props) {
 
   const navigation = Nav.useNavigation();
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ checkInfo, setCheckInfo ] = React.useState();
   const [ askInfo, setAskInfo ] = React.useState();
   const [ deviceToken, setDeviceToken ] = React.useState();
@@ -42,6 +45,8 @@ export default function Test(props) {
       <BasicHeader name={'Test'} />
       <S.ScrollView showsVerticalScrollIndicator={false}>
         <Button name={'Navigate'} onPress={onNavigate} />
+        <U.Space height={20} />
+        <Button name={'Check Stripe'} onPress={onCheckStripe} />
         <U.Space height={20} />
         <U.Box isOpen={!!resFireStore} onClose={() => setResFireStore()}>
           {resFireStore && <S.TextArea value={JSON.stringify(resFireStore, null, 2)} />}
@@ -100,6 +105,20 @@ export default function Test(props) {
    */
   function onNavigate() {
     navigation.navigate('Events', { screen: 'On-demand'});
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onCheckStripe() {
+
+    const currId = userState.stripeCustomerId;
+    const CHECK_PAY = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${currId}&status=active`;
+    console.log(`CHECK_PAY`, CHECK_PAY);
+    const isPaid = await (await fetch(CHECK_PAY)).json();
+    console.log(`isPaid`, isPaid);
   }
 
   /**
