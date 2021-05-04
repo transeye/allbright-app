@@ -29,7 +29,6 @@ import Upgrade from './components/Upgrade';
  */
 export function SubAppCheckBelow() {
 
-  console.log(`SubAppCheckBelow:render`);
   const navRef = React.useRef();
   const routeRef = React.useRef();
   const isReadyRef = React.useRef();

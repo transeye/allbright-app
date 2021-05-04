@@ -132,14 +132,15 @@ export default function Groups(props) {
 
     const byId = e => e.id === currGroupId;
     const elm = groups.find(byId);
+    if (!elm) return null;
 
     return (
-      <S.MyGroupContainer width={SIZE} onPress={onPress} key={elm.id}>
+      <S.MyGroupContainer width={SIZE} onPress={onPress} key={elm?.id}>
         <S.ImageWrapper size={SIZE}>
-          <S.Image size={SIZE} source={{uri: elm.headerImageUrl}} />
+          <S.Image size={SIZE} source={{uri: elm?.headerImageUrl}} />
         </S.ImageWrapper>
         <U.Space height={5} />
-        <T.CSB>{elm.name}</T.CSB>
+        <T.CSB>{elm?.name}</T.CSB>
       </S.MyGroupContainer>
     );å
 

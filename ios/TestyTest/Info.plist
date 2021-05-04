@@ -53,7 +53,7 @@
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Give $(PRODUCT_NAME) permission to save photos</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Give $(PRODUCT_NAME) permission to access your photos</string>
+	<string>This app uses the photo library for your profile picture and posts on Connect</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Gotham-Book.ttf</string>

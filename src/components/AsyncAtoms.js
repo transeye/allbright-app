@@ -19,7 +19,6 @@ import * as H from '../utils/hooks';
  */
 export default function AsyncAtoms(props) {
 
-  console.log('AsyncAtoms:render');
   const prevUserInfo = React.useRef();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const setIsBoarding = Recoil.useSetRecoilState(A.isBoarding);
@@ -60,9 +59,9 @@ export default function AsyncAtoms(props) {
 
     if (!userState?.id) return;
     const connsIds = await f.getConnections();
-    await Purchases.setup(config.REVENUE_CAT, userState?.id);
+    await Purchases.setup(config.CAT_PUBLIC_KEY, userState?.id);
     const payInfo = await Purchases.getPurchaserInfo();
-    console.log(`payInfo`, JSON.stringify(payInfo, null, 2));
+    // console.log(`payInfo`, JSON.stringify(payInfo, null, 2));
 
     RN.unstable_batchedUpdates(() => {
       setConnIds(connsIds)

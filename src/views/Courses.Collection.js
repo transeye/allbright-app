@@ -15,7 +15,7 @@ import CourseCard from '../components/Course.Card';
 export default function CourseCollection(props) {
 
   const params = props.route.params;
-  console.log(`params`, params);
+  // console.log(`params`, params);
 
   return (
     <S.Container>

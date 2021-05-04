@@ -170,15 +170,6 @@ export default function Login(props) {
      *
      *
      */
-    await Purchases.setup(config.REVENUE_CAT, currOwnInfo?.id);
-    const currPayInfo = await Purchases.getPurchaserInfo();
-    console.log(`onLogin:currPayInfo`, JSON.stringify(currPayInfo, null, 2));
-
-    /**
-     *
-     *
-     *
-     */
     const PATH_URL = `${config.BASE_PATH}/api/user.tokens`;
     const opts = { method: 'OPTIONS', headers: { authorization: `Bearer ${authRes.idToken}` } };
     const tokens = await (await fetch(PATH_URL, opts)).json();

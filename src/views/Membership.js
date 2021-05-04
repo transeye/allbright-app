@@ -1,9 +1,13 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import { Linking } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import Purchases from 'react-native-purchases';
+import dayjs from 'dayjs';
+import * as R from 'ramda';
 
+import config from '../../config';
 import * as u from '../utils';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
@@ -20,10 +24,11 @@ import { BasicHeader } from '../components/Header';
 export default function Membership(props) {
 
   const nav = Navi.useNavigation();
-  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ currPayInfo, setCurrPayInfo ] = React.useState();
   const [ isLoading, setIsLoading ] = React.useState(false);
   React.useEffect(() => { onInit(); }, []);
+  const isPaid = !!currPayInfo;
 
   return (
     <S.Container>
@@ -31,36 +36,72 @@ export default function Membership(props) {
       <S.Section>
         <T.XS>Membership status</T.XS>
         <U.Row>
-          <S.Color isPaid={userState.isPaid} />
+          <S.Color isPaid={isPaid} />
           <U.Space width={10} />
-          <T.CL opacity={1}>{userState.isPaid ? 'Active' : 'No Subscription'}</T.CL>
+          <T.CL opacity={1}>{isPaid ? 'Active' : 'No Subscription'}</T.CL>
         </U.Row>
-        {userState.isPaid && (
+        {isPaid && (
           <React.Fragment>
             <U.Space height={20} />
             <T.XS>Membership type</T.XS>
             <T.CL opacity={1}>
-              Digital Membership
+              {currPayInfo?.type}
             </T.CL>
             <U.Space height={20} />
             <T.XS>Payment plan</T.XS>
             <T.CL opacity={1}>
-              Monthly
+              {currPayInfo?.recurrence}
             </T.CL>
             <U.Space height={20} />
             <T.XS>Next payment date</T.XS>
             <T.CL opacity={1}>
-              20/07/20
+              {currPayInfo?.nextPay}
             </T.CL>
           </React.Fragment>
         )}
       </S.Section>
-      <S.TouchSection onPress={onPressAction}>
-        <T.C>{userState.isPaid ? 'CANCEL MEMBERSHIP' : 'JOIN ALLBRIGHT DIGITAL'}</T.C>
-        <I.ShortArrow transform={[{ rotate: '180deg' }]} />
-      </S.TouchSection>
+      {getInnerContent()}
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getInnerContent() {
+
+    const onSubscribe = () => nav.navigate('Subscribe');
+    const onAppleManage = () => Linking.openURL('itms-apps://apps.apple.com/account/subscriptions');
+    const onCancel = () => nav.navigate('Membership.Cancel');
+
+    if (!currPayInfo) {
+      return (
+        <S.TouchSection onPress={onSubscribe}>
+          <T.C>JOIN ALLBRIGHT DIGITAL</T.C>
+          <I.ShortArrow transform={[{ rotate: '180deg' }]} />
+        </S.TouchSection>
+      );
+    }
+
+    if (currPayInfo.provider === 'ios') {
+      return (
+        <S.TouchSection onPress={onAppleManage}>
+          <T.C>MANAGE SUBSCRIPTION</T.C>
+          <I.ShortArrow transform={[{ rotate: '180deg' }]} />
+        </S.TouchSection>
+      );
+    }
+
+    if (currPayInfo.provider === 'stripe') {
+      return (
+        <S.TouchSection onPress={onCancel}>
+          <T.C>CANCEL MEMBERSHIP</T.C>
+          <I.ShortArrow transform={[{ rotate: '180deg' }]} />
+        </S.TouchSection>
+      );
+    }
+  }
 
   /**
    *
@@ -80,9 +121,58 @@ export default function Membership(props) {
    */
   async function onInit() {
 
-    console.log(`Object.keys(Purchases)`, JSON.stringify(Object.keys(Purchases), null, 2));
-    const currInfo = await Purchases.getPurchaserInfo();
-    setCurrPayInfo(currInfo);
+    const revId = userState?.pg ? `production-${userState?.pg}` : userState?.id;
+    await Purchases.setup(config.CAT_PUBLIC_KEY, revId);
+    console.log(`revId`, revId);
+    const currPayInfo = await Purchases.getPurchaserInfo();
+    if (!R.isEmpty(currPayInfo.allPurchasedProductIdentifiers)) return onApplePay(currPayInfo);
+
+    if (!userState?.stripeCustomerId) return;
+    const stripeId = userState?.stripeCustomerId;
+    const URL_PATH = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${stripeId}&status=active`;
+    const stripeInfo = await (await fetch(URL_PATH)).json();
+    if (!R.isEmpty(stripeInfo?.data)) return onStripeInfo(stripeInfo);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onApplePay(info) {
+
+    if (info.allPurchasedProductIdentifiers.includes('APPSTORE_DIGITAL_QUARTERLY')) {
+      return setCurrPayInfo({
+        provider: 'ios',
+        type: 'Digital Membership',
+        recurrence: 'Quarterly (Every 3 Months)',
+        nextPay: dayjs(info.latestExpirationDate).format('DD/MM/YY')
+      });
+    }
+
+    if (info.allPurchasedProductIdentifiers.includes('APPSTORE_DIGITAL_YEARLY')) {
+      return setCurrPayInfo({
+        provider: 'ios',
+        type: 'Digital Membership',
+        recurrence: 'Annualy',
+        nextPay: dayjs(info.latestExpirationDate).format('DD/MM/YY')
+      });
+    }
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onStripeInfo(info) {
+
+    const [ subscription ] = info.data;
+    const type = subscription?.plan?.name;
+    const recurrence = subscription?.plan?.interval === 'year' ? 'Annual' : 'Monthly';
+    const nextPay = dayjs.unix(subscription.current_period_end).format('DD/MM/YY');
+    const provider = 'stripe';
+    return setCurrPayInfo({provider, type, recurrence, nextPay});
   }
 }
 

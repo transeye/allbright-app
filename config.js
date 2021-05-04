@@ -14,7 +14,7 @@ export default {
    *
    */
   // BASE_PATH: 'http://192.168.1.33:3000',
-  BASE_PATH: 'https://allbright-web.vercel.app',
+  BASE_PATH: 'https://beta.allbrightcollective.com',
 
   /**
    *
@@ -29,7 +29,8 @@ export default {
    *
    *
    */
-  REVENUE_CAT: 'FXYprPgMuzuzcFITzgQqPeMYOfyvxdCH',
+  CAT_BASE: 'https://api.revenuecat.com/v1/subscribers',
+  CAT_PUBLIC_KEY: 'FXYprPgMuzuzcFITzgQqPeMYOfyvxdCH',
 
   /**
    *

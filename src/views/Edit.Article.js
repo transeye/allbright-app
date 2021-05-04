@@ -31,7 +31,7 @@ export default function EditArticle(props) {
   const params = props.route.params;
   const [ data, setData ] = React.useState(params);
   React.useEffect(() => { getData(); }, []);
-  console.log(`params`, JSON.stringify(params, null, 2));
+  // console.log(`params`, JSON.stringify(params, null, 2));
 
   return (
     <S.Container>

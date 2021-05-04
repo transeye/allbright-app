@@ -227,12 +227,13 @@ export default function Subscribe(props) {
   async function onInit() {
 
     Purchases.setDebugLogsEnabled(true);
-    await Purchases.setup(config.REVENUE_CAT, userState?.id);
+    const revId = userState?.pg ? `production-${userState?.pg}` : userState?.id;
+    await Purchases.setup(config.CAT_PUBLIC_KEY, revId);
     const offerings = await Purchases.getOfferings();
     const products = await Purchases.getProducts(IDS, PURCHASE_TYPE.SUBS);
     const currInfo = await Purchases.getPurchaserInfo();
 
-    console.log(`Object.keys(Purchases)`, JSON.stringify(Object.keys(Purchases), null, 2));
+    // console.log(`Object.keys(Purchases)`, JSON.stringify(Object.keys(Purchases), null, 2));
     // console.log(`setup`, JSON.stringify(setup, null, 2));
     // console.log(`Object.keys(offerings)`, JSON.stringify(Object.keys(offerings), null, 2));
     // console.log(`offerings`, JSON.stringify(offerings, null, 2));
@@ -294,15 +295,15 @@ export default function Subscribe(props) {
     const optsPayLow = { identifier: '$rc_three_month', offeringIdentifier: 'DIGITAL' };
     const optsPayHigh = { identifier: '$rc_annual', offeringIdentifier: 'DIGITAL' };
     const optsPay = currSel === 'HIGH' ? optsPayHigh : optsPayLow;
+    const optsAlert = [{text: 'OK', onPress: () => nav.pop()}];
 
     try {
       setIsLoading(true);
-      await u.pause(1500);
+      await u.pause(1000);
       const resPurchase = await Purchases.purchasePackage(optsPay, null, PURCHASE_TYPE.SUBS);
       const nextState = await f.patch('users', userState.id, {isPaid: true});
       setUserState(nextState);
       setIsLoading(false);
-      const optsAlert = [{text: 'OK', onPress: () => nav.pop()}];
       Alert.alert('Success', 'You have upgraded successfully', optsAlert);
       return nav.goBack();
     } catch(error) {
@@ -313,7 +314,21 @@ export default function Subscribe(props) {
       console.log(`error.userInfo`, error.userInfo);
       console.log(`error.nativeStackIOS`, error.nativeStackIOS);
       console.log(`error.userCancelled`, error.userCancelled);
+      return onError();
     }
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onError() {
+
+    const optsAlert = [{text: 'OK', onPress: () => nav.pop()}];
+    const msg = 'There was an error while processing your payment. Try again or contact us.';
+    Alert.alert('Sorry', msg, optsAlert);
+    setIsLoading(false);
   }
 }
 
