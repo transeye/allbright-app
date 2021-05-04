@@ -28,7 +28,7 @@ import Example from '../assets/images/41.png';
  *
  */
 const NOTCH = DeviceInfo.hasNotch();
-const IMG_HEIGHT = 220;
+const IMG_HEIGHT = 100;
 
 
 /**
@@ -77,11 +77,6 @@ export default function Profile(props) {
           {isMe && <S.TinyButton onPress={() => nav.push('Profile.Edit')} name={'EDIT'} />}
         </S.Header>
         <S.InfoContainer>
-          <FastImage
-            resizeMode={'cover'}
-            source={Example}
-            style={SS.image}
-          />
           <S.ImageWrapper>
             <ImageInitials size={'tx'} {...currInfo} />
           </S.ImageWrapper>
@@ -250,7 +245,6 @@ S.InfoContainer = styled.View`
   align-items: center;
   justify-content: center;
   height: ${IMG_HEIGHT}px;
-  background: rgb(0, 200, 0);
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
 `;

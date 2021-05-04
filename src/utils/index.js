@@ -167,9 +167,20 @@ export const fromRawFire = (key, objValue) => {
 
   const [ currKey ] = Object.keys(objValue);
   const [ value ] = Object.values(objValue);
-  if (currKey !== 'arrayValue') return value;
-  const values = objValue.arrayValue.values;
-  return module.exports.mapToArr(values, fromRawFire);
+
+  if (currKey === 'mapValue') {
+    return module.exports.mapObj(
+      value.fields,
+      module.exports.fromRawFire,
+    );
+  }
+
+  if (currKey === 'arrayValue') {
+    const values = objValue.arrayValue.values;
+    return module.exports.mapToArr(values, fromRawFire);
+  }
+
+  return value;
 }
 
 

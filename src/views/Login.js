@@ -51,10 +51,7 @@ export default function Login(props) {
       <S.Container onPress={Keyboard.dismiss} activeOpacity={1}>
         <BasicHeader {...props} name={'Login'} />
         <S.InnerContainer>
-          <U.Space height={10} />
-          <Button name={'RANDOM'} onPress={onPreSet} />
-          <U.Space height={10} />
-          <Button name={'BRIGHT'} onPress={onBright} />
+          {/* <Button name={'BRIGHT'} onPress={onBright} /> */}
           <U.Space height={10} />
           <S.Input
             value={email}
@@ -80,7 +77,7 @@ export default function Login(props) {
           </TinyButton>
           <S.InnerBottom>
             <T.XS textAlign={'center'}>
-              App version: [{APP_NUM}]
+              App version: {APP_NUM}
             </T.XS>
           </S.InnerBottom>
         </S.InnerContainer>

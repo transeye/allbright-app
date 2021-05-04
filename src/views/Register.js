@@ -69,7 +69,7 @@ export default function Register(props) {
       <BasicHeader name={'Register'} />
       <S.KeyboardAvoidingView>
         <S.ScrollView>
-          <Button name={'RANDOM'} onPress={onSetRandom} />
+        {/* <Button name={'RANDOM'} onPress={onSetRandom} /> */}
           <U.Space height={10} />
           <T.H3>Account set-up</T.H3>
           <U.Space height={10} />
@@ -175,7 +175,8 @@ export default function Register(props) {
      *
      *
      */
-    const extras = { displayName: `${firstName} ${lastName}`, phoneNumber: phone };
+    const displayName = `${firstName?.trim()} ${lastName?.trim()}`;
+    const extras = { displayName, phoneNumber: phone };
     const authRes = await firebase.signup(email, password, extras);
     if (authRes.error) return onAuthError(authRes);
 
@@ -194,11 +195,40 @@ export default function Register(props) {
      *
      *
      */
+    const dot = {
+      registeredDate: dayjs().format('DD/MM/YYYY'),
+      listName: 'Digital Members Test',
+      membership: 'Digital Membership',
+      status: 'Registered',
+      source: 'Digital Application',
+      country: location?.Code,
+      book: 'digital_members',
+      email: email.trim(),
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      phoneNumber: phone.trim(),
+    };
+
+    /**
+     *
+     *
+     *
+     */
+    const PATH_URL_DOT = `${config.BASE_PATH}/api/dot-digital/contact/create`;
+    const dotOpts = { method: 'POST', 'Content-Type': 'application/json', body: JSON.stringify(dot) };
+    const currDotId = await (await fetch(PATH_URL_DOT, dotOpts)).json();
+    await fetch(`${config.BASE_PATH}/api/dot-digital/email/digital-registration?dotDigitalId=${currDotId}`);
+
+    /**
+     *
+     *
+     *
+     */
     const newUser = {
       id: authRes.localId,
       firstName: firstName.trim(),
       lastName: lastName.trim(),
-      name: `${firstName.trim()} ${lastName.trim()}`,
+      name: displayName,
       email: email.trim(),
       country: location?.Code,
       phoneNumber: phone.trim(),
@@ -206,6 +236,7 @@ export default function Register(props) {
       registerForMarketingEmails: registerMarketing,
       createdAt: dayjs().unix(),
       lastActiveAt: dayjs().unix(),
+      dotDigitalId: currDotId,
     };
 
     /**

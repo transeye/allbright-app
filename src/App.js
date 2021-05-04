@@ -16,6 +16,9 @@ import * as Theme from './components/Theme';
 import StackNavigator from './views/_index';
 import AsyncAtoms from './components/AsyncAtoms';
 import Notification from './components/Notification';
+import Upgrade from './components/Upgrade';
+
+
 
 
 /**
@@ -42,6 +45,7 @@ export function SubAppCheckBelow() {
 
   return (
     <ThemeProvider theme={currTheme}>
+      <Upgrade />
       <StatusBar barStyle={currBar} />
       <AsyncAtoms setIsLoading={setIsLoading} />
       <NavigationContainer {...getNavProps()}>

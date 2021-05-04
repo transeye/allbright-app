@@ -244,6 +244,25 @@ export const get = async (collection, doc) => {
 
 /**
  *
+ *
+ *  Resources:
+ *  - https://cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.documents/get
+ */
+export const getOutAuth = async (collection, doc) => {
+
+  const name = `projects/${config.projectId}/databases/(default)/documents/${collection}/${doc}`;
+  const PATH_URL = `${baseFirestore}/v1beta1/${name}`;
+  const headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
+
+  const opts = { method: 'GET', headers };
+  const raw = await (await fetch(PATH_URL, opts)).json();
+  if (raw.error) console.log('get:raw.error', raw.error);
+  return utils.mapObj(raw.fields, utils.fromRawFire);
+};
+
+
+/**
+ *
  *  Example:
  *
  *  select: { fields: [{ fieldPath: 'requesterId' }] },
