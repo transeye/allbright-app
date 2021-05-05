@@ -11,6 +11,7 @@ import * as R from 'ramda';
 import config from '../../config';
 import * as utils from '../utils/index';
 import * as firebase from '../utils/firebase';
+import * as a from '../utils/api';
 import * as c from '../constants';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -164,6 +165,8 @@ export default function Login(props) {
      */
     const currOwnInfo = await firebase.get('users', authRes.localId);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
+    const isPaying = await a.onCheckIsPaying(currOwnInfo);
+    currOwnInfo.isPaid = isPaying;
 
     /**
      *

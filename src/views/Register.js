@@ -268,8 +268,6 @@ export default function Register(props) {
      *
      */
     await Purchases.setup(config.CAT_PUBLIC_KEY, currOwnInfo?.id);
-    const currPayInfo = await Purchases.getPurchaserInfo();
-    console.log(`onLogin:currPayInfo`, JSON.stringify(currPayInfo, null, 2));
 
     /**
      *

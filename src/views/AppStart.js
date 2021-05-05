@@ -3,6 +3,7 @@ import styled from 'styled-components/native';
 import { StatusBar, StyleSheet, Animated, Easing, Dimensions } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
+import * as Navi from '@react-navigation/native';
 import { BlurView } from 'expo-blur';
 
 import * as U from '../components/Utils';
@@ -94,12 +95,11 @@ const STORE = NOTCH ? [
  */
 export default function AppStart(props) {
 
+  const nav = Navi.useNavigation();
   const imgaAnim = React.useRef(new Animated.Value(0)).current;
   const nameAnim = React.useRef(new Animated.Value(0)).current;
-  React.useEffect(() => onInit(), []);
-  const { push } = props.navigation;
-
   const animY = nameAnim.interpolate({inputRange: [0, 1], outputRange: [5, -15]});
+  React.useEffect(() => onInit(), []);
 
   return (
     <S.Container>
@@ -119,14 +119,14 @@ export default function AppStart(props) {
         </Animated.View>
           <S.SubContainer>
             <Animated.View style={{opacity: nameAnim, width: '100%'}}>
-              <Button onPress={() => push('Register')}>
+              <Button onPress={() => nav.push('Register')}>
                 JOIN ALLBRIGHT
               </Button>
               <U.Space height={10} />
               <Button
                 background={'rgb(58, 59, 61)'}
                 isTertiary={true}
-                onPress={() => push('Login')}
+                onPress={() => nav.push('Login')}
               >
                 <T.C color={'rgb(228, 230, 235)'}>
                   LOGIN
