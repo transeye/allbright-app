@@ -11,7 +11,6 @@ import dayjs from 'dayjs';
 import * as R from 'ramda';
 
 import config from '../../config';
-import * as sb from '../utils/sendbird';
 import * as c from '../constants';
 import * as u from '../utils';
 import * as H from '../utils/hooks';
