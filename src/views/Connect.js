@@ -33,7 +33,7 @@ import * as Cards from '../components/Cards';
  */
 export default function Connect(props) {
 
-  const [ connIds, setConnsIds ] = Recoil.useRecoilStateLoadable(A.connIds);
+  const [ connIds, setConnsIds ] = Recoil.useRecoilState(A.connIds);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ isRefresh, setIsRefresh ] = React.useState(false);
   const [ searchText, onChangeText ] = React.useState();

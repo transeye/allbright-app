@@ -85,7 +85,7 @@ export function useAppState() {
  */
 export function useGetInfoUsers(ids) {
 
-  const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
+  const connIds = Recoil.useRecoilValue(Atoms.connIds);
   const [ users, setUsers ] = React.useState();
   React.useEffect(() => { getUsers(); }, ids);
   return users;
@@ -97,7 +97,6 @@ export function useGetInfoUsers(ids) {
    */
   async function getUsers() {
 
-    if (connIds.then) return; // still loading
     const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
     const opts = { method: 'POST', body: JSON.stringify(ids) };
     const response = await (await fetch(PATH_URL, opts)).json();

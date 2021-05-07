@@ -63,7 +63,7 @@ export const hasWatch = Recoil.atom({
  */
 export const connIds = Recoil.atom({
   key: 'connectionsIds',
-  default: undefined,
+  default: {},
   effects_UNSTABLE: [ args => args.onSet(async newValue => {
     if (!newValue) return await AsyncStorage.removeItem(c.CONNECTIONS_IDS);
     const txtValue = JSON.stringify(newValue);

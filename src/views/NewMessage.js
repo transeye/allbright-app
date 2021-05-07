@@ -12,10 +12,10 @@ import * as c from '../constants';
 import * as firebase from '../utils/firebase';
 import * as u from '../utils';
 import * as H from '../utils/hooks';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
-import * as Atoms from '../atoms';
 import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
 import * as Cards from '../components/Cards';
@@ -29,7 +29,7 @@ import * as Cards from '../components/Cards';
  */
 export default function NewMessage(props) {
 
-  const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
+  const connIds = Recoil.useRecoilValue(A.connIds);
   const ids = React.useMemo(getConnAccept, [connIds]);
   const users = H.useGetInfoUsers(ids);
   const searcher = React.useMemo(getSearcher, [users]);
@@ -58,8 +58,9 @@ export default function NewMessage(props) {
    *
    */
   function getConnAccept() {
-    if (connIds.then) return; // still loading
-    const currIds = u.filterToArray(connIds, (key, elm) => elm?.state === 'ACCEPTED');
+
+    const byAccept = (key, elm) => elm?.state === 'ACCEPTED';
+    const currIds = u.filterToArray(connIds, byAccept);
     return R.pluck('key', currIds);
   }
 

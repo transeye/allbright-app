@@ -50,8 +50,6 @@ export default function Pending(props) {
 
   const nav = Navi.useNavigation();
   const onProfile = () => nav.navigate('Profile', props.user);
-  const [ connIds, setConnsIds ] = Recoil.useRecoilStateLoadable(Atoms.connIds);
-  const [ isLoading, setIsLoading ] = React.useState(false);
 
   return (
     <S.Container onPress={onProfile}>
@@ -74,29 +72,6 @@ export default function Pending(props) {
       <S.ConnectButton id={props.user.id} />
     </S.Container>
   );
-
-  /**
-   *
-   *
-   *
-   */
-  async function onAccept() {
-
-    setIsLoading(true);
-    await u.pause(1000);
-    const currConn = {...connIds.contents[props.user.id], state: 'ACCEPTED'};
-    await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
-    const nextConnsIds = { ...connIds.contents, [props.user.id]: currConn };
-    setConnsIds(nextConnsIds);
-    setIsLoading(false);
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  async function onReject() {}
 }
 
 
