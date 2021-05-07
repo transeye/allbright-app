@@ -7,6 +7,7 @@ import * as R from 'ramda';
 
 import config from '../../config';
 import * as c from '../constants';
+import * as a from '../utils/api';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as H from '../utils/hooks';
@@ -19,13 +20,14 @@ import * as H from '../utils/hooks';
  */
 export default function AsyncAtoms(props) {
 
+  const appState = H.useAppState();
   const prevUserInfo = React.useRef();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const setIsBoarding = Recoil.useSetRecoilState(A.isBoarding);
   const setHasWatch = Recoil.useSetRecoilState(A.hasWatch);
   const setConnIds = Recoil.useSetRecoilState(A.connIds);
   const setBookmarks = Recoil.useSetRecoilState(A.bookmarks);
-  React.useEffect(() => { onUserChange(); }, [userState]);
+  React.useEffect(() => { onAppStateChange(); }, [appState]);
   React.useEffect(() => { onInit(); }, []);
   return null;
 
@@ -55,16 +57,10 @@ export default function AsyncAtoms(props) {
    *
    *
    */
-  async function onUserChange() {
+  async function onAppStateChange() {
 
-    if (!userState?.id) return;
-    const connsIds = await f.getConnections();
-    await Purchases.setup(config.CAT_PUBLIC_KEY, userState?.id);
-    const payInfo = await Purchases.getPurchaserInfo();
-    // console.log(`payInfo`, JSON.stringify(payInfo, null, 2));
-
-    RN.unstable_batchedUpdates(() => {
-      setConnIds(connsIds)
-    });
+    if (appState !== 'active') return;
+    const isPaid = await a.onCheckIsPaying(userState);
+    setUserState(prev => ({...prev, isPaid}));
   }
 }

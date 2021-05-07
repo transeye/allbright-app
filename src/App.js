@@ -61,7 +61,7 @@ export function SubAppCheckBelow() {
    */
   async function onConnect() {
 
-    if (!userState) return;
+    if (!userState?.id) return;
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
     if (appState === 'inactive' && client._user) return await client.disconnectUser();

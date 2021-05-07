@@ -14,10 +14,10 @@ import * as c from '../constants';
 import * as u from '../utils';
 import * as s from '../utils/stream';
 import * as f from '../utils/firebase';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
-import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
 import Select from '../components/Select';
 import ImageInitials from '../components/ImageInitials';
@@ -134,7 +134,7 @@ const INDUSTRIES = [
 export default function Profile(props) {
 
   const nav = Navi.useNavigation();
-  const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
+  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const [ isLoading, setIsLoading ] = React.useState();
   const [ maybeFileImg, setMaybeFileImg ] = React.useState();
   const [ firstName, setFirstName ] = React.useState(userState.firstName);
@@ -144,7 +144,7 @@ export default function Profile(props) {
   const [ jobLevel, setJobLevel ] = React.useState(userState.jobLevel);
   const [ jobIndustry, setJobIndustry ] = React.useState(userState.jobIndustry);
   const [ location, setLocation ] = React.useState(userState.location);
-  const [ goals, setGoals ] = React.useState(userState?.goals);
+  const [ goals, setGoals ] = React.useState(userState?.goals || '');
   const [ instagram, setInstagram ] = React.useState(userState.instagram);
   const [ website, setWebsite ] = React.useState(userState.website);
   const [ linkedin, setLinkedin ] = React.useState(userState.linkedin);
@@ -214,13 +214,13 @@ export default function Profile(props) {
             placeholder={'Industry'}
           />
           <S.GoalsContainer>
-            {goals && (
+            {!!goals && (
               <S.GoalOptionContainer>
                 {goals?.map(getGoal)}
               </S.GoalOptionContainer>
             )}
             <Select
-              values={goals ?? []}
+              values={goals || []}
               options={GOALS}
               onSelect={setGoals}
               placeholder={'Add goal...'}
