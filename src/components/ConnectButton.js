@@ -23,7 +23,7 @@ export default function ConnectButton(props) {
 
   const nav = Navi.useNavigation();
   const userState = Recoil.useRecoilValue(A.userState);
-  const [ connIds, setConnIds ] = Recoil.useRecoilState(A.connIds);
+  const [ connIds = {}, setConnIds ] = Recoil.useRecoilState(A.connIds);
   const [ isLoading, setIsLoading ] = React.useState(false);
 
   if (!connIds[props.id]) return onNoConnection();

@@ -164,6 +164,7 @@ export default function Courses(props) {
     const query = `courses=true&clause=${clause}`;
     const PATH_URL = config.BASE_PATH + '/api/content?' + query;
     const data = await (await fetch(PATH_URL)).json();
+
     setSubCourses(data);
     setIsLoading(false);
   }

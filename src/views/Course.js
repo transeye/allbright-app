@@ -46,6 +46,7 @@ export default function Course(props) {
   const paramsLesson = R.head(params.lessonActivitiesCollection?.items ?? []);
   const videoRef = React.useRef(null);
   const navigation = Nav.useNavigation();
+  const userState = Recoil.useRecoilValue(A.userState);
   const setHasWatch = Recoil.useSetRecoilState(A.hasWatch);
   const [ rawData, setRawData ] = React.useState();
   const [ info, setInfo ] = React.useState(params);
@@ -62,16 +63,7 @@ export default function Course(props) {
     <S.Container>
       <BasicHeader name={utils.trimStr(info.lessonName, maxLetter)} />
       <S.VideoContainer>
-        <ActivityIndicator />
-        {videoUrl && (
-          <S.Video
-            key={videoUrl}
-            ref={videoRef}
-            source={{uri: videoUrl}}
-            useNativeControls
-            resizeMode="contain"
-          />
-        )}
+        {getVideoContent()}
       </S.VideoContainer>
       <S.ScrollView showsVerticalScrollIndicator={false}>
         <S.InnerPadding>
@@ -97,6 +89,41 @@ export default function Course(props) {
       </S.ScrollView>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getVideoContent() {
+
+    const videoProps = {
+      key: videoUrl,
+      ref: videoRef,
+      source: { uri: videoUrl },
+      useNativeControls: true,
+      resizeMode:'contain',
+    };
+
+    if (userState?.isPaid || params?.isFree) {
+      return (
+        <React.Fragment>
+          <ActivityIndicator />
+          {videoUrl && <S.Video {...videoProps}/>}
+        </React.Fragment>
+      );
+    }
+
+    return (
+      <S.UpgradeContainer>
+        <Button onPress={() => nav.navigate('Subscribe')}>
+          <T.C color={'white'}>UPGRADE TO UNLOCK</T.C>
+          <U.Space width={5} />
+          <II.Lock fill={'white'} />
+        </Button>
+      </S.UpgradeContainer>
+    );
+  }
 
   /**
    *
@@ -383,10 +410,25 @@ S.Video = styled(Video)`
   background: transparent;
 `;
 
+S.UpgradeContainer = styled.View`
+
+`;
+
 S.Button = styled(Button)`
   border-radius: 10px;
   margin: 20px 0px;
   display: flex;
   flex-direction: row;
   align-items: center;
+`;
+
+/**
+ *
+ *
+ *
+ */
+const II = {};
+
+II.Lock = styled(I.Lock)`
+  margin-top: -5px;
 `;

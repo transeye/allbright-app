@@ -13,12 +13,12 @@ import config from '../../config';
 import * as c from '../constants';
 import * as f from '../utils/firebase';
 import * as u from '../utils';
+import * as A from '../atoms';
 import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import * as Imgs from '../assets/example/_index.js';
-import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
 import ConnectButton from '../components/ConnectButton';
 import ImageInitials from '../components/ImageInitials';
@@ -33,7 +33,7 @@ import * as Cards from '../components/Cards';
  */
 export default function Connect(props) {
 
-  const [ connIds, setConnsIds ] = Recoil.useRecoilStateLoadable(Atoms.connIds);
+  const [ connIds, setConnsIds ] = Recoil.useRecoilStateLoadable(A.connIds);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ isRefresh, setIsRefresh ] = React.useState(false);
   const [ searchText, onChangeText ] = React.useState();
@@ -153,7 +153,7 @@ export default function Connect(props) {
 export function SectionPending(props) {
 
   const nav = Navi.useNavigation();
-  const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
+  const connIds = Recoil.useRecoilValue(A.connIds);
   const { ids, total } = React.useMemo(getBestOnes, [connIds]);
   const [ users, setUsers ] = React.useState([]);
   React.useEffect(() => { getIdsData(); }, [ids]);
@@ -181,7 +181,7 @@ export function SectionPending(props) {
    */
   function getBestOnes() {
 
-    if (connIds.then) return {}; // still loading
+    if (!connIds) return {};
     const currIds = u.filterToArray(connIds, (key, elm) => elm.state === 'PENDING');
     const currIdsSort = currIds.sort(elm => elm.isMe === false ? -1 : 1);
     return { ids: currIdsSort.slice(0, 5), total: currIds.length };
@@ -237,8 +237,8 @@ export function SectionPending(props) {
 export function SectionRecommend(props) {
 
   const nav = Navi.useNavigation();
-  const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
-  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const connIds = Recoil.useRecoilValue(A.connIds);
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ sisters, setSisters ] = React.useState();
   React.useEffect(() => { getRandom(); }, [userState.isPaid]);
 
@@ -328,7 +328,7 @@ export function SectionRecommend(props) {
 export function SectionAccept(props) {
 
   const nav = Navi.useNavigation();
-  const connIds = Recoil.useRecoilValue(Atoms.connIds);
+  const connIds = Recoil.useRecoilValue(A.connIds);
   const [ users, setUsers ] = React.useState([]);
   const { ids, total } = React.useMemo(getPagination, [connIds]);
   React.useEffect(() => { getIdsData(); }, [ids]);
@@ -356,7 +356,7 @@ export function SectionAccept(props) {
    */
   function getPagination() {
 
-    if (connIds.then) return {}; // still loading
+    if (!connIds) return {};
     const currIds = u.filterToArray(connIds, (key, elm) => elm?.state === 'ACCEPTED');
     return { ids: currIds?.slice(0, 20), total: currIds?.length };
   }

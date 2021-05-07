@@ -25,10 +25,11 @@ export default function CourseCard(props) {
 
   const nav = Navi.useNavigation();
   const nums = props?.lessonActivitiesCollection?.items?.length;
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ marks, setMarks ] = Recoil.useRecoilStateLoadable(A.bookmarks);
   const isMarked = marks.contents?.find(elm => elm.sys.id === props.sys.id);
   const onPress = () => nav.navigate('Course', props);
-  const currTag = (props?.courseTags || [])[0]?.toUpperCase()
+  const currTag = (props?.courseTags || [])[0]?.toUpperCase();
 
   return (
     <S.Container onPress={onPress}>
@@ -41,12 +42,16 @@ export default function CourseCard(props) {
         <I.Video size={17} fill={'white'} />
         <T.C color={'white'}>{nums}</T.C>
       </S.VideoContainer>
-      <S.LockContainer>
-        <I.Lock size={13} fill={'white'} />
-      </S.LockContainer>
-      <S.BookmarkContainer onPress={onBookMark}>
-        <I.Bookmark size={13} fill={isMarked ? 'rgb(250, 125, 0)' : 'white'} />
-      </S.BookmarkContainer>
+      <S.AbsoluteTopLeft>
+        {!userState?.isPaid && (
+          <S.LockContainer>
+            <I.Lock size={13} fill={'white'} />
+          </S.LockContainer>
+        )}
+        <S.BookmarkContainer onPress={onBookMark}>
+          <I.Bookmark size={13} fill={isMarked ? 'rgb(250, 125, 0)' : 'white'} />
+        </S.BookmarkContainer>
+      </S.AbsoluteTopLeft>
       <FastImage style={SS.img} source={{uri: props.coverImage?.url}} />
       <S.InfoContainer>
         <T.H3>{props.lessonName}</T.H3>
@@ -129,24 +134,28 @@ S.VideoContainer = styled.View`
   align-items: center;
 `;
 
-S.LockContainer = styled.View`
+S.AbsoluteTopLeft = styled.View`
   z-index: 1;
   position: absolute;
   top: 12px;
   left: 12px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+`;
+
+S.LockContainer = styled.View`
   padding: 4px 5px;
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 4px;
   display: flex;
   flex-direction: row;
   align-items: center;
+  margin-right: 5px;
 `;
 
 S.BookmarkContainer = styled.TouchableOpacity`
-  z-index: 1;
-  position: absolute;
-  top: 12px;
-  left: 40px;
   padding: 4px 5px;
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 4px;
