@@ -35,7 +35,7 @@ export function SubAppCheckBelow() {
   const currScheme = RN.useColorScheme();
   const appState = H.useAppState();
   const [ isLoading, setIsLoading ] = React.useState(true);
-  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
+  const userState = Recoil.useRecoilValue(A.userState);
   React.useEffect(() => { onConnect(); }, [userState, appState]);
 
   const isDark = (currScheme === 'dark');

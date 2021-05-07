@@ -59,7 +59,7 @@ export default function AsyncAtoms(props) {
    */
   async function onAppStateChange() {
 
-    if (appState !== 'active') return;
+    if (appState !== 'active' || !userState?.id) return;
     const isPaid = await a.onCheckIsPaying(userState);
     setUserState(prev => ({...prev, isPaid}));
   }

@@ -26,7 +26,7 @@ import ToDoCheckList from '../components/ToDoCheckList';
  */
 export default function Feed(props) {
 
-  const { store, onNext } = H.useStreamFeed('public', 'base');
+  const { store, isLoading, onRefresh, onNext } = H.useStreamFeed('public', 'base');
 
   return (
     <S.FlatList
@@ -34,6 +34,8 @@ export default function Feed(props) {
       ListEmptyComponent={<Placeholders />}
       onEndReached={onNext}
       onEndReachedThreshold={0.8}
+      onRefresh={onRefresh}
+      refreshing={isLoading}
       data={store?.results}
       renderItem={renderItem}
       keyExtractor={e => e.id}
