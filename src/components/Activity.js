@@ -52,7 +52,7 @@ export default function Activity(props) {
         <U.Space height={10} />
         {urls && getImages()}
         <U.Space height={10} />
-        {hasSummary && getReactionSummary()}
+        {/* {hasSummary && getReactionSummary()} */}
         <S.ActionContainer isShort={props.isShort}>
           <S.IconWrapper onPress={onPressLike}>
             <I.Heart isActive={hasMe} style={SS.mrg} />
