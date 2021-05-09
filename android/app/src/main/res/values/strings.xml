@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">TestyTest</string>
+    <string name="app_name">AllBright</string>
+    <string moduleConfig="true" name="CodePushDeploymentKey">This is set in the js code</string>
 </resources>
