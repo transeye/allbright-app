@@ -1,4 +1,4 @@
-package com.testytest;
+package com.allbright;
 
 import com.facebook.react.ReactActivity;
 

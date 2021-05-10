@@ -1,4 +1,4 @@
-package com.testytest.generated;
+package com.allbright.generated;
 
 import java.util.Arrays;
 import java.util.List;
