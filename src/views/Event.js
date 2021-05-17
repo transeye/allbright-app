@@ -95,7 +95,7 @@ export default function Event(props) {
     <S.SafeArea>
       {isSubViewOpen && <RsvpSubView setIsOpen={setIsSubViewOpen} />}
       <BasicHeader name={utils.trimStr(info.title, MAX_LETTER)} />
-      {info.recordedEventVideoUrl && getMaybeVideoComp()}
+      {!!info.recordedEventVideoUrl && getMaybeVideoComp()}
       <S.ScrollView>
         {!info.recordedEventVideoUrl && getMaybeCoverComp()}
         <S.InnerContainer>

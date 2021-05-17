@@ -23,7 +23,7 @@ export default function EventCard(elm) {
   return (
     <S.Container {...subProps}>
       <S.ImageContainer>
-          {elm.recordedEventVideoUrl && (
+          {!!elm.recordedEventVideoUrl && (
             <S.IconWrapper>
               <I.Play size={60} />
             </S.IconWrapper>
