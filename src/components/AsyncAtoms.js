@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import RN from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Purchases from 'react-native-purchases';
+import dayjs from 'dayjs';
 import * as R from 'ramda';
 
 import config from '../../config';
@@ -61,6 +62,8 @@ export default function AsyncAtoms(props) {
 
     if (appState !== 'active' || !userState?.id) return;
     const isPaid = await a.onCheckIsPaying(userState);
+    const payload = { lastActiveAt: dayjs().unix(), isPaid };
+    await f.patch('users', userState.id, payload);
     setUserState(prev => ({...prev, isPaid}));
   }
 }
