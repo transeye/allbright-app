@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import RN from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Purchases from 'react-native-purchases';
+import DeviceInfo from 'react-native-device-info';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
 
@@ -12,6 +13,16 @@ import * as a from '../utils/api';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as H from '../utils/hooks';
+
+
+/**
+ *
+ *
+ *
+ */
+const VERSION = DeviceInfo.getVersion();
+const BUILD = DeviceInfo.getBuildNumber();
+const APP_NUM = VERSION + '.' + BUILD;
 
 
 /**
@@ -62,7 +73,7 @@ export default function AsyncAtoms(props) {
 
     if (appState !== 'active' || !userState?.id) return;
     const isPaid = await a.onCheckIsPaying(userState);
-    const payload = { lastActiveAt: dayjs().unix(), isPaid };
+    const payload = { lastActiveAt: dayjs().unix(), isPaid, version: APP_NUM };
     await f.patch('users', userState.id, payload);
     setUserState(prev => ({...prev, isPaid}));
   }

@@ -87,13 +87,13 @@ export default function Settings(props) {
   function getOptions() {
 
     const curr = [
-      { name: 'VIEW PROFILE',       onPress: () => nav.push('Profile', currUser) },
-      { name: 'ACCOUNT DETAILS',    onPress: () => nav.push('AccountDetails')    },
-      { name: 'MEMBERSHIP',         onPress: () => nav.push('Membership')        },
-      { name: 'SUPPORT',            onPress: () => nav.push('Support')           },
-      { name: 'PRIVACY POLICY',     onPress: () => RN.Linking.openURL(LINK_POLICY)  },
-      { name: 'TERMS & CONDITIONS', onPress: () => RN.Linking.openURL(LINK_TERMS)   },
-      { name: 'LOG OUT',            onPress: () => { onLogout(); }               },
+      { name: 'VIEW PROFILE',       onPress: () => nav.push('Profile', currUser)   },
+      { name: 'ACCOUNT DETAILS',    onPress: () => nav.push('AccountDetails')      },
+      { name: 'MEMBERSHIP',         onPress: () => nav.push('Membership')          },
+      { name: 'SUPPORT',            onPress: () => nav.push('Support')             },
+      { name: 'PRIVACY POLICY',     onPress: () => RN.Linking.openURL(LINK_POLICY) },
+      { name: 'TERMS & CONDITIONS', onPress: () => RN.Linking.openURL(LINK_TERMS)  },
+      { name: 'LOG OUT',            onPress: () => { onLogout(); }                 },
     ];
 
     if (__DEV__) curr.unshift({name: 'TEST', onPress: () => nav.push('Test')});
