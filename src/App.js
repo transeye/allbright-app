@@ -19,8 +19,6 @@ import Notification from './components/Notification';
 import Upgrade from './components/Upgrade';
 
 
-
-
 /**
  *
  *

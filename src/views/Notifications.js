@@ -109,6 +109,9 @@ export function Notification(props) {
   const isComm = (props.verb === 'comm');
   const isRepl = (props.verb === 'reply');
   const isMent = (props.verb === 'mention');
+  // const isConn = (props.verb === 'conn');
+  // const isKnownNotify = [isLike, isComm, isRepl, isMent];
+  // if (isKnownNotify.every(e => !e)) return null;
 
   return (
     <S.InnerContainer key={props.id} onPress={onPress}>
@@ -208,6 +211,7 @@ export function Notification(props) {
       if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> mentioned you: "{preview}"</>;
     }
 
+    // return null;
     if (isOne) return <><TT.TB>{name}</TT.TB> did {props.verb}.</>;
     if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> did {props.verb}.</>
     return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} {props.verb}.</>;
