@@ -26,8 +26,8 @@ export default function CourseCard(props) {
   const nav = Navi.useNavigation();
   const nums = props?.lessonActivitiesCollection?.items?.length;
   const userState = Recoil.useRecoilValue(A.userState);
-  const [ marks, setMarks ] = Recoil.useRecoilStateLoadable(A.bookmarks);
-  const isMarked = marks.contents?.find(elm => elm.sys.id === props.sys.id);
+  const [ marks, setMarks ] = Recoil.useRecoilState(A.bookmarks);
+  const isMarked = marks?.find(elm => elm.sys.id === props.sys.id);
   const onPress = () => nav.navigate('Course', props);
   const currTag = (props?.courseTags || [])[0]?.toUpperCase();
 
@@ -70,9 +70,9 @@ export default function CourseCard(props) {
    */
   function onBookMark() {
 
-    const hasAlreadyMark = marks.contents.find(elm => elm.sys.id === props.sys.id);
-    if (!hasAlreadyMark) return setMarks(marks.contents.concat(props));
-    const without = marks.contents.filter(elm => elm.sys.id !== props.sys.id);
+    const hasAlreadyMark = marks?.find(elm => elm.sys.id === props.sys.id);
+    if (!hasAlreadyMark) return setMarks(marks?.concat(props));
+    const without = marks?.filter(elm => elm.sys.id !== props.sys.id);
     setMarks(without);
   }
 }

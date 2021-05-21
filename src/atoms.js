@@ -79,7 +79,7 @@ export const connIds = Recoil.atom({
  */
 export const bookmarks = Recoil.atom({
   key: 'bookmarks',
-  default: undefined,
+  default: [],
   effects_UNSTABLE: [ args => args.onSet(async newValue => {
     if (!newValue) return await AsyncStorage.removeItem(c.BOOK_MARKS);
     const txtValue = JSON.stringify(newValue);
