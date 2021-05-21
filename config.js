@@ -13,6 +13,13 @@ export default {
    *
    *
    */
+  ALLBRIGHT: 'f6effedad55debd98fbdc801cf03a407',
+
+  /**
+   *
+   *
+   *
+   */
   // BASE_PATH: 'http://192.168.1.33:3000',
   BASE_PATH: 'https://beta.allbrightcollective.com',
 

@@ -5,6 +5,7 @@ import { StyleSheet } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import dayjs from 'dayjs';
 
+import config from '../../config';
 import * as u from '../utils';
 import * as f from '../utils/firebase';
 import * as I from '../components/Icons';
@@ -52,6 +53,7 @@ export default function List(props) {
     const id = props.uid ?? props.id;
     const { state, isMe } = connIds[id] ?? {};
     const onPressChat = () => nav.navigate('ChatPane', {members: [props]});
+    if (id === config.ALLBRIGHT) return (<TinyButton name={'MESSAGE'} onPress={onPressChat} />);
     if (state === 'ACCEPTED') return (<TinyButton name={'MESSAGE'} onPress={onPressChat} />);
     if (state === 'PENDING' && isMe) return (<TinyButton name={'REQUESTED'} />);
     if (state === 'PENDING' && !isMe) return (<S.Button name={'ACCEPT'} isLoading={isLoading} onPress={onAccept} />);

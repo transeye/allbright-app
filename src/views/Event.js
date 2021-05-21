@@ -114,7 +114,7 @@ export default function Event(props) {
           </T.CL>
         </S.InnerContainer>
         <S.RowContainer>
-          <T.H4>Attendees ({info.attendees.length})</T.H4>
+          <T.H4>Attendees ({info?.attendees?.length})</T.H4>
           <TinyButton onPress={onSeeAttendees}>
             SEE ALL
           </TinyButton>

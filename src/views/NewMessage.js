@@ -61,7 +61,7 @@ export default function NewMessage(props) {
 
     const byAccept = (key, elm) => elm?.state === 'ACCEPTED';
     const currIds = u.filterToArray(connIds, byAccept);
-    return R.pluck('key', currIds);
+    return R.pluck('key', currIds)?.concat(config.ALLBRIGHT);
   }
 
   /**

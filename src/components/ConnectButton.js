@@ -26,6 +26,7 @@ export default function ConnectButton(props) {
   const [ connIds = {}, setConnIds ] = Recoil.useRecoilState(A.connIds);
   const [ isLoading, setIsLoading ] = React.useState(false);
 
+  if (props.id === config.ALLBRIGHT) return onMessage();
   if (!connIds[props.id]) return onNoConnection();
   const { state, isMe } = connIds[props.id];
   if (state === 'PENDING') return isMe ? onPending() : onAccept();

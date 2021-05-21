@@ -165,6 +165,8 @@ export default function Login(props) {
      */
     const currOwnInfo = await firebase.get('users', authRes.localId);
     currOwnInfo.isPaid = await a.onCheckIsPaying(currOwnInfo);
+    const payload = { lastActiveAt: dayjs().unix(), isPaid: currOwnInfo.isPaid, version: APP_NUM };
+    await firebase.patch('users', authRes.localId, payload);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
 
     /**
