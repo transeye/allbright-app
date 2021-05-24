@@ -22,9 +22,9 @@ export default function OnDemand(props) {
 
   return (
     <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
-    {events?.slice(0, 9)?.map(e => (
-      <EventCard key={e.id} {...e} />
-    ))}
+      {events?.slice(0, 50)?.map(e => (
+        <EventCard key={e.id} {...e} />
+      ))}
     </S.ScrollView>
   );
 
@@ -35,13 +35,8 @@ export default function OnDemand(props) {
    */
   async function onGetEvents() {
 
-    const rawEvents = await AsyncStorage.getItem(c.CACHE_EVENTS_VIDEO);
-    if (rawEvents) return setEvents(JSON.parse(rawEvents));
     const data = await f.onFetchOnDemandEvents();
-    setEvents(data);
-
-    const writeCache = JSON.stringify(data);
-    await AsyncStorage.setItem(c.CACHE_EVENTS_VIDEO, writeCache);
+    setEvents(data.sort(byTime));
   }
 
   /**
@@ -52,9 +47,16 @@ export default function OnDemand(props) {
   async function onRefresh() {
 
     const data = await f.onFetchOnDemandEvents();
-    setEvents(data);
-    const writeCache = JSON.stringify(data);
-    await AsyncStorage.setItem(c.CACHE_EVENTS_VIDEO, writeCache);
+    setEvents(data.sort(byTime));
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function byTime(a, b) {
+    return Number(b.startTime) - Number(a.startTime);
   }
 }
 

@@ -494,9 +494,9 @@ export const onFetchOnDemandEvents = async () => {
   const opts = {
     where: {
       fieldFilter: {
-        value: { booleanValue: false },
+        value: { arrayValue: {values: [{booleanValue: false}, {stringValue: ''}]}},
         field: { fieldPath: 'recordedEventVideoUrl' },
-        op: 'NOT_EQUAL',
+        op: 'NOT_IN',
       }
     }
   };

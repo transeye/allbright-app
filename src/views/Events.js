@@ -32,7 +32,7 @@ export default function Events(props) {
 
   return (
     <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
-      {events?.slice(0, 9)?.map(e => (
+      {events?.slice(0, 50)?.map(e => (
         <EventCard key={e.id} {...e} />
       ))}
     </S.ScrollView>
@@ -78,9 +78,6 @@ export default function Events(props) {
 
     const data = await firebase.query('events', query);
     RN.unstable_batchedUpdates(() => { setEvents(data); setIsLoading(false); });
-
-    const writeCache = JSON.stringify(data);
-    await AsyncStorage.setItem(c.CACHE_EVENTS, writeCache);
   }
 }
 

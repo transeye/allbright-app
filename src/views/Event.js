@@ -196,7 +196,7 @@ export default function Event(props) {
   async function getVideoRaw() {
 
     if (!info.recordedEventVideoUrl) return;
-    const [ , VIMEO_ID ] = info.recordedEventVideoUrl.match(/https:\/\/vimeo.com\/(\d*)\//);
+    const [ , VIMEO_ID ] = info.recordedEventVideoUrl.match(/https:\/\/vimeo.com\/(\d*)\/?/);
     const PATH_URL = `https://player.vimeo.com/video/${VIMEO_ID}/config`;
     const data = await (await fetch(PATH_URL)).json();
     const HLS = data.request.files.hls;
