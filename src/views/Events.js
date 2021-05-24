@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { StyleSheet, RefreshControl } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -10,6 +11,7 @@ import * as R from 'ramda';
 import config from '../../config';
 import * as c from '../constants';
 import * as firebase from '../utils/firebase';
+import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
@@ -25,6 +27,7 @@ import EventCard from '../components/Event.Card';
 export default function Events(props) {
 
   const navigation = Nav.useNavigation();
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
   const [ isRefresh, setIsRefresh ] = React.useState(false);
   const [ events, setEvents ] = React.useState();
@@ -37,6 +40,7 @@ export default function Events(props) {
       ))}
     </S.ScrollView>
   );
+
 
   /**
    *
@@ -77,7 +81,22 @@ export default function Events(props) {
     };
 
     const data = await firebase.query('events', query);
-    RN.unstable_batchedUpdates(() => { setEvents(data); setIsLoading(false); });
+    setEvents(data.filter(isVisibleToMe));
+    setIsLoading(false);;
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function isVisibleToMe(evt) {
+
+    switch (evt.memberAccess) {
+      case "CLUB": return !!userState.isClub;
+      case "CLUB PLUS": return !!userState.isClub;
+      default: return true;
+    }
   }
 }
 

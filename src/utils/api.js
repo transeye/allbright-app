@@ -35,3 +35,21 @@ export const onCheckIsPaying = async (userState) => {
   const [ subscription ] = stripeInfo.data;
   return subscription.current_period_end > dayjs().unix();
 }
+
+
+/**
+ *
+ *
+ *
+ */
+export const onCheckIsClub = async (userState) => {
+
+  if (!userState?.stripeCustomerId) return false;
+  const stripeId = userState?.stripeCustomerId;
+  const URL_PATH = `/api/stripe/subscription?stripe_id=${stripeId}&status=active`;
+  const stripeInfo = await (await fetch(URL_PATH)).json();
+  if (!stripeInfo?.data?.length) return false;
+  const [ subscription ] = stripeInfo.data;
+  const {current_period_end, plan} = subscription;
+  return (plan.name === "Club Digital Subscription") && (current_period_end > dayjs().unix());
+}
