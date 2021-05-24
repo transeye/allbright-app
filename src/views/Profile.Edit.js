@@ -23,6 +23,7 @@ import Select from '../components/Select';
 import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
 import Example from '../assets/images/41.png';
+import Loading from '../components/Loading';
 
 
 /**
@@ -149,10 +150,11 @@ export default function Profile(props) {
   const [ website, setWebsite ] = React.useState(userState.website);
   const [ linkedin, setLinkedin ] = React.useState(userState.linkedin);
   const [ bio, setBio ] = React.useState(userState.bio);
-  const subProps = { ...userState, imageSrc: maybeFileImg?.path || userState.profileImageUrl };
+  const subProps = { ...userState, imageSrc: maybeFileImg?.path || userState.profileImageUrl || userState.imageSrc };
 
   return (
     <S.Container>
+      {isLoading && <Loading />}
       <BasicHeader name={'Edit profile'}>
         <S.TinyButton
           name={'DONE'}
@@ -297,7 +299,7 @@ export default function Profile(props) {
      */
     setIsLoading(true);
     const maybeRes = maybeFileImg ? await f.upload(maybeFileImg) : undefined;
-    const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_400x400?alt=media` : userState.profileImageUrl;
+    const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_400x400?alt=media` : subProps.imageSrc;
     const name = [firstName, lastName].filter(e => e).join(' ').trim();
 
     /**
@@ -351,7 +353,7 @@ export default function Profile(props) {
      *
      *
      */
-    await u.pause(5000);
+    await u.pause(1000);
     setUserState(newUserState);
     setIsLoading(false);
     nav.goBack();
