@@ -73,7 +73,7 @@ export default function AsyncAtoms(props) {
 
     if (appState !== 'active' || !userState?.id) return;
     const isPaid = await a.onCheckIsPaying(userState);
-    const isClub = await a.onCheckIsClub(userInfo);
+    const isClub = await a.onCheckIsClub(userState);
     const payload = { lastActiveAt: dayjs().unix(), isPaid, isClub, version: APP_NUM };
     await f.patch('users', userState.id, payload);
     setUserState(prev => ({...prev, isPaid}));

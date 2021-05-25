@@ -51,5 +51,7 @@ export const onCheckIsClub = async (userState) => {
   if (!stripeInfo?.data?.length) return false;
   const [ subscription ] = stripeInfo.data;
   const {current_period_end, plan} = subscription;
-  return (plan.name === "Club Digital Subscription") && (current_period_end > dayjs().unix());
+  const isClub = (plan.name === 'Club Membership (Web Funnel)') || (plan.name === 'Club Digital Subscription');
+  const isNotExpired = (current_period_end > dayjs().unix());
+  return isClub && isNotExpired;
 }
