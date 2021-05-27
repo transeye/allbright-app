@@ -183,6 +183,15 @@ export default function Register(props) {
     /**
      *
      *
+     */
+    const stripeBody = JSON.stringify({email, name: displayName});
+    const stripeOpts = { method: 'POST', body: stripeBody };
+    const PATH_STRIPE = `${config.BASE_PATH}/api/stripe/customer`;
+    const stripeCustomer = await (await fetch('/api/stripe/customer', stripeOpts)).json();
+
+    /**
+     *
+     *
      *
      */
     await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refreshToken);

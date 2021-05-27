@@ -279,7 +279,7 @@ export default function Event(props) {
   async function getUsers() {
 
     if (!info.attendees) return;
-    const ids = info?.attendees?.slice(0, 100);
+    const ids = info?.attendees?.slice(0, 100).map(elm => elm.id ?? elm);
     const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
     const opts = { method: 'POST', body: JSON.stringify(ids) };
     const usersRaw = await (await fetch(PATH_URL, opts)).json();
