@@ -117,6 +117,7 @@ const INDUSTRIES = [
   'Law',
   'Law Enforcement and Security',
   'Leisure',
+  'Life & Wellness',
   'Marketing',
   'Media',
   'Property and Construction',
