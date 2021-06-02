@@ -51,7 +51,7 @@ export default function Groups(props) {
       <S.GroupsContainer>
         {hasGroups && <T.H4 style={{marginLeft: 15}}>All Groups</T.H4>}
         <U.Space height={10} />
-        {groups?.slice(0, 20).map(getGroup)}
+        {groups.map(getGroup)}
       </S.GroupsContainer>
     </S.Container>
   );
@@ -67,15 +67,9 @@ export default function Groups(props) {
     const byDelete = elm => !elm?.deleted;
     const isPrivate = elm => elm.members.includes(userState.id) || !elm.isPrivate;
 
-    const maybeCache = await AsyncStorage.getItem(c.CACHE_GROUPS);
-    if (maybeCache) setGroups(JSON.parse(maybeCache));
-
     const rawData = await firebase.list('groups');
     const data = rawData.filter(byDelete).filter(isPrivate).sort(byCustom);
     setGroups(data);
-
-    const writeCache = JSON.stringify(data);
-    await AsyncStorage.setItem(c.CACHE_GROUPS, writeCache);
   }
 
   /**
