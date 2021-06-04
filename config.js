@@ -20,8 +20,8 @@ export default {
    *
    *
    */
-  // BASE_PATH: 'http://192.168.1.33:3000',
-  BASE_PATH: 'https://allbrightcollective.com',
+  // BASE_PATH: 'http://192.168.1.9:3000',
+  BASE_PATH: 'https://www.allbrightcollective.com',
 
   /**
    *
