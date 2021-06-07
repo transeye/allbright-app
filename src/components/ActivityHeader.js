@@ -1,9 +1,12 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { ActionSheetIOS } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import dayjs from 'dayjs';
 
+import config from '../../config';
+import * as A from '../atoms';
 import * as T from './Typography';
 import * as Icons from './Icons';
 import ImageInitials from './ImageInitials';
@@ -19,6 +22,7 @@ export default function ActivityHeader(props) {
   const route = Navi.useRoute();
   const nav = Navi.useNavigation();
   const maybeActor = props.actor?.data;
+  const userState = Recoil.useRecoilValue(A.userState);
   const time = dayjs(props.time).format('ddd DD MMMM HH:mm');
   const isPageActivity = (route.name === 'Activity');
 
@@ -48,16 +52,35 @@ export default function ActivityHeader(props) {
    */
   function onOptions() {
 
+    const currOpts = [ 'Cancel', 'Report' ];
+    if (config.ALLBRIGHT === userState.id) currOpts.push('Delete');
+
     const otps = {
-      options: [ 'Cancel', 'Report' ],
+      options: currOpts,
       cancelButtonIndex: 0,
       destructiveButtonIndex: 1,
     };
 
     ActionSheetIOS.showActionSheetWithOptions(otps, idx => {
       if (idx === 0) return;
-      nav.navigate('Report', { type: 'feed', feed: props });
+      if (idx === 1) return av.navigate('Report', { type: 'feed', feed: props });
+      if (idx === 2) return onDelete();
     });
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  async function onDelete() {
+
+    const payload = { id: props.id, type: 'public', name: 'base' };
+    if (route.name === 'Group') payload.name = route.params.id;
+    const headers = { 'Content-Type': 'application/json' };
+    const opts = { method: 'DELETE', headers, body: JSON.stringify(payload) };
+    const PATH_URL = `${config.BASE_PATH}/api/stream/activity`;
+    await fetch(PATH_URL, opts);
   }
 
   /**

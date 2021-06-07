@@ -51,7 +51,7 @@ export default function Groups(props) {
       <S.GroupsContainer>
         {hasGroups && <T.H4 style={{marginLeft: 15}}>All Groups</T.H4>}
         <U.Space height={10} />
-        {groups.map(getGroup)}
+        {groups?.map(getGroup)}
       </S.GroupsContainer>
     </S.Container>
   );
