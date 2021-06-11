@@ -29,6 +29,7 @@ export default function Membership(props) {
   const [ isLoading, setIsLoading ] = React.useState(false);
   React.useEffect(() => { onInit(); }, []);
   const isPaid = !!currPayInfo;
+  const isCancel = currPayInfo?.isCancel;
 
   return (
     <S.Container>
@@ -36,9 +37,9 @@ export default function Membership(props) {
       <S.Section>
         <T.XS>Membership status</T.XS>
         <U.Row>
-          <S.Color isPaid={isPaid} />
+          <S.Color isCancel={isCancel} isPaid={isPaid} />
           <U.Space width={10} />
-          <T.CL opacity={1}>{isPaid ? 'Active' : 'No Subscription'}</T.CL>
+          <T.CL opacity={1}>{isCancel ? 'Cancelled' : isPaid ? 'Active' : 'No Subscription'}</T.CL>
         </U.Row>
         {isPaid && (
           <React.Fragment>
@@ -55,7 +56,7 @@ export default function Membership(props) {
             <U.Space height={20} />
             <T.XS>Next payment date</T.XS>
             <T.CL opacity={1}>
-              {currPayInfo?.nextPay}
+              {isCancel ? '-' : currPayInfo?.nextPay}
             </T.CL>
           </React.Fragment>
         )}
@@ -74,6 +75,10 @@ export default function Membership(props) {
     const onSubscribe = () => nav.navigate('Subscribe');
     const onAppleManage = () => Linking.openURL('itms-apps://apps.apple.com/account/subscriptions');
     const onCancel = () => nav.navigate('Membership.Cancel');
+
+    if (isCancel) {
+      return null;
+    }
 
     if (!currPayInfo) {
       return (
@@ -123,7 +128,6 @@ export default function Membership(props) {
 
     const revId = userState?.pg ? `production-${userState?.pg}` : userState?.id;
     await Purchases.setup(config.CAT_PUBLIC_KEY, revId);
-    console.log(`revId`, revId);
     const currPayInfo = await Purchases.getPurchaserInfo();
     if (!R.isEmpty(currPayInfo.allPurchasedProductIdentifiers)) return onApplePay(currPayInfo);
 
@@ -171,8 +175,8 @@ export default function Membership(props) {
     const type = subscription?.plan?.name;
     const recurrence = subscription?.plan?.interval === 'year' ? 'Annual' : 'Monthly';
     const nextPay = dayjs.unix(subscription.current_period_end).format('DD/MM/YY');
-    const provider = 'stripe';
-    return setCurrPayInfo({provider, type, recurrence, nextPay});
+    const isCancel = subscription.cancel_at_period_end;
+    return setCurrPayInfo({provider: 'stripe', type, recurrence, nextPay, isCancel});
   }
 }
 
@@ -208,5 +212,5 @@ S.Color = styled.View`
   width: 8px;
   height: 8px;
   border-radius: 8px;
-  background: ${p => p.isPaid ? 'rgb(6, 189, 182)' : 'rgb(235, 87, 87)'};
+  background: ${p => p.isCancel ? 'rgb(250, 125, 0)' : p.isPaid ? 'rgb(6, 189, 182)' : 'rgb(235, 87, 87)'};
 `;

@@ -4,9 +4,12 @@ import styled from 'styled-components/native';
 import RN, { Keyboard } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
-import Purchases from 'react-native-purchases';
+import * as R from 'ramda';
+import dayjs from 'dayjs';
 
+import config from '../../config';
 import * as u from '../utils';
+import * as f from '../utils/firebase'
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -36,7 +39,7 @@ export default function MembershipCancel(props) {
   const [ value, onChangeText ] = React.useState();
   React.useEffect(() => { onInit(); }, []);
   const subProps = { onChangeText, value };
-  console.log(`currPayInfo`, JSON.stringify(currPayInfo, null, 2));
+  if (userState.isClub) return onClubCancel();
 
   return (
     <S.Container>
@@ -46,7 +49,7 @@ export default function MembershipCancel(props) {
           We’re sorry to see you go. If you
           cancel your membership, you’ll be
           able to able to access AllBright
-          until 20/01/21.
+          basic functionality.
         </T.CM>
         <U.Space height={10} />
         <T.CM>
@@ -72,10 +75,38 @@ export default function MembershipCancel(props) {
    *
    *
    */
+  function onClubCancel() {
+
+    return (
+      <S.Container>
+        <BasicHeader name={'Cancel Membership'} />
+        <S.InnerContainer onPress={Keyboard.dismiss} activeOpacity={1}>
+          <T.B1>Club Member</T.B1>
+          <U.Space height={10} />
+          <T.CM>
+            Looks like you have a Club Membership, in order
+            to cancel get in touch with our club team at:
+          </T.CM>
+          <U.Space height={20} />
+          <T.CMB>
+            membership@allbright.co
+          </T.CMB>
+        </S.InnerContainer>
+      </S.Container>
+    );
+  }
+
+  /**
+   *
+   *
+   *
+   */
   async function onInit() {
 
-    const currInfo = await Purchases.getPurchaserInfo();
-    setCurrPayInfo(currInfo);
+    const stripeId = userState?.stripeCustomerId;
+    const URL_PATH = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${stripeId}&status=active`;
+    const currPayInfo = await (await fetch(URL_PATH)).json();
+    return setCurrPayInfo(currPayInfo);
   }
 
   /**
@@ -85,9 +116,15 @@ export default function MembershipCancel(props) {
    */
   async function onCancel() {
 
+    const products = currPayInfo.data.map(elm => elm.product);
+    const subscriptions = currPayInfo.data.map(elm => elm.id);
+    if (R.isEmpty(subscriptions)) return;
+
     setIsLoading(true);
-    await u.pause(4000);
-    setUserState({...userState, isPaid: false});
+    const payload = { user: userState.id, subscriptions, time: dayjs().unix(), reason: value }
+    const URL_PATHS = subscriptions.map(elm => `${config.BASE_PATH}/api/stripe/cancel?subscription_id=${elm}`);
+    await u.mapAsync(URL_PATHS, async url => await fetch(url));
+    await f.create('membership_cancel', u.getRandomStr(28), payload);
     setIsLoading(false);
     return nav.goBack();
   }
