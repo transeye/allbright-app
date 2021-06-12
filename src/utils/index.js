@@ -31,8 +31,9 @@ export const iPhoneX = Platform.OS === 'ios' && width === 375 && height === 812;
 export const fetchy = async (url, opts) => {
 
   try {
-    const rawRes = await fetch(url, opts);
-    const response = await rawRes.json();
+    const currRes = await fetch(url, opts);
+    if (currRes.status !== 200) throw currRes;
+    const response = await currRes.json();
     return [ response, null ];
   } catch(currError) {
     return [ null, currError ];

@@ -3,9 +3,12 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { ActionSheetIOS } from 'react-native';
 import * as Navi from '@react-navigation/native';
+import * as Sentry from '@sentry/react-native';
 import dayjs from 'dayjs';
 
 import config from '../../config';
+import * as u from '../utils';
+import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as T from './Typography';
 import * as Icons from './Icons';
@@ -53,7 +56,9 @@ export default function ActivityHeader(props) {
   function onOptions() {
 
     const currOpts = [ 'Cancel', 'Report' ];
-    if (config.ALLBRIGHT === userState.id) currOpts.push('Delete');
+    const isAdmin = config.ALLBRIGHT === userState.id;
+    const isMine = props.actor.id === userState.id;
+    if (isAdmin || isMine) currOpts.push('Delete');
 
     const otps = {
       options: currOpts,
@@ -63,7 +68,7 @@ export default function ActivityHeader(props) {
 
     ActionSheetIOS.showActionSheetWithOptions(otps, idx => {
       if (idx === 0) return;
-      if (idx === 1) return av.navigate('Report', { type: 'feed', feed: props });
+      if (idx === 1) return nav.navigate('Report', { type: 'feed', feed: props });
       if (idx === 2) return onDelete();
     });
   }
@@ -77,10 +82,12 @@ export default function ActivityHeader(props) {
 
     const payload = { id: props.id, type: 'public', name: 'base' };
     if (route.name === 'Group') payload.name = route.params.id;
-    const headers = { 'Content-Type': 'application/json' };
+    const authToken = await f.getAccessToken();
+    const headers = { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json',  };
     const opts = { method: 'DELETE', headers, body: JSON.stringify(payload) };
     const PATH_URL = `${config.BASE_PATH}/api/stream/activity`;
-    await fetch(PATH_URL, opts);
+    const [ _, error ] = await u.fetchy(PATH_URL, opts);
+    if (error) Sentry.captureException(error);
   }
 
   /**

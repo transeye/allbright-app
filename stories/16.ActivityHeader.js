@@ -39,7 +39,7 @@ export default function CurrentStory() {
 
   return (
     <Stack.Navigator>
-      <Stack.Screen name="Story" component={Wrapper} />
+      <Stack.Screen name="Story" component={Wrapper}  options={{headerShown: false}} />
     </Stack.Navigator>
   );
 }
