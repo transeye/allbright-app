@@ -6,6 +6,7 @@ import { StreamChat } from 'stream-chat';
 import * as stream from 'getstream';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
+import * as Sentry from '@sentry/react-native';
 import Purchases from 'react-native-purchases';
 import * as Haptic from 'expo-haptics';
 import { Chance } from 'chance';
@@ -15,6 +16,7 @@ import dayjs from 'dayjs';
 import config from '../../config';
 import countries from '../utils/countries';
 import * as firebase from '../utils/firebase';
+import * as u from '../utils';
 import * as c from '../constants';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -23,6 +25,7 @@ import Button from '../components/Button';
 import * as Atoms from '../atoms';
 import { BasicHeader } from '../components/Header';
 import SubMode from '../components/SubMode';
+import Loading from '../components/Loading';
 
 
 /**
@@ -50,6 +53,7 @@ export default function Register(props) {
 
   return (
     <S.Container isLocOpen={isLocOpen}>
+      {isLoading && <Loading />}
       <StatusBar animated={true} hidden={false} />
       {isLocOpen && (
         <SubMode onClose={() => setIsLocOpen(false)}>
@@ -177,17 +181,20 @@ export default function Register(props) {
      */
     const displayName = `${firstName?.trim()} ${lastName?.trim()}`;
     const extras = { displayName, phoneNumber: phone };
-    const authRes = await firebase.signup(email, password, extras);
-    if (authRes.error) return onAuthError(authRes);
+    const [ authRes, authError ] = await firebase.signup(email, password, extras);
+    const maybeError = authRes.error || authError;
+    if (maybeError) return onAuthError(authRes);
 
     /**
+     *
      *
      *
      */
     const stripeBody = JSON.stringify({email, name: displayName});
     const stripeOpts = { method: 'POST', body: stripeBody };
     const PATH_STRIPE = `${config.BASE_PATH}/api/stripe/customer`;
-    const stripeCustomer = await (await fetch('/api/stripe/customer', stripeOpts)).json();
+    const [ stripeRes, stripeError ] = await u.fetchy(PATH_STRIPE, stripeOpts);
+    if (stripeError) Sentry.captureException(stripeError);
 
     /**
      *
@@ -226,7 +233,7 @@ export default function Register(props) {
     const PATH_URL_DOT = `${config.BASE_PATH}/api/dot-digital/contact/create`;
     const dotOpts = { method: 'POST', 'Content-Type': 'application/json', body: JSON.stringify(dot) };
     const currDotId = await (await fetch(PATH_URL_DOT, dotOpts)).json();
-    await fetch(`${config.BASE_PATH}/api/dot-digital/email/digital-registration?dotDigitalId=${currDotId}`);
+    await u.fetchy(`${config.BASE_PATH}/api/dot-digital/email/digital-registration?dotDigitalId=${currDotId}`);
 
     /**
      *
@@ -243,6 +250,7 @@ export default function Register(props) {
       phoneNumber: phone.trim(),
       communityRulesAgreed: communityRuleAgree,
       registerForMarketingEmails: registerMarketing,
+      stripeCustomerId: stripeRes?.id,
       createdAt: dayjs().unix(),
       lastActiveAt: dayjs().unix(),
       dotDigitalId: currDotId,
@@ -256,7 +264,7 @@ export default function Register(props) {
     const currOwnInfo = await firebase.create('users', authRes.localId, newUser);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
     await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(true));
-    await fetch(`${config.BASE_ANALYTICS}/refresh`);
+    await u.fetchy(`${config.BASE_ANALYTICS}/refresh`);
 
     /**
      *
@@ -267,9 +275,10 @@ export default function Register(props) {
     const body = JSON.stringify(currOwnInfo);
     const headers = { authorization: `Bearer ${authRes.idToken}`, 'Content-Type': 'application/json' };
     const opts = { method: 'POST', headers, body };
-    const tokens = await (await fetch(PATH_URL, opts)).json();
-    await AsyncStorage.setItem(c.FEED_TOKEN, tokens.feed);
-    await AsyncStorage.setItem(c.CHAT_TOKEN, tokens.chat);
+    const [ tokensRes, tokensError ] = await u.fetchy(PATH_URL, opts);
+    if (tokensError) Sentry.captureException(tokensError);
+    await AsyncStorage.setItem(c.FEED_TOKEN, tokensRes?.feed);
+    await AsyncStorage.setItem(c.CHAT_TOKEN, tokensRes?.chat);
 
     /**
      *
@@ -360,12 +369,12 @@ export default function Register(props) {
   function checkHasErrors() {
 
     const maybeErrors = {};
-    if (!firstName) maybeErrors['firstName'] = 'First name is required';
-    if (!lastName) maybeErrors['lastName'] = 'Last name is required';
-    if (!email) maybeErrors['email'] = 'Email is required';
-    if (!location) maybeErrors['location'] = 'Location is required';
-    if (!password) maybeErrors['password'] = 'Password is required';
+    if (!firstName?.trim()) maybeErrors['firstName'] = 'First name is required';
+    if (!lastName?.trim()) maybeErrors['lastName'] = 'Last name is required';
+    if (!email?.trim()) maybeErrors['email'] = 'Email is required';
+    if (!password?.trim()) maybeErrors['password'] = 'Password is required';
     if (!communityRuleAgree) maybeErrors['communityRuleAgree'] = 'Community rules are required';
+    if (!location) maybeErrors['location'] = 'Location is required';
     if (R.isEmpty(maybeErrors)) return;
     setHasErrors(maybeErrors);
     setIsLoading(false);
@@ -385,6 +394,7 @@ export default function Register(props) {
       return setIsLoading(false);
     }
 
+    Sentry.captureException(currAuthRes);
     return setIsLoading(false);
   }
 }

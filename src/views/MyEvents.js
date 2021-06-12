@@ -22,7 +22,7 @@ export default function MyEvents(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
-  const [ myEvents, setMyEvents ] = React.useState();
+  const [ myEvents, setMyEvents ] = React.useState([]);
   const [ future, past ] = React.useMemo(getTimeSplit, [myEvents]);
   React.useEffect(() => { getMyEvents(); }, [userState.events]);
   if (isLoading) return <S.ActivityIndicator />
@@ -61,8 +61,9 @@ export default function MyEvents(props) {
   async function getMyEvents() {
 
     const currUser = await f.get('users', userState.id);
-    const currEvents = await Promise.all(currUser?.events.map(id => f.get('events', id)));
-    const data = currEvents.filter(byHasInfo).sort(byRecentFirst);
+    if (!currUser?.events) return setIsLoading(false);
+    const currEvents = await Promise.all(currUser?.events?.map(id => f.get('events', id)));
+    const data = currEvents?.filter(byHasInfo)?.sort(byRecentFirst);
     setMyEvents(data);
     setIsLoading(false);
 

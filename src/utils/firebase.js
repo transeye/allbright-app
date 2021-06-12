@@ -146,7 +146,12 @@ export const signup = async (email, password, extras) => {
     body: JSON.stringify(payload),
   };
 
-  return await (await fetch(PATH_URL, opts)).json();
+  try {
+    const response = await (await fetch(PATH_URL, opts)).json();
+    return [ response, null ];
+  } catch(currError) {
+    return [ null, currError ];
+  }
 };
 
 

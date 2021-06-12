@@ -28,6 +28,23 @@ export const iPhoneX = Platform.OS === 'ios' && width === 375 && height === 812;
  *
  *
  */
+export const fetchy = async (url, opts) => {
+
+  try {
+    const rawRes = await fetch(url, opts);
+    const response = await rawRes.json();
+    return [ response, null ];
+  } catch(currError) {
+    return [ null, currError ];
+  }
+}
+
+
+/**
+ *
+ *
+ *
+ */
 export const openLink = txt => {
 
   if ((/^@/i).test(txt)) {
