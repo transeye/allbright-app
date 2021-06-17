@@ -4,10 +4,11 @@ import styled from 'styled-components/native';
 import { Platform, StyleSheet, Alert } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
+import * as R from 'ramda';
 import dayjs from 'dayjs';
 
 import config from '../../config';
-import * as firebase from '../utils/firebase';
+import * as f from '../utils/firebase';
 import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -56,6 +57,22 @@ const ALERT_MSG = [
   'community safe. We received your',
   'report and will be in touch soon.',
 ].join('');
+
+
+/**
+ *
+ *
+ *
+ */
+const USER_KEYS = [
+  'id',
+  'name',
+  'firstName',
+  'lastName',
+  'profileImageUrl',
+  'imageSrc',
+  'email',
+];
 
 
 /**
@@ -120,19 +137,29 @@ export default function Report(props) {
     const payload = {
       id: u.getRandomStr(28),
       type: params.type,
-      reporter: userState.id,
+      user: await getUserInfo(),
+      reporter: R.pick(USER_KEYS, userState),
       reasons: currReasons,
-      user: params.profile?.id,
       feed: params.feed?.id,
       text: text.trim(),
       createdAt: dayjs().unix(),
     };
 
-    await firebase.create('reports', payload.id, payload);
+    await f.create('reports', payload.id, payload);
+    const opts = {text: 'OK', onPress: () => nav.goBack()};
+    Alert.alert('Thank you!', ALERT_MSG, [opts]);
+  }
 
-    Alert.alert('Thank you!', ALERT_MSG, [{
-      text: 'OK', onPress: () => nav.goBack()
-    }]);
+  /**
+   *
+   *
+   *
+   */
+  async function getUserInfo() {
+
+    const maybeId = params.feed?.actor?.id ?? params?.profile?.id;
+    const info = await f.get('users', maybeId);
+    return R.pick(USER_KEYS, info);
   }
 
   /**
