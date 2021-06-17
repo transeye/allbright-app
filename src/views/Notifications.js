@@ -109,9 +109,6 @@ export function Notification(props) {
   const isComm = (props.verb === 'comm');
   const isRepl = (props.verb === 'reply');
   const isMent = (props.verb === 'mention');
-  // const isConn = (props.verb === 'conn');
-  // const isKnownNotify = [isLike, isComm, isRepl, isMent];
-  // if (isKnownNotify.every(e => !e)) return null;
 
   return (
     <S.InnerContainer key={props.id} onPress={onPress}>

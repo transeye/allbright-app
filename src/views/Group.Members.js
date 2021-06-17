@@ -9,12 +9,14 @@ import config from '../../config';
 import * as c from '../constants';
 import * as u from '../utils';
 import * as A from '../atoms';
+import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import Button, { TinyButton } from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
+import * as Cards from '../components/Cards';
 
 
 /**
@@ -25,22 +27,14 @@ import { BasicHeader } from '../components/Header';
 export default function GroupMembers(props) {
 
   const nav = Navi.useNavigation();
+  const members = props.route.params.members
   const userState = Recoil.useRecoilValue(A.userState);
-  const connIds = Recoil.useRecoilValue(A.connIds);
-  const [ isLoading, setIsLoading ] = React.useState(true);
-  const [ baseUsers, setBaseUsers ] = React.useState();
-  const [ searchText, onChangeText ] = React.useState();
-  const [ searchRes, setSearchRes ] = React.useState();
-  React.useEffect(() => { onInit(); }, []);
-  React.useEffect(onSearchChange, [searchText]);
+  const [ users, onSearch ] = H.useGetInfoUsers(members);
 
   return (
     <S.Container>
       <BasicHeader name={'Members'} />
-      <S.SearchInput
-        onChangeText={onChangeText}
-        value={searchText}
-      />
+      <S.SearchInput onChangeText={onSearch} />
       <S.ScrollView>
         {getInnerContent()}
       </S.ScrollView>
@@ -54,10 +48,8 @@ export default function GroupMembers(props) {
    */
   function getInnerContent() {
 
-    if (isLoading) return <ActivityIndicator />;
-    if (!searchText) return baseUsers.slice(0, 15).map(getSearchRes);
-    if (searchRes?.length) return searchRes.map(getSearchRes);
-    return null;
+    if (!users) return <ActivityIndicator />;
+    return users.slice(0, 15).map(getUser);
   }
 
   /**
@@ -65,125 +57,10 @@ export default function GroupMembers(props) {
    *
    *
    */
-  async function onInit() {
+  function getUser(elm) {
 
-    const PATH_URL = `${config.BASE_ANALYTICS}/topUsers`;
-    const topUsers = await (await fetch(PATH_URL)).json();
-    // console.log(`topUsers`, JSON.stringify(topUsers, null, 2));
-
-    RN.unstable_batchedUpdates(() => {
-      setBaseUsers(topUsers);
-      setIsLoading(false);
-    });
-  }
-
-  /**
-   *
-   *  {
-   *    item: {
-   *      name: 'Berta Maso',
-   *      id: 30753,
-   *      profileImageUrl: null,
-   *      jobTitle: null,
-   *      jobLevel: null,
-   *      jobIndustry: 'Business Consulting and Management',
-   *      jobCompany: null,
-   *      createdAt: '2020-06-19T15:49:20.774Z',
-   *      lastActiveAt: '2020-11-01T00:00:00.000Z',
-   *      country: 'UK'
-   *    },
-   *    original: 'Berta Maso',
-   *    key: 'berta maso',
-   *    score: 0.66,
-   *    match: { index: 0, length: 4 }
-   *  }
-   *
-   */
-  function onSearchChange() {
-
-    if (!searchText || searchText.length < 3) return;
-    setIsLoading(true);
-    const id = setTimeout(async () => {
-      const url = `${config.BASE_ANALYTICS}/user?search=${searchText}`;
-      const data = await (await fetch(url)).json();
-      RN.unstable_batchedUpdates(() => {
-        setSearchRes(data.slice(0, 20).map(elm => elm.item));
-        setIsLoading(false);
-      });
-    }, 100);
-
-    return () => { clearTimeout(id); setIsLoading(false); };
-  }
-
-
-  /**
-   *
-   *
-   *
-   */
-  function getSearchRes(elm) {
-
-    const { jobTitle, jobCompany } = elm;
-    const desc = [jobTitle, jobCompany].filter(e => e).join(' - ');
-    const name = elm.displayName ?? elm.name;
-    const id = elm.uid ?? elm.id;
-    const onPressMes = () => nav.navigate('ChatPane', {users: [elm]});
-    const onPressInfo = () => nav.navigate('Profile', elm);
-
-    return (
-      <S.SearchResContainer key={id}>
-        <ImageInitials size={'big'} {...elm} />
-        <S.InfoContainer onPress={onPressInfo}>
-          <T.H4>{name}</T.H4>
-          {!!desc && <T.CS>{u.trimStr(desc, 40)}</T.CS>}
-        </S.InfoContainer>
-        <S.ActionContainer>
-          {getInnerAction()}
-        </S.ActionContainer>
-      </S.SearchResContainer>
-    );
-
-    /**
-     *
-     *
-     *
-     */
-    function getInnerAction() {
-
-      const { state, isMe } = connIds[id] ?? {};
-
-      if (state === 'ACCEPTED') {
-        return (
-          <TinyButton onPress={onPressMes}>
-            MESSAGE
-          </TinyButton>
-        );
-      }
-
-      if (state === 'PENDING' && isMe) {
-        return (
-          <TinyButton onPress={onPressMes}>
-            REQUESTED
-          </TinyButton>
-        );
-      };
-
-      if (state === 'PENDING' && !isMe) {
-        return (
-          <TinyButton style={{backgroundColor: 'rgb(6, 189, 182)'}} onPress={onPressMes}>
-            ACCEPT
-          </TinyButton>
-        );
-      }
-
-      if (state === 'REJECTED') return null;
-
-      return (
-        <TinyButton>
-          <I.Profile />
-        </TinyButton>
-      );
-    }
+    const id = elm.user.uid ?? elm.user.id;
+    return (<Cards.List key={id} {...elm.user} />);
   }
 }
 

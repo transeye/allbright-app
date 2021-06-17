@@ -9,6 +9,7 @@ import * as Recoil from 'recoil';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StreamChat } from 'stream-chat';
 import calendar from 'dayjs/plugin/calendar';
+import { Searcher } from 'fast-fuzzy';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
 
@@ -87,8 +88,10 @@ export function useGetInfoUsers(ids) {
 
   const connIds = Recoil.useRecoilValue(Atoms.connIds);
   const [ users, setUsers ] = React.useState();
+  const [ subUsers, setSubUsers ] = React.useState();
+  const searcher = React.useMemo(getSearcher, [users]);
   React.useEffect(() => { getUsers(); }, ids);
-  return users;
+  return [ (subUsers || users), onSearch ];
 
   /**
    *
@@ -98,10 +101,34 @@ export function useGetInfoUsers(ids) {
   async function getUsers() {
 
     const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
-    const opts = { method: 'POST', body: JSON.stringify(ids) };
+    const opts = { method: 'POST', body: JSON.stringify(ids.slice(0, 100)) };
     const response = await (await fetch(PATH_URL, opts)).json();
     const data = response.map(elm => ({ ...connIds[elm?.id], user: elm }));
     setUsers(data);
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getSearcher() {
+
+    if (!users) return;
+    const maybeName = elm => elm.user.name ?? elm.user.displayName ?? elm.user.email ?? '';
+    return new Searcher(users, {keySelector: maybeName, threshold: 0.5});
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onSearch(name) {
+
+    if (!name) return setSubUsers(undefined);
+    const data = searcher.search(name, {returnMatchData: true});
+    setTimeout(() => setSubUsers(data.map(elm => elm.item)), 10);
   }
 }
 

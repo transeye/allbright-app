@@ -89,7 +89,7 @@ export default function Group(props) {
             name={'LEAVE'}
           />
           <U.Space width={10} />
-          <Button onPress={() => nav.navigate('Group.Members')} style={{flex: 1}}>
+          <Button onPress={onViewMembers} style={{flex: 1}}>
             <T.C color={'white'}>VIEW MEMBERS</T.C>
             <U.Space width={5} />
             <I.Connect color={'white'} />
@@ -117,6 +117,17 @@ export default function Group(props) {
         name={'JOIN'}
       />
     );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function onViewMembers() {
+
+    const opts = { ...props.route.params };
+    nav.navigate('Group.Members', opts);
   }
 
   /**
