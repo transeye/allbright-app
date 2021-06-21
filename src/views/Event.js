@@ -216,6 +216,9 @@ export default function Event(props) {
     const isFinished = now > Number(info.endTime);
     const inProgress = isStarted && !isFinished;
     const amAttendee = userState?.events?.includes(info.id);
+    const forTotal = (total, attendee) => total + 1 + (+attendee.guests || 0);
+    const totalAttendees = info.attendees?.reduce(forTotal, 0);
+    const isFull = totalAttendees >= info.ticketCapacity;
 
     if (amAttendee && !isStarted) {
       const text = `EVENT LIVE IN: ${dayjs.unix(info.startTime).fromNow(true)}`;
@@ -249,7 +252,9 @@ export default function Event(props) {
       );
     }
 
-    return (<Button name="RSVP" isLoading={isRsvpLoading} onPress={onRsvp} />);
+    if (isFull) return <Button name="EVENT FULL" isTertiary onPress={() => {}} />
+
+    return <Button name="RSVP" isLoading={isRsvpLoading} onPress={onRsvp} />;
   }
 
   /**
