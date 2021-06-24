@@ -27,17 +27,22 @@ import * as Cards from '../components/Cards';
 export default function GroupMembers(props) {
 
   const nav = Navi.useNavigation();
-  const members = props.route.params.members
+  const members = props.route.params.members;
   const userState = Recoil.useRecoilValue(A.userState);
-  const [ users, onSearch ] = H.useGetInfoUsers(members);
+  const [ users, onSearch, onNext ] = H.useGetInfoUsers(members);
 
   return (
     <S.Container>
       <BasicHeader name={'Members'} />
       <S.SearchInput onChangeText={onSearch} />
-      <S.ScrollView>
-        {getInnerContent()}
-      </S.ScrollView>
+      <S.FlatList
+        data={users}
+        onEndReached={onNext}
+        keyExtractor={onGetKey}
+        ListEmptyComponent={<ActivityIndicator />}
+        onEndReachedThreshold={0.8}
+        renderItem={onGetUser}
+      />
     </S.Container>
   );
 
@@ -46,10 +51,9 @@ export default function GroupMembers(props) {
    *
    *
    */
-  function getInnerContent() {
+  function onGetKey(elm) {
 
-    if (!users) return <ActivityIndicator />;
-    return users.slice(0, 15).map(getUser);
+    return elm.user.uid ?? elm.user.id;
   }
 
   /**
@@ -57,10 +61,9 @@ export default function GroupMembers(props) {
    *
    *
    */
-  function getUser(elm) {
+  function onGetUser(elm) {
 
-    const id = elm.user.uid ?? elm.user.id;
-    return (<Cards.List key={id} {...elm.user} />);
+    return (<Cards.List {...elm.item.user} />);
   }
 }
 
@@ -93,7 +96,7 @@ S.SearchInput = styled.TextInput.attrs(p => ({
   border-width: 1px;
 `;
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
+S.FlatList = styled.FlatList.attrs(p => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
     paddingTop: 10,

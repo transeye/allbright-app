@@ -87,11 +87,13 @@ export function useAppState() {
 export function useGetInfoUsers(ids) {
 
   const connIds = Recoil.useRecoilValue(Atoms.connIds);
+  const [ currWindow, setCurrWindow ] = React.useState(0);
   const [ users, setUsers ] = React.useState();
   const [ subUsers, setSubUsers ] = React.useState();
   const searcher = React.useMemo(getSearcher, [users]);
-  React.useEffect(() => { getUsers(); }, ids);
-  return [ (subUsers || users), onSearch ];
+  React.useEffect(() => { getUsers(); }, [...ids, currWindow]);
+  const onNext = () => setCurrWindow(currWin => currWin + 50);
+  return [ (subUsers || users), onSearch, onNext ];
 
   /**
    *
@@ -101,10 +103,11 @@ export function useGetInfoUsers(ids) {
   async function getUsers() {
 
     const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
-    const opts = { method: 'POST', body: JSON.stringify(ids.slice(0, 100)) };
+    const currSize = [ currWindow, currWindow + 50 ];
+    const opts = { method: 'POST', body: JSON.stringify(ids.slice(...currSize)) };
     const response = await (await fetch(PATH_URL, opts)).json();
     const data = response.map(elm => ({ ...connIds[elm?.id], user: elm }));
-    setUsers(data);
+    setUsers(prev => (prev ?? []).concat(data));
   }
 
   /**

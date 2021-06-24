@@ -202,7 +202,7 @@ export default function Group(props) {
 
     setIsBtnLoading(true);
     await f.commit([updateToGroups, updateToUser]);
-    const currUserState =  await f.get('users', userState.id);
+    const currUserState = await f.get('users', userState.id);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
     setUserState(currUserState);
     setIsBtnLoading(false);
