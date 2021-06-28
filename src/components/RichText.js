@@ -4,8 +4,9 @@ import { useNavigation } from '@react-navigation/native';
 import * as R from 'ramda';
 import * as D from 'draft-js';
 
-import * as utils from '../utils';
+import * as u from '../utils';
 import * as T from './Typography';
+import MoreText from './MoreText';
 
 
 /**
@@ -16,13 +17,12 @@ import * as T from './Typography';
 export default function RichText(props) {
 
   const navigation = useNavigation();
-  const [ showMore, setShowMore ] = React.useState(false);
   if (!props.editorContent) return getVersionPrev();
 
   return (
-    <S.InlineContainer>
+    <MoreText numberOfLines={5}>
       {props.editorContent.blocks.map(getBlock)}
-    </S.InlineContainer>
+    </MoreText>
   );
 
   /**
@@ -33,20 +33,10 @@ export default function RichText(props) {
   function getVersionPrev() {
 
     return (
-      <S.InlineContainer onTextLayout={onTextLayout}>
+      <MoreText numberOfLines={5}>
         <T.CMX>{props[props.verb]}</T.CMX>
-      </S.InlineContainer>
+      </MoreText>
     );
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function onTextLayout(evt) {
-    // evt.nativeEvent.lines
-    // console.log(`evt.nativeEvent`, JSON.stringify(evt.nativeEvent, null, 2));
   }
 
   /**
@@ -168,4 +158,8 @@ const S = {};
 
 S.InlineContainer = styled.Text`
   padding: 5px 15px;
+`;
+
+S.ShowMore = styled.Text`
+
 `;

@@ -27,7 +27,7 @@ const FAKE_TEXT = {
       "entityRanges": [],
       "inlineStyleRanges": [],
       "key": "5lr6m",
-      "text": "Just text example",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. In lobortis condimentum auctor. Vestibulum eget eros nec ex pulvinar sagittis. Etiam finibus porta ipsum et mollis. Pellentesque non scelerisque urna, vel dapibus orci.",
       "type": "unstyled"
     }
   ],
@@ -259,7 +259,7 @@ const FAKE_MULTI = {
  *
  */
 const FAKE_PREV = {
-  post: inst.sentence({words: 80}),
+  post: inst.sentence({words: 99}),
   verb: 'post',
 };
 

@@ -46,6 +46,16 @@ export const fetchy = async (url, opts) => {
  *
  *
  */
+export const onNextFrame = async () => {
+  return new Promise(ok => requestAnimationFrame(ok));
+}
+
+
+/**
+ *
+ *
+ *
+ */
 export const openLink = txt => {
 
   if ((/^@/i).test(txt)) {
