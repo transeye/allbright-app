@@ -33,6 +33,7 @@ export default function MoreText(props) {
    */
   async function onMaybeShowMore() {
 
+    await u.onNextFrame();
     const maxHeight = await onMeasureHeight();
     setIsMeasure(true); await u.onNextFrame();
 
