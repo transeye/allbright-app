@@ -370,15 +370,19 @@ export default function Event(props) {
 
     const body = JSON.stringify({
       email: userState.email,
-      userFirstName: userState.firstName,
+      firstName: userState.firstName,
       eventName: info.title,
       eventLocation: info.location,
       eventLink: info.linkUrl,
       startTime: info.startTime,
+      isDigitalOrPhysical: info.isDigitalOrPhysical,
+      name: userState.name,
+      phone: userState.phoneNumber,
     });
 
     const opts = { method: 'POST', 'Content-Type': 'application/json', body };
     await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-confirmation`, opts);
+    if (info.confirmByEmail) await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-info-required`, opts);
   }
 
   /**
