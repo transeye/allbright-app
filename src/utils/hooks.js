@@ -352,3 +352,80 @@ export function useFireDoc(col, id) {
     return () => observer();
   }
 }
+
+
+/**
+ *
+ *
+ *
+ */
+export function usePinActivities() {
+
+  const [ activities, setActivities ] = React.useState();
+  React.useEffect(() => { onFetch(); }, []);
+  return activities;
+
+  /**
+   *
+   *
+   *
+   */
+  async function onFetch() {
+
+    const pins = await f.get('settings', 'pinned-activities');
+    if (!pins?.data || R.isEmpty(pins?.data)) return;
+    const client = await s.connect();
+    const { results } = await client.getActivities({ids: pins?.data});
+    const currRes = results.map(e => ({...e, createdAt: dayjs(e.time).unix()}));
+    setActivities(currRes);
+
+    const opts = pins?.data.map(id => ({activity_id: id}));
+    const arrRes = await Promise.all(opts.map(opt => client.reactions.filter(opt)));
+    const arrReactions = arrRes.map(getReactionSummary);
+    setActivities(currRes.map((e, i) => R.merge(e, arrReactions[i])));
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getReactionSummary(reactions) {
+
+    const latest_reactions = reactions?.results?.reduce(byTypeGroup, {});
+    const reaction_counts = reactions?.results?.reduce(byTypeCount, {});
+    return { reaction_counts, latest_reactions };
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function byTypeGroup(acc, elm) {
+
+    if (acc[elm.kind]) {
+      acc[elm.kind].push(elm);
+      return acc;
+    }
+
+    acc[elm.kind] = [elm];
+    return acc;
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function byTypeCount(acc, elm) {
+
+    if (acc[elm.kind]) {
+      acc[elm.kind] += 1;
+      return acc;
+    }
+
+    acc[elm.kind] = 1;
+    return acc;
+  }
+}

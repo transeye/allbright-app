@@ -3,6 +3,7 @@ import styled from 'styled-components/native';
 import RN, { RefreshControl, FlatList } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
+import * as R from 'ramda';
 
 import * as c from '../constants';
 import * as firebase from '../utils/firebase';
@@ -26,7 +27,9 @@ import ToDoCheckList from '../components/ToDoCheckList';
  */
 export default function Feed(props) {
 
+  const pinActivities = H.usePinActivities();
   const { store, isLoading, onRefresh, onNext } = H.useStreamFeed('public', 'base');
+  const activities = getCurrActivities();
 
   return (
     <S.FlatList
@@ -34,9 +37,9 @@ export default function Feed(props) {
       ListEmptyComponent={<Placeholders />}
       onEndReached={onNext}
       onEndReachedThreshold={0.8}
-      onRefresh={onRefresh}
       refreshing={isLoading}
-      data={store?.results}
+      onRefresh={onRefresh}
+      data={activities}
       renderItem={renderItem}
       keyExtractor={e => e.id}
     />
@@ -57,6 +60,19 @@ export default function Feed(props) {
         <U.Space height={5} />
       </S.Header>
     );
+  }
+
+  /**
+   *
+   *
+   *
+   */
+  function getCurrActivities() {
+
+    if (isLoading || !pinActivities || !store?.results) return [];
+    const ids = R.pluck('id', pinActivities);
+    const currStore = store?.results?.filter(elm => !ids.includes(elm.id));
+    return pinActivities?.concat(currStore);
   }
 
   /**
