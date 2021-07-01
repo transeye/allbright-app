@@ -372,14 +372,13 @@ export function usePinActivities() {
    */
   async function onFetch() {
 
-    const pins = await f.get('settings', 'pinned-activities');
-    if (!pins?.data || R.isEmpty(pins?.data)) return;
     const client = await s.connect();
+    const pins = await f.get('settings', 'pinned-activities');
+    if (!pins?.data || R.isEmpty(pins?.data)) return setActivities([]);
     const { results } = await client.getActivities({ids: pins?.data});
     const currRes = results.map(e => ({...e, createdAt: dayjs(e.time).unix()}));
-    setActivities(currRes);
 
-    const opts = pins?.data.map(id => ({activity_id: id}));
+    const opts = pins?.data.map(id => ({activity_id: id, limit: 50}));
     const arrRes = await Promise.all(opts.map(opt => client.reactions.filter(opt)));
     const arrReactions = arrRes.map(getReactionSummary);
     setActivities(currRes.map((e, i) => R.merge(e, arrReactions[i])));
