@@ -92,11 +92,8 @@ export default function Events(props) {
    */
   function isVisibleToMe(evt) {
 
-    switch (evt.memberAccess) {
-      case "CLUB": return !!userState.isClub;
-      case "CLUB PLUS": return !!userState.isClub;
-      default: return true;
-    }
+    if (evt.memberAccess === "CLUB") return !!userState.isClub;
+    return evt.status !== "DRAFT";
   }
 }
 
