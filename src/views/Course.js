@@ -13,6 +13,7 @@ import dayjs from 'dayjs';
 
 import config from '../../config';
 import * as utils from '../utils';
+import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -46,8 +47,7 @@ export default function Course(props) {
   const paramsLesson = R.head(params.lessonActivitiesCollection?.items ?? []);
   const videoRef = React.useRef(null);
   const navigation = Nav.useNavigation();
-  const userState = Recoil.useRecoilValue(A.userState);
-  const setHasWatch = Recoil.useSetRecoilState(A.hasWatch);
+  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const [ rawData, setRawData ] = React.useState();
   const [ info, setInfo ] = React.useState(params);
   const [ currLesson, setCurrLesson ] = React.useState(paramsLesson);
@@ -167,7 +167,9 @@ export default function Course(props) {
     const data = await (await fetch(PATH_URL)).json();
     const HLS = data.request.files.hls;
     setVideoUrl(HLS.cdns[HLS.default_cdn].url);
-    setTimeout(() => setHasWatch(true));
+    const payload = { todos: { ...(userState.todos || {}), watch: true } };
+    const currRes = await f.patch('users', userState.id, payload);
+    setUserState(currRes);
   }
 
   /**

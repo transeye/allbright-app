@@ -39,7 +39,6 @@ export default function Settings(props) {
   const [ currUser, setCurrUser ] = Recoil.useRecoilState(A.userState);
   const setIsBoarding = Recoil.useSetRecoilState(A.isBoarding);
   const setConnIds = Recoil.useSetRecoilState(A.connIds);
-  const setHasWatch = Recoil.useSetRecoilState(A.hasWatch);
   const imgSize = NOTCH ? 'tx' : 'px';
   const opts = getOptions();
 
@@ -113,7 +112,6 @@ export default function Settings(props) {
       setIsBoarding(false);
       setCurrUser(undefined);
       setConnIds(undefined);
-      setHasWatch(false);
     });
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);

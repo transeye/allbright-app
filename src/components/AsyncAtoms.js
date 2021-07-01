@@ -9,6 +9,7 @@ import * as R from 'ramda';
 
 import config from '../../config';
 import * as c from '../constants';
+import * as u from '../utils';
 import * as a from '../utils/api';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
@@ -36,7 +37,6 @@ export default function AsyncAtoms(props) {
   const prevUserInfo = React.useRef();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const setIsBoarding = Recoil.useSetRecoilState(A.isBoarding);
-  const setHasWatch = Recoil.useSetRecoilState(A.hasWatch);
   const setConnIds = Recoil.useSetRecoilState(A.connIds);
   const setBookmarks = Recoil.useSetRecoilState(A.bookmarks);
   React.useEffect(() => { onAppStateChange(); }, [appState]);
@@ -50,15 +50,15 @@ export default function AsyncAtoms(props) {
    */
   async function onInit() {
 
-    const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
+    const maybeUser = await u.getAsyncStorage(c.USER_INFO);
     const maybeIsBoarding = await AsyncStorage.getItem(c.IS_BOARDING);
     const maybeHasWatch = await AsyncStorage.getItem(c.HAS_WATCH);
     const maybeConnsIds = await AsyncStorage.getItem(c.CONNECTIONS_IDS);
+    if (maybeUser?.id) var maybeFire = await f.get('users', maybeUser?.id);
 
     RN.unstable_batchedUpdates(() => {
-      if (maybeUser) setUserState(JSON.parse(maybeUser));
+      if (maybeFire) setUserState(maybeFire);
       if (maybeIsBoarding) setIsBoarding(JSON.parse(maybeIsBoarding));
-      if (maybeHasWatch) setHasWatch(JSON.parse(maybeHasWatch));
       if (maybeConnsIds) setConnIds(JSON.parse(maybeConnsIds));
       props.setIsLoading(false);
     });

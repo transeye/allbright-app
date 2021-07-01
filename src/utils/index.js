@@ -3,6 +3,7 @@
  *
  *
  */
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import RN, { Dimensions, Platform } from 'react-native';
 const { height, width } = Dimensions.get('window');
 
@@ -21,6 +22,22 @@ export const smallScreen = width <= 374;
  *
  */
 export const iPhoneX = Platform.OS === 'ios' && width === 375 && height === 812;
+
+
+/**
+ *
+ *
+ *
+ */
+export const getAsyncStorage = async key => {
+
+  try {
+    const maybe = await AsyncStorage.getItem(key);
+    return JSON.parse(maybe);
+  } catch(err) {
+    return undefined;
+  }
+};
 
 
 /**

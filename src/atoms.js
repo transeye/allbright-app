@@ -45,22 +45,6 @@ export const isBoarding = Recoil.atom({
  *
  *
  */
-export const hasWatch = Recoil.atom({
-  key: 'hasWatch',
-  default: false,
-  effects_UNSTABLE: [ args => args.onSet(async newValue => {
-    if (!newValue) return await AsyncStorage.removeItem(c.HAS_WATCH);
-    const txtValue = JSON.stringify(newValue);
-    await AsyncStorage.setItem(c.HAS_WATCH, txtValue);
-  })]
-});
-
-
-/**
- *
- *
- *
- */
 export const connIds = Recoil.atom({
   key: 'connectionsIds',
   default: {},

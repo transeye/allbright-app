@@ -83,9 +83,8 @@ export default function ToDoCheckList(props) {
   const nav = Navi.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const connIds = Recoil.useRecoilValue(A.connIds);
-  const hasWatch = Recoil.useRecoilValue(A.hasWatch);
   const [ isOpen, setIsOpen ] = React.useState(false);
-  const dones = React.useMemo(onCheckDone, [userState, hasWatch, connIds]);
+  const dones = React.useMemo(onCheckDone, [userState, connIds]);
   const isNotComplete = (dones.length < 4);
 
   return (
@@ -153,7 +152,7 @@ export default function ToDoCheckList(props) {
     if (!R.isEmpty(userState.pushTokens || [])) currDones.push('notifications');
     if (!R.isEmpty(connIds)) currDones.push('connect');
     if (Object.keys(userState).some(k => PROFILE_KEYS.includes(k))) currDones.push('profile');
-    if (hasWatch) currDones.push('academy');
+    if (userState?.todos?.watch) currDones.push('academy');
     return currDones;
   }
 
@@ -207,7 +206,6 @@ export default function ToDoCheckList(props) {
     await u.pause(500);
     nav.navigate('Academy');
   }
-
 
   /**
    *
