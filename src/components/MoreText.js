@@ -68,7 +68,7 @@ export default function MoreText(props) {
   async function onMeasureHeight() {
 
     return new Promise(ok => {
-      currRef.current.measure((x, y, w, h) => ok(h))
+      currRef?.current?.measure((x, y, w, h) => ok(h))
     });
   }
 
