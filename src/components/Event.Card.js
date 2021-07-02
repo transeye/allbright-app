@@ -19,6 +19,7 @@ export default function EventCard(elm) {
 
   const nav = Navi.useNavigation();
   const subProps = { key: elm.id, onPress: () => nav.push('Event', elm) };
+  const isFull = elm.ticketCapacity <= getAttendeesNumber();
 
   return (
     <S.Container {...subProps}>
@@ -49,9 +50,25 @@ export default function EventCard(elm) {
           </T.CS>
           */}
         </S.SubInfo>
+        {isFull && (
+          <S.TopRight>
+            <T.XS opacity={1} color={'white'}>SOLD OUT</T.XS>
+          </S.TopRight>
+        )}
       </S.InfoContainer>
     </S.Container>
   );
+
+  /**
+   *
+   *
+   *
+   */
+  function getAttendeesNumber() {
+
+    const toTotal = (a, e) => a + 1 + (+e.guests || 0);
+    return elm?.attendees?.reduce(toTotal, 0);
+  }
 }
 
 
@@ -102,6 +119,7 @@ S.IconWrapper = styled.View`
 `;
 
 S.InfoContainer = styled.View`
+  position: relative;
   width: 100%;
   margin-left: 10px;
   padding-right: 10px;
@@ -117,4 +135,19 @@ S.SubInfo = styled.View`
   display: flex;
   flex-direction: row;
   align-items: center;
+`;
+
+S.TopRight = styled.View`
+  position: absolute;
+  padding: 0px 5px;
+  height: 20px;
+  background: rgb(250, 125, 0);
+  top: 0; right: 0;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+
 `;
