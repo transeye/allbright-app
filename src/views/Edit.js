@@ -41,22 +41,22 @@ export function All() {
   return (
     <S.Container showsVerticalScrollIndicator={false}>
       <EditVertical {...articles.feature} trending={articles.trending} img="feature" />
-      {articles.subFeatures.map(e => <EditHorizontal key={e.id} {...e} trending={articles.trending} img="sub" />)}
+      {articles.subFeatures.map(e => <EditHorizontal key={e.sys.id} {...e} trending={articles.trending} img="sub" />)}
       <S.Carousel>
         <T.H2 style={{marginLeft: 16}}>Trending</T.H2>
         <SC.Container horizontal showsHorizontalScrollIndicator={false}>
-          {articles.trending.map(e => <EditVertical key={e.id} {...e} trending={articles.trending}  img="carousel" />)}
+          {articles.trending.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="carousel" />)}
         </SC.Container>
       </S.Carousel>
       {articles.sponsored.length > 0 && (
         <S.Carousel>
           <T.H2 style={{marginLeft: 16}}>From our Partners</T.H2>
           <SC.Container horizontal showsHorizontalScrollIndicator={false}>
-            {articles.sponsored.map(e => <EditVertical key={e.id} {...e} trending={articles.trending}  img="carousel" />)}
+            {articles.sponsored.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="carousel" />)}
           </SC.Container>
         </S.Carousel>
       )}
-      {articles.more.map(e => <EditVertical key={e.id} {...e} trending={articles.trending}  img="more" />)}
+      {articles.more.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="more" />)}
     </S.Container>
   );
 
@@ -99,19 +99,14 @@ export function All() {
   }
 }
 
-export function Saved() { return <EditUser page="saved" />; }
-
-export function Following() { return <EditUser page="followed" />; }
-
-export function Recommended() { return <EditUser page="recommended" />; }
-
 /**
  *
  *
  *
  */
-function EditUser(props) {
+export function User(props) {
 
+  const page = props.route.name.toLowerCase();
   const [articles, setArticles] = React.useState({});
   const userState = Recoil.useRecoilValue(A.userState);
   React.useEffect(() => {getData();}, [userState]);
@@ -121,10 +116,10 @@ function EditUser(props) {
       {articles.top?.id ? (
         <>
           <EditVertical {...articles.top} img="feature" />
-          {articles.rest.map(e => <EditVertical key={e.id} {...e} img="more" />)}
+          {articles.rest.map(e => <EditVertical key={e.sys.id} {...e} img="more" />)}
         </>
       ) : (
-        <T.H2>You have no {props.page} articles</T.H2>
+        <T.H2>You have no {page} articles</T.H2>
       )}
     </S.Container>
   );
@@ -146,7 +141,7 @@ function EditUser(props) {
       recommended: userState.goals,
     };
 
-    const PATH_URL = `${config.BASE_PATH}/api/content?editAll=${props.page}&condition=${CONDITIONS[props.page]}`;
+    const PATH_URL = `${config.BASE_PATH}/api/content?editAll=${page}&condition=${CONDITIONS[page]}`;
     const data = await (await fetch(PATH_URL)).json();
   
     const byLatest = (a, b) => b.firstPublished - a.firstPublished;
@@ -158,7 +153,7 @@ function EditUser(props) {
       recommended: byPopular,
     };
     
-    const [top, ...rest] = u.getPath(ARTICLES, data).map(addFbInfo).sort(SORT[props.page]);
+    const [top, ...rest] = u.getPath(ARTICLES, data).map(addFbInfo).sort(SORT[page]);
 
     setArticles({top, rest});
 
@@ -219,14 +214,16 @@ function EditHorizontal(props) {
 function ArticleInfo(props) {
 
   const topic = props.topic.toUpperCase();
-  const byAuthor = `BY ${u.trimStr(props.author?.name, 16)?.toUpperCase()}`;
+  const byAuthor = props.author ? `BY ${props.author.name.toUpperCase()}` : "";
   const minsToRead = `${Math.round(props.wordCount / 200)} MIN READ`;
   const datePublished = dayjs.unix(props.firstPublished).format("DD MMMM YYYY").toUpperCase();
 
   return (
     <SA.Info>
       <SA.Row>
-        <T.C>{topic}</T.C>
+        <SA.Shorten>
+          <T.C numberOfLines={1}>{topic}</T.C>
+        </SA.Shorten>
         <U.Space width={20} />
         <T.C weight={500}>{datePublished}</T.C>
       </SA.Row>
@@ -234,7 +231,9 @@ function ArticleInfo(props) {
       <T.CXL numberOfLines={3}>{props.title}</T.CXL>
       <U.Space height={10} />
       <SA.Row>
-        <T.C weight={500}>{byAuthor}</T.C>
+        <SA.Shorten>
+        <T.C weight={500} numberOfLines={1}>{byAuthor}</T.C>
+        </SA.Shorten>
         <U.Space width={20} />
         <T.C weight={500}>{minsToRead}</T.C>
       </SA.Row>
@@ -262,7 +261,6 @@ const SS = StyleSheet.create({
 const S = {};
 
 S.Container = styled.ScrollView`
-  background: white;
   padding: 16px;
 `;
 
@@ -325,4 +323,8 @@ SA.Info = styled.View`
 
 SA.Row = styled.View`
   flex-direction: row;
+`;
+
+SA.Shorten = styled.View`
+  max-width: 50%;
 `;

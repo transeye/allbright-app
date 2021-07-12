@@ -453,10 +453,10 @@ export function EditPart() {
 
   return (
     <Top.Navigator {...getSubProps()}>
-      <Top.Screen name="Home"         component={Edit.All}          />
-      <Top.Screen name="Saved"        component={Edit.Saved}        />
-      <Top.Screen name="Following"    component={Edit.Following}    />
-      <Top.Screen name="Recommended"  component={Edit.Recommended}  />
+      <Top.Screen name="Home"         component={Edit.All}   />
+      <Top.Screen name="Saved"        component={Edit.User}  />
+      <Top.Screen name="Followed"     component={Edit.User}  />
+      <Top.Screen name="Recommended"  component={Edit.User}  />
     </Top.Navigator>
   );
 
@@ -470,7 +470,7 @@ export function EditPart() {
     const TABS = [
       'Home',
       'Saved',
-      'Following',
+      'Followed',
       'Recommended',
     ];
 

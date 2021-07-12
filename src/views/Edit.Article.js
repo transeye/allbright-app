@@ -40,7 +40,7 @@ export default function EditArticle(props) {
   const params = props.route.params;
   const userState = Recoil.useRecoilValue(A.userState);
   const [article, setArticle] = React.useState({});
-  const [isFollowing, toggleFollow] = h.useToggleEdit('authors', params.author.id);
+  const [isFollowing, toggleFollow] = h.useToggleEdit('authors', params.author?.id);
   const [isSaved, toggleSave] = h.useToggleEdit('articles', params.id)
   const datePublished = dayjs.unix(params.firstPublished).format("DD MMMM YYYY").toUpperCase();
   const topic = params.topic.toUpperCase();
@@ -53,7 +53,7 @@ export default function EditArticle(props) {
         <S.Info>
           <SA.Row>
             <T.C>{topic}</T.C>
-            <U.Space width={30} />
+            <U.Space width={20} />
             <T.C weight={500}>{datePublished}</T.C>
             <SA.Save onPress={toggleSave}>
               <I.Bookmark fill={isSaved ? "rgb(6, 189, 182)" : "rgb(242, 231, 223)"} />
@@ -64,17 +64,19 @@ export default function EditArticle(props) {
           <SA.Title>
             <T.H2>{params.title}</T.H2>
           </SA.Title>
-          <SA.Row>
-            <FastImage style={SS.author} source={{uri: params.author.imageSrc}} />
-            <SA.Author>
-              <T.CL opacity={1}>{params.author.name}</T.CL>
-              <U.Space height={6} />
-              <T.C weight={500}>{params.author.jobTitle}</T.C>
-            </SA.Author>
-            <SA.Button isTertiary={isFollowing} onPress={toggleFollow}>
-              {isFollowing ? "FOLLOWING" : "FOLLOW"}
-            </SA.Button>
-          </SA.Row>
+          {params.author && (
+            <SA.Row>
+              <FastImage style={SS.author} source={{uri: params.author.imageSrc}} />
+              <SA.Author>
+                <T.CL opacity={1} numberOfLines={1}>{params.author.name}</T.CL>
+                <U.Space height={6} />
+                <T.C weight={500}>{params.author.jobTitle}</T.C>
+              </SA.Author>
+              <SA.Button isTertiary={isFollowing} onPress={toggleFollow}>
+                {isFollowing ? "FOLLOWING" : "FOLLOW"}
+              </SA.Button>
+           </SA.Row>
+          )}
         </S.Info>
         <FastImage style={SS.hero} source={{uri: params.heroImage.image.url}} />
         <SA.Body>
@@ -329,7 +331,6 @@ const SS = StyleSheet.create({
 const S = {};
 
 S.Container = styled.View`
-  background: white;
 `;
 
 S.Info = styled.View`
@@ -355,11 +356,13 @@ SA.Save = styled.TouchableOpacity`
   align-items: center;
   flex-direction: row;
   margin-left: auto;
-  width: 90px;
+  width: 80px;
 `;
 
 SA.Author = styled.View`
   justify-content: center;
+  margin-right: 10px;
+  flex: 1;
 `;
 
 SA.Row = styled.View`
