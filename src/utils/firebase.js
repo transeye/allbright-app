@@ -515,7 +515,7 @@ export const onFetchOnDemandEvents = async () => {
  *
  *  removeAllFromArray vs appendMissingElements
  */
- export const joinEvent = async (evt, user) => {
+export const joinEvent = async (evt, user) => {
 
   const updateToEvents = {
     update: { name: 'projects/allbright-496e8/databases/(default)/documents/events/' + evt.id },
