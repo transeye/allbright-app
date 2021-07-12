@@ -1,25 +1,34 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { StyleSheet, Dimensions, ActivityIndicator } from 'react-native';
-import FastImage from 'react-native-fast-image';
+import * as Recoil from 'recoil';
+import {StyleSheet, Dimensions, ActivityIndicator, Linking} from 'react-native';
 import * as Navi from '@react-navigation/native';
-import DeviceInfo from 'react-native-device-info';
-import * as R from 'ramda';
+import FastImage from 'react-native-fast-image';
+import dayjs from 'dayjs';
 
 import config from '../../config';
+import * as f from '../utils/firebase';
+import * as A from '../atoms';
 import * as u from '../utils';
 import * as U from '../components/Utils';
+import * as h from '../utils/hooks';
+import * as I from '../components/Icons';
 import * as T from '../components/Typography';
-import { BasicHeader } from '../components/Header';
-
+import {BasicHeader} from '../components/Header';
+import Button from '../components/Button';
 
 /**
- *
- *
- *
+ * 
+ * 
+ *  
  */
-const NOTCH = DeviceInfo.hasNotch();
-
+const MONEY_CATEGORIES = [
+  'Investing',
+  'Budgeting',
+  'Raising Capital',
+  'Debt',
+  'Money',
+];
 
 /**
  *
@@ -29,36 +38,51 @@ const NOTCH = DeviceInfo.hasNotch();
 export default function EditArticle(props) {
 
   const params = props.route.params;
-  const [ data, setData ] = React.useState(params);
-  React.useEffect(() => { getData(); }, []);
-  // console.log(`params`, JSON.stringify(params, null, 2));
+  const userState = Recoil.useRecoilValue(A.userState);
+  const [article, setArticle] = React.useState({});
+  const [isFollowing, toggleFollow] = h.useToggleEdit('authors', params.author.id);
+  const [isSaved, toggleSave] = h.useToggleEdit('articles', params.id)
+  const datePublished = dayjs.unix(params.firstPublished).format("DD MMMM YYYY").toUpperCase();
+  const topic = params.topic.toUpperCase();
+  React.useEffect(() => {getData();}, []);
 
   return (
     <S.Container>
       <BasicHeader {...props} name={u.trimStr(params.title, 25)} />
-      <S.ScrollView>
-        <FastImage style={SS.main} source={{uri: params.img}} />
-        <S.InnerContainer>
-          <T.C opacity={0.7}>
-            {params.pillar?.toUpperCase()}
-          </T.C>
-          <U.Space height={10} />
-          <T.H3 textAlign={'center'}>
-            {params.title}
-          </T.H3>
-          <U.Space height={10} />
-          <T.C opacity={0.7}>
-            Words by {params?.author?.toUpperCase()}
-          </T.C>
-          {params.moreInfo && (
-            <React.Fragment>
-              <U.Space height={10} />
-              <T.C opacity={0.7}>{params?.moreInfo}</T.C>
-            </React.Fragment>
-          )}
-          {getSectionsRaw()?.map(getParagraph) || <S.ActivityIndicator />}
-        </S.InnerContainer>
-      </S.ScrollView>
+      <S.Article>
+        <S.Info>
+          <SA.Row>
+            <T.C>{topic}</T.C>
+            <U.Space width={30} />
+            <T.C weight={500}>{datePublished}</T.C>
+            <SA.Save onPress={toggleSave}>
+              <I.Bookmark fill={isSaved ? "rgb(6, 189, 182)" : "rgb(242, 231, 223)"} />
+              <U.Space width={5} />
+              <T.C weight={500}>{isSaved ? "Saved" : "Save"}</T.C>
+            </SA.Save>  
+          </SA.Row>
+          <SA.Title>
+            <T.H2>{params.title}</T.H2>
+          </SA.Title>
+          <SA.Row>
+            <FastImage style={SS.author} source={{uri: params.author.imageSrc}} />
+            <SA.Author>
+              <T.CL opacity={1}>{params.author.name}</T.CL>
+              <U.Space height={6} />
+              <T.C weight={500}>{params.author.jobTitle}</T.C>
+            </SA.Author>
+            <SA.Button isTertiary={isFollowing} onPress={toggleFollow}>
+              {isFollowing ? "FOLLOWING" : "FOLLOW"}
+            </SA.Button>
+          </SA.Row>
+        </S.Info>
+        <FastImage style={SS.hero} source={{uri: params.heroImage.image.url}} />
+        <SA.Body>
+          {article.bodyCollection?.items?.map(getArticleContent) || <S.ActivityIndicator />}
+          {MONEY_CATEGORIES.includes(params.topic) && moneyDisclaimer()}
+        </SA.Body>
+        {params.trending?.length && <Trending />}
+      </S.Article>
     </S.Container>
   );
 
@@ -68,10 +92,27 @@ export default function EditArticle(props) {
    *
    */
   async function getData() {
+    
+    const PATH_URL = `${config.BASE_PATH}/api/content?editSingle=${params.id}`;
+    const {article} = await (await fetch(PATH_URL)).json();
+    const fbArticleData = await f.list('articles');
+    const fbAuthorData = await f.list('authors');
+    await f.readArticle(params, userState);
 
-    const PATH_URL = `${config.BASE_PATH}/api/content?edit=${params.id}`;
-    const currData = await (await fetch(PATH_URL)).json();
-    setData(currData);
+    setArticle(addFbInfo());
+
+    /**
+     *
+     *
+     *
+     */
+    function addFbInfo() {
+
+      const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
+      const fbAuthor = fbAuthorData.find(a => a.email === article.author);
+
+      return {...article, ...fbArticle, author: fbAuthor || null};
+    }
   }
 
   /**
@@ -79,36 +120,113 @@ export default function EditArticle(props) {
    *
    *
    */
-  function getSectionsRaw() {
+  function getArticleContent(content, idx) {
+    
+    switch (content.__typename) {
+      case "Subheading":      return getHeading();
+      case "Paragraph":       return content.paragraph?.json?.content.map(getRichText);
+      case "Quote":           return getQuote();
+      case "ImageSingle":     return getImageSingle();
+      case "ImageDouble":     return getImageDouble();
+      default:                return null;
+    }
 
-    const maybeSections = data?.editorialPost?.contentCollection?.items?.reduce((acc, elm) => {
+    /**
+     *
+     *
+     *
+     */
+    function getHeading() {
+      
+      return (
+        <SA.Block key={content.subheading}>
+          <T.H3>{content.subheading.trim()}</T.H3>
+        </SA.Block>
+      );
+    }
 
-      if (elm.__typename === 'ArticleSell') {
-        acc.push({ style: 'italic', txt: elm.sellText });
-        return acc;
+    /**
+     *
+     *
+     *
+     */
+    function getRichText(elm, idx) {
+
+      const paragraphContent = elm?.content?.map(formatNodes);
+      const key = paragraphContent[0] + idx;
+
+      return (
+        <SA.Paragraph key={key}>
+          <T.CL opacity={.8}>{paragraphContent}</T.CL>
+        </SA.Paragraph>
+      );
+
+      /**
+       *
+       *
+       *
+       */
+      function formatNodes(elm) {
+
+        switch (elm.nodeType) {
+          case "text": return elm.value;
+          case "hyperlink": 
+            const {uri} = elm.data;
+            const {value} = elm.content[0];
+            return <T.B4 onPress={() => Linking.openURL(uri)} key={uri}>{value}</T.B4>;
+          default: return null;
+        }
       }
+    }
 
-      if (elm.__typename === 'Media') {
-        acc.push({ style: 'image', url: elm.image.url });
-        return acc;
-      }
+    /**
+     * 
+     * 
+     * 
+     */
+    function getQuote() {
 
-      if (elm.__typename === 'EditorialPostQuoteSection') {
-        acc.push({ style: 'quote', txt: elm.quotation, author: elm.author });
-        return acc;
-      }
+      return (
+        <SA.Block key={content.quote}>
+          <T.CXL>{content.quote.trim()}</T.CXL>
+          <U.Space height={10} />
+          <T.CM>{content.attribution?.trim()}</T.CM>
+        </SA.Block>
+      );
+    }
 
-      const paragraphs = elm?.body?.json?.content?.reduce((subAcc, subElm) => {
-        subAcc.push({ style: 'normal', txt: R.pluck('value', subElm.content).join('') });
-        return subAcc;
-      }, []);
+    /**
+     *
+     *
+     *
+     */
+    function getImageSingle() {
 
-      acc.push(paragraphs);
-      return acc;
-    }, []);
+      return (
+        <SA.Block key={content.image.url}>
+          <FastImage style={SS.img} source={{uri: content.image.url}} />
+          <T.CS>{content.caption}</T.CS>
+        </SA.Block>
+      );
+    }
 
+    /**
+     *
+     *
+     *
+     */
+    function getImageDouble() {
 
-    return maybeSections?.flat(2)?.filter(e => e);
+      return (
+        <SA.Block key={content.image1.url}>
+          <FastImage style={SS.img} source={{uri: content.image1.url}} />
+          <T.CS>{content.caption1}</T.CS>
+          <U.Space height={40} />
+          <FastImage style={SS.img} source={{uri: content.image2.url}} />
+          <T.CS>{content.caption2}</T.CS>
+        </SA.Block>
+      );
+    }
   }
 
   /**
@@ -116,36 +234,77 @@ export default function EditArticle(props) {
    *
    *
    */
-  function getParagraph(elm, idx) {
-
-    if (elm.url) {
-      return (
-        <FastImage
-          resizeMode={'contain'}
-          style={SS.img}
-          key={idx}
-          source={{uri: elm.url}}
-        />
-      );
-    }
-
-    if (elm.style === 'quote') {
-      return (
-        <S.Paragraph key={idx}>
-          <T.CMX style={{fontStyle: 'italic', textAlign: 'center'}}>
-            {elm.txt?.trim()}
-          </T.CMX>
-        </S.Paragraph>
-      );
-    }
+  function moneyDisclaimer() {
 
     return (
-      <S.Paragraph key={idx}>
-        <T.CMX style={{fontStyle: elm.style}}>
-          {elm.txt?.trim()}
-        </T.CMX>
-      </S.Paragraph>
+      <>
+        <SA.Block>
+          <T.H3>Disclaimer</T.H3>
+        </SA.Block>
+        <SA.Paragraph>
+          <T.CL opacity={.8}>
+            AllBright cannot guarantee that all of the information provided 
+            in this video or article is accurate. Use the information provided 
+            on our website at your own risk. If you wish to make an investment 
+            you should seek independent financial advice before doing so, and 
+            ensure that you have carried out your own research on the product 
+            or company that you are investing in. Any advice provided is not 
+            tailored to anyone’s individual situation, as each individual is in 
+            a different situation. AllBright does not accept any liability 
+            whatsoever for any action taken or losses incurred as a result of 
+            the information provided on our site.
+          </T.CL>
+        </SA.Paragraph>
+      </>
     );
+  }
+
+  function Trending() {
+
+    return (
+      <SA.Block>
+        <T.H2 style={{marginLeft: 16}}>Trending</T.H2>
+        <ST.Container horizontal showsHorizontalScrollIndicator={false}>
+          {params.trending.map(e => <Card key={e.id} {...e} img="card" />)}
+        </ST.Container>
+      </SA.Block>
+    );
+
+    /**
+     *
+     *
+     *
+     */
+    function Card(props) {
+
+      const nav = Navi.useNavigation();
+      if (props.id === article.id) return null;
+      const topic = props.topic.toUpperCase();
+      const byAuthor = `BY ${u.trimStr(props.author?.name, 16)?.toUpperCase()}`;
+      const minsToRead = `${Math.round(props.wordCount / 200)} MIN READ`;
+      const datePublished = dayjs.unix(props.firstPublished).format("DD MMMM YYYY").toUpperCase();
+
+      return (
+        <ST.Card onPress={() => nav.navigate('Edit.Article', props)} carousel={props.carousel}>
+          <FastImage style={SS[props.img]} source={{uri: props.heroImage.image.url}} />
+          <ST.Info>
+            <SA.Row>
+              <T.C>{topic}</T.C>
+              <U.Space width={20} />
+              <T.C weight={500}>{datePublished}</T.C>
+            </SA.Row>
+            <U.Space height={10} />
+            <T.CXL numberOfLines={3}>{props.title}</T.CXL>
+            <U.Space height={10} />
+            <SA.Row>
+              <T.C weight={500}>{byAuthor}</T.C>
+              <U.Space width={20} />
+              <T.C weight={500}>{minsToRead}</T.C>
+            </SA.Row>
+          </ST.Info>
+        </ST.Card>
+      );
+    }
   }
 }
 
@@ -155,8 +314,10 @@ export default function EditArticle(props) {
  *
  */
 const SS = StyleSheet.create({
-  main: { width: Dimensions.get('window').width, height: 300 },
-  img: { width: Dimensions.get('window').width, height: 250, marginVertical: 20 },
+  hero: {width: Dimensions.get('window').width, height: Dimensions.get('window').width},
+  author: {width: 50, height: 50, borderRadius: 25, marginRight: 10},
+  img: {width: Dimensions.get('window').width - 32, height: 450, marginBottom: 10},
+  card: { width: 300, height: 300},
 });
 
 
@@ -168,29 +329,82 @@ const SS = StyleSheet.create({
 const S = {};
 
 S.Container = styled.View`
-  flex: 1;
+  background: white;
 `;
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
-  contentContainerStyle: [{
-    paddingBottom: 50
-  }]
-}))`
-
+S.Info = styled.View`
+  padding: 40px 16px;
 `;
 
-S.InnerContainer = styled.View`
-  margin-top: 20px;
-  padding: 0px 15px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-`;
-
-S.Paragraph = styled.View`
-  margin-top: 20px
+S.Article = styled.ScrollView`
+  margin-bottom: 100px;
 `;
 
 S.ActivityIndicator = styled.ActivityIndicator`
-  margin-top: 20px;
+  margin: 20px 0 800px;
+`;
+
+/**
+ *
+ *
+ *
+ */
+const SA = {};
+
+SA.Save = styled.TouchableOpacity`
+  align-items: center;
+  flex-direction: row;
+  margin-left: auto;
+  width: 90px;
+`;
+
+SA.Author = styled.View`
+  justify-content: center;
+`;
+
+SA.Row = styled.View`
+  align-items: center;
+  flex-direction: row;
+`;
+
+SA.Button = styled(Button)`
+  margin: 0 10px 0 auto;
+  width: 120px;
+`;
+
+SA.Body = styled.View`
+  padding: 16px;
+`;
+
+SA.Block = styled.View`
+  margin: 30px 0 20px;
+`;
+
+SA.Title = styled.View`
+  margin: 30px 0 40px;
+`;
+
+SA.Paragraph = styled.View`
+  margin-bottom: 20px;
+`;
+
+/**
+ * 
+ * 
+ * 
+ */
+const ST = {};
+
+ST.Container = styled.ScrollView`
+  margin: 16px 0;
+  padding-left: 16px;
+`;
+
+ST.Info = styled.View`
+  padding: 20px 0;
+`;
+
+ST.Card = styled.TouchableOpacity`
+  margin-right: 32px;
+  width: 300px;
 `;

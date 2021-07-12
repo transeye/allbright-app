@@ -1,10 +1,14 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { StyleSheet, Dimensions } from 'react-native';
+import {StyleSheet, Dimensions} from 'react-native';
 import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
+import dayjs from 'dayjs';
 
 import config from '../../config';
+import * as firebase from '../utils/firebase';
+import * as A from '../atoms';
 import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -15,8 +19,10 @@ import * as T from '../components/Typography';
  *
  *
  */
-const A_PATH = ['homePage', 'sectionsCollection', 'items'];
-const B_PATH = ['editorialPostCollection', 'items'];
+const FEATURE = ['localisedContent', 'feature'];
+const SUBFEATURES = ['localisedContent', 'subFeaturesCollection', 'items'];
+const SPONSORED = ['localisedContent', 'sponsoredCollection', 'items'];
+const ARTICLES = ['articleCollection', 'items'];
 
 
 /**
@@ -24,30 +30,33 @@ const B_PATH = ['editorialPostCollection', 'items'];
  *
  *
  */
-export function All(props) {
+export function All() {
 
-  const nav = Navi.useNavigation();
-  const [ rawData, setRawData ] = React.useState([]);
-  React.useEffect(() => { getData(); }, []);
-  const articles = u.getPath(A_PATH, rawData)?.reduce(toSimpleFormat, []);
-  const main = getMainArticle();
+  const [articles, setArticles] = React.useState({});
+  React.useEffect(() => {getData();}, []);
+  const articleKeys = Object.keys(articles);
+
+  if (!articleKeys.length || articleKeys.some(key => !articles[key])) return null;
 
   return (
-    <S.Container>
-      <SA.Container onPress={() => nav.navigate('Edit.Article', main)}>
-        <FastImage resizeMode={'cover'} style={SS.main} source={{uri: main.img}} />
-        <U.Space height={10} />
-        <SA.InnerContainer>
-          <T.C opacity={0.7}>
-            {main.pillar?.toUpperCase()}
-          </T.C>
-          <U.Space height={10} />
-          <T.H3>{main.title}</T.H3>
-          <U.Space height={10} />
-          <SA.Line height={2} />
-        </SA.InnerContainer>
-      </SA.Container>
-      {articles?.map(e => <EditSingle key={e.id} {...e} />)}
+    <S.Container showsVerticalScrollIndicator={false}>
+      <EditVertical {...articles.feature} trending={articles.trending} img="feature" />
+      {articles.subFeatures.map(e => <EditHorizontal key={e.id} {...e} trending={articles.trending} img="sub" />)}
+      <S.Carousel>
+        <T.H2 style={{marginLeft: 16}}>Trending</T.H2>
+        <SC.Container horizontal showsHorizontalScrollIndicator={false}>
+          {articles.trending.map(e => <EditVertical key={e.id} {...e} trending={articles.trending}  img="carousel" />)}
+        </SC.Container>
+      </S.Carousel>
+      {articles.sponsored.length > 0 && (
+        <S.Carousel>
+          <T.H2 style={{marginLeft: 16}}>From our Partners</T.H2>
+          <SC.Container horizontal showsHorizontalScrollIndicator={false}>
+            {articles.sponsored.map(e => <EditVertical key={e.id} {...e} trending={articles.trending}  img="carousel" />)}
+          </SC.Container>
+        </S.Carousel>
+      )}
+      {articles.more.map(e => <EditVertical key={e.id} {...e} trending={articles.trending}  img="more" />)}
     </S.Container>
   );
 
@@ -58,25 +67,113 @@ export function All(props) {
    */
   async function getData() {
 
-    const PATH_URL = `${config.BASE_PATH}/api/content?edits=true`;
+    const PATH_URL = `${config.BASE_PATH}/api/content?editAll=true`;
     const data = await (await fetch(PATH_URL)).json();
-    setRawData(data);
+    const fbArticleData = await firebase.list('articles');
+    const fbAuthorData = await firebase.list('authors');
+
+    const byNotLocalised = article => [feature, ...subFeatures, ...sponsored].every(a => a.sys.id !== article.sys.id);
+    const byPopular = (a, b) => b.score - a.score;
+    const byLatest = (a, b) => b.firstPublished - a.firstPublished;
+
+    const feature = addFbInfo(u.getPath(FEATURE, data));
+    const subFeatures = u.getPath(SUBFEATURES, data).map(addFbInfo);
+    const sponsored = u.getPath(SPONSORED, data).map(addFbInfo);
+    const trending = u.getPath(ARTICLES, data)?.filter(byNotLocalised).map(addFbInfo).sort(byPopular);
+    const more = trending.splice(4).sort(byLatest);
+
+    setArticles({feature, subFeatures, trending, sponsored, more});
+
+    /**
+     *
+     *
+     *
+     */
+    function addFbInfo(article) {
+
+      const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
+      const fbAuthor = fbAuthorData.find(a => a.email === article.author);
+
+      return {...article, ...fbArticle, author: fbAuthor || null};
+    }
   }
+}
+
+export function Saved() { return <EditUser page="saved" />; }
+
+export function Following() { return <EditUser page="followed" />; }
+
+export function Recommended() { return <EditUser page="recommended" />; }
+
+/**
+ *
+ *
+ *
+ */
+function EditUser(props) {
+
+  const [articles, setArticles] = React.useState({});
+  const userState = Recoil.useRecoilValue(A.userState);
+  React.useEffect(() => {getData();}, [userState]);
+
+  return (
+    <S.Container showsVerticalScrollIndicator={false}>
+      {articles.top?.id ? (
+        <>
+          <EditVertical {...articles.top} img="feature" />
+          {articles.rest.map(e => <EditVertical key={e.id} {...e} img="more" />)}
+        </>
+      ) : (
+        <T.H2>You have no {props.page} articles</T.H2>
+      )}
+    </S.Container>
+  );
 
   /**
    *
    *
    *
    */
-  function getMainArticle() {
+  async function getData() {
 
-    return {
-      id: rawData?.homePage?.headerPost?.sys?.id,
-      author: rawData?.homePage?.headerPost?.author,
-      title: rawData?.homePage?.headerPost?.postTitle,
-      pillar: rawData?.homePage?.headerPost?.pillar?.pillar,
-      img: rawData?.homePage?.headerPost?.image?.url,
+    const fbArticleData = await firebase.list('articles');
+    const fbAuthorData = await firebase.list('authors');
+    const authorIds = userState.authors.map(a => fbAuthorData.find(d => d.id === a).email);
+
+    const CONDITIONS = {
+      saved: userState.articles,
+      followed: authorIds,
+      recommended: userState.goals,
     };
+
+    const PATH_URL = `${config.BASE_PATH}/api/content?editAll=${props.page}&condition=${CONDITIONS[props.page]}`;
+    const data = await (await fetch(PATH_URL)).json();
+  
+    const byLatest = (a, b) => b.firstPublished - a.firstPublished;
+    const byPopular = (a, b) => b.score - a.score;
+    
+    const SORT = {
+      saved: byLatest,
+      followed: byLatest,
+      recommended: byPopular,
+    };
+    
+    const [top, ...rest] = u.getPath(ARTICLES, data).map(addFbInfo).sort(SORT[props.page]);
+
+    setArticles({top, rest});
+
+    /**
+     *
+     *
+     *
+     */
+    function addFbInfo(article) {
+
+      const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
+      const fbAuthor = fbAuthorData.find(a => a.email === article.author);
+
+      return {...article, ...fbArticle, author: fbAuthor || null};
+    }
   }
 }
 
@@ -85,185 +182,65 @@ export function All(props) {
  *
  *
  */
-export function Money(props) {
-
-  const data = useGetEditsHook('Money');
-  const articles = u.getPath(B_PATH, data)?.reduce(toSimpleFormat, []);
-
-  return (
-    <S.Container>
-      {articles?.map(e => <EditSingle key={e.id} {...e} />)}
-    </S.Container>
-  );
-}
-
-
-/**
- *
- *
- *
- */
-export function Believe(props) {
-
-  const data = useGetEditsHook('Believe');
-  const articles = u.getPath(B_PATH, data)?.reduce(toSimpleFormat, []);
-
-  return (
-    <S.Container>
-      {articles?.map(e => <EditSingle key={e.id} {...e} />)}
-    </S.Container>
-  );
-}
-
-
-/**
- *
- *
- *
- */
-export function Build(props) {
-
-  const data = useGetEditsHook('Build');
-  const articles = u.getPath(B_PATH, data)?.reduce(toSimpleFormat, []);
-
-  return (
-    <S.Container>
-      {articles?.map(e => <EditSingle key={e.id} {...e} />)}
-    </S.Container>
-  );
-}
-
-
-/**
- *
- *
- *
- */
-export function Become(props) {
-
-  const data = useGetEditsHook('Become');
-  const articles = u.getPath(B_PATH, data)?.reduce(toSimpleFormat, []);
-
-  return (
-    <S.Container>
-      {articles?.map(e => <EditSingle key={e.id} {...e} />)}
-    </S.Container>
-  );
-}
-
-
-/**
- *
- *
- *
- */
-function EditSingle(props) {
+function EditVertical(props) {
 
   const nav = Navi.useNavigation();
 
   return (
-    <S.InnerContainer onPress={() => nav.navigate('Edit.Article', props)}>
-      <FastImage style={SS.img} source={{uri: props.img}} />
-      <S.SubContainer>
-        <T.C opacity={0.7}>
-          {props.pillar?.toUpperCase()}
-        </T.C>
-        <U.Space height={5} />
-        <T.H3 numberOfLines={4}>
-          {props.title}
-        </T.H3>
-      </S.SubContainer>
-    </S.InnerContainer>
+    <SV.Card onPress={() => nav.navigate('Edit.Article', props)} isCarousel={props.img === 'carousel'}>
+      <FastImage style={SS[props.img]} source={{uri: props.heroImage.image.url}} />
+      <ArticleInfo {...props} />
+    </SV.Card>
   );
 }
 
-
 /**
  *
  *
  *
  */
-function useGetEditsHook(pillar) {
+function EditHorizontal(props) {
 
-  const [ rawData, setRawData ] = React.useState([]);
-  React.useEffect(() => { getData(); }, []);
-  return rawData;
+  const nav = Navi.useNavigation();
 
-  /**
-   *
-   *
-   *
-   */
-  async function getData() {
-
-    const PATH_URL = `${config.BASE_PATH}/api/content?edits=true&pillar=${pillar}`;
-    const data = await (await fetch(PATH_URL)).json();
-    setRawData(data);
-  }
+  return (
+    <SH.Card onPress={() => nav.navigate('Edit.Article', props)}>
+      <FastImage style={SS[props.img]} source={{uri: props.heroImage.image.url}} />
+      <ArticleInfo {...props} />
+    </SH.Card>
+  );
 }
-
 
 /**
- *
- *
- *
+ * 
+ * 
+ * 
  */
-function toSimpleFormat(acc, elm) {
+function ArticleInfo(props) {
 
-  if (elm.__typename === 'OneByOneHorizontalCard') {
+  const topic = props.topic.toUpperCase();
+  const byAuthor = `BY ${u.trimStr(props.author?.name, 16)?.toUpperCase()}`;
+  const minsToRead = `${Math.round(props.wordCount / 200)} MIN READ`;
+  const datePublished = dayjs.unix(props.firstPublished).format("DD MMMM YYYY").toUpperCase();
 
-    acc.push({
-      id: elm.post?.sys?.id,
-      author: elm.post?.author,
-      moreInfo: elm.post?.moreInfo,
-      title: elm.post?.postTitle,
-      pillar: elm.post?.pillar?.pillar,
-      img: elm.post?.image?.url,
-    });
-
-    return acc;
-  }
-
-  if (elm.__typename === 'TwoByOneVerticalRow') {
-
-    acc.push({
-      id: elm.postLeft?.sys?.id,
-      author: elm.postLeft?.author,
-      moreInfo: elm.postLeft?.moreInfo,
-      title: elm.postLeft?.postTitle,
-      pillar: elm.postLeft?.pillar?.pillar,
-      img: elm.postLeft?.image?.url,
-    });
-
-    acc.push({
-      id: elm.postRight?.sys?.id,
-      author: elm.postRight?.author,
-      moreInfo: elm.postRight?.moreInfo,
-      title: elm.postRight?.postTitle,
-      pillar: elm.postRight?.pillar?.pillar,
-      img: elm.postRight?.image?.url,
-    });
-
-    return acc;
-  }
-
-  if (elm.postTitle && !elm.__typename) {
-
-    acc.push({
-      id: elm.sys?.id,
-      author: elm.author,
-      moreInfo: elm.moreInfo,
-      title: elm.postTitle,
-      pillar: elm.pillar?.pillar,
-      img: elm.image?.url,
-    });
-
-    return acc;
-  }
-
-  return acc;
+  return (
+    <SA.Info>
+      <SA.Row>
+        <T.C>{topic}</T.C>
+        <U.Space width={20} />
+        <T.C weight={500}>{datePublished}</T.C>
+      </SA.Row>
+      <U.Space height={10} />
+      <T.CXL numberOfLines={3}>{props.title}</T.CXL>
+      <U.Space height={10} />
+      <SA.Row>
+        <T.C weight={500}>{byAuthor}</T.C>
+        <U.Space width={20} />
+        <T.C weight={500}>{minsToRead}</T.C>
+      </SA.Row>
+    </SA.Info>
+  );
 }
-
 
 /**
  *
@@ -271,10 +248,11 @@ function toSimpleFormat(acc, elm) {
  *
  */
 const SS = StyleSheet.create({
-  main: { width: Dimensions.get('window').width, height: 300 },
-  img: { width: 150, height: 150, borderRadius: 5 },
+  feature: { width: Dimensions.get('window').width, height: Dimensions.get('window').width, marginLeft: -16, marginTop: -16 },
+  sub: { width: 100, height: 100, marginLeft: 10},
+  carousel: { width: 300, height: 300},
+  more: { width: Dimensions.get('window').width - 32, height: Dimensions.get('window').width - 32 },
 });
-
 
 /**
  *
@@ -283,30 +261,55 @@ const SS = StyleSheet.create({
  */
 const S = {};
 
-S.Container = styled.ScrollView.attrs(p => ({
-  showsVerticalScrollIndicator: false,
-}))`
-  flex: 1;
+S.Container = styled.ScrollView`
+  background: white;
+  padding: 16px;
 `;
 
-S.InnerContainer = styled.TouchableOpacity`
-  height: 150px;
-  margin-top: 20px;
-  padding: 0px 15px;
-  display: flex;
-  flex-direction: row;
+S.Carousel = styled.View`
+  padding: 60px 0;
+  margin: 0 -16px;
+`;
+
+/**
+ * 
+ * 
+ * 
+ */
+const SC = {};
+
+SC.Container = styled.ScrollView`
+  padding: 16px;
+`;
+
+/**
+ *
+ *
+ *
+ */
+const SV = {};
+
+SV.Card = styled.TouchableOpacity`
+  ${p => p.isCarousel ? `
+    margin-right: 32px;
+    width: 300px;
+  ` : `
+    min-height: 580px;
+  `}
+`;
+
+/**
+ *
+ *
+ *
+ */
+const SH = {};
+
+SH.Card = styled.TouchableOpacity`
   align-items: center;
+  flex-direction: row-reverse;
+  height: 180px;
 `;
-
-S.SubContainer = styled.View`
-  flex: 1;
-  padding: 0px 10px 0px 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-`;
-
 
 /**
  *
@@ -315,17 +318,11 @@ S.SubContainer = styled.View`
  */
 const SA = {};
 
-SA.Container = styled.TouchableOpacity`
-
+SA.Info = styled.View`
+  flex: 1;
+  padding: 20px 0;
 `;
 
-SA.InnerContainer = styled.View`
-  padding: 0px 15px;
-`;
-
-SA.Line = styled.View`
-  height: ${p => p.height ?? 10}px;
-  background: ${p => p.theme.bg.due};
-  width: ${p => p.width ?? '100%'};
-  border-radius: 3px;
+SA.Row = styled.View`
+  flex-direction: row;
 `;

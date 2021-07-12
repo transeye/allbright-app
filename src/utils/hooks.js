@@ -18,7 +18,7 @@ import * as u from './index';
 import * as c from '../constants';
 import * as s from '../utils/stream';
 import * as f from '../utils/firebase';
-import * as Atoms from '../atoms';
+import * as A from '../atoms';
 
 
 /**
@@ -86,7 +86,7 @@ export function useAppState() {
  */
 export function useGetInfoUsers(ids) {
 
-  const connIds = Recoil.useRecoilValue(Atoms.connIds);
+  const connIds = Recoil.useRecoilValue(A.connIds);
   const [ currWindow, setCurrWindow ] = React.useState(0);
   const [ users, setUsers ] = React.useState();
   const [ subUsers, setSubUsers ] = React.useState();
@@ -151,7 +151,7 @@ export function useGetInfoUsers(ids) {
  */
 export function useWatchChannel(opts) {
 
-  const userState = Recoil.useRecoilValue(Atoms.userState);
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ isTyping, setIsTyping ] = React.useState(false);
   const [ onlineStatus, setOnlineStatus ] = React.useState();
   const [ messages, setMessages ] = React.useState(opts?.messages?.map(toChatPaneFormat) ?? []);
@@ -426,5 +426,57 @@ export function usePinActivities() {
 
     acc[elm.kind] = 1;
     return acc;
+  }
+}
+
+/**
+ * 
+ * 
+ * 
+ */
+export function useToggleEdit(collection, docId) {
+
+  const [userState, setUserState] = Recoil.useRecoilState(A.userState);
+  const [isAppended, setIsAppended] = React.useState(userState[collection]?.includes(docId));
+
+  return [isAppended, onToggle];
+
+  /**
+   * 
+   * 
+   * 
+   */
+  async function onToggle() {
+
+    const arrayFn = isAppended ? 'removeAllFromArray' : 'appendMissingElements';
+
+    const updateToCollection = {
+      update: { name: `projects/allbright-496e8/databases/(default)/documents/${collection}/${docId}` },
+      updateMask: { fieldPaths: [] },
+      currentDocument: { exists: true },
+      updateTransforms: [{
+        fieldPath: 'users',
+        [arrayFn]: {
+          values: [{stringValue: userState.id }],
+        },
+      }],
+    };
+
+    const updateToUser = {
+      update: { name: `projects/allbright-496e8/databases/(default)/documents/users/${userState.id}` },
+      updateMask: { fieldPaths: [] },
+      currentDocument: { exists: true },
+      updateTransforms: [{
+        fieldPath: collection,
+        [arrayFn]: {
+          values: [{stringValue: docId }],
+        },
+      }],
+    };
+
+    await f.commit([updateToCollection, updateToUser]);
+    const nextUserState = await f.get('users', userState.id);
+    setUserState(nextUserState);
+    setIsAppended(!isAppended);
   }
 }

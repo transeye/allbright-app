@@ -132,10 +132,10 @@ export const B4 = styled.Text`
 export const C = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
-  font-weight: bold;
   font-size: 12px;
   line-height: 15px;
   letter-spacing: 1px;
+  font-weight: ${p => p.weight || "bold"};
   color: ${p => p.color || p.theme.txt.primo};
   opacity: ${p => p.opacity ?? 1};
   ${p => p.textAlign && `textAlign: ${p.textAlign}`}

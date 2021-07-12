@@ -515,7 +515,7 @@ export const onFetchOnDemandEvents = async () => {
  *
  *  removeAllFromArray vs appendMissingElements
  */
-export const joinEvent = async (evt, user) => {
+ export const joinEvent = async (evt, user) => {
 
   const updateToEvents = {
     update: { name: 'projects/allbright-496e8/databases/(default)/documents/events/' + evt.id },
@@ -577,6 +577,29 @@ export const leaveEvent = async (evt, user) => {
   };
 
   return await commit([updateToEvents, updateToUser]);
+};
+
+
+/**
+ *
+ *
+ *  removeAllFromArray vs appendMissingElements
+ */
+export const readArticle = async (article, user) => {
+
+  const updateToArticles = {
+    update: { name: 'projects/allbright-496e8/databases/(default)/documents/articles/' + article.id },
+    updateMask: { fieldPaths: [] },
+    currentDocument: { exists: true },
+    updateTransforms: [{
+      fieldPath: 'readBy',
+      appendMissingElements: {
+        values: [{stringValue: user.id }]
+      }
+    }]
+  };
+
+  return await commit([updateToArticles]);
 };
 
 
