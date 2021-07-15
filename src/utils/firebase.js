@@ -318,7 +318,7 @@ export const query = async (collection, queryOpts) => {
 export const list = async collection => {
 
   const name = `projects/${config.projectId}/databases/(default)/documents/${collection}`;
-  const PATH_URL = `${baseFirestore}/v1beta1/${name}?pageSize=100`;
+  const PATH_URL = `${baseFirestore}/v1beta1/${name}?pageSize=400`;
   const accessToken = await getAccessToken();
 
   const opts = {

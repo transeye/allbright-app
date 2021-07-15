@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import * as Recoil from 'recoil';
-import {StyleSheet, Dimensions, ActivityIndicator, Linking} from 'react-native';
+import {StyleSheet, Dimensions, ActivityIndicator, Linking, StatusBar} from 'react-native';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import dayjs from 'dayjs';
@@ -39,17 +39,20 @@ export default function EditArticle(props) {
 
   const params = props.route.params;
   const userState = Recoil.useRecoilValue(A.userState);
+  const pageRef = React.useRef(null);
   const [article, setArticle] = React.useState({});
   const [isFollowing, toggleFollow] = h.useToggleEdit('authors', params.author?.id);
   const [isSaved, toggleSave] = h.useToggleEdit('articles', params.id)
   const datePublished = dayjs.unix(params.firstPublished).format("DD MMMM YYYY").toUpperCase();
   const topic = params.topic.toUpperCase();
-  React.useEffect(() => {getData();}, []);
+  
+  Navi.useScrollToTop(pageRef);
+  React.useEffect(() => {getData();}, [params.id]);
 
   return (
     <S.Container>
       <BasicHeader {...props} name={u.trimStr(params.title, 25)} />
-      <S.Article>
+      <S.Article ref={pageRef}>
         <S.Info>
           <SA.Row>
             <T.C>{topic}</T.C>
@@ -100,7 +103,7 @@ export default function EditArticle(props) {
     const fbArticleData = await f.list('articles');
     const fbAuthorData = await f.list('authors');
     await f.readArticle(params, userState);
-
+    
     setArticle(addFbInfo());
 
     /**
@@ -110,7 +113,7 @@ export default function EditArticle(props) {
      */
     function addFbInfo() {
 
-      const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
+      const fbArticle = fbArticleData.find(a => a.id === article.sys?.id);
       const fbAuthor = fbAuthorData.find(a => a.email === article.author);
 
       return {...article, ...fbArticle, author: fbAuthor || null};
