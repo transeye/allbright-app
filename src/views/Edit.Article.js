@@ -46,7 +46,6 @@ export default function EditArticle(props) {
   const datePublished = dayjs.unix(params.firstPublished).format("DD MMMM YYYY").toUpperCase();
   const topic = params.topic.toUpperCase();
   
-  Navi.useScrollToTop(pageRef);
   React.useEffect(() => {getData();}, [params.id]);
 
   return (
@@ -98,6 +97,7 @@ export default function EditArticle(props) {
    */
   async function getData() {
     
+    pageRef.current.scrollTo({y: 0, animated: true});
     const PATH_URL = `${config.BASE_PATH}/api/content?editSingle=${params.id}`;
     const {article} = await (await fetch(PATH_URL)).json();
     const fbArticleData = await f.list('articles');
