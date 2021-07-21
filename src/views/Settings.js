@@ -1,6 +1,6 @@
 import React from 'react';
 import * as Recoil from 'recoil';
-import RN from 'react-native';
+import RN, { Share } from 'react-native';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
@@ -89,6 +89,7 @@ export default function Settings(props) {
       { name: 'VIEW PROFILE',       onPress: () => nav.push('Profile', currUser)   },
       { name: 'ACCOUNT DETAILS',    onPress: () => nav.push('AccountDetails')      },
       { name: 'MEMBERSHIP',         onPress: () => nav.push('Membership')          },
+      { name: 'INVITE FRIENDS',     onPress: () => { onInviteFriends(); }          },
       { name: 'SUPPORT',            onPress: () => nav.push('Support')             },
       { name: 'PRIVACY POLICY',     onPress: () => RN.Linking.openURL(LINK_POLICY) },
       { name: 'TERMS & CONDITIONS', onPress: () => RN.Linking.openURL(LINK_TERMS)  },
@@ -116,6 +117,24 @@ export default function Settings(props) {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     if (client._user) client.disconnect();
+  }
+
+  /**
+   *  https://reactnative.dev/docs/share
+   *
+   *
+   */
+  async function onInviteFriends() {
+
+    const MESSAGE = [
+      'AllBright | A global community for women and careers',
+      'https://apps.apple.com/app/allbright-digital/id1441926826'
+    ].join('\n\n');
+
+    const result = await Share.share({message: MESSAGE});
+    if (result.action === Share.dismissedAction) return console.log('DISMISSED');
+    if (!result.activityType) return console.log('SHARED UNKNOWN');
+    return console.log('SHARED:', result.activityType);
   }
 }
 
