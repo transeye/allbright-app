@@ -98,16 +98,6 @@ export default function Group(props) {
       );
     }
 
-    if (!userState.isPaid) {
-      return (
-        <Button onPress={() => nav.navigate('Subscribe')}>
-          <T.C color={'white'}>UPGRADE TO UNLOCK</T.C>
-          <U.Space width={5} />
-          <II.Lock fill={'white'} />
-        </Button>
-      );
-    }
-
     return (
       <Button
         isLoading={isBtnLoading}
