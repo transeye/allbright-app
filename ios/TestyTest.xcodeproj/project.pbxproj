@@ -12,6 +12,7 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		189C343726B3FDF800E891D7 /* File.swift in Sources */ = {isa = PBXBuildFile; fileRef = 189C343626B3FDF800E891D7 /* File.swift */; };
 		202D6C55433E4F535D489659 /* libPods-TestyTest-tvOSTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 08BB81277223E8D901AF2679 /* libPods-TestyTest-tvOSTests.a */; };
 		2D02E4BC1E0B4A80006451C7 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		2D02E4BD1E0B4A84006451C7 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
@@ -57,6 +58,8 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = TestyTest/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = TestyTest/main.m; sourceTree = "<group>"; };
 		185EBB2925FA2AD00098EC1E /* TestyTest.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = TestyTest.entitlements; path = TestyTest/TestyTest.entitlements; sourceTree = "<group>"; };
+		189C343526B3FDF700E891D7 /* TestyTest-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "TestyTest-Bridging-Header.h"; sourceTree = "<group>"; };
+		189C343626B3FDF800E891D7 /* File.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = File.swift; sourceTree = "<group>"; };
 		1A74B9730052236150BBEA70 /* Pods-TestyTest-tvOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest-tvOS.release.xcconfig"; path = "Target Support Files/Pods-TestyTest-tvOS/Pods-TestyTest-tvOS.release.xcconfig"; sourceTree = "<group>"; };
 		2D02E47B1E0B4A5D006451C7 /* TestyTest-tvOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TestyTest-tvOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D02E4901E0B4A5D006451C7 /* TestyTest-tvOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "TestyTest-tvOSTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -195,6 +198,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				189C343626B3FDF800E891D7 /* File.swift */,
 				13B07FAE1A68108700A75B9A /* TestyTest */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* TestyTestTests */,
@@ -202,6 +206,7 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				341E3FC67DBDA96B257E0155 /* Pods */,
 				2D1C1E5A47EB45C2B4B19B9C /* Resources */,
+				189C343526B3FDF700E891D7 /* TestyTest-Bridging-Header.h */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -316,7 +321,7 @@
 					};
 					13B07F861A680F5B00A75B9A = {
 						DevelopmentTeam = 942W94A2GU;
-						LastSwiftMigration = 1120;
+						LastSwiftMigration = 1250;
 					};
 					2D02E47A1E0B4A5D006451C7 = {
 						CreatedOnToolsVersion = 8.2.1;
@@ -607,6 +612,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
+				189C343726B3FDF800E891D7 /* File.swift in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -648,6 +654,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = AFF0F2A0161C097E04D099D7 /* Pods-TestyTest-TestyTestTests.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
@@ -671,6 +678,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = DA9CC648E2E0E1E165B31C36 /* Pods-TestyTest-TestyTestTests.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
 				INFOPLIST_FILE = TestyTestTests/Info.plist;
@@ -707,6 +715,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.mightybell.allbright;
 				PRODUCT_NAME = TestyTest;
+				SWIFT_OBJC_BRIDGING_HEADER = "TestyTest-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -733,6 +742,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.mightybell.allbright;
 				PRODUCT_NAME = TestyTest;
+				SWIFT_OBJC_BRIDGING_HEADER = "TestyTest-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";

@@ -3,6 +3,7 @@ import styled from 'styled-components/native';
 import RN, { RefreshControl, FlatList } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
+import { Settings } from 'react-native-fbsdk-next';
 import * as R from 'ramda';
 
 import * as c from '../constants';
