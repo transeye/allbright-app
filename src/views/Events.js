@@ -92,8 +92,9 @@ export default function Events(props) {
    */
   function isVisibleToMe(evt) {
 
+    if (evt.status === 'DRAFT') return false;
     if (evt.memberAccess === 'CLUB') return !!userState.isClub;
-    return evt.status !== 'DRAFT';
+    return true;
   }
 }
 
