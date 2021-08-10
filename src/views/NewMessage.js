@@ -31,7 +31,7 @@ export default function NewMessage(props) {
 
   const connIds = Recoil.useRecoilValue(A.connIds);
   const ids = React.useMemo(getConnAccept, [connIds]);
-  const users = H.useGetInfoUsers(ids);
+  const [ users ] = H.useGetInfoUsers(ids);
   const searcher = React.useMemo(getSearcher, [users]);
   const [ searchRes, setSearchRes ] = React.useState();
   const [ text, setText ] = React.useState();

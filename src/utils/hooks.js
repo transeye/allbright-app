@@ -430,9 +430,9 @@ export function usePinActivities() {
 }
 
 /**
- * 
- * 
- * 
+ *
+ *
+ *
  */
 export function useToggleEdit(collection, docId) {
 
@@ -442,9 +442,9 @@ export function useToggleEdit(collection, docId) {
   return [isAppended, onToggle];
 
   /**
-   * 
-   * 
-   * 
+   *
+   *
+   *
    */
   async function onToggle() {
 
