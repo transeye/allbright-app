@@ -183,7 +183,7 @@ export default function CreatePost(props) {
   async function getCurrImages() {
 
     const res = await u.mapAsync(currentPhotos, async file => await f.upload(file));
-    return res.map(e => ({type: 'image', url: `${f.baseImage}/${e.name}_400x400?alt=media`}));
+    return res.map(e => ({type: 'image', url: `${f.baseImage}/${e.name}_800x800?alt=media`}));
   }
 
   /**

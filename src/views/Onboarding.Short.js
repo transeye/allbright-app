@@ -492,7 +492,7 @@ export function Photo(props) {
     setIsLoading(true);
     const file = await ImagePicker.openPicker(OPTS_PICKER);
     const response = await firebase.upload(file);
-    const IMAGE_URL = `${firebase.baseImage}/${response.name}_400x400?alt=media`;
+    const IMAGE_URL = `${firebase.baseImage}/${response.name}_800x800?alt=media`;
     await firebase.patch('users', userState.id, {profileImageUrl: IMAGE_URL});
     await s.userUpdate(userState.id, {profileImageUrl: IMAGE_URL});
     await utils.pause(4000);

@@ -300,7 +300,7 @@ export default function Profile(props) {
      */
     setIsLoading(true);
     const maybeRes = maybeFileImg ? await f.upload(maybeFileImg) : undefined;
-    const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_400x400?alt=media` : subProps.imageSrc;
+    const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_800x800?alt=media` : subProps.imageSrc;
     const name = [firstName, lastName].filter(e => e).join(' ').trim();
 
     /**
