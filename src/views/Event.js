@@ -215,16 +215,27 @@ export default function Event(props) {
     const isStarted = now > Number(info.startTime);
     const isFinished = now > Number(info.endTime);
     const inProgress = isStarted && !isFinished;
+    const countdownStr = `EVENT LIVE IN: ${dayjs.unix(info.startTime).fromNow(true)}`;
     const amAttendee = userState?.events?.includes(info.id);
     const forTotal = (total, attendee) => total + 1 + (+attendee.guests || 0);
     const totalAttendees = info.attendees?.reduce(forTotal, 0);
     const isFull = totalAttendees >= info.ticketCapacity;
 
+    if (amAttendee && inProgress) {
+
+      const text = `EVENT LIVE: JOIN NOW`;
+      return <Button name={text} isTertiary={true} onPress={() => {}} />;
+    }
+    
+    if (+info.clubPlusAmount) {
+      return <Button name={amAttendee ? countdownStr : "BUY TICKETS ON WEB"} onPress={onLaunchWebEvent} />;
+    }
+    
     if (amAttendee && !isStarted) {
-      const text = `EVENT LIVE IN: ${dayjs.unix(info.startTime).fromNow(true)}`;
+      
       return (
         <React.Fragment>
-          <Button isLoading={isRsvpLoading} name={text} isTertiary={true} style={SS.btn} />
+          <Button isLoading={isRsvpLoading} name={countdownStr} isTertiary={true} style={SS.btn} />
           <Button onPress={onOptions} style={SS.sml}>
             <I.ThreeDots />
           </Button>
@@ -232,17 +243,14 @@ export default function Event(props) {
       );
     }
 
-    if (amAttendee && inProgress) {
-      const text = `EVENT LIVE: JOIN NOW`;
-      return <Button name={text} isTertiary={true} onPress={() => {}} />;
-    }
-
     if (isFinished) {
+
       const text = `EVENT WAS LIVE`;
       return <Button name={text} isTertiary={true} onPress={() => {}} />;
     }
 
     if (!userState.isPaid) {
+
       return (
         <Button onPress={() => nav.navigate('Subscribe')}>
           UPGRADE TO UNLOCK
@@ -338,6 +346,16 @@ export default function Event(props) {
     const pageView = 'Event.Attendees';
     const pageOpts = { attendees: users };
     nav.navigate(pageView, pageOpts);
+  }
+
+  /**
+   * 
+   * 
+   * 
+   */
+  function onLaunchWebEvent() {
+
+    RN.Linking.openURL(`${config.BASE_PATH}/events/${info.id}`)
   }
 
   /**
