@@ -14,27 +14,6 @@ import SubMode from '../components/SubMode';
 import * as Atoms from '../atoms';
 import Button from '../components/Button';
 
-
-/**
- *
- *
- *
- */
-const TYPES = [
-  'Club membership inquiry',
-  'Digital membership inquiry',
-  'Events',
-  'Technical support',
-  'Mayfair reservations',
-  'Diversity & Inclusion',
-  'London memberships',
-  'London events & Private hire',
-  'Academy',
-  'Press',
-  'Other',
-];
-
-
 /**
  *
  *
@@ -42,59 +21,60 @@ const TYPES = [
  */
 const requestOptions = [
   {
-    title: 'Club Membership Inquiry',
+    title: 'Academy',
+    email: 'digital@allbright.co',
+  },
+  {
+    title: 'Club Membership Enquiry',
     email: 'membership@allbright.co',
   },
   {
-    title: 'Digital Membership Inquiry',
+    title: 'Corporate Enquiry',
+    email: 'membership@allbright.co',
+  },
+  {
+    title: 'Cultural Programming',
     email: 'digital@allbright.co',
   },
   {
-    title: 'Events',
-    email: 'programming@allbright.co'},
-  {
-    title: 'Technical Support',
+    title: 'Digital Membership Enquiry',
     email: 'digital@allbright.co',
-  },
-  {
-    title: 'Mayfair Reservations',
-    email: 'mayfairreservations@allbright.co',
   },
   {
     title: 'Diversity & Inclusion',
-    email: 'D&I@allbright.co',
+    email: 'digital@allbright.co',
+  },
+  { 
+    title: 'Events', 
+    email: 'programming@allbright.co'
+  },
+  {
+    title: 'London Events & Private Hire',
+    email: 'events@allbright.co',
   },
   {
     title: 'London Memberships',
     email: 'membership@allbright.co',
   },
   {
-    title: 'Events & Private Hire',
-    email: 'events@allbright.co',
-  },
-  {
-    title: 'Cultural Programming',
-    email: 'programming@allbright.co',
+    title: 'Mayfair Reservations',
+    email: 'mayfairreservations@allbright.co',
   },
   {
     title: 'Partnerships',
-    email: 'partnerships@allbright.co',
-  },
-  {
-    title: 'Academy',
-    email: 'academy@allbright.co',
+    email: 'digital@allbright.co',
   },
   {
     title: 'Press',
-    email: 'TheAllbright@wcommunications.co.uk',
+    email: 'charlotte.wood@allbright.co',
+  },
+  {
+    title: 'Technical Support',
+    email: 'digital@allbright.co',
   },
   {
     title: 'Other',
-    email: 'membership@allbright.co',
-  },
-  {
-    title: 'Corporate Enquiry',
-    email: 'membership@allbright.co',
+    email: 'digital@allbright.co',
   },
 ];
 
@@ -114,11 +94,11 @@ const NOTCH = DeviceInfo.hasNotch();
  */
 export default function Support(props) {
 
-  const nav = Navi.useNavigation();
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isTypeOpen, setIsTypeOpen ] = React.useState(false);
   const [ reqType, setReqType ] = React.useState();
-  const [ text, setText ] = React.useState();
+  const [ message, setMessage ] = React.useState();
+  const types = requestOptions.map(r => r.title);
 
   return (
     <S.Container>
@@ -132,7 +112,7 @@ export default function Support(props) {
               </SM.TouchClose>
             </SM.InnerTop>
             <SM.ScrollView>
-              {TYPES.map(getType)}
+              {types.map(getType)}
             </SM.ScrollView>
           </React.Fragment>
         </SubMode>
@@ -141,7 +121,7 @@ export default function Support(props) {
         <S.AvoidingContainer>
           <S.ScrollView>
             <T.CM>
-              Habing trouble? Send us a message and
+              Having trouble? Send us a message and
               we’ll aim to get back to you within 24
               hours. Otherwise, try visiting our
               FAQs for a quick answer.
@@ -156,9 +136,9 @@ export default function Support(props) {
             </TouchableWithoutFeedback>
             <S.TextArea
               multiline={true}
-              onChangeText={txt => setText(txt)}
+              onChangeText={txt => setMessage(txt)}
               placeholder={'Enter your message'}
-              value={text}
+              value={message}
             />
           </S.ScrollView>
         </S.AvoidingContainer>
@@ -202,16 +182,16 @@ export default function Support(props) {
    */
   async function onPressAction() {
 
-    const testAddress = 'besartshyti@gmail.com';
-    const currOpts = requestOptions.find(elm => elm.title === reqType);
+    const request = requestOptions.find(elm => elm.title === reqType);
 
     const body = JSON.stringify({
+      toAddress: request.email,
       name: userState.name,
       phone: userState.phoneNumber,
       email: userState.email,
-      type: reqType,
-      message: text,
-      toAddress: currOpts.email,
+      type: request.title,
+      message,
+      source: 'iOS',
     }, null, 2);
 
     const opts = { method: 'POST', 'Content-Type': 'application/json', body };
