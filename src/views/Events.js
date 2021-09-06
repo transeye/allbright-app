@@ -65,7 +65,7 @@ export default function Events(props) {
         fieldFilter: {
           op: 'GREATER_THAN',
           field: {fieldPath: 'startTime'},
-          value: {integerValue: dayjs().unix()}
+          value: {integerValue: dayjs().unix() - 3600} // show ongoing events
         }
       },
       orderBy: [

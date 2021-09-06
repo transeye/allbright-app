@@ -223,7 +223,7 @@ export default function Event(props) {
 
     if (amAttendee && inProgress) {
 
-      return <Button name='EVENT LIVE: JOIN NOW' isTertiary onPress={() => {}} />;
+      return <Button name='EVENT LIVE: JOIN NOW' isTertiary onPress={onLaunchEvent} />;
     }
     
     if (amAttendee && !isStarted) {
@@ -345,6 +345,17 @@ export default function Event(props) {
     const pageView = 'Event.Attendees';
     const pageOpts = { attendees: users };
     nav.navigate(pageView, pageOpts);
+  }
+
+  /**
+   * 
+   * 
+   * 
+   */
+  function onLaunchEvent() {
+
+    if (!info.linkUrl) return;
+    RN.Linking.openURL(info.linkUrl);
   }
 
   /**
