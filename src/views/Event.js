@@ -223,46 +223,45 @@ export default function Event(props) {
 
     if (amAttendee && inProgress) {
 
-      const text = `EVENT LIVE: JOIN NOW`;
-      return <Button name={text} isTertiary={true} onPress={() => {}} />;
-    }
-    
-    if (+info.clubPlusAmount) {
-      return <Button name={amAttendee ? countdownStr : "BUY TICKETS ON WEB"} onPress={onLaunchWebEvent} />;
+      return <Button name='EVENT LIVE: JOIN NOW' isTertiary onPress={() => {}} />;
     }
     
     if (amAttendee && !isStarted) {
       
       return (
         <React.Fragment>
-          <Button isLoading={isRsvpLoading} name={countdownStr} isTertiary={true} style={SS.btn} />
+          <Button isLoading={isRsvpLoading} name={countdownStr} isTertiary style={SS.btn} />
           <Button onPress={onOptions} style={SS.sml}>
             <I.ThreeDots />
           </Button>
         </React.Fragment>
       );
     }
-
+    
     if (isFinished) {
-
-      const text = `EVENT WAS LIVE`;
-      return <Button name={text} isTertiary={true} onPress={() => {}} />;
+      
+      return <Button name='EVENT WAS LIVE' isTertiary onPress={() => {}} />;
     }
-
+    
     if (!userState.isPaid) {
-
+      
       return (
         <Button onPress={() => nav.navigate('Subscribe')}>
           UPGRADE TO UNLOCK
           <U.Space width={5} />
-          <I.Lock style={{marginTop: -2}} fill={'white'} />
+          <I.Lock style={{marginTop: -2}} fill='white' />
         </Button>
       );
     }
+    
+    if (isFull) return <Button name='EVENT FULL' isTertiary onPress={() => {}} />
+    
+    if (+info.clubPlusAmount) {
 
-    if (isFull) return <Button name="EVENT FULL" isTertiary onPress={() => {}} />
-
-    return <Button name="RSVP" isLoading={isRsvpLoading} onPress={onRsvp} />;
+      return <Button name={amAttendee ? countdownStr : 'BUY TICKETS ON WEB'} onPress={onLaunchWebEvent} />;
+    }
+    
+    return <Button name='RSVP' isLoading={isRsvpLoading} onPress={onRsvp} />;
   }
 
   /**
