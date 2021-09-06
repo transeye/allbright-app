@@ -34,7 +34,7 @@ const requestOptions = [
   },
   {
     title: 'Cultural Programming',
-    email: 'digital@allbright.co',
+    email: 'programming@allbright.co',
   },
   {
     title: 'Digital Membership Enquiry',
@@ -62,7 +62,7 @@ const requestOptions = [
   },
   {
     title: 'Partnerships',
-    email: 'digital@allbright.co',
+    email: 'sarah@allbright.co',
   },
   {
     title: 'Press',
@@ -95,6 +95,7 @@ const NOTCH = DeviceInfo.hasNotch();
 export default function Support(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
+  const nav = Navi.useNavigation();
   const [ isTypeOpen, setIsTypeOpen ] = React.useState(false);
   const [ reqType, setReqType ] = React.useState();
   const [ message, setMessage ] = React.useState();
@@ -196,6 +197,9 @@ export default function Support(props) {
 
     const opts = { method: 'POST', 'Content-Type': 'application/json', body };
     await fetch(`${config.BASE_PATH}/api/dot-digital/email/contact-allbright`, opts);
+    setReqType();
+    setMessage();
+    nav.push('Settings');
   }
 }
 
