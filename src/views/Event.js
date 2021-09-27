@@ -83,7 +83,7 @@ export default function Event(props) {
   const nav = Navi.useNavigation();
   const videoRef = React.useRef(null);
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
-  const [ info, setInfo ] = React.useState(props.route.params);
+  const [ event, setEvent ] = React.useState(props.route.params);
   const [ videoUrl, setVideoUrl ] = React.useState();
   const [ isRsvpLoading, setIsRsvpLoading ] = React.useState(false);
   const [ isSubViewOpen, setIsSubViewOpen ] = React.useState(false);
@@ -94,12 +94,12 @@ export default function Event(props) {
   return (
     <S.SafeArea>
       {isSubViewOpen && <RsvpSubView setIsOpen={setIsSubViewOpen} />}
-      <BasicHeader name={utils.trimStr(info.title, MAX_LETTER)} />
-      {!!info.recordedEventVideoUrl && getMaybeVideoComp()}
+      <BasicHeader name={utils.trimStr(event.title, MAX_LETTER)} />
+      {!!event.recordedEventVideoUrl && getMaybeVideoComp()}
       <S.ScrollView>
-        {!info.recordedEventVideoUrl && getMaybeCoverComp()}
+        {!event.recordedEventVideoUrl && getMaybeCoverComp()}
         <S.InnerContainer>
-          <T.H3>{info.title}</T.H3>
+          <T.H3>{event.title}</T.H3>
           <U.Space height={NOTCH ? 20 : 15} />
           <T.C>TIME & DATE</T.C>
           <U.Space height={NOTCH ? 5 : 3} />
@@ -107,14 +107,14 @@ export default function Event(props) {
           <U.Space height={NOTCH ? 20 : 15} />
           <T.C>LOCATION</T.C>
           <U.Space height={NOTCH ? 5 : 3} />
-          <T.CMB color={'#06BDB6'}>{info.location}</T.CMB>
+          <T.CMB color={'#06BDB6'}>{event.location}</T.CMB>
           <U.Space height={20} />
           <T.CL opacity={1}>
-            {info.description}
+            {event.description}
           </T.CL>
         </S.InnerContainer>
         <S.RowContainer>
-          <T.H4>Attendees ({info?.attendees?.length})</T.H4>
+          <T.H4>Attendees ({event?.attendees?.length})</T.H4>
           <TinyButton onPress={onSeeAttendees}>
             SEE ALL
           </TinyButton>
@@ -164,13 +164,13 @@ export default function Event(props) {
         <FastImage
           style={SS.img}
           resizeMode={'cover'}
-          source={{uri: info.cardImage ?? info.heroImage}}
+          source={{uri: event.cardImage ?? event.heroImage}}
         />
         <S.BlurWrapper tint="dark" intensity={90}>
           <FastImage
             style={SS.img}
             resizeMode={'contain'}
-            source={{uri: info.cardImage ?? info.heroImage}}
+            source={{uri: event.cardImage ?? event.heroImage}}
           />
         </S.BlurWrapper>
       </S.ImageContainer>
@@ -195,8 +195,8 @@ export default function Event(props) {
    */
   async function getVideoRaw() {
 
-    if (!info.recordedEventVideoUrl) return;
-    const [ , VIMEO_ID ] = info.recordedEventVideoUrl.match(/https:\/\/vimeo.com\/(\d*)\/?/);
+    if (!event.recordedEventVideoUrl) return;
+    const [ , VIMEO_ID ] = event.recordedEventVideoUrl.match(/https:\/\/vimeo.com\/(\d*)\/?/);
     const PATH_URL = `https://player.vimeo.com/video/${VIMEO_ID}/config`;
     const data = await (await fetch(PATH_URL)).json();
     const HLS = data.request.files.hls;
@@ -212,14 +212,14 @@ export default function Event(props) {
 
     const now = dayjs().unix();
     dayjs.updateLocale('en', {relativeTime});
-    const isStarted = now > Number(info.startTime);
-    const isFinished = now > Number(info.endTime);
+    const isStarted = now > Number(event.startTime);
+    const isFinished = now > Number(event.endTime);
     const inProgress = isStarted && !isFinished;
-    const countdownStr = `EVENT LIVE IN: ${dayjs.unix(info.startTime).fromNow(true)}`;
-    const amAttendee = userState?.events?.includes(info.id);
+    const countdownStr = `EVENT LIVE IN: ${dayjs.unix(event.startTime).fromNow(true)}`;
+    const amAttendee = userState?.events?.includes(event.id);
     const forTotal = (total, attendee) => total + 1 + (+attendee.guests || 0);
-    const totalAttendees = info.attendees?.reduce(forTotal, 0);
-    const isFull = totalAttendees >= info.ticketCapacity;
+    const totalAttendees = event.attendees?.reduce(forTotal, 0);
+    const isFull = totalAttendees >= event.ticketCapacity;
 
     if (amAttendee && inProgress) {
 
@@ -243,7 +243,7 @@ export default function Event(props) {
       return <Button name='EVENT WAS LIVE' isTertiary onPress={() => {}} />;
     }
     
-    if (!userState.isPaid) {
+    if (!isAvailableToMe()) {
       
       return (
         <Button onPress={() => nav.navigate('Subscribe')}>
@@ -256,12 +256,32 @@ export default function Event(props) {
     
     if (isFull) return <Button name='EVENT FULL' isTertiary onPress={() => {}} />
     
-    if (+info.clubPlusAmount) {
+    const isPhysical = event.isDigitalOrPhysical === 'PHYSICAL EVENT';
+    const isFreeForUser = event.isFreeForMember && userState.isPaid;
+    const isCostAndNeedsPayment = +event.clubPlusAmount && (!isFreeForUser || isPhysical);
+
+    if (isCostAndNeedsPayment) {
 
       return <Button name={amAttendee ? countdownStr : 'BUY TICKETS ON WEB'} onPress={onLaunchWebEvent} />;
     }
     
     return <Button name='RSVP' isLoading={isRsvpLoading} onPress={onRsvp} />;
+
+    /**
+     *
+     *
+     *
+     */
+    function isAvailableToMe() {
+
+      if (!!event.isFree) return true;
+
+      switch (event.memberAccess) {
+        case 'REGISTERED': return true;
+        case 'CLUB': return !!userInfo.isClub;
+        default: return !!userInfo.isPaid;
+      }
+    }
   }
 
   /**
@@ -290,8 +310,8 @@ export default function Event(props) {
    */
   async function getUsers() {
 
-    if (!info.attendees) return;
-    const ids = info?.attendees?.slice(0, 100).map(elm => elm.id ?? elm);
+    if (!event.attendees) return;
+    const ids = event?.attendees?.slice(0, 100).map(elm => elm.id ?? elm);
     const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
     const opts = { method: 'POST', body: JSON.stringify(ids) };
     const usersRaw = await (await fetch(PATH_URL, opts)).json();
@@ -329,9 +349,9 @@ export default function Event(props) {
    */
   function getParseTime() {
 
-    if (!info) return;
-    const start = dayjs.unix(info.startTime).format('ddd D MMM, YYYY | hh:mm');
-    const end = dayjs.unix(info.endTime).format('hh:mmA');
+    if (!event) return;
+    const start = dayjs.unix(event.startTime).format('ddd D MMM, YYYY | hh:mm');
+    const end = dayjs.unix(event.endTime).format('hh:mmA');
     return start + ' - ' + end;
   }
 
@@ -354,8 +374,8 @@ export default function Event(props) {
    */
   function onLaunchEvent() {
 
-    if (!info.linkUrl) return;
-    RN.Linking.openURL(info.linkUrl);
+    if (!event.linkUrl) return;
+    RN.Linking.openURL(event.linkUrl);
   }
 
   /**
@@ -365,7 +385,7 @@ export default function Event(props) {
    */
   function onLaunchWebEvent() {
 
-    RN.Linking.openURL(`${config.BASE_PATH}/events/${info.id}`)
+    RN.Linking.openURL(`${config.BASE_PATH}/events/${event.id}`)
   }
 
   /**
@@ -376,13 +396,13 @@ export default function Event(props) {
   async function onRsvp() {
 
     setIsRsvpLoading(true);
-    await f.joinEvent(info, userState);
+    await f.joinEvent(event, userState);
     const nextUserState = await f.get('users', userState.id);
-    const nextInfo = await f.get('events', info.id);
+    const nextInfo = await f.get('events', event.id);
     await onDotDigital();
 
     RN.unstable_batchedUpdates(() => {
-      setInfo(nextInfo);
+      setEvent(nextInfo);
       setIsRsvpLoading(false);
       setIsSubViewOpen(true);
       setUserState(nextUserState);
@@ -399,18 +419,18 @@ export default function Event(props) {
     const body = JSON.stringify({
       email: userState.email,
       firstName: userState.firstName,
-      eventName: info.title,
-      eventLocation: info.location,
-      eventLink: info.linkUrl,
-      startTime: info.startTime,
-      isDigitalOrPhysical: info.isDigitalOrPhysical,
+      eventName: event.title,
+      eventLocation: event.location,
+      eventLink: event.linkUrl,
+      startTime: event.startTime,
+      isDigitalOrPhysical: event.isDigitalOrPhysical,
       name: userState.name,
       phone: userState.phoneNumber,
     });
 
     const opts = { method: 'POST', 'Content-Type': 'application/json', body };
     await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-confirmation`, opts);
-    if (info.confirmByEmail) await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-info-required`, opts);
+    if (event.confirmByEmail) await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-info-required`, opts);
   }
 
   /**
@@ -421,11 +441,11 @@ export default function Event(props) {
   async function onLeave() {
 
     setIsRsvpLoading(true);
-    await f.leaveEvent(info, userState);
+    await f.leaveEvent(event, userState);
     const nextUserState = await f.get('users', userState.id);
-    const nextInfo = await f.get('events', info.id);
+    const nextInfo = await f.get('events', event.id);
     RN.unstable_batchedUpdates(() => {
-      setInfo(nextInfo);
+      setEvent(nextInfo);
       setIsRsvpLoading(false);
       setIsSubViewOpen(false);
       setUserState(nextUserState);

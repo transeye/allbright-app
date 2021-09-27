@@ -81,20 +81,8 @@ export default function Events(props) {
     };
 
     const data = await firebase.query('events', query);
-    setEvents(data.filter(isVisibleToMe));
+    setEvents(data.filter(e => e.status !== 'DRAFT'));
     setIsLoading(false);;
-  }
-
-  /**
-   *
-   *
-   *
-   */
-  function isVisibleToMe(evt) {
-
-    if (evt.status === 'DRAFT') return false;
-    if (evt.memberAccess === 'CLUB') return !!userState.isClub;
-    return true;
   }
 }
 
