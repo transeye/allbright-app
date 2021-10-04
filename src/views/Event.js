@@ -274,12 +274,12 @@ export default function Event(props) {
      */
     function isAvailableToMe() {
 
-      if (!!event.isFree) return true;
+      if (event.isFree) return true;
 
       switch (event.memberAccess) {
         case 'REGISTERED': return true;
-        case 'CLUB': return !!userInfo.isClub;
-        default: return !!userInfo.isPaid;
+        case 'CLUB': return userState.isClub;
+        default: return userState.isPaid;
       }
     }
   }
