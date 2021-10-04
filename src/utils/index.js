@@ -225,7 +225,11 @@ export const fromRawFire = (key, objValue) => {
     return module.exports.mapToArr(values, fromRawFire);
   }
 
-  return value;
+  switch (currKey) {
+    case 'integerValue': return Number.parseInt(value);
+    case 'nullValue': return null;
+    default: return value;
+  }
 }
 
 

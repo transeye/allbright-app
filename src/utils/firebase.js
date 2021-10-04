@@ -515,30 +515,45 @@ export const onFetchOnDemandEvents = async () => {
  *
  *  removeAllFromArray vs appendMissingElements
  */
-export const joinEvent = async (evt, user) => {
+export const joinEvent = async (evt, user, opts = {}) => {
 
+  const fields = utils.mapObj({id: user.id, ...opts}, toStoreFields);
   const updateToEvents = {
-    update: { name: 'projects/allbright-496e8/databases/(default)/documents/events/' + evt.id },
-    updateMask: { fieldPaths: [] },
-    currentDocument: { exists: true },
-    updateTransforms: [{
-      fieldPath: 'attendees',
-      appendMissingElements: {
-        values: [{stringValue: user.id }]
-      }
-    }]
+    update: {
+      name: `projects/allbright-496e8/databases/(default)/documents/events/${evt.id}`,
+    },
+    updateMask: {fieldPaths: []},
+    currentDocument: {exists: true},
+    updateTransforms: [
+      {
+        fieldPath: 'attendees',
+        appendMissingElements: {
+          values: [
+            {
+              mapValue: {
+                fields,
+              },
+            },
+          ],
+        },
+      },
+    ],
   };
 
   const updateToUser = {
-    update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + user.id },
-    updateMask: { fieldPaths: [] },
-    currentDocument: { exists: true },
-    updateTransforms: [{
-      fieldPath: 'events',
-      appendMissingElements: {
-        values: [{stringValue: evt.id }]
-      }
-    }]
+    update: {
+      name: `projects/allbright-496e8/databases/(default)/documents/users/${user.id}`,
+    },
+    updateMask: {fieldPaths: []},
+    currentDocument: {exists: true},
+    updateTransforms: [
+      {
+        fieldPath: 'events',
+        appendMissingElements: {
+          values: [{stringValue: evt.id}],
+        },
+      },
+    ],
   };
 
   return await commit([updateToEvents, updateToUser]);
@@ -551,32 +566,46 @@ export const joinEvent = async (evt, user) => {
  *  removeAllFromArray vs appendMissingElements
  */
 export const leaveEvent = async (evt, user) => {
-
-  const updateToEvents = {
-    update: { name: 'projects/allbright-496e8/databases/(default)/documents/events/' + evt.id },
-    updateMask: { fieldPaths: [] },
-    currentDocument: { exists: true },
-    updateTransforms: [{
-      fieldPath: 'attendees',
-      removeAllFromArray: {
-        values: [{stringValue: user.id }]
-      }
-    }]
-  };
+  
+  const eventAttendee = evt.attendees.find(
+    (attendee) => attendee?.id === user.id,
+  );
+  
+  const fields = utils.mapObj(eventAttendee, toStoreFields);
+  const values = eventAttendee ? [{mapValue: {fields}}] : [{stringValue: user.id}];
+  const updateToEvent = {
+    update: {
+      name: `projects/allbright-496e8/databases/(default)/documents/events/${evt.id}`,
+    },
+    updateMask: {fieldPaths: []},
+    currentDocument: {exists: true},
+    updateTransforms: [
+      {
+        fieldPath: 'attendees',
+        removeAllFromArray: {
+          values,
+        },
+      },
+    ],
+  }
 
   const updateToUser = {
-    update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + user.id },
-    updateMask: { fieldPaths: [] },
-    currentDocument: { exists: true },
-    updateTransforms: [{
-      fieldPath: 'events',
-      removeAllFromArray: {
-        values: [{stringValue: evt.id }]
-      }
-    }]
+    update: {
+      name: `projects/allbright-496e8/databases/(default)/documents/users/${user.id}`,
+    },
+    updateMask: {fieldPaths: []},
+    currentDocument: {exists: true},
+    updateTransforms: [
+      {
+        fieldPath: 'events',
+        removeAllFromArray: {
+          values: [{stringValue: evt.id}],
+        },
+      },
+    ],
   };
 
-  return await commit([updateToEvents, updateToUser]);
+  return await commit([updateToEvent, updateToUser]);
 };
 
 
