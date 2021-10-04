@@ -566,28 +566,14 @@ export const joinEvent = async (evt, user, opts = {}) => {
  *  removeAllFromArray vs appendMissingElements
  */
 export const leaveEvent = async (evt, user) => {
-  const updateToEventsOld = {
-    update: {
-      name: `projects/allbright-496e8/databases/(default)/documents/events/${evt.id}`,
-    },
-    updateMask: {fieldPaths: []},
-    currentDocument: {exists: true},
-    updateTransforms: [
-      {
-        fieldPath: 'attendees',
-        removeAllFromArray: {
-          values: [{stringValue: user.id}],
-        },
-      },
-    ],
-  };
-
+  
   const eventAttendee = evt.attendees.find(
     (attendee) => attendee?.id === user.id,
   );
+  
   const fields = utils.mapObj(eventAttendee, toStoreFields);
-
-  const updateToEvents = {
+  const values = eventAttendee ? [{mapValue: {fields}}] : [{stringValue: user.id}];
+  const updateToEvent = {
     update: {
       name: `projects/allbright-496e8/databases/(default)/documents/events/${evt.id}`,
     },
@@ -597,17 +583,11 @@ export const leaveEvent = async (evt, user) => {
       {
         fieldPath: 'attendees',
         removeAllFromArray: {
-          values: [
-            {
-              mapValue: {
-                fields,
-              },
-            },
-          ],
+          values,
         },
       },
     ],
-  };
+  }
 
   const updateToUser = {
     update: {
@@ -625,7 +605,7 @@ export const leaveEvent = async (evt, user) => {
     ],
   };
 
-  return await commit([updateToEventsOld, updateToEvents, updateToUser]);
+  return await commit([updateToEvent, updateToUser]);
 };
 
 
