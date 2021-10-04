@@ -515,7 +515,9 @@ export const onFetchOnDemandEvents = async () => {
  *
  *  removeAllFromArray vs appendMissingElements
  */
-export const joinEvent = async (evt, user) => {
+export const joinEvent = async (evt, user, opts = {}) => {
+
+  const fields = utils.mapObj({id: user.id, ...opts}, toStoreFields);
   const updateToEvents = {
     update: {
       name: `projects/allbright-496e8/databases/(default)/documents/events/${evt.id}`,
@@ -529,14 +531,7 @@ export const joinEvent = async (evt, user) => {
           values: [
             {
               mapValue: {
-                fields: {
-                  id: {
-                    stringValue: user.id,
-                  },
-                  guests: {
-                    integerValue: 0,
-                  },
-                },
+                fields,
               },
             },
           ],
@@ -590,19 +585,7 @@ export const leaveEvent = async (evt, user) => {
   const eventAttendee = evt.attendees.find(
     (attendee) => attendee?.id === user.id,
   );
-  const eventAttendeeFields = Object.keys(eventAttendee).reduce((acc, key) => {
-    const value = eventAttendee[key];
-    let valueType;
-    if (Number.isInteger(value)) {
-      valueType = 'integerValue';
-    } else if (typeof value === 'boolean') {
-      valueType = 'booleanValue';
-    } else if (typeof value === 'string') {
-      valueType = 'stringValue';
-    }
-    acc[key] = {[valueType]: value};
-    return acc;
-  }, {});
+  const fields = utils.mapObj(eventAttendee, toStoreFields);
 
   const updateToEvents = {
     update: {
@@ -617,7 +600,7 @@ export const leaveEvent = async (evt, user) => {
           values: [
             {
               mapValue: {
-                fields: eventAttendeeFields,
+                fields,
               },
             },
           ],
