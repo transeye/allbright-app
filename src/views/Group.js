@@ -20,7 +20,6 @@ import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import { BasicHeader } from '../components/Header';
 import Activity from '../components/Activity';
-import { roundToNearestPixel } from 'react-native/Libraries/Utilities/PixelRatio';
 
 
 /**
