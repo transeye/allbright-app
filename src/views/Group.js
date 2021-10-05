@@ -49,7 +49,7 @@ export default function Group(props) {
           <U.Space height={20} />
           {getButtonAction()}
         </S.InnerInfo>
-        <WhatsYourMind postingTo={`Posting to ${info.name}`} />
+        <WhatsYourMind postingTo={`Posting to ${info.name}`} toFeed={'public:' + info.id}/>
         {userState.isPaid ? store?.results?.reduce(getSingleFeed, []) : <Placeholders />}
       </S.ScrollView>
     </S.Container>
