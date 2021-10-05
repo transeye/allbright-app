@@ -12,6 +12,8 @@ import FastImage from 'react-native-fast-image';
 import { BlurView } from 'expo-blur';
 import { Video } from 'expo-av';
 import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc'
+import timezone from 'dayjs/plugin/timezone'
 import * as R from 'ramda';
 
 import config from '../../config';
@@ -30,6 +32,8 @@ import ImageInitials from '../components/ImageInitials';
 import SubMode from '../components/SubMode';
 import * as Cards from '../components/Cards';
 
+dayjs.extend(utc)
+dayjs.extend(timezone)
 
 /**
  *
@@ -396,7 +400,8 @@ export default function Event(props) {
   async function onRsvp() {
 
     setIsRsvpLoading(true);
-    await f.joinEvent(event, userState);
+    const evtOpts = {guests: 0, tz: dayjs.tz.guess()}
+    await f.joinEvent(event, userState, evtOpts);
     const nextUserState = await f.get('users', userState.id);
     const nextInfo = await f.get('events', event.id);
     await onDotDigital();
