@@ -20,6 +20,7 @@ import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import { BasicHeader } from '../components/Header';
 import Activity from '../components/Activity';
+import { roundToNearestPixel } from 'react-native/Libraries/Utilities/PixelRatio';
 
 
 /**
@@ -49,7 +50,7 @@ export default function Group(props) {
           <U.Space height={20} />
           {getButtonAction()}
         </S.InnerInfo>
-        <WhatsYourMind postingTo={`Posting to ${info.name}`} />
+        <WhatsYourMind postingTo={`Posting to ${info.name}`} toFeed={'public:' + info.id}/>
         {userState.isPaid ? store?.results?.reduce(getSingleFeed, []) : <Placeholders />}
       </S.ScrollView>
     </S.Container>

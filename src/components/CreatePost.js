@@ -163,7 +163,7 @@ export default function CreatePost(props) {
   async function onPost() {
 
     setIsLoading(true);
-    const [ name, id ] = props.toFeed.split(':');
+    const [ name, id ] = props.toFeed?.split(':');
     const client = await s.connect();
     const currBase = client.feed(name, id);
     const opts = { verb: 'post', post: textValue || '', object: '{}' };
