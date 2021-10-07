@@ -31,6 +31,7 @@ import Button, { TinyButton } from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 import SubMode from '../components/SubMode';
 import * as Cards from '../components/Cards';
+import Select from '../components/Select';
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
@@ -88,12 +89,19 @@ export default function Event(props) {
   const videoRef = React.useRef(null);
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
   const [ event, setEvent ] = React.useState(props.route.params);
+  const [ guestsCount, setGuestsCount ] = React.useState();
   const [ videoUrl, setVideoUrl ] = React.useState();
   const [ isRsvpLoading, setIsRsvpLoading ] = React.useState(false);
   const [ isSubViewOpen, setIsSubViewOpen ] = React.useState(false);
   const [ users, setUsers ] = React.useState();
   React.useEffect(() => { getUsers(); }, []);
   React.useEffect(() => { getVideoRaw(); }, []);
+
+  const isPhysical = event.isDigitalOrPhysical === 'PHYSICAL EVENT';
+  const isFreeForThisMember = event.isFreeForMember && userState.isPaid;
+  const isCostAndNeedsPayment = +event.clubPlusAmount && (!isFreeForThisMember || isPhysical);
+  const showGuestSelect = isPhysical && event.clubPlusGuests > 0 && !isCostAndNeedsPayment;
+  const GUEST_OPTS = [ ...Array(+(event.clubPlusGuests ?? 0)).keys()];
 
   return (
     <S.SafeArea>
@@ -109,9 +117,25 @@ export default function Event(props) {
           <U.Space height={NOTCH ? 5 : 3} />
           <T.CM>{getParseTime()}</T.CM>
           <U.Space height={NOTCH ? 20 : 15} />
-          <T.C>LOCATION</T.C>
-          <U.Space height={NOTCH ? 5 : 3} />
-          <T.CMB color={'#06BDB6'}>{event.location}</T.CMB>
+          <U.Row>
+            <S.SafeArea>
+              <T.C>LOCATION</T.C>
+              <U.Space height={NOTCH ? 5 : 3} />
+              <T.CMB>{event.location}</T.CMB>
+            </S.SafeArea>
+            {showGuestSelect && (
+              <>
+                <T.C>GUESTS:</T.C>
+                <U.Space width={20} />
+                <Select 
+                  value={guestsCount}
+                  options={GUEST_OPTS}
+                  onSelect={setGuestsCount}
+                  placeholder={'Select  '}
+                />
+              </>
+            )}
+          </U.Row>
           <U.Space height={20} />
           <T.CL opacity={1}>
             {event.description}
@@ -260,15 +284,12 @@ export default function Event(props) {
     
     if (isFull) return <Button name='EVENT FULL' isTertiary onPress={() => {}} />
     
-    const isPhysical = event.isDigitalOrPhysical === 'PHYSICAL EVENT';
-    const isFreeForUser = event.isFreeForMember && userState.isPaid;
-    const isCostAndNeedsPayment = +event.clubPlusAmount && (!isFreeForUser || isPhysical);
 
     if (isCostAndNeedsPayment) {
 
       return <Button name={amAttendee ? countdownStr : 'BUY TICKETS ON WEB'} onPress={onLaunchWebEvent} />;
     }
-    
+
     return <Button name='RSVP' isLoading={isRsvpLoading} onPress={onRsvp} />;
 
     /**
@@ -400,7 +421,7 @@ export default function Event(props) {
   async function onRsvp() {
 
     setIsRsvpLoading(true);
-    const evtOpts = {guests: 0, tz: dayjs.tz.guess()}
+    const evtOpts = {guests: guestsCount || 0, tz: dayjs.tz.guess()}
     await f.joinEvent(event, userState, evtOpts);
     const nextUserState = await f.get('users', userState.id);
     const nextInfo = await f.get('events', event.id);

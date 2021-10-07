@@ -67,7 +67,7 @@ import Group from './Group';
 import GroupMembers from './Group.Members';
 import Connect from './Connect';
 import ConnectList from './Connect.List';
-import MembersSearch from './Members.Search';
+// import MembersSearch from './Members.Search'; - could delete this component
 import Profile from './Profile';
 import ProfileEdit from './Profile.Edit';
 import Labs from './Labs';
