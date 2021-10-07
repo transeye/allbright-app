@@ -1,5 +1,8 @@
 ## AllBright App
 
+### make sure x-code is installed correctly
+https://www.ryadel.com/en/xcode-sdk-iphoneos-cannot-be-located-mac-osx-error-fix/
+
 
 Android is not supported any more.
 
