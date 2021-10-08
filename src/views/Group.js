@@ -1,15 +1,13 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { RefreshControl } from 'react-native';
+import {RefreshControl} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 
 import * as c from '../constants';
-import config from '../../config';
 import * as f from '../utils/firebase';
-import * as stream from '../utils/stream';
 import * as A from '../atoms';
 import * as H from '../utils/hooks';
 import * as I from '../components/Icons';
@@ -17,10 +15,9 @@ import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
 import WhatsYourMind from '../components/WhatsYourMind';
-import { Placeholders } from '../components/ActivityLoading';
-import { BasicHeader } from '../components/Header';
+import {Placeholders} from '../components/ActivityLoading';
+import {BasicHeader} from '../components/Header';
 import Activity from '../components/Activity';
-
 
 /**
  *
@@ -32,9 +29,9 @@ export default function Group(props) {
 
   const nav = Navi.useNavigation();
   const info = props.route.params;
-  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
-  const [ isBtnLoading, setIsBtnLoading ] = React.useState(false);
-  const { isLoading, onRefresh, store } = H.useStreamFeed('public', info.id);
+  const [userState, setUserState] = Recoil.useRecoilState(A.userState);
+  const [isBtnLoading, setIsBtnLoading] = React.useState(false);
+  const {isLoading, onRefresh, store} = H.useStreamFeed('public', info.id);
   const isMember = userState?.groups?.includes(info.id);
 
   return (
@@ -49,7 +46,10 @@ export default function Group(props) {
           <U.Space height={20} />
           {getButtonAction()}
         </S.InnerInfo>
-        <WhatsYourMind postingTo={`Posting to ${info.name}`} toFeed={'public:' + info.id}/>
+        <WhatsYourMind
+          postingTo={`Posting to ${info.name}`}
+          toFeed={'public:' + info.id}
+        />
         {userState.isPaid ? store?.results?.reduce(getSingleFeed, []) : <Placeholders />}
       </S.ScrollView>
     </S.Container>
@@ -66,10 +66,10 @@ export default function Group(props) {
     //   acc.push(<FeedCarousel key={idx} />);
     // }
 
-    const subProps = { key: elm.id, isShort: true, ...elm };
+    const subProps = {key: elm.id, isShort: true, ...elm, channelId: info.id};
     acc.push(<Activity {...subProps} />);
     return acc;
-  }
+ }
 
   /**
    *
@@ -116,7 +116,7 @@ export default function Group(props) {
    */
   function onViewMembers() {
 
-    const opts = { ...props.route.params };
+    const opts = {...props.route.params};
     nav.navigate('Group.Members', opts);
   }
 
@@ -128,28 +128,28 @@ export default function Group(props) {
   async function onJoin() {
 
     const updateToGroups = {
-      update: { name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + info.id },
-      updateMask: { fieldPaths: [] },
-      currentDocument: { exists: true },
+      update: {name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + info.id},
+      updateMask: {fieldPaths: []},
+      currentDocument: {exists: true},
       updateTransforms: [{
         fieldPath: 'members',
         appendMissingElements: {
-          values: [{stringValue: userState.id }]
-        }
-      }]
-    };
+          values: [{stringValue: userState.id}]
+       }
+     }]
+   };
 
     const updateToUser = {
-      update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
-      updateMask: { fieldPaths: [] },
-      currentDocument: { exists: true },
+      update: {name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id},
+      updateMask: {fieldPaths: []},
+      currentDocument: {exists: true},
       updateTransforms: [{
         fieldPath: 'groups',
         appendMissingElements: {
-          values: [{stringValue: info.id }]
-        }
-      }]
-    };
+          values: [{stringValue: info.id}]
+       }
+     }]
+   };
 
     setIsBtnLoading(true);
     await f.commit([updateToGroups, updateToUser]);
@@ -157,7 +157,7 @@ export default function Group(props) {
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
     setUserState(currUserState);
     setIsBtnLoading(false);
-  }
+ }
 
   /**
    *
@@ -167,28 +167,28 @@ export default function Group(props) {
   async function onLeave() {
 
     const updateToGroups = {
-      update: { name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + info.id },
-      updateMask: { fieldPaths: [] },
-      currentDocument: { exists: true },
+      update: {name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + info.id},
+      updateMask: {fieldPaths: []},
+      currentDocument: {exists: true},
       updateTransforms: [{
         fieldPath: 'members',
         removeAllFromArray: {
-          values: [{stringValue: userState.id }]
-        }
-      }]
-    };
+          values: [{stringValue: userState.id}]
+       }
+     }]
+   };
 
     const updateToUser = {
-      update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
-      updateMask: { fieldPaths: [] },
-      currentDocument: { exists: true },
+      update: {name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id},
+      updateMask: {fieldPaths: []},
+      currentDocument: {exists: true},
       updateTransforms: [{
         fieldPath: 'groups',
         removeAllFromArray: {
-          values: [{stringValue: info.id }]
-        }
-      }]
-    };
+          values: [{stringValue: info.id}]
+       }
+     }]
+   };
 
     setIsBtnLoading(true);
     await f.commit([updateToGroups, updateToUser]);
@@ -196,7 +196,7 @@ export default function Group(props) {
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
     setUserState(currUserState);
     setIsBtnLoading(false);
-  }
+ }
 }
 
 

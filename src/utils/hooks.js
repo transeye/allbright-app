@@ -263,7 +263,7 @@ export function useStreamFeed(name, id, topOpts={}) {
   const [ client, setClient ] = React.useState();
   React.useEffect(() => { onGetInitData(); }, []);
   React.useEffect(onAttach, [client]);
-  return { isLoading, store: data, onRefresh: onGetInitData, onNext };
+  return { isLoading, store: data, onRefresh: onGetInitData, onNext, client };
 
   /**
    *
