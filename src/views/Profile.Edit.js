@@ -1,30 +1,22 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { StyleSheet, Platform, TouchableWithoutFeedback } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import {Platform} from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
-import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
-import { StreamChat } from 'stream-chat';
 
 import config from '../../config';
-import * as c from '../constants';
 import * as u from '../utils';
-import * as s from '../utils/stream';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as I from '../components/Icons';
-import Button, { TinyButton } from '../components/Button';
+import {TinyButton} from '../components/Button';
 import Select from '../components/Select';
 import ImageInitials from '../components/ImageInitials';
-import { BasicHeader } from '../components/Header';
-import Example from '../assets/images/41.png';
+import {BasicHeader} from '../components/Header';
 import Loading from '../components/Loading';
-
 
 /**
  *
@@ -33,7 +25,6 @@ import Loading from '../components/Loading';
  */
 const NOTCH = DeviceInfo.hasNotch();
 const IMG_HEIGHT = 120;
-
 
 /**
  *
@@ -48,7 +39,6 @@ const OPTS_PICKER = {
   forceJpg: true,
 };
 
-
 /**
  *
  *
@@ -61,7 +51,6 @@ const LEVEL = [
   'Senior Manager',
   'Executive',
 ];
-
 
 /**
  *
@@ -86,9 +75,8 @@ const GOALS = [
   'Pay it forward to the sisterhood',
   'Connect with other founders',
   'Build a support system',
-  'Find a mentor'
+  'Find a mentor',
 ];
-
 
 /**
  *
@@ -127,7 +115,6 @@ const INDUSTRIES = [
   'Career/Business Coach',
 ];
 
-
 /**
  *
  *
@@ -136,22 +123,20 @@ const INDUSTRIES = [
 export default function Profile(props) {
 
   const nav = Navi.useNavigation();
-  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
-  const [ isLoading, setIsLoading ] = React.useState();
-  const [ maybeFileImg, setMaybeFileImg ] = React.useState();
-  const [ firstName, setFirstName ] = React.useState(userState.firstName);
-  const [ lastName, setLastName ] = React.useState(userState.lastName);
-  const [ jobTitle, setJobTitle ] = React.useState(userState.jobTitle);
-  const [ jobCompany, setJobCompany ] = React.useState(userState.jobCompany);
-  const [ jobLevel, setJobLevel ] = React.useState(userState.jobLevel);
-  const [ jobIndustry, setJobIndustry ] = React.useState(userState.jobIndustry);
-  const [ location, setLocation ] = React.useState(userState.location);
-  const [ goals, setGoals ] = React.useState(userState?.goals || '');
-  const [ instagram, setInstagram ] = React.useState(userState.instagram);
-  const [ website, setWebsite ] = React.useState(userState.website);
-  const [ linkedin, setLinkedin ] = React.useState(userState.linkedin);
-  const [ bio, setBio ] = React.useState(userState.bio);
-  const subProps = { ...userState, imageSrc: maybeFileImg?.path || userState.profileImageUrl || userState.imageSrc };
+  const [userState, setUserState] = Recoil.useRecoilState(A.userState);
+  const [isLoading, setIsLoading] = React.useState();
+  const [maybeFileImg, setMaybeFileImg] = React.useState();
+  const [jobTitle, setJobTitle] = React.useState(userState.jobTitle);
+  const [jobCompany, setJobCompany] = React.useState(userState.jobCompany);
+  const [jobLevel, setJobLevel] = React.useState(userState.jobLevel);
+  const [jobIndustry, setJobIndustry] = React.useState(userState.jobIndustry);
+  const [location, setLocation] = React.useState(userState.location);
+  const [goals, setGoals] = React.useState(userState?.goals || '');
+  const [instagram, setInstagram] = React.useState(userState.instagram);
+  const [website, setWebsite] = React.useState(userState.website);
+  const [linkedin, setLinkedin] = React.useState(userState.linkedin);
+  const [bio, setBio] = React.useState(userState.bio);
+  const subProps = {...userState, imageSrc: maybeFileImg?.path || userState.profileImageUrl || userState.imageSrc};
 
   return (
     <S.Container>
@@ -173,16 +158,7 @@ export default function Profile(props) {
             />
           </S.InnerContainer>
           <U.Line height={0.5} />
-          <S.Input
-            value={firstName}
-            onChangeText={setFirstName}
-            placeholder={'First Name'}
-          />
-          <S.Input
-            value={lastName}
-            onChangeText={setLastName}
-            placeholder={'Last Name'}
-          />
+          <TT.H1C>{[userState.firstName, userState.lastName].join(' ')}</TT.H1C>
           <S.Input
             value={jobTitle}
             onChangeText={setJobTitle}
@@ -284,7 +260,7 @@ export default function Profile(props) {
 
     const file = await ImagePicker.openPicker(OPTS_PICKER);
     setMaybeFileImg(file);
-  }
+ }
 
   /**
    *
@@ -301,7 +277,6 @@ export default function Profile(props) {
     setIsLoading(true);
     const maybeRes = maybeFileImg ? await f.upload(maybeFileImg) : undefined;
     const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_800x800?alt=media` : subProps.imageSrc;
-    const name = [firstName, lastName].filter(e => e).join(' ').trim();
 
     /**
      *
@@ -309,9 +284,6 @@ export default function Profile(props) {
      *
      */
     const payload = u.clean({
-      firstName,
-      lastName,
-      name,
       profileImageUrl,
       jobTitle,
       jobCompany,
@@ -323,7 +295,7 @@ export default function Profile(props) {
       instagram,
       website,
       linkedin,
-    });
+   });
 
     /**
      *
@@ -334,20 +306,9 @@ export default function Profile(props) {
     const newUserState = await f.get('users', userState.id);
     const authUserRes = await f.authUpdate({displayName: name, photoUrl: profileImageUrl});
     const token = await f.getAccessToken();
-    const opts = { headers: { authorization: `Bearer ${token}` } };
+    const opts = {headers: {authorization: `Bearer ${token}`}};
     await fetch(`${config.BASE_PATH}/api/user.firebase`, opts);
     await fetch(`${config.BASE_ANALYTICS}/refresh`);
-
-    /**
-     *
-     *
-     *
-     */
-    const clientChat = StreamChat.getInstance(config.STREAM_PUBLIC);
-    const clientFeed = await s.connect();
-    const { data } = await clientFeed.user(userState.id).get();
-    await clientFeed.user(userState.id).update({...data, ...payload});
-    await clientChat.partialUpdateUser({id: userState.id, set: payload});
 
     /**
      *
@@ -358,7 +319,7 @@ export default function Profile(props) {
     setUserState(newUserState);
     setIsLoading(false);
     nav.goBack();
-  }
+ }
 }
 
 
@@ -385,7 +346,7 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
     paddingTop: 20,
     paddingBottom: 30,
     paddingHorizontal: 15,
-  }]
+ }]
 }))`
 
 `;
@@ -490,3 +451,7 @@ TT.CXL = styled(T.CXL).attrs(p => ({
 }))`
   font-size: 16px;
 `;
+
+TT.H1C = styled(T.H1C)`
+  text-align: center;
+`

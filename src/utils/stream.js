@@ -36,7 +36,6 @@ export const getPublic = async id => {
   return await client?.feed('public', id).get(opts);
 };
 
-
 /**
  *
  *
@@ -50,7 +49,6 @@ export const userUpdate = async (id, payload) => {
   await clientFeed.user(id).update({...data, ...payload});
   await clientChat.partialUpdateUser({id: id, set: payload});
 };
-
 
 /**
  *

@@ -1,12 +1,11 @@
 import React from 'react';
 import * as Recoil from 'recoil';
-import RN, { StatusBar } from 'react-native';
-import { ThemeProvider } from 'styled-components/native';
-import { StreamChat } from 'stream-chat';
-import DeviceInfo from 'react-native-device-info';
-import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
+import RN, {StatusBar} from 'react-native';
+import {ThemeProvider} from 'styled-components/native';
+import {StreamChat} from 'stream-chat';
+import {NavigationContainer} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as R from 'ramda';
+
 
 import config from '../config';
 import * as c from './constants';
@@ -32,9 +31,9 @@ export function SubAppCheckBelow() {
   const isReadyRef = React.useRef();
   const currScheme = RN.useColorScheme();
   const appState = H.useAppState();
-  const [ isLoading, setIsLoading ] = React.useState(true);
+  const [isLoading, setIsLoading] = React.useState(true);
   const userState = Recoil.useRecoilValue(A.userState);
-  React.useEffect(() => { onConnect(); }, [userState, appState]);
+  React.useEffect(() => {onConnect();}, [userState, appState]);
 
   const isDark = (currScheme === 'dark');
   const currTheme = isDark ? Theme.dark : Theme.light;
@@ -64,7 +63,7 @@ export function SubAppCheckBelow() {
     const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
     if (appState === 'inactive' && client._user) return await client.disconnectUser();
     if (appState === 'active' && !client._user) return await client.connectUser({id: userState.id}, token);
-  }
+}
 
   /**
    *
@@ -78,8 +77,8 @@ export function SubAppCheckBelow() {
       onReady: onReady,
       theme: isDark ? Theme.NavDark : Theme.NavLight,
       onStateChange: onStateChange,
-    };
-  }
+ };
+}
 
   /**
    *
@@ -89,7 +88,7 @@ export function SubAppCheckBelow() {
   function onReady() {
     isReadyRef.current = true;
     routeRef.current = navRef?.current?.getCurrentRoute()?.name;
-  }
+}
 
   /**
    *
@@ -102,7 +101,7 @@ export function SubAppCheckBelow() {
     const currName = navRef?.current?.getCurrentRoute()?.name;
     // if (prevName !== currName) console.log('currName:', currName);
     routeRef.current = currName;
-  }
+}
 
   /**
    *
@@ -116,8 +115,7 @@ export function SubAppCheckBelow() {
       isReadyRef: isReadyRef,
     };
   }
-};
-
+}
 
 /**
  *
