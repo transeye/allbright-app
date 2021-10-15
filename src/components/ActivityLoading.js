@@ -2,11 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 
 
-/**
- *
- *
- *
- */
+
 export default function ActivityLoading() {
 
   return (
@@ -27,11 +23,7 @@ export default function ActivityLoading() {
   );
 }
 
-/**
- *
- *
- *
- */
+
 export function Placeholders(props) {
 
   return (
@@ -46,11 +38,7 @@ export function Placeholders(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

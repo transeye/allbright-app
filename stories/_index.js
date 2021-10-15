@@ -70,12 +70,7 @@ import CurrStory from './33.Login';
 // import CurrStory from './99.Bench.Navigator';
 
 
-/**
- *
- *
- *
- *
- */
+
 export function SubStory() {
 
   const currScheme = useColorScheme();
@@ -86,7 +81,7 @@ export function SubStory() {
   const setConnIds = Recoil.useSetRecoilState(Atoms.connIds);
   const [ isLoading, setIsLoading ] = React.useState(true);
   React.useEffect(() => { onInit(); }, []);
-  if (isLoading) return null;
+  if (isLoading) {return null;}
 
   return (
     <ThemeProvider theme={currTheme}>
@@ -96,27 +91,19 @@ export function SubStory() {
     </ThemeProvider>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onInit() {
 
     const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
     const maybeConnsIds = await AsyncStorage.getItem(c.CONNECTIONS_IDS);
-    if (maybeUser) setUserState(JSON.parse(maybeUser));
-    if (maybeConnsIds) setConnIds(JSON.parse(maybeConnsIds));
+    if (maybeUser) {setUserState(JSON.parse(maybeUser));}
+    if (maybeConnsIds) {setConnIds(JSON.parse(maybeConnsIds));}
     setTimeout(() => { setIsLoading(false); }, 0);
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export default function SuperStory() {
 
   return (

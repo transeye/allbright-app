@@ -6,19 +6,11 @@ import ChatPane from '../src/views/ChatPane';
 import Profile from '../src/views/Profile';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (

@@ -2,15 +2,11 @@ import React from 'react';
 import AppStart from '../src/views/AppStart';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   const subProps = {
-    navigation: { push: () => {} }
+    navigation: { push: () => {} },
   };
 
   return (

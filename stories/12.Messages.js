@@ -7,19 +7,11 @@ import NewMessage from '../src/views/NewMessage';
 import ChatPane from '../src/views/ChatPane';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (

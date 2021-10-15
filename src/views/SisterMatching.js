@@ -19,20 +19,12 @@ import ImageInitials from '../components/ImageInitials';
 import * as Cards from '../components/Cards';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 const WIDTH = Dimensions.get('window').width;
 
 
-/**
- *
- *
- *
- */
+
 export default function SisterMatching(props) {
 
   const nav = Navi.useNavigation();
@@ -94,11 +86,7 @@ export default function SisterMatching(props) {
     </S.ScrollView>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getRandom() {
 
     const maybeSisters = await AsyncStorage.getItem(c.CACHE_SISTER);
@@ -109,48 +97,31 @@ export default function SisterMatching(props) {
     await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function byAlreadyInConns(elm) { return !connIds[elm.id]; }
 
-  /**
-   *
-   *
-   *
-   */
-  function getSister(elm) {
 
+  function getSister(elm) {
     const subProps = { key: elm.id, ...elm };
     return (<Cards.Sister {...subProps} />);
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   img: {
     width: NOTCH ? WIDTH + 100 : WIDTH,
-    height: NOTCH ? 250 : 185
+    height: NOTCH ? 250 : 185,
   },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.ScrollView = styled.ScrollView.attrs(p => ({
-  showsVerticalScrollIndicator: false
+  showsVerticalScrollIndicator: false,
 }))`
 
 `;
@@ -197,7 +168,7 @@ S.SideScroll = styled.ScrollView.attrs(p => ({
     minHeight: 300,
     paddingLeft: 15,
     paddingRight: 5,
-  }]
+  }],
 }))`
   margin-bottom: 20px;
 `;
@@ -212,11 +183,7 @@ S.BottomContainer = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const II = {};
 
 II.Profile = styled(I.Profile).attrs(p => ({
@@ -226,11 +193,7 @@ II.Profile = styled(I.Profile).attrs(p => ({
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SM = {};
 
 SM.Container = styled.TouchableOpacity`

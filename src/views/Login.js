@@ -20,11 +20,7 @@ import Button, { TinyButton } from '../components/Button';
 import { BasicHeader } from '../components/Header';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 const VERSION = DeviceInfo.getVersion();
 const BUILD = DeviceInfo.getBuildNumber();
@@ -58,7 +54,7 @@ export default function Login(props) {
             value={email}
             onChangeText={txt => setEmail(txt)}
             placeholder={'Email address'}
-            hasError={hasErrors['email']}
+            hasError={hasErrors.email}
             keyboardType={'email-address'}
             autoCapitalize={'none'}
             autoCompleteType={'email'}
@@ -68,7 +64,7 @@ export default function Login(props) {
           <S.Input
             value={password}
             onChangeText={txt => setPassword(txt)}
-            hasError={hasErrors['password']}
+            hasError={hasErrors.password}
             placeholder={'Password'}
             secureTextEntry={true}
           />
@@ -93,11 +89,7 @@ export default function Login(props) {
     </S.SuperContainer>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onBright() {
 
     RN.unstable_batchedUpdates(() => {
@@ -106,11 +98,7 @@ export default function Login(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onPreSet() {
 
     RN.unstable_batchedUpdates(() => {
@@ -119,91 +107,53 @@ export default function Login(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onForgotPass() {
     props.navigation.push('Reset');
   }
 
-  /**
-   *
-   *
-   *
-   *
-   *
-   */
+
   async function onLogin() {
 
     if (isLoading || checkHasErrors()) return;
     setIsLoading(true);
 
-    /**
-     *
-     *
-     *
-     */
+
     const authRes = await firebase.login(email, password);
     if (authRes.error) return onAuthError(authRes);
 
-    /**
-     *
-     *
-     *
-     */
+
     await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refreshToken);
     await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
     await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.idToken);
     await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
 
-    /**
-     *
-     *
-     *
-     */
+
     const currOwnInfo = await firebase.get('users', authRes.localId);
     currOwnInfo.isPaid = await a.onCheckIsPaying(currOwnInfo);
     const payload = { lastActiveAt: dayjs().unix(), isPaid: currOwnInfo.isPaid, version: APP_NUM };
     await firebase.patch('users', authRes.localId, payload);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
 
-    /**
-     *
-     *
-     *
-     */
+
     const PATH_URL = `${config.BASE_PATH}/api/user.tokens`;
     const opts = { method: 'OPTIONS', headers: { authorization: `Bearer ${authRes.idToken}` } };
     const tokens = await (await fetch(PATH_URL, opts)).json();
     await AsyncStorage.setItem(c.FEED_TOKEN, tokens.feed);
     await AsyncStorage.setItem(c.CHAT_TOKEN, tokens.chat);
 
-    /**
-     *
-     *
-     *
-     */
+
     const connIds = await firebase.getConnections();
     setConnIds(connIds);
 
-    /**
-     *
-     *
-     *
-     */
+
     RN.unstable_batchedUpdates(() => {
       setUserState(currOwnInfo);
       setIsLoading(false);
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onAuthError(currAuthRes) {
 
     Alert.alert('Error', [
@@ -214,16 +164,12 @@ export default function Login(props) {
     setIsLoading(false);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function checkHasErrors() {
 
     const maybeErrors = {};
-    if (!password) maybeErrors['password'] = 'Password is required';
-    if (!email) maybeErrors['email'] = 'Email is required';
+    if (!password) maybeErrors.password = 'Password is required';
+    if (!email) maybeErrors.email = 'Email is required';
     if (R.isEmpty(maybeErrors)) return;
     setHasErrors(maybeErrors);
     setIsLoading(false);
@@ -232,21 +178,13 @@ export default function Login(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
-  center: { width: 190, marginLeft: 'auto', marginRight: 'auto' }
+  center: { width: 190, marginLeft: 'auto', marginRight: 'auto' },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({

@@ -5,19 +5,11 @@ import * as Cards from '../src/components/Cards';
 import * as U from '../src/components/Utils';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 function Wrapper() {
 
   return (
@@ -34,11 +26,7 @@ function Wrapper() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -49,11 +37,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.ScrollView = styled.ScrollView.attrs(p => ({
@@ -61,7 +45,7 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
   contentContainerStyle: [{
     paddingTop: 100,
     alignItems: 'center',
-  }]
+  }],
 }))`
   flex: 1;
   background: rgba(250, 125, 0, 0.5);

@@ -1,8 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { StyleSheet, Dimensions, StatusBar, ActivityIndicator, ActionSheetIOS } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import RN, { StyleSheet, Dimensions, ActivityIndicator, ActionSheetIOS } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import updateLocalePlugin from 'dayjs/plugin/updateLocale';
 import relativeTimePlugin from 'dayjs/plugin/relativeTime';
@@ -12,15 +11,13 @@ import FastImage from 'react-native-fast-image';
 import { BlurView } from 'expo-blur';
 import { Video } from 'expo-av';
 import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc'
-import timezone from 'dayjs/plugin/timezone'
-import * as R from 'ramda';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+import { StreamChat } from 'stream-chat';
 
 import config from '../../config';
 import * as utils from '../utils';
-import * as c from '../constants';
 import * as f from '../utils/firebase';
-import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
@@ -28,19 +25,14 @@ import * as Atoms from '../atoms';
 import { Tick } from '../components/Input';
 import { BasicHeader } from '../components/Header';
 import Button, { TinyButton } from '../components/Button';
-import ImageInitials from '../components/ImageInitials';
 import SubMode from '../components/SubMode';
 import * as Cards from '../components/Cards';
 import Select from '../components/Select';
 
-dayjs.extend(utc)
-dayjs.extend(timezone)
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
-/**
- *
- *
- *
- */
+
 dayjs.extend(updateLocalePlugin);
 dayjs.extend(relativeTimePlugin);
 
@@ -65,24 +57,14 @@ const relativeTime = {
 };
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 const IMAGE_HEIGHT = NOTCH ? 210 : 170;
 const MAX_LETTER = NOTCH ? 30 : 25;
 const IS_EMULATOR = DeviceInfo.isEmulator();
 
 
-/**
- *
- *
- *
- *
- *
- */
+
 export default function Event(props) {
 
   const nav = Navi.useNavigation();
@@ -127,7 +109,7 @@ export default function Event(props) {
               <>
                 <T.C>GUESTS:</T.C>
                 <U.Space width={20} />
-                <Select 
+                <Select
                   value={guestsCount}
                   options={GUEST_OPTS}
                   onSelect={setGuestsCount}
@@ -157,11 +139,7 @@ export default function Event(props) {
     </S.SafeArea>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getMaybeVideoComp() {
 
     const subProps = {
@@ -169,7 +147,7 @@ export default function Event(props) {
       ref: videoRef,
       source: {uri: videoUrl},
       useNativeControls: true,
-      resizeMode: 'contain'
+      resizeMode: 'contain',
     };
 
     return (
@@ -180,11 +158,7 @@ export default function Event(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getMaybeCoverComp() {
 
     return (
@@ -205,22 +179,14 @@ export default function Event(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getUserInfo(elm) {
 
     const subProps = { key: elm.id, ...elm };
     return (<Cards.Sister {...subProps} />);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getVideoRaw() {
 
     if (!event.recordedEventVideoUrl) return;
@@ -231,11 +197,7 @@ export default function Event(props) {
     setVideoUrl(HLS.cdns[HLS.default_cdn].url);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getButtonState() {
 
     const now = dayjs().unix();
@@ -249,13 +211,13 @@ export default function Event(props) {
     const totalAttendees = event.attendees?.reduce(forTotal, 0);
     const isFull = totalAttendees >= event.ticketCapacity;
 
-    if (amAttendee && inProgress) {
+    if (amAttendee && inProgress)
 
-      return <Button name='EVENT LIVE: JOIN NOW' isTertiary onPress={onLaunchEvent} />;
-    }
-    
-    if (amAttendee && !isStarted) {
-      
+      return <Button name="EVENT LIVE: JOIN NOW" isTertiary onPress={onLaunchEvent} />;
+
+
+    if (amAttendee && !isStarted)
+
       return (
         <React.Fragment>
           <Button isLoading={isRsvpLoading} name={countdownStr} isTertiary style={SS.btn} />
@@ -264,39 +226,35 @@ export default function Event(props) {
           </Button>
         </React.Fragment>
       );
-    }
-    
-    if (isFinished) {
-      
-      return <Button name='EVENT WAS LIVE' isTertiary onPress={() => {}} />;
-    }
-    
-    if (!isAvailableToMe()) {
-      
+
+
+    if (isFinished)
+
+      return <Button name="EVENT WAS LIVE" isTertiary onPress={() => {}} />;
+
+
+    if (!isAvailableToMe())
+
       return (
         <Button onPress={() => nav.navigate('Subscribe')}>
           UPGRADE TO UNLOCK
           <U.Space width={5} />
-          <I.Lock style={{marginTop: -2}} fill='white' />
+          <I.Lock style={{marginTop: -2}} fill="white" />
         </Button>
       );
-    }
-    
-    if (isFull) return <Button name='EVENT FULL' isTertiary onPress={() => {}} />
-    
 
-    if (isCostAndNeedsPayment) {
+
+    if (isFull) return <Button name="EVENT FULL" isTertiary onPress={() => {}} />;
+
+
+    if (isCostAndNeedsPayment)
 
       return <Button name={amAttendee ? countdownStr : 'BUY TICKETS ON WEB'} onPress={onLaunchWebEvent} />;
-    }
 
-    return <Button name='RSVP' isLoading={isRsvpLoading} onPress={onRsvp} />;
 
-    /**
-     *
-     *
-     *
-     */
+    return <Button name="RSVP" isLoading={isRsvpLoading} onPress={onRsvp} />;
+
+
     function isAvailableToMe() {
 
       if (event.isFree) return true;
@@ -309,11 +267,7 @@ export default function Event(props) {
     }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onOptions() {
 
     const otps = {
@@ -328,11 +282,7 @@ export default function Event(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getUsers() {
 
     if (!event.attendees) return;
@@ -344,11 +294,7 @@ export default function Event(props) {
     setUsers(users);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function toScoreProfile(elm) {
 
     let score = 0;
@@ -360,18 +306,10 @@ export default function Event(props) {
     return { ...elm, score };
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function byRank(a, b) { return b.score - a.score; }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getParseTime() {
 
     if (!event) return;
@@ -380,11 +318,7 @@ export default function Event(props) {
     return start + ' - ' + end;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onSeeAttendees() {
 
     const pageView = 'Event.Attendees';
@@ -392,36 +326,24 @@ export default function Event(props) {
     nav.navigate(pageView, pageOpts);
   }
 
-  /**
-   * 
-   * 
-   * 
-   */
+
   function onLaunchEvent() {
 
     if (!event.linkUrl) return;
     RN.Linking.openURL(event.linkUrl);
   }
 
-  /**
-   * 
-   * 
-   * 
-   */
+
   function onLaunchWebEvent() {
 
-    RN.Linking.openURL(`${config.BASE_PATH}/events/${event.id}`)
+    RN.Linking.openURL(`${config.BASE_PATH}/events/${event.id}`);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onRsvp() {
 
     setIsRsvpLoading(true);
-    const evtOpts = {guests: guestsCount || 0, tz: dayjs.tz.guess()}
+    const evtOpts = {guests: guestsCount || 0, tz: dayjs.tz.guess()};
     await f.joinEvent(event, userState, evtOpts);
     const nextUserState = await f.get('users', userState.id);
     const nextInfo = await f.get('events', event.id);
@@ -435,11 +357,7 @@ export default function Event(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onDotDigital() {
 
     const body = JSON.stringify({
@@ -459,11 +377,7 @@ export default function Event(props) {
     if (event.confirmByEmail) await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-info-required`, opts);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onLeave() {
 
     setIsRsvpLoading(true);
@@ -480,11 +394,7 @@ export default function Event(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 function RsvpSubView(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
@@ -521,11 +431,7 @@ function RsvpSubView(props) {
     </SubMode>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onAcceptNotify() {
 
     if (IS_EMULATOR) return setHasNotify(!hasNotify);
@@ -569,11 +475,7 @@ function RsvpSubView(props) {
       return resAction;
     }
 
-    /**
-     *
-     *
-     *
-     */
+
     async function onPushToken() {
 
       const { data, type } = await Notifications.getDevicePushTokenAsync();
@@ -590,11 +492,11 @@ function RsvpSubView(props) {
                 fields: {
                   data: { stringValue: data },
                   type: { stringValue: type },
-                }
-              }
-            }]
-          }
-        }]
+                },
+              },
+            }],
+          },
+        }],
       };
 
       const client = StreamChat.getInstance(config.STREAM_PUBLIC);
@@ -602,11 +504,7 @@ function RsvpSubView(props) {
       await f.commit([updateUser]);
     }
 
-    /**
-     *
-     *
-     *
-     */
+
     function onShowDenyMessage() {
 
     }
@@ -614,26 +512,7 @@ function RsvpSubView(props) {
 }
 
 
-/**
- *
- *
- *
- */
-function PlaceContainer(props) {
 
-  return (
-    <S.PlaceContainer>
-      <ActivityIndicator size="large" />
-    </S.PlaceContainer>
-  );
-}
-
-
-/**
- *
- *
- *
- */
 const SS = StyleSheet.create({
   img: { width: Dimensions.get('window').width, height: IMAGE_HEIGHT },
   shadow: { shadowOffset: { width: 0, height: 10 }, shadowOpacity: 1, shadowRadius: 10 },
@@ -643,23 +522,19 @@ const SS = StyleSheet.create({
 });
 
 
-/**
- *
- *
- *
- */
-const S = {}
+
+const S = {};
 
 S.SafeArea = styled.View`
   position: relative;
   flex: 1;
 `;
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
+S.ScrollView = styled.ScrollView.attrs(() => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
     paddingBottom: NOTCH ? 120 : 100,
-  }]
+  }],
 }))`
 `;
 
@@ -684,13 +559,6 @@ S.Video = styled(Video)`
   background: transparent;
 `;
 
-S.PlaceContainer = styled.View`
-  flex: 1;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-`;
 
 S.ImageContainer = styled.View`
   position: relative;
@@ -722,7 +590,7 @@ S.SubContainer = styled.View`
   padding: 10px 15px;
   height: ${NOTCH ? 100 : 65}px;
   background: ${p => p.theme.bg.primo};
-  shadow-color: ${p => p.theme.isDark ? `rgb(242, 231, 223)` : `rgba(82, 61, 43, 0.5)`};
+  shadow-color: ${p => p.theme.isDark ? 'rgb(242, 231, 223)' : 'rgba(82, 61, 43, 0.5)'};
 `;
 
 S.RowContainer = styled.View`
@@ -734,13 +602,13 @@ S.RowContainer = styled.View`
   padding: 0px 15px;
 `;
 
-S.SideScroll = styled.ScrollView.attrs(p => ({
+S.SideScroll = styled.ScrollView.attrs(() => ({
   horizontal: true,
   showsHorizontalScrollIndicator: false,
   contentContainerStyle: [{
     paddingLeft: 15,
     paddingRight: 5,
-  }]
+  }],
 }))`
 
 `;
@@ -780,11 +648,7 @@ S.Button = styled(Button)`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SU = {};
 
 SU.Container = styled.TouchableOpacity`

@@ -21,12 +21,7 @@ import { BasicHeader } from '../components/Header';
 import * as Cards from '../components/Cards';
 
 
-/**
- *
- *
- *
- *
- */
+
 export default function NewMessage(props) {
 
   const connIds = Recoil.useRecoilValue(A.connIds);
@@ -52,11 +47,7 @@ export default function NewMessage(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getConnAccept() {
 
     const byAccept = (key, elm) => elm?.state === 'ACCEPTED';
@@ -64,11 +55,7 @@ export default function NewMessage(props) {
     return R.pluck('key', currIds)?.concat(config.ALLBRIGHT);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSearcher() {
 
     if (!users) return;
@@ -76,11 +63,7 @@ export default function NewMessage(props) {
     return new Searcher(users, {keySelector: maybeName, threshold: 0.5});
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSearchRes() {
 
     if (!users) return <S.ActivityIndicator />;
@@ -117,11 +100,7 @@ export default function NewMessage(props) {
     setTimeout(() => setSearchRes(data.map(elm => elm.item)), 1);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getUser(elm) {
 
     const id = elm.user.uid ?? elm.user.id;
@@ -130,12 +109,7 @@ export default function NewMessage(props) {
 }
 
 
-/**
- *
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.KeyboardAvoidingView`
@@ -158,7 +132,6 @@ S.SearchInput = styled.TextInput.attrs(p => ({
   selectionColor: p.theme.txt.primo,
   autoCorrect: false,
   autoCompleteType: 'off',
-  autoCorrect: false,
   importantForAutofill: 'no',
   dataDetectorTypes: 'none',
   placeholder: 'Search Connections...',

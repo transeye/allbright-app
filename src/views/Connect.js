@@ -26,11 +26,7 @@ import SisterBanner from '../components/SisterBanner';
 import * as Cards from '../components/Cards';
 
 
-/**
- *
- *
- *
- */
+
 export default function Connect(props) {
 
   const [ connIds, setConnsIds ] = Recoil.useRecoilState(A.connIds);
@@ -59,11 +55,7 @@ export default function Connect(props) {
     </S.Scroll>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInnerContent() {
 
     if (isLoading) return <S.ActivityIndicator />;
@@ -79,11 +71,7 @@ export default function Connect(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onRefresh() {
 
     setIsRefresh(true);
@@ -131,11 +119,7 @@ export default function Connect(props) {
     return () => { clearTimeout(id); setIsLoading(false); };
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSearchRes(elm) {
 
     const id = elm.item.uid ?? elm.item.id;
@@ -144,12 +128,7 @@ export default function Connect(props) {
 }
 
 
-/**
- *
- *
- *
- *
- */
+
 export function SectionPending(props) {
 
   const nav = Navi.useNavigation();
@@ -174,11 +153,7 @@ export function SectionPending(props) {
     </React.Fragment>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getBestOnes() {
 
     if (!connIds) return {};
@@ -187,21 +162,13 @@ export function SectionPending(props) {
     return { ids: currIdsSort.slice(0, 5), total: currIds.length };
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSideScrollContent() {
     if (users.length > 0) return users.map(getPendingCard);
     return Array(4).fill().map((e, i) => <Cards.Blur key={i} />);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getIdsData() {
 
     if (!ids) return; // still loading
@@ -212,15 +179,11 @@ export function SectionPending(props) {
     const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
     const opts = { method: 'POST', body: JSON.stringify(currIds) };
     const response = await (await fetch(PATH_URL, opts)).json();
-    const data = response.map((elm, idx) => ({ ...ids[idx], user: elm }))
+    const data = response.map((elm, idx) => ({ ...ids[idx], user: elm }));
     setUsers(data);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getPendingCard(elm, idx) {
 
     const subProps = { key: idx, ...elm, ...elm.user };
@@ -229,11 +192,7 @@ export function SectionPending(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function SectionRecommend(props) {
 
   const nav = Navi.useNavigation();
@@ -256,49 +215,33 @@ export function SectionRecommend(props) {
     </React.Fragment>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSideScrollContent() {
 
-    if (userState.isPaid) {
+    if (userState.isPaid)
       return sisters?.filter(byNoConn).slice(0, 10).map(elm => (
         <Cards.Sister key={elm.id} {...elm} />
       ));
-    } else {
+     else
       return Array(4).fill().map((_, idx) => (
         <Cards.Blur key={idx} idx={idx} />
       ));
-    }
+
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function byNoConn(elm) {
     return !connIds[elm.id];
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onGoRecom() {
 
     if (userState.isPaid) return nav.navigate('SisterMatching');
     nav.navigate('Subscribe');
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getRandom() {
 
     if (!userState.isPaid) return null;
@@ -310,21 +253,12 @@ export function SectionRecommend(props) {
     await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function byAlreadyInConns(elm) { return !connIds[elm.id]; }
 }
 
 
-/**
- *
- *
- *
- *
- */
+
 export function SectionAccept(props) {
 
   const nav = Navi.useNavigation();
@@ -349,11 +283,7 @@ export function SectionAccept(props) {
     </React.Fragment>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getPagination() {
 
     if (!connIds) return {};
@@ -361,11 +291,7 @@ export function SectionAccept(props) {
     return { ids: currIds?.slice(0, 20), total: currIds?.length };
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getIdsData() {
 
     if (!ids) return; // still loading
@@ -377,11 +303,7 @@ export function SectionAccept(props) {
     setUsers(data);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getAcceptConn(elm) {
 
     return (
@@ -407,11 +329,7 @@ export function SectionAccept(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   center: { textAlign: 'center' },
   img: { width: Dimensions.get('window').width, height: 185 },
@@ -419,11 +337,7 @@ const SS = StyleSheet.create({
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Scroll = styled.ScrollView.attrs(p => ({
@@ -490,18 +404,14 @@ S.ActionContainer = styled.View`
   margin-left: auto;
 `;
 
-/**
- *
- *
- *
- */
+
 const SC = {};
 
 SC.ScrollView = styled.ScrollView.attrs(p => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
     paddingTop: 10,
-  }]
+  }],
 }))`
   flex: 1;
   padding: 10px 0px;
@@ -522,7 +432,7 @@ SC.SideScroll = styled.ScrollView.attrs(p => ({
   contentContainerStyle: [{
     paddingLeft: 15,
     paddingRight: 5,
-  }]
+  }],
 }))`
   margin-bottom: 20px;
 `;
@@ -534,11 +444,7 @@ SC.RowsWrapContainer = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SA = {};
 
 SA.Container = styled.View`

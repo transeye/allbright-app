@@ -17,11 +17,7 @@ import * as T from '../components/Typography';
 import {BasicHeader} from '../components/Header';
 import Button from '../components/Button';
 
-/**
- * 
- * 
- *  
- */
+
 const MONEY_CATEGORIES = [
   'Investing',
   'Budgeting',
@@ -30,11 +26,7 @@ const MONEY_CATEGORIES = [
   'Money',
 ];
 
-/**
- *
- *
- *
- */
+
 export default function EditArticle(props) {
 
   const params = props.route.params;
@@ -42,10 +34,10 @@ export default function EditArticle(props) {
   const pageRef = React.useRef(null);
   const [article, setArticle] = React.useState({});
   const [isFollowing, toggleFollow] = h.useToggleEdit('authors', params.author?.id);
-  const [isSaved, toggleSave] = h.useToggleEdit('articles', params.id)
-  const datePublished = dayjs.unix(params.firstPublished).format("DD MMMM YYYY").toUpperCase();
+  const [isSaved, toggleSave] = h.useToggleEdit('articles', params.id);
+  const datePublished = dayjs.unix(params.firstPublished).format('DD MMMM YYYY').toUpperCase();
   const topic = params.topic.toUpperCase();
-  
+
   React.useEffect(() => {getData();}, [params.id]);
 
   return (
@@ -58,10 +50,10 @@ export default function EditArticle(props) {
             <U.Space width={20} />
             <T.C weight={500}>{datePublished}</T.C>
             <SA.Save onPress={toggleSave}>
-              <I.Bookmark fill={isSaved ? "rgb(6, 189, 182)" : "rgb(242, 231, 223)"} />
+              <I.Bookmark fill={isSaved ? 'rgb(6, 189, 182)' : 'rgb(242, 231, 223)'} />
               <U.Space width={5} />
-              <T.C weight={500}>{isSaved ? "Saved" : "Save"}</T.C>
-            </SA.Save>  
+              <T.C weight={500}>{isSaved ? 'Saved' : 'Save'}</T.C>
+            </SA.Save>
           </SA.Row>
           <SA.Title>
             <T.H2>{params.title}</T.H2>
@@ -75,7 +67,7 @@ export default function EditArticle(props) {
                 <T.C weight={500}>{params.author.jobTitle}</T.C>
               </SA.Author>
               <SA.Button isTertiary={isFollowing} onPress={toggleFollow}>
-                {isFollowing ? "FOLLOWING" : "FOLLOW"}
+                {isFollowing ? 'FOLLOWING' : 'FOLLOW'}
               </SA.Button>
            </SA.Row>
           )}
@@ -90,27 +82,19 @@ export default function EditArticle(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getData() {
-    
+
     pageRef.current.scrollTo({y: 0, animated: true});
     const PATH_URL = `${config.BASE_PATH}/api/content?editSingle=${params.id}`;
     const {article} = await (await fetch(PATH_URL)).json();
     const fbArticleData = await f.list('articles');
     const fbAuthorData = await f.list('authors');
     await f.readArticle(params, userState);
-    
+
     setArticle(addFbInfo());
 
-    /**
-     *
-     *
-     *
-     */
+
     function addFbInfo() {
 
       const fbArticle = fbArticleData.find(a => a.id === article.sys?.id);
@@ -120,29 +104,21 @@ export default function EditArticle(props) {
     }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getArticleContent(content, idx) {
-    
+
     switch (content.__typename) {
-      case "Subheading":      return getHeading();
-      case "Paragraph":       return content.paragraph?.json?.content.map(getRichText);
-      case "Quote":           return getQuote();
-      case "ImageSingle":     return getImageSingle();
-      case "ImageDouble":     return getImageDouble();
+      case 'Subheading':      return getHeading();
+      case 'Paragraph':       return content.paragraph?.json?.content.map(getRichText);
+      case 'Quote':           return getQuote();
+      case 'ImageSingle':     return getImageSingle();
+      case 'ImageDouble':     return getImageDouble();
       default:                return null;
     }
 
-    /**
-     *
-     *
-     *
-     */
+
     function getHeading() {
-      
+
       return (
         <SA.Block key={content.subheading}>
           <T.H3>{content.subheading.trim()}</T.H3>
@@ -150,11 +126,7 @@ export default function EditArticle(props) {
       );
     }
 
-    /**
-     *
-     *
-     *
-     */
+
     function getRichText(elm, idx) {
 
       const paragraphContent = elm?.content?.map(formatNodes);
@@ -162,20 +134,16 @@ export default function EditArticle(props) {
 
       return (
         <SA.Paragraph key={key}>
-          <T.CL opacity={.8}>{paragraphContent}</T.CL>
+          <T.CL opacity={0.8}>{paragraphContent}</T.CL>
         </SA.Paragraph>
       );
 
-      /**
-       *
-       *
-       *
-       */
+
       function formatNodes(elm) {
 
         switch (elm.nodeType) {
-          case "text": return elm.value;
-          case "hyperlink": 
+          case 'text': return elm.value;
+          case 'hyperlink':
             const {uri} = elm.data;
             const {value} = elm.content[0];
             return <T.B4 onPress={() => Linking.openURL(uri)} key={uri}>{value}</T.B4>;
@@ -184,11 +152,7 @@ export default function EditArticle(props) {
       }
     }
 
-    /**
-     * 
-     * 
-     * 
-     */
+
     function getQuote() {
 
       return (
@@ -200,11 +164,7 @@ export default function EditArticle(props) {
       );
     }
 
-    /**
-     *
-     *
-     *
-     */
+
     function getImageSingle() {
 
       return (
@@ -215,11 +175,7 @@ export default function EditArticle(props) {
       );
     }
 
-    /**
-     *
-     *
-     *
-     */
+
     function getImageDouble() {
 
       return (
@@ -234,11 +190,7 @@ export default function EditArticle(props) {
     }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function moneyDisclaimer() {
 
     return (
@@ -247,16 +199,16 @@ export default function EditArticle(props) {
           <T.H3>Disclaimer</T.H3>
         </SA.Block>
         <SA.Paragraph>
-          <T.CL opacity={.8}>
-            AllBright cannot guarantee that all of the information provided 
-            in this video or article is accurate. Use the information provided 
-            on our website at your own risk. If you wish to make an investment 
-            you should seek independent financial advice before doing so, and 
-            ensure that you have carried out your own research on the product 
-            or company that you are investing in. Any advice provided is not 
-            tailored to anyone’s individual situation, as each individual is in 
-            a different situation. AllBright does not accept any liability 
-            whatsoever for any action taken or losses incurred as a result of 
+          <T.CL opacity={0.8}>
+            AllBright cannot guarantee that all of the information provided
+            in this video or article is accurate. Use the information provided
+            on our website at your own risk. If you wish to make an investment
+            you should seek independent financial advice before doing so, and
+            ensure that you have carried out your own research on the product
+            or company that you are investing in. Any advice provided is not
+            tailored to anyone’s individual situation, as each individual is in
+            a different situation. AllBright does not accept any liability
+            whatsoever for any action taken or losses incurred as a result of
             the information provided on our site.
           </T.CL>
         </SA.Paragraph>
@@ -275,11 +227,7 @@ export default function EditArticle(props) {
       </SA.Block>
     );
 
-    /**
-     *
-     *
-     *
-     */
+
     function Card(props) {
 
       const nav = Navi.useNavigation();
@@ -287,7 +235,7 @@ export default function EditArticle(props) {
       const topic = props.topic.toUpperCase();
       const byAuthor = `BY ${u.trimStr(props.author?.name, 16)?.toUpperCase()}`;
       const minsToRead = `${Math.round(props.wordCount / 200)} MIN READ`;
-      const datePublished = dayjs.unix(props.firstPublished).format("DD MMMM YYYY").toUpperCase();
+      const datePublished = dayjs.unix(props.firstPublished).format('DD MMMM YYYY').toUpperCase();
 
       return (
         <ST.Card onPress={() => nav.navigate('Edit.Article', props)} carousel={props.carousel}>
@@ -313,11 +261,7 @@ export default function EditArticle(props) {
   }
 }
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   hero: {width: Dimensions.get('window').width, height: Dimensions.get('window').width},
   author: {width: 50, height: 50, borderRadius: 25, marginRight: 10},
@@ -326,11 +270,7 @@ const SS = StyleSheet.create({
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -348,11 +288,7 @@ S.ActivityIndicator = styled.ActivityIndicator`
   margin: 20px 0 800px;
 `;
 
-/**
- *
- *
- *
- */
+
 const SA = {};
 
 SA.Save = styled.TouchableOpacity`
@@ -394,11 +330,7 @@ SA.Paragraph = styled.View`
   margin-bottom: 20px;
 `;
 
-/**
- * 
- * 
- * 
- */
+
 const ST = {};
 
 ST.Container = styled.ScrollView`

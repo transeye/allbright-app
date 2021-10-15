@@ -17,11 +17,7 @@ import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
 
 
-/**
- *
- *
- *
- */
+
 const REASONS_PROFILE = [
   'Fake account',
   'Fake name',
@@ -32,11 +28,7 @@ const REASONS_PROFILE = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 const REASONS_FEED = [
   'Spam',
   'False information',
@@ -47,11 +39,7 @@ const REASONS_FEED = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 const ALERT_MSG = [
   'Thank you for keeping the AllBright',
   'community safe. We received your',
@@ -59,11 +47,7 @@ const ALERT_MSG = [
 ].join('');
 
 
-/**
- *
- *
- *
- */
+
 const USER_KEYS = [
   'id',
   'name',
@@ -75,19 +59,11 @@ const USER_KEYS = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 
 
-/**
- *
- *
- *
- */
+
 export default function Report(props) {
 
   const params = props.route.params;
@@ -127,11 +103,7 @@ export default function Report(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onSubmit() {
 
     const payload = {
@@ -150,11 +122,7 @@ export default function Report(props) {
     Alert.alert('Thank you!', ALERT_MSG, [opts]);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getUserInfo() {
 
     const maybeId = params.feed?.actor?.id ?? params?.profile?.id;
@@ -162,18 +130,14 @@ export default function Report(props) {
     return R.pick(USER_KEYS, info);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getOption(elm) {
 
     const onPress = () => {
       setCurrReasons(prev => {
         if (!prev.includes(elm)) return prev.concat(elm);
         return prev.filter(sub => sub !== elm);
-      })
+      });
     };
 
     const isSelect = currReasons.includes(elm);
@@ -192,21 +156,13 @@ export default function Report(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   shadow: { shadowOffset: { width: 0, height: 10 }, shadowOpacity: 1, shadowRadius: 10 },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -221,7 +177,7 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
   contentContainerStyle: [{
     paddingHorizontal: 15,
     paddingTop: 25,
-  }]
+  }],
 }))`
   flex: 1;
 `;

@@ -14,22 +14,14 @@ import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 
 
-/**
- *
- *
- *
- */
+
 const FEATURE = ['localisedContent', 'feature'];
 const SUBFEATURES = ['localisedContent', 'subFeaturesCollection', 'items'];
 const SPONSORED = ['localisedContent', 'sponsoredCollection', 'items'];
 const ARTICLES = ['articleCollection', 'items'];
 
 
-/**
- *
- *
- *
- */
+
 export function All() {
 
   const [articles, setArticles] = React.useState({});
@@ -60,11 +52,7 @@ export function All() {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getData() {
 
     const PATH_URL = `${config.BASE_PATH}/api/content?editAll=true`;
@@ -84,11 +72,7 @@ export function All() {
 
     setArticles({feature, subFeatures, trending, sponsored, more});
 
-    /**
-     *
-     *
-     *
-     */
+
     function addFbInfo(article) {
 
       const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
@@ -99,11 +83,7 @@ export function All() {
   }
 }
 
-/**
- *
- *
- *
- */
+
 export function User(props) {
 
   const page = props.route.name.toLowerCase();
@@ -124,11 +104,7 @@ export function User(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getData() {
 
     const fbArticleData = await firebase.list('articles');
@@ -143,25 +119,21 @@ export function User(props) {
 
     const PATH_URL = `${config.BASE_PATH}/api/content?editAll=${page}&condition=${CONDITIONS[page]}`;
     const data = await (await fetch(PATH_URL)).json();
-  
+
     const byLatest = (a, b) => b.firstPublished - a.firstPublished;
     const byPopular = (a, b) => b.score - a.score;
-    
+
     const SORT = {
       saved: byLatest,
       followed: byLatest,
       recommended: byPopular,
     };
-    
+
     const [top, ...rest] = u.getPath(ARTICLES, data).map(addFbInfo).sort(SORT[page]);
 
     setArticles({top, rest});
 
-    /**
-     *
-     *
-     *
-     */
+
     function addFbInfo(article) {
 
       const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
@@ -172,11 +144,7 @@ export function User(props) {
   }
 }
 
-/**
- *
- *
- *
- */
+
 function EditVertical(props) {
 
   const nav = Navi.useNavigation();
@@ -189,11 +157,7 @@ function EditVertical(props) {
   );
 }
 
-/**
- *
- *
- *
- */
+
 function EditHorizontal(props) {
 
   const nav = Navi.useNavigation();
@@ -206,17 +170,13 @@ function EditHorizontal(props) {
   );
 }
 
-/**
- * 
- * 
- * 
- */
+
 function ArticleInfo(props) {
 
   const topic = props.topic.toUpperCase();
-  const byAuthor = props.author ? `BY ${props.author.name.toUpperCase()}` : "";
+  const byAuthor = props.author ? `BY ${props.author.name.toUpperCase()}` : '';
   const minsToRead = `${Math.round(props.wordCount / 200)} MIN READ`;
-  const datePublished = dayjs.unix(props.firstPublished).format("DD MMMM YYYY").toUpperCase();
+  const datePublished = dayjs.unix(props.firstPublished).format('DD MMMM YYYY').toUpperCase();
 
   return (
     <SA.Info>
@@ -241,11 +201,7 @@ function ArticleInfo(props) {
   );
 }
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   feature: { width: Dimensions.get('window').width, height: Dimensions.get('window').width, marginLeft: -16, marginTop: -16 },
   sub: { width: 100, height: 100, marginLeft: 10},
@@ -253,11 +209,7 @@ const SS = StyleSheet.create({
   more: { width: Dimensions.get('window').width - 32, height: Dimensions.get('window').width - 32 },
 });
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.ScrollView`
@@ -269,22 +221,14 @@ S.Carousel = styled.View`
   margin: 0 -16px;
 `;
 
-/**
- * 
- * 
- * 
- */
+
 const SC = {};
 
 SC.Container = styled.ScrollView`
   padding: 16px;
 `;
 
-/**
- *
- *
- *
- */
+
 const SV = {};
 
 SV.Card = styled.TouchableOpacity`
@@ -296,11 +240,7 @@ SV.Card = styled.TouchableOpacity`
   `}
 `;
 
-/**
- *
- *
- *
- */
+
 const SH = {};
 
 SH.Card = styled.TouchableOpacity`
@@ -309,11 +249,7 @@ SH.Card = styled.TouchableOpacity`
   height: 180px;
 `;
 
-/**
- *
- *
- *
- */
+
 const SA = {};
 
 SA.Info = styled.View`

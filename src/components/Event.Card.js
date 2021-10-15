@@ -10,11 +10,7 @@ import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 
 
-/**
- *
- *
- *
- */
+
 export default function EventCard(elm) {
 
   const nav = Navi.useNavigation();
@@ -59,11 +55,7 @@ export default function EventCard(elm) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getAttendeesNumber() {
 
     const toTotal = (a, e) => a + 1 + (+e.guests || 0);
@@ -72,21 +64,13 @@ export default function EventCard(elm) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
-  img: { width: 140, height: 140 }
+  img: { width: 140, height: 140 },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`

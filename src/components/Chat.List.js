@@ -17,19 +17,11 @@ import * as I from './Icons';
 import ImageInitials from './ImageInitials';
 import * as Atoms from '../atoms';
 
-/**
- *
- *
- *
- */
+
 dayjs.extend(calendar);
 
 
-/**
- *
- *
- *
- */
+
 const TIME_OPTS = {
   sameDay: 'HH:mm',
   lastDay: '[yesterday]',
@@ -121,11 +113,7 @@ export default function ChatList(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onAttach() {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
@@ -143,33 +131,21 @@ export default function ChatList(props) {
       currChannel.off('message.read', onMessageRead);
     };
 
-    /**
-     *
-     *
-     *
-     */
+
     function onNewMessage(evt) { setMessage(evt.message); setCount(currChannel.countUnread()); }
     function onMessageRead(evt) { setCount(currChannel.countUnread()); }
     function onTypingStart(evt) { evt.user.id !== userState.id && setIsTyping(true); }
     function onTypingStop(evt) { setIsTyping(false); }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getOthersName(acc, elm, idx, self) {
 
     if (self.length === 1) return [elm?.name ?? elm.nickname ?? 'undefined'];
     return acc.concat(elm?.firstName ?? elm.nickname ?? 'undefined');
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getMaybeCount() {
 
     return (
@@ -183,11 +159,7 @@ export default function ChatList(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`

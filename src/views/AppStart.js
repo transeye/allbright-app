@@ -14,11 +14,7 @@ import Input from '../components/Input';
 import * as Imgs from '../assets/example/_index.js';
 
 
-/**
- *
- *
- *
- */
+
 const AnimFastImage = Animated.createAnimatedComponent(FastImage);
 const AnimBlurImage = Animated.createAnimatedComponent(BlurView);
 const NOTCH = DeviceInfo.hasNotch();
@@ -27,11 +23,7 @@ const { width: WIDTH, height: HEIGHT } = Dimensions.get('window');
 const IS_8 = (WIDTH === 375) && (HEIGHT === 667);
 
 
-/**
- *
- *
- *
- */
+
 const STORE = NOTCH ? [
   { img: Imgs.FB, xyc: [ '42%',  '5%', 80 * SCALE ] },
   { img: Imgs.FC, xyc: [ '78%', '12%', 50 * SCALE ] },
@@ -87,12 +79,7 @@ const STORE = NOTCH ? [
 ];
 
 
-/**
- *
- *
- *
- *
- */
+
 export default function AppStart(props) {
 
   const nav = Navi.useNavigation();
@@ -138,11 +125,7 @@ export default function AppStart(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getImage(elm, idx) {
 
     const [ x, y, c ] = elm.xyc;
@@ -153,7 +136,7 @@ export default function AppStart(props) {
       { left: x, top: y },
       { width: c, height: c },
       { opacity: imgaAnim },
-      { transform: [{translateY: deltaY}] }
+      { transform: [{translateY: deltaY}] },
     ];
 
     return (
@@ -167,11 +150,7 @@ export default function AppStart(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onInit() {
 
     Animated.timing(imgaAnim, {
@@ -192,21 +171,13 @@ export default function AppStart(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
-  one: { position: 'absolute', borderRadius: 50 }
+  one: { position: 'absolute', borderRadius: 50 },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.SafeAreaView`

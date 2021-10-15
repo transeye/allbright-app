@@ -5,19 +5,11 @@ import * as Utils from './_utils';
 import Activity from '../src/views/Activity';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 function Wrapper() {
 
   const activity = Utils.getActivityPost();
@@ -31,11 +23,7 @@ function Wrapper() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -46,11 +34,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

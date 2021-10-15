@@ -1,9 +1,8 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import {Platform} from 'react-native';
+import {  Platform } from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
-import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 
 import config from '../../config';
@@ -12,25 +11,13 @@ import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import {TinyButton} from '../components/Button';
+import { TinyButton } from '../components/Button';
 import Select from '../components/Select';
 import ImageInitials from '../components/ImageInitials';
-import {BasicHeader} from '../components/Header';
+import { BasicHeader } from '../components/Header';
 import Loading from '../components/Loading';
 
-/**
- *
- *
- *
- */
-const NOTCH = DeviceInfo.hasNotch();
-const IMG_HEIGHT = 120;
 
-/**
- *
- *
- *
- */
 const OPTS_PICKER = {
   cropperCircleOverlay: true,
   width: 600,
@@ -39,11 +26,8 @@ const OPTS_PICKER = {
   forceJpg: true,
 };
 
-/**
- *
- *
- *
- */
+
+
 const LEVEL = [
   'Analyst',
   'Associate',
@@ -52,11 +36,8 @@ const LEVEL = [
   'Executive',
 ];
 
-/**
- *
- *
- *
- */
+
+
 const GOALS = [
   'Looking for a new role',
   'Expand my network',
@@ -78,11 +59,8 @@ const GOALS = [
   'Find a mentor',
 ];
 
-/**
- *
- *
- *
- */
+
+
 const INDUSTRIES = [
   'Accounting and Finance',
   'Advertising and PR',
@@ -115,12 +93,9 @@ const INDUSTRIES = [
   'Career/Business Coach',
 ];
 
-/**
- *
- *
- *
- */
-export default function Profile(props) {
+
+
+export default function Profile() {
 
   const nav = Navi.useNavigation();
   const [userState, setUserState] = Recoil.useRecoilState(A.userState);
@@ -230,11 +205,7 @@ export default function Profile(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getGoal(elm) {
 
     const onRemoveCurr = () => {
@@ -251,38 +222,22 @@ export default function Profile(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onOpenPicker() {
 
     const file = await ImagePicker.openPicker(OPTS_PICKER);
     setMaybeFileImg(file);
  }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onDone() {
 
-    /**
-     *
-     *
-     *
-     */
+
     setIsLoading(true);
     const maybeRes = maybeFileImg ? await f.upload(maybeFileImg) : undefined;
     const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_800x800?alt=media` : subProps.imageSrc;
 
-    /**
-     *
-     *
-     *
-     */
+
     const payload = u.clean({
       profileImageUrl,
       jobTitle,
@@ -297,24 +252,23 @@ export default function Profile(props) {
       linkedin,
    });
 
-    /**
-     *
-     *
-     *
-     */
+
     await f.patch('users', userState.id, payload);
     const newUserState = await f.get('users', userState.id);
-    const authUserRes = await f.authUpdate({displayName: name, photoUrl: profileImageUrl});
+    await f.authUpdate({displayName: name, photoUrl: profileImageUrl});
     const token = await f.getAccessToken();
     const opts = {headers: {authorization: `Bearer ${token}`}};
     await fetch(`${config.BASE_PATH}/api/user.firebase`, opts);
     await fetch(`${config.BASE_ANALYTICS}/refresh`);
 
-    /**
-     *
-     *
-     *
-     */
+
+    const clientChat = StreamChat.getInstance(config.STREAM_PUBLIC);
+    const clientFeed = await s.connect();
+    const { data } = await clientFeed.user(userState.id).get();
+    await clientFeed.user(userState.id).update({...data, ...payload});
+    await clientChat.partialUpdateUser({id: userState.id, set: payload});
+
+
     await u.pause(1000);
     setUserState(newUserState);
     setIsLoading(false);
@@ -323,11 +277,7 @@ export default function Profile(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -340,18 +290,18 @@ S.TinyButton = styled(TinyButton)`
   width: 80px;
 `;
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
+S.ScrollView = styled.ScrollView.attrs(() => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
     paddingTop: 20,
     paddingBottom: 30,
     paddingHorizontal: 15,
- }]
+  }],
 }))`
 
 `;
 
-S.KeyboardAvoidingView = styled.KeyboardAvoidingView.attrs(props => ({
+S.KeyboardAvoidingView = styled.KeyboardAvoidingView.attrs(() => ({
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
 }))`
   flex: 1;
@@ -439,14 +389,10 @@ S.GoalAddOption = styled.TouchableOpacity`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const TT = {};
 
-TT.CXL = styled(T.CXL).attrs(p => ({
+TT.CXL = styled(T.CXL).attrs(() => ({
   opacity: 0.3,
 }))`
   font-size: 16px;
@@ -454,4 +400,4 @@ TT.CXL = styled(T.CXL).attrs(p => ({
 
 TT.H1C = styled(T.H1C)`
   text-align: center;
-`
+`;

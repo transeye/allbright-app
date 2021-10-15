@@ -5,19 +5,11 @@ import Subscribe from '../src/views/Subscribe';
 import Payment from '../src/views/Payment';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (

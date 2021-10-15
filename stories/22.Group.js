@@ -4,19 +4,11 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { Chance } from 'chance';
 import Group from '../src/views/Group';
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 const GROUP = {
   id: '6hOSFh1G9J1UUpvfUPgU',
   name: 'Freelancers & Consultants',
@@ -26,11 +18,7 @@ const GROUP = {
 };
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   const subProps = {

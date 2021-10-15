@@ -4,19 +4,11 @@ import { createStackNavigator } from '@react-navigation/stack';
 import ProfileEdit from '../src/views/Profile.Edit';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (

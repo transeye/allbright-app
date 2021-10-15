@@ -11,11 +11,7 @@ import Button from './Button';
 import * as I from './Icons';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 
 
@@ -57,11 +53,7 @@ export default function CameraRoll(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onMountUpdate() {
 
     if (hasPermission === false) return;
@@ -75,11 +67,7 @@ export default function CameraRoll(props) {
     setPhotos(list.assets);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getPreview(elm, idx) {
 
     const isLast = (idx + 1) !== 0 && ((idx + 1) % 3) === 0;
@@ -102,11 +90,7 @@ export default function CameraRoll(props) {
       </S.PreviewTouch>
     );
 
-    /**
-     *
-     *
-     *
-     */
+
     function onPress() {
 
       setStore(prev => {
@@ -118,11 +102,7 @@ export default function CameraRoll(props) {
     }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function Permission() {
 
     return (
@@ -133,11 +113,7 @@ export default function CameraRoll(props) {
       </SS.Permission>
     );
 
-    /**
-     *
-     *
-     *
-     */
+
     async function onPress() {
 
       const res = await MediaLibrary.requestPermissionsAsync();
@@ -148,11 +124,7 @@ export default function CameraRoll(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.Modal`
@@ -190,7 +162,7 @@ S.ScrollView = styled.ScrollView.attrs(() => ({
     display: 'flex',
     flexDirection: 'row',
     flexWrap: 'wrap',
-  }]
+  }],
 }))`
 
 `;
@@ -230,11 +202,7 @@ S.PreviewTick = styled.View`
   `}
 `;
 
-/**
- *
- *
- *
- */
+
 const TT = {};
 
 TT.H3 = styled(T.H3)`
@@ -242,11 +210,7 @@ TT.H3 = styled(T.H3)`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SS = {};
 
 SS.Permission = styled.View`

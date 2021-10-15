@@ -14,11 +14,7 @@ import Button, { TinyButton } from '../components/Button';
 import Input from '../components/Input';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 
 
@@ -69,11 +65,7 @@ export default function ResetPassword(props) {
     </S.SuperContainer>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onSubmit() {
 
     setIsLoading(true);
@@ -90,11 +82,7 @@ export default function ResetPassword(props) {
   }
 }
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({

@@ -7,11 +7,7 @@ import * as T from './Typography';
 import * as I from './Icons';
 
 
-/**
- *
- *
- *
- */
+
 export default function Bubble(props) {
 
   return (
@@ -28,11 +24,7 @@ export default function Bubble(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

@@ -19,12 +19,7 @@ import {Placeholders} from '../components/ActivityLoading';
 import {BasicHeader} from '../components/Header';
 import Activity from '../components/Activity';
 
-/**
- *
- *
- *
- *
- */
+
 export default function Group(props) {
 
   const nav = Navi.useNavigation();
@@ -55,11 +50,7 @@ export default function Group(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSingleFeed(acc, elm, idx) {
 
     // if (idx > 0 && idx % 2 === 0) {
@@ -71,14 +62,10 @@ export default function Group(props) {
     return acc;
  }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getButtonAction() {
 
-    if (isMember) {
+    if (isMember)
       return (
         <S.ButtonContainer>
           <Button
@@ -96,7 +83,7 @@ export default function Group(props) {
           </Button>
         </S.ButtonContainer>
       );
-    }
+
 
     return (
       <Button
@@ -109,22 +96,14 @@ export default function Group(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onViewMembers() {
 
     const opts = {...props.route.params};
     nav.navigate('Group.Members', opts);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onJoin() {
 
     const updateToGroups = {
@@ -134,9 +113,9 @@ export default function Group(props) {
       updateTransforms: [{
         fieldPath: 'members',
         appendMissingElements: {
-          values: [{stringValue: userState.id}]
-       }
-     }]
+          values: [{stringValue: userState.id}],
+       },
+     }],
    };
 
     const updateToUser = {
@@ -146,9 +125,9 @@ export default function Group(props) {
       updateTransforms: [{
         fieldPath: 'groups',
         appendMissingElements: {
-          values: [{stringValue: info.id}]
-       }
-     }]
+          values: [{stringValue: info.id}],
+       },
+     }],
    };
 
     setIsBtnLoading(true);
@@ -159,11 +138,7 @@ export default function Group(props) {
     setIsBtnLoading(false);
  }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onLeave() {
 
     const updateToGroups = {
@@ -173,9 +148,9 @@ export default function Group(props) {
       updateTransforms: [{
         fieldPath: 'members',
         removeAllFromArray: {
-          values: [{stringValue: userState.id}]
-       }
-     }]
+          values: [{stringValue: userState.id}],
+       },
+     }],
    };
 
     const updateToUser = {
@@ -185,9 +160,9 @@ export default function Group(props) {
       updateTransforms: [{
         fieldPath: 'groups',
         removeAllFromArray: {
-          values: [{stringValue: info.id}]
-       }
-     }]
+          values: [{stringValue: info.id}],
+       },
+     }],
    };
 
     setIsBtnLoading(true);
@@ -200,11 +175,7 @@ export default function Group(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -248,11 +219,7 @@ S.Image = styled(FastImage)`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const II = {};
 
 II.Lock = styled(I.Lock)`

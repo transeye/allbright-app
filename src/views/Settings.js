@@ -15,11 +15,7 @@ import * as T from '../components/Typography';
 import ImageInitials from '../components/ImageInitials';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 const VERSION = DeviceInfo.getVersion();
 const BUILD = DeviceInfo.getBuildNumber();
@@ -28,11 +24,7 @@ const LINK_POLICY = `${config.BASE_PATH}/privacy`;
 const LINK_TERMS = `${config.BASE_PATH}/terms-conditions`;
 
 
-/**
- *
- *
- *
- */
+
 export default function Settings(props) {
 
   const nav = Navi.useNavigation();
@@ -63,11 +55,7 @@ export default function Settings(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getOption(elm) {
 
     return (
@@ -78,11 +66,7 @@ export default function Settings(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getOptions() {
 
     const curr = [
@@ -100,11 +84,7 @@ export default function Settings(props) {
     return curr;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onLogout() {
 
     await AsyncStorage.clear();
@@ -128,7 +108,7 @@ export default function Settings(props) {
 
     const MESSAGE = [
       'AllBright | A global community for women and careers',
-      'https://apps.apple.com/app/allbright-digital/id1441926826'
+      'https://apps.apple.com/app/allbright-digital/id1441926826',
     ].join('\n\n');
 
     const result = await Share.share({message: MESSAGE});
@@ -139,11 +119,7 @@ export default function Settings(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

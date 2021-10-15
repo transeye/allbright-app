@@ -6,11 +6,7 @@ import * as T from '../src/components/Typography';
 import Button from '../src/components/Button';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -35,11 +31,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

@@ -4,19 +4,11 @@ import { Chance } from 'chance';
 import Bubble from '../src/components/Chat.Bubble';
 
 
-/**
- *
- *
- *
- */
+
 const chance = Chance();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   const subProps = [
@@ -34,11 +26,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

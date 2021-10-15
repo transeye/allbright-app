@@ -4,19 +4,11 @@ import { createStackNavigator } from '@react-navigation/stack';
 import Subscribe from '../src/views/Subscribe';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (

@@ -14,11 +14,7 @@ import * as T from './Typography';
 import Button from './Button';
 
 
-/**
- *
- *
- *
- */
+
 export default function ConnectButton(props) {
 
   const nav = Navi.useNavigation();
@@ -33,11 +29,7 @@ export default function ConnectButton(props) {
   if (state === 'ACCEPTED') return onMessage();
   return null;
 
-  /**
-   *
-   *
-   *
-   */
+
   function onNoConnection() {
 
     return (
@@ -50,11 +42,7 @@ export default function ConnectButton(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onAskConnect() {
 
     const payload = {
@@ -73,11 +61,7 @@ export default function ConnectButton(props) {
     setIsLoading(false);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onPending() {
 
     return (
@@ -87,11 +71,7 @@ export default function ConnectButton(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onAccept() {
 
     return (
@@ -101,11 +81,7 @@ export default function ConnectButton(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onAcceptConnect() {
 
     setIsLoading(true); await u.pause(1000);
@@ -116,11 +92,7 @@ export default function ConnectButton(props) {
     setIsLoading(false);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onMessage() {
 
     return (
@@ -130,11 +102,7 @@ export default function ConnectButton(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGoChatPane() {
 
     setIsLoading(true);
@@ -146,11 +114,7 @@ export default function ConnectButton(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Button = styled(Button)`

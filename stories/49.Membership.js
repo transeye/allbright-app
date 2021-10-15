@@ -3,19 +3,11 @@ import { createStackNavigator } from '@react-navigation/stack';
 import Membership from '../src/views/Membership';
 import Subscribe from '../src/views/Subscribe';
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (

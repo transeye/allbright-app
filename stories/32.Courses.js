@@ -5,19 +5,11 @@ import Course from '../src/views/Course';
 import { ModeFilter } from '../src/views/Courses';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 // export default function CurrentStory() {
 //
 //   return (
@@ -29,12 +21,8 @@ const Stack = createStackNavigator();
 // }
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
-  return <ModeFilter />
+  return <ModeFilter />;
 }

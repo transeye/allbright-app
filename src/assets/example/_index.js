@@ -1,10 +1,4 @@
-/**
- *
- *
- *
- *
- *
- */
+
 export const AA = require('./00.png');
 export const AB = require('./01.png');
 export const AC = require('./02.png');

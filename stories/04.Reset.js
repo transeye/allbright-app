@@ -3,19 +3,11 @@ import { createStackNavigator } from '@react-navigation/stack';
 import Reset from '../src/views/Reset';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (

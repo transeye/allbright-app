@@ -33,31 +33,19 @@ export default function CurrentStory() {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onAttachEvent() {
 
     Linking.addEventListener('url', onOpenUrl);
     return () => Linking.removeEventListener('url', onOpenUrl);
 
-    /**
-     *
-     *
-     *
-     */
+
     function onOpenUrl(evt) {
       setDeepLink(evt);
     }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onMaybeInit() {
     const initUrl = await Linking.getInitialURL();
     setInitLink(initUrl);
@@ -66,11 +54,7 @@ export default function CurrentStory() {
 
 // https://www.google.com
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

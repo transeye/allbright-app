@@ -3,11 +3,7 @@ import styled from 'styled-components/native';
 import CreatePost from '../src/components/CreatePost';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -18,11 +14,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

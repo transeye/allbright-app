@@ -11,19 +11,11 @@ import * as T from '../src/components/Typography';
 import ConnectButton from '../src/components/ConnectButton';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -34,11 +26,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Wrapper() {
 
   const connIds = Recoil.useRecoilValue(A.connIds);
@@ -56,11 +44,7 @@ export function Wrapper() {
     </S.ScrollView>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onInit() {
 
     const PATH_URL = `${config.BASE_ANALYTICS}/topUsers`;
@@ -72,11 +56,7 @@ export function Wrapper() {
 
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.ScrollView = styled.ScrollView.attrs(p => ({
@@ -84,7 +64,7 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
   contentContainerStyle: [{
     paddingTop: 100,
 
-  }]
+  }],
 }))`
   flex: 1;
   padding: 0px 20px;

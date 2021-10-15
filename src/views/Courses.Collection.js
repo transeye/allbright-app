@@ -7,11 +7,7 @@ import { BasicHeader } from '../components/Header';
 import CourseCard from '../components/Course.Card';
 
 
-/**
- *
- *
- *
- */
+
 export default function CourseCollection(props) {
 
   const params = props.route.params;
@@ -29,11 +25,7 @@ export default function CourseCollection(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getCourse(elm) {
 
     const subProps = { key: elm?.sys?.id, ...elm };
@@ -42,11 +34,7 @@ export default function CourseCollection(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -55,7 +43,7 @@ S.Container = styled.View`
 
 S.ScrollView = styled.ScrollView.attrs(p => ({
   showsVerticalScrollIndicator: false,
-  contentContainerStyle: [{}]
+  contentContainerStyle: [{}],
 }))`
 `;
 

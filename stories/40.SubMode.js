@@ -4,11 +4,7 @@ import SubMode from '../src/components/SubMode';
 import * as T from '../src/components/Typography';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -22,11 +18,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

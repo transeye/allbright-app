@@ -20,19 +20,11 @@ import Button, { TinyButton } from '../components/Button';
 import ConnectButton from './ConnectButton';
 
 
-/**
- *
- *
- *
- */
+
 const FAKE_IMGS = [ Imgs.AA, Imgs.AJ, Imgs.CE, Imgs.AC ];
 
 
-/**
- *
- *
- *
- */
+
 Pending.defaultProps = {
   isMe: undefined,
   displayName: 'Foo Bar',
@@ -41,11 +33,7 @@ Pending.defaultProps = {
 };
 
 
-/**
- *
- *
- *
- */
+
 export default function Pending(props) {
 
   const nav = Navi.useNavigation();
@@ -53,7 +41,7 @@ export default function Pending(props) {
 
   return (
     <S.Container onPress={onProfile}>
-      <S.Close onPress={onReject}>
+      <S.Close>
         <I.Cross width={30} height={30} />
       </S.Close>
       <ImageInitials size={'pxl'} {...props.user} />
@@ -75,11 +63,7 @@ export default function Pending(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`

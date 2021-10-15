@@ -8,19 +8,11 @@ import * as U from '../components/Utils';
 import * as Imgs from '../assets/example/_index.js';
 
 
-/**
- *
- *
- *
- */
+
 const FAKE_IMGS = [ Imgs.AA, Imgs.AJ, Imgs.CE, Imgs.AC ];
 
 
-/**
- *
- *
- *
- */
+
 export default function Fade(props) {
 
   return (
@@ -36,11 +28,7 @@ export default function Fade(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

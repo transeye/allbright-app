@@ -3,11 +3,7 @@ import PropTypes from 'prop-types';
 import { Animated, TouchableHighlight, View } from 'react-native';
 import LightboxOverlay from './LightboxOverlay';
 
-/**
- *
- *
- *
- */
+
 export default class Lightbox extends Component {
 
   static defaultProps = {
@@ -58,16 +54,16 @@ export default class Lightbox extends Component {
 
   getContent = () => {
 
-    if(this.props.renderContent) {
+    if (this.props.renderContent)
 
       return this.props.renderContent();
-    } else if(this.props.activeProps) {
+     else if (this.props.activeProps)
 
       return cloneElement(
         Children.only(this.props.children),
         this.props.activeProps
       );
-    }
+
 
     return this.props.children;
   }
@@ -104,7 +100,7 @@ export default class Lightbox extends Component {
 
         this.props.didOpen();
 
-        if(this.props.navigator) {
+        if (this.props.navigator) {
           const route = {
             component: LightboxOverlay,
             passProps: this.getOverlayProps(),
@@ -112,9 +108,9 @@ export default class Lightbox extends Component {
           const routes = this.props.navigator.getCurrentRoutes();
           routes.push(route);
           this.props.navigator.immediatelyResetRouteStack(routes);
-        } else {
+        } else
           this.setState({isOpen: true});
-        }
+
 
         setTimeout(() => {
           this._root && this.state.layoutOpacity.setValue(0);

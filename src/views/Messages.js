@@ -92,18 +92,14 @@ export default function Messages(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInnerContent() {
 
-    if (isLoading) {
+    if (isLoading)
       return <S.ActivityIndicator />;
-    }
 
-    if (R.isEmpty(channels)) {
+
+    if (R.isEmpty(channels))
       return (
         <S.InnerContainer>
           <U.Space height={20} />
@@ -111,7 +107,7 @@ export default function Messages(props) {
           <T.CM>Why you don't start a new one?</T.CM>
         </S.InnerContainer>
       );
-    };
+
 
     return (
       <S.FlatList
@@ -125,11 +121,7 @@ export default function Messages(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function renderHeader() {
 
     return (
@@ -142,11 +134,7 @@ export default function Messages(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetChannels() {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
@@ -160,11 +148,7 @@ export default function Messages(props) {
     setIsLoading(false);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onNext() {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
@@ -179,11 +163,7 @@ export default function Messages(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -204,7 +184,6 @@ S.SearchInput = styled.TextInput.attrs(p => ({
   selectionColor: p.theme.txt.primo,
   autoCorrect: false,
   autoCompleteType: 'off',
-  autoCorrect: false,
   importantForAutofill: 'no',
   dataDetectorTypes: 'none',
   placeholder: 'Search...',
@@ -229,8 +208,8 @@ S.InnerContainer = styled.View`
 
 S.Absolute = styled.View`
   position: absolute;
-  ${p => p.left && `left: 0px;`}
-  ${p => p.right && `right: 0px;`}
+  ${p => p.left && 'left: 0px;'}
+  ${p => p.right && 'right: 0px;'}
 `;
 
 S.IconWrap = styled.TouchableOpacity`

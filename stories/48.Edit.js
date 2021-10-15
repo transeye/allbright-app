@@ -4,19 +4,11 @@ import { EditPart } from '../src/views/_index';
 import EditArticle from '../src/views/Edit.Article';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (

@@ -13,11 +13,7 @@ import Button from '../components/Button';
 import EventCard from '../components/Event.Card';
 
 
-/**
- *
- *
- *
- */
+
 export default function MyEvents(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
@@ -25,7 +21,7 @@ export default function MyEvents(props) {
   const [ myEvents, setMyEvents ] = React.useState([]);
   const [ future, past ] = React.useMemo(getTimeSplit, [myEvents]);
   React.useEffect(() => { getMyEvents(); }, [userState.events]);
-  if (isLoading) return <S.ActivityIndicator />
+  if (isLoading) return <S.ActivityIndicator />;
 
   return (
     <S.ScrollView>
@@ -53,11 +49,7 @@ export default function MyEvents(props) {
     </S.ScrollView>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getMyEvents() {
 
     const currUser = await f.get('users', userState.id);
@@ -71,11 +63,7 @@ export default function MyEvents(props) {
     function byRecentFirst(a, b) { return Number(b.startTime) - Number(a.startTime); }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getTimeSplit() {
 
     if (!myEvents) return [];
@@ -88,11 +76,7 @@ export default function MyEvents(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.ScrollView = styled.ScrollView.attrs(p => ({

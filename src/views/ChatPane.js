@@ -26,19 +26,11 @@ import * as Theme from '../components/Theme';
 import Bubble from '../components/Chat.Bubble';
 
 
-/**
- *
- *
- *
- */
+
 dayjs.extend(calendar);
 
 
-/**
- *
- *
- *
- */
+
 const TIME_OPTS = {
   sameDay: '[Today]',
   lastDay: '[Yesterday]',
@@ -48,21 +40,11 @@ const TIME_OPTS = {
 
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 
 
-/**
- *
- *
- *
- *
- *
- */
+
 export default function ChatPane(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
@@ -99,11 +81,7 @@ export default function ChatPane(props) {
     </S.BlurWrapper>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onPressProfile() {
 
     const { members } = props.route.params;
@@ -111,40 +89,28 @@ export default function ChatPane(props) {
     props.navigation.navigate('Profile', others[0]);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getMessageItem(currElm, idx) {
 
     const elm = currElm.item;
-    if (elm._type === 'divider') {
+    if (elm._type === 'divider')
       return (
         <S.TimeDividerContainer>
           <T.XS>{elm.time.toUpperCase()}</T.XS>
         </S.TimeDividerContainer>
       );
-    }
+
 
     return <Bubble {...elm} />;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function insertTimeDivider() {
 
     if (!messages) return;
     return [...messages].reverse().reduce(byTimeDivider, []);
 
-    /**
-     *
-     *
-     *
-     */
+
     function byTimeDivider(acc, elm, idx, self) {
 
       const isOnlyOneMessage = (self.length === 1);
@@ -182,22 +148,14 @@ export default function ChatPane(props) {
     }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getOthersName(acc, elm, idx, self) {
 
     if (self.length === 1) return [elm.name ?? 'undefined'];
     return acc.concat(elm.firstName);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function maybeImageGroup() {
 
     if (others?.length > 1) return <I.Group width={40} height={40} />;
@@ -208,11 +166,7 @@ export default function ChatPane(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 function ChatInput(props) {
 
   const [ text, setText ] = React.useState();
@@ -229,11 +183,7 @@ function ChatInput(props) {
     </S.InputContainer>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInputProps() {
     return {
       value: text,
@@ -242,11 +192,7 @@ function ChatInput(props) {
     };
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onPressSubmit(evt) {
     evt.preventDefault();
     setText('');
@@ -255,11 +201,7 @@ function ChatInput(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   background: {
     position: 'absolute',
@@ -267,16 +209,12 @@ const SS = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    opacity: 0.4
-  }
+    opacity: 0.4,
+  },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.BlurWrapper = styled(BlurView).attrs(p => ({
@@ -336,7 +274,7 @@ S.MessagesContainer = styled.ScrollView.attrs(p => ({
   contentContainerStyle: [{
     flexDirection: 'column-reverse',
     justifyContent: 'flex-start',
-  }]
+  }],
 }))`
   display: flex;
   padding: 0 15px;

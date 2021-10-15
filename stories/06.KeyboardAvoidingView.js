@@ -13,7 +13,7 @@ export default function CurrentStory() {
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={styles.container}
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -27,36 +27,32 @@ export default function CurrentStory() {
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>
   );
-};
+}
 
 
-/**
- *
- *
- *
- */
+
 const styles = StyleSheet.create({
   container: {
-    flex: 1
+    flex: 1,
   },
   inner: {
     padding: 24,
     flex: 1,
-    justifyContent: "space-around"
+    justifyContent: 'space-around',
   },
   header: {
     fontSize: 36,
-    marginBottom: 48
+    marginBottom: 48,
   },
   textInput: {
     height: 40,
-    borderColor: "#000000",
+    borderColor: '#000000',
     borderBottomWidth: 1,
-    marginBottom: 36
+    marginBottom: 36,
   },
   btnContainer: {
-    backgroundColor: "red",
+    backgroundColor: 'red',
     marginTop: 12,
     height: 100,
-  }
+  },
 });

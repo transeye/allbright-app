@@ -27,20 +27,12 @@ import { BasicHeader } from '../components/Header';
 import * as Imgs from '../assets/example/_index.js';
 
 
-/**
- *
- *
- *
- */
+
 const Tab = createMaterialTopTabNavigator();
 const NOTCH = DeviceInfo.hasNotch();
 
 
-/**
- *
- *
- *
- */
+
 const GOALS = [
   'Looking for a new role',
   'Expand my network',
@@ -63,15 +55,11 @@ const GOALS = [
   'Develop my business toolkit',
   'Connect with other founders',
   'Build a support system',
-  'Find a mentor'
+  'Find a mentor',
 ];
 
 
-/**
- *
- *
- *
- */
+
 const GOALS_B = [
   'Expand my network',
   'Explore opportunities to pivot',
@@ -93,11 +81,7 @@ const GOALS_B = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 const OPTS_PICKER = {
   cropperCircleOverlay: true,
   width: 600,
@@ -107,20 +91,12 @@ const OPTS_PICKER = {
 };
 
 
-/**
- *
- *
- *
- */
+
 const currImageState = Recoil.atom({key: 'imageState', default: false});
 const currGoalsState = Recoil.atom({key: 'goalsState', default: []});
 
 
-/**
- *
- *
- *
- */
+
 export default function OnShort() {
 
   return (
@@ -131,11 +107,7 @@ export default function OnShort() {
     </Tab.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function subProps() {
 
     return {
@@ -148,11 +120,7 @@ export default function OnShort() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function CustomTabBar(props) {
 
   const idx = props.state.index;
@@ -179,11 +147,7 @@ export function CustomTabBar(props) {
     </SS.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function subProps() {
 
     return {
@@ -194,11 +158,7 @@ export function CustomTabBar(props) {
     };
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getIsOk() {
 
     const timeIdx = setTimeout(() => {
@@ -210,11 +170,7 @@ export function CustomTabBar(props) {
     return () => clearTimeout(timeIdx);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onPressNext() {
 
     if (idx === 0) return props.navigation.navigate('Goals');
@@ -222,11 +178,7 @@ export function CustomTabBar(props) {
     return await onConfirmPhoto();
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onConfirmGoals() {
 
     if (R.isEmpty(currGoals)) return;
@@ -237,11 +189,7 @@ export function CustomTabBar(props) {
     setIsLoading(false);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onConfirmPhoto() {
 
     if (!currImage) return;
@@ -255,11 +203,7 @@ export function CustomTabBar(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getDot(_, idx) {
 
     const stateIdx = props.state.index;
@@ -272,11 +216,7 @@ export function CustomTabBar(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Welcome(props) {
 
   const nameAnim = React.useRef(new Animated.Value(0)).current;
@@ -314,11 +254,7 @@ export function Welcome(props) {
     </S.SuperContainer>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onInit() {
 
     Animated.timing(nameAnim, {
@@ -338,11 +274,7 @@ export function Welcome(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Goals(props) {
 
   const isFocused = Navi.useIsFocused();
@@ -374,11 +306,7 @@ export function Goals(props) {
     </S.ScrollView>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getMaybeSaved() {
 
     if (!isFocused) return;
@@ -386,18 +314,14 @@ export function Goals(props) {
     if (maybeUser.goals) setCurrGoals(maybeUser.goals);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getOption(elm) {
 
     const onPress = () => {
       setCurrGoals(prev => {
         if (!prev.includes(elm)) return prev.concat(elm);
         return prev.filter(sub => sub !== elm);
-      })
+      });
     };
 
     const isSelect = currGoals.includes(elm);
@@ -415,11 +339,7 @@ export function Goals(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Photo(props) {
 
   const userState = Recoil.useRecoilValue(A.userState);
@@ -452,11 +372,7 @@ export function Photo(props) {
     </S.SuperContainer>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInnerImage() {
 
     if (isLoading) return <ActivityIndicator size={'large'} />;
@@ -464,29 +380,23 @@ export function Photo(props) {
     return <I.Camera width={70} height={70} />;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onInit() {
 
     const maybeUser = await firebase.get('users', userState.id);
-    if (maybeUser.profileImageUrl) RN.unstable_batchedUpdates(() => {
-      setImageUrl(maybeUser.profileImageUrl);
-      setCurrImage(maybeUser.profileImageUrl);
-    });
+    if (maybeUser.profileImageUrl)
+      RN.unstable_batchedUpdates(() => {
+            setImageUrl(maybeUser.profileImageUrl);
+            setCurrImage(maybeUser.profileImageUrl);
+          });
+
 
     const perm = await MediaLibrary.getPermissionsAsync();
     if (!perm.granted) return;
     setHasPermission(true);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onPressCamera() {
 
     setIsLoading(true);
@@ -506,21 +416,13 @@ export function Photo(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SI = StyleSheet.create({
-  one: { width: 250, height: 250 }
+  one: { width: 250, height: 250 },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.SuperContainer = styled.View`
@@ -619,11 +521,7 @@ S.FastImage = styled(FastImage).attrs(() => ({
   border-radius: 120px;
 `;
 
-/**
- *
- *
- *
- */
+
 const SS = {};
 
 SS.Container = styled.View`

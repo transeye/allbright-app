@@ -1,50 +1,30 @@
-/**
- *
- *
- *
- */
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import RN, { Dimensions, Platform } from 'react-native';
 const { height, width } = Dimensions.get('window');
 
 
-/**
- *
- *
- *
- */
+
 export const smallScreen = width <= 374;
 
 
-/**
- *
- *
- *
- */
+
 export const iPhoneX = Platform.OS === 'ios' && width === 375 && height === 812;
 
 
-/**
- *
- *
- *
- */
+
 export const getAsyncStorage = async key => {
 
   try {
     const maybe = await AsyncStorage.getItem(key);
     return JSON.parse(maybe);
-  } catch(err) {
+  } catch (err) {
     return undefined;
   }
 };
 
 
-/**
- *
- *
- *
- */
+
 export const fetchy = async (url, opts) => {
 
   try {
@@ -52,27 +32,19 @@ export const fetchy = async (url, opts) => {
     if (currRes.status !== 200) throw currRes;
     const response = await currRes.json();
     return [ response, null ];
-  } catch(currError) {
+  } catch (currError) {
     return [ null, currError ];
   }
-}
+};
 
 
-/**
- *
- *
- *
- */
+
 export const onNextFrame = async () => {
   return new Promise(ok => requestAnimationFrame(ok));
-}
+};
 
 
-/**
- *
- *
- *
- */
+
 export const openLink = txt => {
 
   if ((/^@/i).test(txt)) {
@@ -81,9 +53,9 @@ export const openLink = txt => {
     return RN.Linking.openURL(base + name);
   }
 
-  if ((/^http/i).test(txt)) {
+  if ((/^http/i).test(txt))
     return RN.Linking.openURL(txt);
-  }
+
 
   if ((/^www/i).test(txt)) {
     const base = 'http://';
@@ -99,17 +71,13 @@ export const openLink = txt => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const pause = (time, message) => {
   return new Promise(ok => {
     if (message) console.log(message);
     setTimeout(ok, time);
   });
-}
+};
 
 
 /**
@@ -123,11 +91,7 @@ export const getPath = (pathArr, target) => {
   // if (arguments.length < 2) return target => inner(target);
   return inner(target);
 
-  /**
-   *
-   *
-   *
-   */
+
   function inner(target) {
 
     let result = target;
@@ -139,25 +103,17 @@ export const getPath = (pathArr, target) => {
 
     return result;
   }
-}
+};
 
 
-/**
- *
- *
- *
- */
+
 export const exclude = (arr, value) => {
 
   return arr.filter(elm => elm !== value);
 };
 
 
-/**
- *
- *
- *
- */
+
 export const groupArrByKey = (array, key) => {
 
   return array.reduce((acc, elm) => {
@@ -169,11 +125,7 @@ export const groupArrByKey = (array, key) => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const getRandomStr = (length) => {
 
   var result = '';
@@ -184,41 +136,33 @@ export const getRandomStr = (length) => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const clean = obj => {
 
   const store = { ...obj };
 
-  for (var propName in store) {
-    if (store[propName] === null || store[propName] === undefined) {
+  for (var propName in store)
+    if (store[propName] === null || store[propName] === undefined)
       delete store[propName];
-    }
-  }
+
+
 
   return store;
 };
 
 
-/**
- *
- *
- *
- */
+
 export const fromRawFire = (key, objValue) => {
 
   const [ currKey ] = Object.keys(objValue);
   const [ value ] = Object.values(objValue);
 
-  if (currKey === 'mapValue') {
+  if (currKey === 'mapValue')
     return module.exports.mapObj(
       value.fields,
       module.exports.fromRawFire,
     );
-  }
+
 
   if (currKey === 'arrayValue') {
     const values = objValue.arrayValue.values;
@@ -230,15 +174,11 @@ export const fromRawFire = (key, objValue) => {
     case 'nullValue': return null;
     default: return value;
   }
-}
+};
 
 
-/**
- *
- *
- *
- */
-export const mapToArr = (obj={}, callback) => {
+
+export const mapToArr = (obj = {}, callback) => {
 
   return Object.keys(obj).map((key, idx) => {
     return callback(key, obj[key], idx);
@@ -246,26 +186,18 @@ export const mapToArr = (obj={}, callback) => {
 };
 
 
-/**
- *
- *
- *
- */
-export const filterToArray = (obj={}, callback) => {
+
+export const filterToArray = (obj = {}, callback) => {
 
   if (!obj) return [];
   return Object.keys(obj).filter((key, idx) => {
     return callback(key, obj[key], idx);
   }).map(key => ({ key, ...obj[key] }));
-}
+};
 
 
-/**
- *
- *
- *
- */
-export const mapObj = (obj={}, callback) => {
+
+export const mapObj = (obj = {}, callback) => {
 
 
   return Object.keys(obj).reduce((acc, key, idx) => {
@@ -275,26 +207,18 @@ export const mapObj = (obj={}, callback) => {
 };
 
 
-/**
- *
- *
- *
- */
-export const mapToObjectByKey = (arr=[], key) => {
+
+export const mapToObjectByKey = (arr = [], key) => {
 
   return arr.reduce((acc, elm) => {
     const currKeyValue = elm[key];
     acc[currKeyValue] = elm;
     return acc;
   }, {});
-}
+};
 
 
-/**
- *
- *
- *
- */
+
 export const mapObjectAsArray = (obj) => {
 
   return Object.keys(obj).map(key => {
@@ -304,12 +228,8 @@ export const mapObjectAsArray = (obj) => {
 };
 
 
-/**
- *
- *
- *
- */
-export const mapAsync = async (array=[], asyncFun) => {
+
+export const mapAsync = async (array = [], asyncFun) => {
 
   const store = [];
 
@@ -320,14 +240,10 @@ export const mapAsync = async (array=[], asyncFun) => {
   }
 
   return store;
-}
+};
 
 
-/**
- *
- *
- *
- */
+
 export const reduceToArr = (obj, callback, acc) => {
 
   return Object.keys(obj).reduce((acc, key, idx) => {
@@ -336,11 +252,7 @@ export const reduceToArr = (obj, callback, acc) => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const trimStr = (str, maxLength) => {
   if (!str) return;
   if (str.length >= maxLength) return str.substring(0, maxLength) + '...';
@@ -348,11 +260,7 @@ export const trimStr = (str, maxLength) => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const uuid = () => {
   var s4 = () => Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(1);
   return s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4();

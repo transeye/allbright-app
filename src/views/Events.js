@@ -18,12 +18,7 @@ import * as I from '../components/Icons';
 import EventCard from '../components/Event.Card';
 
 
-/**
- *
- *
- *
- *
- */
+
 export default function Events(props) {
 
   const navigation = Nav.useNavigation();
@@ -42,22 +37,14 @@ export default function Events(props) {
   );
 
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onRefresh() {
     setIsRefresh(true);
     await onGetEvents(true);
     setIsRefresh(false);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetEvents(skipCache) {
 
     const query = {
@@ -65,33 +52,29 @@ export default function Events(props) {
         fieldFilter: {
           op: 'GREATER_THAN',
           field: {fieldPath: 'startTime'},
-          value: {integerValue: dayjs().unix() - 3600} // show ongoing events
-        }
+          value: {integerValue: dayjs().unix() - 3600}, // show ongoing events
+        },
       },
       orderBy: [
         {
           field: {fieldPath: 'startTime'},
-          direction: 'ASCENDING'
+          direction: 'ASCENDING',
         },
         {
           field: {fieldPath: '__name__'},
-          direction: 'ASCENDING'
-        }
-      ]
+          direction: 'ASCENDING',
+        },
+      ],
     };
 
     const data = await firebase.query('events', query);
     setEvents(data.filter(e => e.status !== 'DRAFT'));
-    setIsLoading(false);;
+    setIsLoading(false);
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.ScrollView = styled.ScrollView.attrs(p => ({

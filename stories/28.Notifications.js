@@ -4,19 +4,11 @@ import Notifications from '../src/views/Notifications';
 import Activity from '../src/views/Activity';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (

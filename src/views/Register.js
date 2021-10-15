@@ -1,9 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { Alert, Keyboard, Modal, Platform, TouchableWithoutFeedback, StatusBar } from 'react-native';
-import { StreamChat } from 'stream-chat';
-import * as stream from 'getstream';
+import RN, { Alert, Keyboard, Platform, TouchableWithoutFeedback, StatusBar } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
 import * as Sentry from '@sentry/react-native';
@@ -34,7 +32,7 @@ import Loading from '../components/Loading';
  *
  *
  */
-export default function Register(props) {
+export default function Register() {
 
   const setUserState = Recoil.useSetRecoilState(Atoms.userState);
   const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
@@ -49,7 +47,6 @@ export default function Register(props) {
   const [ password, setPassword ] = React.useState();
   const [ communityRuleAgree, setCommunityRuleAgree ] = React.useState(false);
   const [ registerMarketing, setRegisterMarketing ] = React.useState(false);
-  const [ errors, setErrors ] = React.useState();
 
   return (
     <S.Container isLocOpen={isLocOpen}>
@@ -85,7 +82,7 @@ export default function Register(props) {
           <S.Input
             value={firstName}
             onChangeText={txt => setFirstName(txt)}
-            hasError={hasErrors['firstName']}
+            hasError={hasErrors.firstName}
             placeholder={'First name'}
             autoCapitalize={'words'}
           />
@@ -93,7 +90,7 @@ export default function Register(props) {
           <S.Input
             value={lastName}
             onChangeText={txt => setLastName(txt)}
-            hasError={hasErrors['lastName']}
+            hasError={hasErrors.lastName}
             placeholder={'Last name'}
             autoCapitalize={'words'}
           />
@@ -101,7 +98,7 @@ export default function Register(props) {
           <S.Input
             value={email}
             onChangeText={txt => setEmail(txt)}
-            hasError={hasErrors['email']}
+            hasError={hasErrors.email}
             placeholder={'Email address'}
             keyboardType={'email-address'}
             autoCapitalize={'none'}
@@ -109,7 +106,7 @@ export default function Register(props) {
             autoCorrect={false}
           />
           <TouchableWithoutFeedback onPress={onOpenLocation}>
-            <S.InnerView hasError={hasErrors['location']}>
+            <S.InnerView hasError={hasErrors.location}>
               <TT.CXL opacity={location?.Name ? 1 : 0.3}>
                 {location?.Name || 'Location'}
               </TT.CXL>
@@ -123,14 +120,14 @@ export default function Register(props) {
           <S.Input
             value={phone}
             onChangeText={txt => setPhone(txt)}
-            hasError={hasErrors['phone']}
+            hasError={hasErrors.phone}
             placeholder={'Phone number (optional)'}
             keyboardType={'phone-pad'}
           />
           <U.Space height={10} />
           <S.Input
             value={password}
-            hasError={hasErrors['password']}
+            hasError={hasErrors.password}
             onChangeText={txt => setPassword(txt)}
             placeholder={'Set password'}
             secureTextEntry={true}
@@ -141,7 +138,7 @@ export default function Register(props) {
             of Use and acknowledge that you’ve read our Privacy Policy.
           </T.CS>
           <S.TickContainer onPress={() => setCommunityRuleAgree(!communityRuleAgree)}>
-            <S.TickWrapper hasError={hasErrors['communityRuleAgree']}>
+            <S.TickWrapper hasError={hasErrors.communityRuleAgree}>
               {communityRuleAgree && <I.Tick />}
             </S.TickWrapper>
             <T.CS>
@@ -159,58 +156,34 @@ export default function Register(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onRegister() {
 
-    /**
-     *
-     *
-     *
-     */
+
     if (isLoading || checkHasErrors()) return;
     setIsLoading(true);
 
-    /**
-     *
-     *
-     *
-     */
+
     const displayName = `${firstName?.trim()} ${lastName?.trim()}`;
     const extras = { displayName, phoneNumber: phone };
     const [ authRes, authError ] = await firebase.signup(email, password, extras);
     const maybeError = authRes.error || authError;
     if (maybeError) return onAuthError(authRes);
 
-    /**
-     *
-     *
-     *
-     */
+
     const stripeBody = JSON.stringify({email, name: displayName});
     const stripeOpts = { method: 'POST', body: stripeBody };
     const PATH_STRIPE = `${config.BASE_PATH}/api/stripe/customer`;
     const [ stripeRes, stripeError ] = await u.fetchy(PATH_STRIPE, stripeOpts);
     if (stripeError) Sentry.captureException(stripeError);
 
-    /**
-     *
-     *
-     *
-     */
+
     await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refreshToken);
     await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
     await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.idToken);
     await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
 
-    /**
-     *
-     *
-     *
-     */
+
     const dot = {
       registeredDate: dayjs().format('DD/MM/YYYY'),
       listName: 'Digital Members Test',
@@ -225,21 +198,13 @@ export default function Register(props) {
       phoneNumber: phone.trim(),
     };
 
-    /**
-     *
-     *
-     *
-     */
+
     const PATH_URL_DOT = `${config.BASE_PATH}/api/dot-digital/contact/create`;
     const dotOpts = { method: 'POST', 'Content-Type': 'application/json', body: JSON.stringify(dot) };
     const currDotId = await (await fetch(PATH_URL_DOT, dotOpts)).json();
     await u.fetchy(`${config.BASE_PATH}/api/dot-digital/email/digital-registration?dotDigitalId=${currDotId}`);
 
-    /**
-     *
-     *
-     *
-     */
+
     const newUser = {
       id: authRes.localId,
       firstName: firstName.trim(),
@@ -256,21 +221,13 @@ export default function Register(props) {
       dotDigitalId: currDotId,
     };
 
-    /**
-     *
-     *
-     *
-     */
+
     const currOwnInfo = await firebase.create('users', authRes.localId, newUser);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
     await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(true));
     await u.fetchy(`${config.BASE_ANALYTICS}/refresh`);
 
-    /**
-     *
-     *
-     *
-     */
+
     const PATH_URL = `${config.BASE_PATH}/api/user.tokens`;
     const body = JSON.stringify(currOwnInfo);
     const headers = { authorization: `Bearer ${authRes.idToken}`, 'Content-Type': 'application/json' };
@@ -280,18 +237,10 @@ export default function Register(props) {
     await AsyncStorage.setItem(c.FEED_TOKEN, tokensRes?.feed);
     await AsyncStorage.setItem(c.CHAT_TOKEN, tokensRes?.chat);
 
-    /**
-     *
-     *
-     *
-     */
+
     await Purchases.setup(config.CAT_PUBLIC_KEY, currOwnInfo?.id);
 
-    /**
-     *
-     *
-     *
-     */
+
     RN.unstable_batchedUpdates(() => {
       setUserState(currOwnInfo);
       setIsBoarding(true);
@@ -299,21 +248,13 @@ export default function Register(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onOpenLocation() {
     Haptic.impactAsync('light');
     setIsLocOpen(true);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onSetRandom() {
 
     const inst = Chance();
@@ -336,11 +277,7 @@ export default function Register(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getCountry(elm) {
 
     const onPress = () => {
@@ -361,31 +298,23 @@ export default function Register(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function checkHasErrors() {
 
     const maybeErrors = {};
-    if (!firstName?.trim()) maybeErrors['firstName'] = 'First name is required';
-    if (!lastName?.trim()) maybeErrors['lastName'] = 'Last name is required';
-    if (!email?.trim()) maybeErrors['email'] = 'Email is required';
-    if (!password?.trim()) maybeErrors['password'] = 'Password is required';
-    if (!communityRuleAgree) maybeErrors['communityRuleAgree'] = 'Community rules are required';
-    if (!location) maybeErrors['location'] = 'Location is required';
+    if (!firstName?.trim()) maybeErrors.firstName = 'First name is required';
+    if (!lastName?.trim()) maybeErrors.lastName = 'Last name is required';
+    if (!email?.trim()) maybeErrors.email = 'Email is required';
+    if (!password?.trim()) maybeErrors.password = 'Password is required';
+    if (!communityRuleAgree) maybeErrors.communityRuleAgree = 'Community rules are required';
+    if (!location) maybeErrors.location = 'Location is required';
     if (R.isEmpty(maybeErrors)) return;
     setHasErrors(maybeErrors);
     setIsLoading(false);
     return true;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onAuthError(currAuthRes) {
 
     if (currAuthRes.error.message === 'EMAIL_EXISTS') {
@@ -400,14 +329,10 @@ export default function Register(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
-S.Container = styled.TouchableOpacity.attrs(props => ({
+S.Container = styled.TouchableOpacity.attrs(() => ({
   onPress: Keyboard.dismiss,
   activeOpacity: 1,
 }))`
@@ -415,7 +340,7 @@ S.Container = styled.TouchableOpacity.attrs(props => ({
   flex: 1;
 `;
 
-S.KeyboardAvoidingView = styled.KeyboardAvoidingView.attrs(props => ({
+S.KeyboardAvoidingView = styled.KeyboardAvoidingView.attrs(() => ({
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
 }))`
   flex: 1;
@@ -493,11 +418,7 @@ S.TickWrapper = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const TT = {};
 
 TT.CXL = styled(T.CXL)`
@@ -505,11 +426,7 @@ TT.CXL = styled(T.CXL)`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SM = {};
 
 SM.Container = styled.View`

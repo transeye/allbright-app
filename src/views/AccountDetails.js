@@ -10,11 +10,7 @@ import { BasicHeader } from '../components/Header';
 import * as Atoms from '../atoms';
 
 
-/**
- *
- *
- *
- */
+
 export default function AccountDetails(props) {
 
   const nav = Navi.useNavigation();
@@ -42,11 +38,7 @@ export default function AccountDetails(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onPressAction() {
 
     if (!userState.isPaid) return nav.navigate('Subscribe');
@@ -54,11 +46,7 @@ export default function AccountDetails(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

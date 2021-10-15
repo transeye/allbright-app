@@ -3,11 +3,7 @@ import styled from 'styled-components/native';
 import Svg, { G, Polygon, Path, Polyline } from 'react-native-svg';
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Path = styled(Path).attrs(p => ({
@@ -16,33 +12,21 @@ S.Path = styled(Path).attrs(p => ({
 `;
 
 
-/**
- *
- *
- *
- */
+
 S.Polyline = styled(Polyline).attrs(p => ({
   stroke: p.stroke ?? p.theme.txt.primo,
 }))`
 `;
 
 
-/**
- *
- *
- *
- */
+
 S.Polygon = styled(Polygon).attrs(p => ({
   fill: p.theme.txt.primo,
 }))`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export function Filter(props) {
 
   return (
@@ -57,11 +41,7 @@ export function Filter(props) {
 
 
 
-/**
- *
- *
- *
- */
+
 export function Video(props) {
 
   return (
@@ -77,11 +57,7 @@ export function Video(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Bookmark(props) {
 
   return (
@@ -95,11 +71,7 @@ export function Bookmark(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Download(props) {
 
   return (
@@ -115,11 +87,7 @@ export function Download(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function UserProfile(props) {
 
   return (
@@ -133,11 +101,7 @@ export function UserProfile(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Profile(props) {
 
   return (
@@ -153,11 +117,7 @@ export function Profile(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Cross(props) {
 
   return (
@@ -171,11 +131,7 @@ export function Cross(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Lock(props) {
 
   return (
@@ -191,11 +147,7 @@ export function Lock(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Pen(props) {
 
   return (
@@ -208,29 +160,21 @@ export function Pen(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Tick(props) {
 
   return (
     <Svg grow={props.grow} width="14" height="12" viewBox="0 0 14 12" fill="none" {...props}>
       <Path
         d="M4.91995 7.55559C4.63928 7.83597 4.18451 7.83585 3.90399 7.55533L2.30551 5.95686C2.02532 5.67667 1.57119 5.67618 1.29039 5.95576L0.455622 6.78693C0.173964 7.06738 0.173472 7.5232 0.454523 7.80425L3.90372 11.2535C4.18435 11.5341 4.63932 11.5341 4.91995 11.2535L13.492 2.68143C13.7726 2.40081 13.7726 1.94583 13.492 1.66521L12.6627 0.835974C12.3822 0.555454 11.9274 0.555337 11.6468 0.835712L4.91995 7.55559Z"
-        fill={props.color || "#06BDB6"}
+        fill={props.color || '#06BDB6'}
       />
     </Svg>
   );
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Play(props) {
 
   return (
@@ -248,11 +192,7 @@ export function Play(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Location(props) {
 
   return (
@@ -268,11 +208,7 @@ export function Location(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Poll(props) {
 
   return (
@@ -286,11 +222,7 @@ export function Poll(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Camera(props) {
 
   return (
@@ -305,11 +237,7 @@ export function Camera(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Events(props) {
 
   return (
@@ -323,11 +251,7 @@ export function Events(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Edit(props) {
 
   return (
@@ -341,11 +265,7 @@ export function Edit(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Connect(props) {
 
   return (
@@ -361,11 +281,7 @@ export function Connect(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Academy(props) {
 
   return (
@@ -381,11 +297,7 @@ export function Academy(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Home(props) {
 
   return (
@@ -399,15 +311,11 @@ export function Home(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Close(props) {
 
   return (
-    <Svg width="16" height="16" viewBox={`0 0 16 16`} {...props}>
+    <Svg width="16" height="16" viewBox={'0 0 16 16'} {...props}>
       <S.Polygon
         fill="currentColor"
         points="16 2.67 13.33 0 8 5.33 2.67 0 0 2.67 5.33 8 0 13.33 2.67 16 8 10.67 13.33 16 16 13.33 10.67 8 16 2.67"
@@ -417,11 +325,7 @@ export function Close(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Logo(props) {
 
   return (
@@ -441,11 +345,7 @@ export function Logo(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function EditLogo(props) {
 
   return (
@@ -458,11 +358,7 @@ export function EditLogo(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Bell(props) {
 
   return (
@@ -477,11 +373,7 @@ export function Bell(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Inbox(props) {
 
   return (
@@ -492,11 +384,7 @@ export function Inbox(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Group(props) {
 
   return (
@@ -510,11 +398,7 @@ export function Group(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function ThreeDots(props) {
 
   return (
@@ -527,11 +411,7 @@ export function ThreeDots(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function HeartActive(props) {
 
   return (
@@ -545,14 +425,10 @@ export function HeartActive(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Heart(props) {
 
-  if (props.isActive) return <HeartActive {...props} />
+  if (props.isActive) return <HeartActive {...props} />;
 
   return (
     <Svg width="20" height="20" viewBox="0 0 20 20" fill="none" {...props}>
@@ -567,11 +443,7 @@ export function Heart(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Write(props) {
 
   return (
@@ -587,11 +459,7 @@ export function Write(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Comm(props) {
 
   const currSize = props.size || 18;
@@ -607,11 +475,7 @@ export function Comm(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function ArrowLeft(props) {
 
   return (
@@ -625,11 +489,7 @@ export function ArrowLeft(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Plus(props) {
 
   return (
@@ -643,11 +503,7 @@ export function Plus(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function ShortArrow(props) {
 
   return (

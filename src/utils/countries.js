@@ -1,9 +1,4 @@
-/**
- *
- *
- *
- *
- */
+
 export default [
   {Code: 'GB', Prefix:  '+44', Name: 'United Kingdom'},
   {Code: 'US', Prefix:   '+1', Name: 'United States'},

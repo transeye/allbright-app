@@ -1,11 +1,10 @@
 import React from 'react';
 import * as Recoil from 'recoil';
-import RN, {StatusBar} from 'react-native';
-import {ThemeProvider} from 'styled-components/native';
-import {StreamChat} from 'stream-chat';
-import {NavigationContainer} from '@react-navigation/native';
+import RN, { StatusBar } from 'react-native';
+import { ThemeProvider } from 'styled-components/native';
+import { StreamChat } from 'stream-chat';
+import { NavigationContainer } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
 
 import config from '../config';
 import * as c from './constants';
@@ -18,12 +17,7 @@ import Notification from './components/Notification';
 import Upgrade from './components/Upgrade';
 
 
-/**
- *
- *
- *
- *
- */
+
 export function SubAppCheckBelow() {
 
   const navRef = React.useRef();
@@ -51,25 +45,17 @@ export function SubAppCheckBelow() {
     </ThemeProvider>
   );
 
-  /**
-   *
-   *
-   *
-   */
-  async function onConnect() {
 
-    if (!userState?.id) return;
+  async function onConnect() {
+    if (!userState?.id)  return;
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
-    if (appState === 'inactive' && client._user) return await client.disconnectUser();
-    if (appState === 'active' && !client._user) return await client.connectUser({id: userState.id}, token);
-}
+    if (appState === 'inactive' && client._user)  return await client.disconnectUser();
+    if (appState === 'active' && !client._user)  return await client.connectUser({id: userState.id}, token);
 
-  /**
-   *
-   *
-   *
-   */
+  }
+
+
   function getNavProps() {
 
     return {
@@ -80,34 +66,22 @@ export function SubAppCheckBelow() {
  };
 }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onReady() {
     isReadyRef.current = true;
     routeRef.current = navRef?.current?.getCurrentRoute()?.name;
 }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onStateChange() {
 
-    const prevName = routeRef.current;
+    // const prevName = routeRef.current;
     const currName = navRef?.current?.getCurrentRoute()?.name;
     // if (prevName !== currName) console.log('currName:', currName);
     routeRef.current = currName;
 }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSubProps() {
 
     return {
@@ -117,11 +91,6 @@ export function SubAppCheckBelow() {
   }
 }
 
-/**
- *
- *
- *
- */
 export default function App() {
 
   return (

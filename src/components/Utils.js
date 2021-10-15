@@ -4,11 +4,7 @@ import styled from 'styled-components/native';
 import * as I from './Icons';
 
 
-/**
- *
- *
- *
- */
+
 export const Space = styled.View`
   ${p => p.height ? `height: ${p.height}px` : ''}
   ${p => p.width ? `width: ${p.width}px` : ''}
@@ -23,11 +19,7 @@ export const Line = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const Row = styled.View`
   display: flex;
   flex-direction: row;
@@ -38,11 +30,7 @@ export const Row = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const Column = styled.View`
   flex: 1;
   display: flex;
@@ -52,11 +40,7 @@ export const Column = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const SpaceBetween = styled.View`
   display: flex;
   flex-direction: row;
@@ -65,11 +49,7 @@ export const SpaceBetween = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export function ThreeColumns(props) {
 
   return (
@@ -88,11 +68,7 @@ export function ThreeColumns(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const TC = {};
 
 TC.Container = styled.View`
@@ -114,11 +90,7 @@ TC.SubContainer = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export function Box(props) {
 
   return (
@@ -134,11 +106,7 @@ export function Box(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const B = {};
 
 B.Container = styled.View`

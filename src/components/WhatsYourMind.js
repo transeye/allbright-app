@@ -8,13 +8,7 @@ import ImageInitials from './ImageInitials';
 import CreatePost from './CreatePost';
 
 
-/**
- *
- *
- *
- *
- *
- */
+
 export default function WhatsYourMind(props) {
 
   const [ isOpen, setIsOpen ] = React.useState();
@@ -37,22 +31,14 @@ export default function WhatsYourMind(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onOpenPost() {
     setIsOpen(true);
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`

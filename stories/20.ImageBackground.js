@@ -6,11 +6,7 @@ import FastImage from 'react-native-fast-image';
 import ImageUrl from '../src/assets/images/chat-pane.dark.png';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -22,11 +18,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   background: {
     position: 'absolute',
@@ -34,16 +26,12 @@ const SS = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    opacity: 0.2
-  }
+    opacity: 0.2,
+  },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

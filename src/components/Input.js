@@ -5,11 +5,7 @@ import * as I from './Icons';
 import * as T from './Typography';
 
 
-/**
- *
- *
- *
- */
+
 export default function Input(props) {
 
   const [ isActive, setIsActive ] = React.useState(!!props.value);
@@ -23,14 +19,10 @@ export default function Input(props) {
     </React.Fragment>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInner() {
 
-    if (isActive || value || true) {
+    if (isActive || value || true)
       return (
         <S.Input
           value={value}
@@ -42,7 +34,7 @@ export default function Input(props) {
           {...props}
         />
       );
-    }
+
 
     return (
       <T.CL>
@@ -51,21 +43,13 @@ export default function Input(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onPress() {
     if (isActive) return;
     setIsActive(true);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onChange(txt) {
     props.txtRef.current = txt;
     setValue(txt);
@@ -73,11 +57,7 @@ export default function Input(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Tick(props) {
 
   return (
@@ -91,11 +71,7 @@ export function Tick(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`
@@ -118,11 +94,7 @@ S.Input = styled.TextInput`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const ST = {};
 
 ST.Container = styled.TouchableOpacity`

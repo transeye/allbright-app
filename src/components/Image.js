@@ -7,21 +7,13 @@ import { BlurView } from 'expo-blur';
 import * as I from './Icons';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 const { width: WIDTH } = Dimensions.get('window');
 const FULL = {width: '100%', height: '100%'};
 const LIMIT = 350;
 
-/**
- *
- *
- *
- */
+
 export default function Image(props) {
 
   const [ size, setSize ] = React.useState();
@@ -51,11 +43,7 @@ export default function Image(props) {
     </React.Fragment>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getFullSize() {
 
     return (
@@ -75,22 +63,14 @@ export default function Image(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onFinish(evt) {
 
     const { width, height } = evt.nativeEvent;
     setSize({width, height});
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getFitSize() {
 
     if (!size) return {};
@@ -101,11 +81,7 @@ export default function Image(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`
@@ -117,7 +93,7 @@ S.BlurWrapper = styled(BlurView)`
 `;
 
 S.Modal = styled.Modal.attrs(p => ({
-  animationType: 'slide'
+  animationType: 'slide',
 }))`
   background: rgb(50, 40, 30);
 `;

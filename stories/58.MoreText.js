@@ -4,11 +4,7 @@ import * as T from '../src/components/Typography';
 import MoreText from '../src/components/MoreText';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -40,11 +36,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

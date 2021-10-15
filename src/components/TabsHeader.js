@@ -4,11 +4,7 @@ import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 
 import * as T from './Typography';
 
-/**
- *
- *
- *
- */
+
 export default function TabsHeader(props) {
 
   return (
@@ -17,11 +13,7 @@ export default function TabsHeader(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getTab(elm) {
 
     const num = elm.length;
@@ -39,11 +31,7 @@ export default function TabsHeader(props) {
       </S.InnerContainer>
     );
 
-    /**
-     *
-     *
-     *
-     */
+
     function onPress() {
       props.navigation.navigate(elm);
     }
@@ -51,11 +39,7 @@ export default function TabsHeader(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

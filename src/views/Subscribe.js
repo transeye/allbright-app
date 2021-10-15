@@ -19,31 +19,19 @@ import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 const LINK_TERMS = `${config.BASE_PATH}/terms-conditions`;
 
 
-/**
- *
- *
- *
- */
+
 const PRICE = {
   H: { a: '£99.99', b:  '£8.33/MONTH' },
   L: { a: '£39.99', b: '£13.33/MONTH' },
 };
 
 
-/**
- *
- *
- *
- */
+
 const COPY_TEXT = [
   'Access to 150+ Academy training courses',
   'Advice from industry leaders and top coaches',
@@ -56,22 +44,14 @@ const COPY_TEXT = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 const FAKE_USERS = [
   'AAAA',
   'BBBB',
 ];
 
 
-/**
- *
- *
- *
- */
+
 const IDS = [
   'DIGITAL',
   'APPSTORE_DIGITAL_MONTHLY',
@@ -137,11 +117,7 @@ export default function Subscribe(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getCopyLine(text, idx) {
 
     return (
@@ -306,23 +282,19 @@ export default function Subscribe(props) {
       setIsLoading(false);
       Alert.alert('Success', 'You have upgraded successfully', optsAlert);
       return nav.goBack();
-    } catch(error) {
+    } catch (error) {
       console.log('ERR:', Object.keys(error));
-      console.log(`error.code`, error.code);
-      console.log(`error.message`, error.message);
-      console.log(`error.domain`, error.domain);
-      console.log(`error.userInfo`, error.userInfo);
-      console.log(`error.nativeStackIOS`, error.nativeStackIOS);
-      console.log(`error.userCancelled`, error.userCancelled);
+      console.log('error.code', error.code);
+      console.log('error.message', error.message);
+      console.log('error.domain', error.domain);
+      console.log('error.userInfo', error.userInfo);
+      console.log('error.nativeStackIOS', error.nativeStackIOS);
+      console.log('error.userCancelled', error.userCancelled);
       return onError();
     }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onError() {
 
     const optsAlert = [{text: 'OK', onPress: () => nav.pop()}];
@@ -333,11 +305,7 @@ export default function Subscribe(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

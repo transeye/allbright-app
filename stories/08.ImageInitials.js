@@ -4,11 +4,7 @@ import styled from 'styled-components/native';
 import ImageInitials from '../src/components/ImageInitials';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   const subPropsArr = [
@@ -26,11 +22,7 @@ export default function CurrentStory() {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getImage(elm, idx) {
 
     return (
@@ -40,11 +32,7 @@ export default function CurrentStory() {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getImageSrc() {
 
     const pixel = Math.floor(((Math.random() * 2) + 1) * 100);
@@ -53,18 +41,14 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.ScrollView.attrs(() => ({
   contentContainerStyle: [{
     alignItems: 'center',
-    justifyContent: 'center'
-  }]
+    justifyContent: 'center',
+  }],
 }))`
   flex: 1;
   margin-top: 150px;

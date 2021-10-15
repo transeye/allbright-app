@@ -18,23 +18,15 @@ import ImageInitials from './ImageInitials';
 import ConnectButton from './ConnectButton';
 
 
-/**
- *
- *
- *
- */
+
 Sister.defaultProps = {
   displayName: 'Foo Bar',
   jobTitle: 'Manager',
-  jobCompany: 'Lui'
+  jobCompany: 'Lui',
 };
 
 
-/**
- *
- *
- *
- */
+
 export default function Sister(props) {
 
   const nav = Navi.useNavigation();
@@ -54,24 +46,16 @@ export default function Sister(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSomeJob() {
 
     const ini = (props?.jobTitle || props?.jobLevel || '').trim();
-    const end = (props?.jobIndustry || props?.jobCompany|| '').trim();
+    const end = (props?.jobIndustry || props?.jobCompany || '').trim();
     return [ini, end].join(' · ');
   }
 }
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`

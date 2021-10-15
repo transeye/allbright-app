@@ -15,11 +15,7 @@ import * as Icons from './Icons';
 import ImageInitials from './ImageInitials';
 
 
-/**
- *
- *
- *
- */
+
 export default function ActivityHeader(props) {
 
   const route = Navi.useRoute();
@@ -48,11 +44,7 @@ export default function ActivityHeader(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onOptions() {
 
     const currOpts = [ 'Cancel', 'Report' ];
@@ -73,39 +65,27 @@ export default function ActivityHeader(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onDelete() {
 
     const payload = { id: props.id, type: 'public', name: 'base' };
     if (route.name === 'Group') payload.name = route.params.id;
     const authToken = await f.getAccessToken();
-    const headers = { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json',  };
+    const headers = { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json'  };
     const opts = { method: 'DELETE', headers, body: JSON.stringify(payload) };
     const PATH_URL = `${config.BASE_PATH}/api/stream/activity`;
     const [ _, error ] = await u.fetchy(PATH_URL, opts);
     if (error) Sentry.captureException(error);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onPressProfile() {
     nav.navigate('Profile', { ...props.actor, ...maybeActor });
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

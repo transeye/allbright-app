@@ -5,11 +5,7 @@ import styled from 'styled-components/native';
 import * as Atoms from '../atoms';
 import CourseCard from '../components/Course.Card';
 
-/**
- *
- *
- *
- */
+
 export default function MyCourses(props) {
 
   const [ marks, setMarks ] = Recoil.useRecoilStateLoadable(Atoms.bookmarks);
@@ -20,11 +16,7 @@ export default function MyCourses(props) {
     </S.ScrollView>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getCourse(elm) {
 
     const subProps = { key: elm.sys.id, ...elm };
@@ -33,11 +25,7 @@ export default function MyCourses(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.ScrollView = styled.ScrollView`

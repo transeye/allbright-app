@@ -17,12 +17,7 @@ import Button, { TinyButton } from '../components/Button';
 import * as Cards from '../components/Cards';
 
 
-/**
- *
- *
- *
- *
- */
+
 export default function ConnectList(props) {
 
   const params = props.route.params;
@@ -45,11 +40,7 @@ export default function ConnectList(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getPage() {
 
     const currIds = u.filterToArray(connIds, (key, elm) => elm.state === params.type);
@@ -57,11 +48,7 @@ export default function ConnectList(props) {
     return { ids: currIdsSort.slice(offset, offset + 50), total: currIds.length };
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getIdsData() {
 
     const currIds = R.pluck('key', ids);
@@ -73,11 +60,7 @@ export default function ConnectList(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

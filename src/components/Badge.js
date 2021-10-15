@@ -11,11 +11,7 @@ import * as H from '../utils/hooks';
 import * as A from '../atoms';
 
 
-/**
- *
- *
- *
- */
+
 export function Notifications(props) {
 
   const userState = Recoil.useRecoilValue(A.userState);
@@ -34,11 +30,7 @@ export function Notifications(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Messages(props) {
 
   const userState = Recoil.useRecoilValue(A.userState);
@@ -56,21 +48,14 @@ export function Messages(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onAttach() {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     client.on(onCurrEvent);
     return () => client.off(onCurrEvent);
 
-    /**
-     *
-     *
-     */
+
     function onCurrEvent(evt) {
 
       // console.log(`onCurrEvent:evt:${userState.firstName}`, JSON.stringify(evt, null, 2));
@@ -82,11 +67,7 @@ export function Messages(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

@@ -19,20 +19,12 @@ import ImageInitials from './ImageInitials';
 import CameraRoll from './CameraRoll';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 const { width: WIDTH } = Dimensions.get('window');
 
 
-/**
- *
- *
- *
- */
+
 const OPTS_PICKER = {
   cropperCircleOverlay: false,
   width: 600,
@@ -98,22 +90,14 @@ export default function CreatePost(props) {
     </Modal>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getMaybePreview() {
 
     if (!hasPermission) return <Permission />;
     return <Preview onPress={onOpenPicker} photos={previewPhotos} />;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getCurrentPhoto(elm) {
 
     const style = { width: '100%', height: 200, borderRadius: 4 };
@@ -155,11 +139,7 @@ export default function CreatePost(props) {
     setCurrentPhotos(files);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onPost() {
 
     setIsLoading(true);
@@ -175,22 +155,14 @@ export default function CreatePost(props) {
     props.onClose();
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getCurrImages() {
 
     const res = await u.mapAsync(currentPhotos, async file => await f.upload(file));
     return res.map(e => ({type: 'image', url: `${f.baseImage}/${e.name}_800x800?alt=media`}));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onCameraAssets() {
 
     const perm = await MediaLibrary.getPermissionsAsync();
@@ -204,11 +176,7 @@ export default function CreatePost(props) {
     setPreviewPhotos(list.assets);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onSee() {
 
     if (hasPermission) return onOpenPicker();
@@ -216,11 +184,7 @@ export default function CreatePost(props) {
     if (res.granted) return setHasPermission(true);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function Permission() {
 
     return (
@@ -233,11 +197,7 @@ export default function CreatePost(props) {
       </SS.Permission>
     );
 
-    /**
-     *
-     *
-     *
-     */
+
     async function onPress() {
 
       const res = await MediaLibrary.requestPermissionsAsync();
@@ -248,11 +208,7 @@ export default function CreatePost(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Preview(props) {
 
   return (
@@ -263,15 +219,11 @@ export function Preview(props) {
     </React.Fragment>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getPreview(elm, idx) {
 
     const isLast = (idx === 2);
-    const style = {height: 150, borderRadius: 10, borderColor: 'rgb(220, 220, 220)', borderWidth: .5};
+    const style = {height: 150, borderRadius: 10, borderColor: 'rgb(220, 220, 220)', borderWidth: 0.5};
     const winWidth = Dimensions.get('window').width;
     const currWidth = winWidth - 30 - 10;
     style.width = (currWidth / 3);
@@ -287,11 +239,7 @@ export function Preview(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.SuperContainer = styled.Modal`
@@ -323,7 +271,7 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
     paddingBottom: 50,
     paddingTop: 15,
     paddingHorizontal: 15,
-  }]
+  }],
 }))`
 
 `;
@@ -421,11 +369,7 @@ S.Button = styled(Button)`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const TT = {};
 
 TT.H4 = styled(T.H4)`
@@ -433,11 +377,7 @@ TT.H4 = styled(T.H4)`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SS = {};
 
 SS.Permission = styled.View`

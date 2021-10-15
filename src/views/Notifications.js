@@ -21,27 +21,15 @@ import { BasicHeader } from '../components/Header';
 import ImageInitials from '../components/ImageInitials';
 
 
-/**
- *
- *
- *
- */
+
 dayjs.extend(relativeTime);
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 
 
-/**
- *
- *
- *
- */
+
 const COLORS = {
   'like': 'rgba(230, 0, 70, 0.95)',
   'comm': 'rgba(45, 210, 82, 0.95)',
@@ -49,11 +37,7 @@ const COLORS = {
 };
 
 
-/**
- *
- *
- *
- */
+
 export default function Notifications(props) {
 
   const opts = { mark_seen: true };
@@ -69,34 +53,26 @@ export default function Notifications(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInnerContent() {
 
     if (isLoading) return (<S.ActivityIndicator />);
 
-    if (R.isEmpty(store?.results)) {
+    if (R.isEmpty(store?.results))
       return (
         <S.EmptyContainer>
           <U.Space height={20} />
           <T.CM>No notifications.</T.CM>
         </S.EmptyContainer>
       );
-    };
+
 
     return store?.results?.map(elm => <Notification key={elm.id} {...elm} />);
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Notification(props) {
 
   const nav = Nav.useNavigation();
@@ -130,11 +106,7 @@ export function Notification(props) {
     </S.InnerContainer>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getActionIcon() {
 
     if (isLike) return <I.HeartActive size={14} />;
@@ -143,11 +115,7 @@ export function Notification(props) {
     return null;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onPress() {
 
     nav.push('Activity', {id: currId});
@@ -157,22 +125,14 @@ export function Notification(props) {
     setIsRead(true);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getActivity() {
 
     const ids = props.activities.map(elm => elm?.object?.id);
     return ids[0];
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSummary() {
 
     const { activity_count, actor_count } = props;
@@ -210,17 +170,13 @@ export function Notification(props) {
 
     // return null;
     if (isOne) return <><TT.TB>{name}</TT.TB> did {props.verb}.</>;
-    if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> did {props.verb}.</>
+    if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> did {props.verb}.</>;
     return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} {props.verb}.</>;
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -299,11 +255,7 @@ S.B = styled.Text`
   color: black;
 `;
 
-/**
- *
- *
- *
- */
+
 const TT = {};
 
 TT.Time = styled.Text`

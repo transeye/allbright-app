@@ -2,18 +2,12 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { useNavigation } from '@react-navigation/native';
 import * as R from 'ramda';
-import * as D from 'draft-js';
 
-import * as u from '../utils';
 import * as T from './Typography';
 import MoreText from './MoreText';
 
 
-/**
- *
- *
- *
- */
+
 export default function RichText(props) {
 
   const navigation = useNavigation();
@@ -25,11 +19,7 @@ export default function RichText(props) {
     </MoreText>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getVersionPrev() {
 
     return (
@@ -39,11 +29,7 @@ export default function RichText(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getBlock(block) {
 
     const hasEntity = !R.isEmpty(block.entityRanges);
@@ -56,22 +42,14 @@ export default function RichText(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getMaybeEntities(block) {
 
     const currKey = block.key;
     const chars = block.text.split('');
     const store = { stack: [...block.entityRanges], arr: [] };
 
-    /**
-     *
-     *
-     *
-     */
+
     const entities = chars.reduce((acc, char, idx) => {
 
       try {
@@ -89,71 +67,47 @@ export default function RichText(props) {
         if (idx === currEnd) { acc.stack.shift(); acc.arr.push({type: 'plain', text: char}); return acc; }
 
         return acc;
-      } catch(error) {
+      } catch (error) {
         // console.log('error', error);
         // console.log(`currKey`, currKey, block, block.entityRanges);
         return acc;
       }
     }, store);
 
-    /**
-     *
-     *
-     *
-     */
+
     const innerText = entities.arr.map(toEntity);
 
-    /**
-     *
-     *
-     *
-     */
+
     return (
       <React.Fragment key={props.id + currKey}>
         {innerText}
       </React.Fragment>
     );
 
-    /**
-     *
-     *
-     *
-     */
+
     function toEntity(elm, idx) {
 
       const myKey = props.id + '_' + currKey + '_' + idx;
-      if (elm.type === 'plain') return <T.CMX key={myKey} color={'rgb(0, 0, 0)'}>{elm.text}</T.CMX>
-      if (elm.type === 'mention') return <T.CMX key={myKey} onPress={onPress} style={{color: 'rgb(46, 137, 255)'}}>{elm.text}</T.CMX>
+      if (elm.type === 'plain') return <T.CMX key={myKey} color={'rgb(0, 0, 0)'}>{elm.text}</T.CMX>;
+      if (elm.type === 'mention') return <T.CMX key={myKey} onPress={onPress} style={{color: 'rgb(46, 137, 255)'}}>{elm.text}</T.CMX>;
 
-      /**
-       *
-       *
-       *
-       */
+
       function onPress() {
         navigation.push('Profile', elm.data);
       }
-    };
+    }
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Mention(props) {
 
   return null;
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.InlineContainer = styled.Text`

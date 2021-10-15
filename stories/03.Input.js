@@ -7,11 +7,7 @@ import * as T from '../src/components/Typography';
 import Input from '../src/components/Input';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -22,11 +18,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`

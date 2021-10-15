@@ -7,11 +7,7 @@ import * as T from '../src/components/Typography';
 import * as Imgs from '../src/assets/example/_index.js';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -20,11 +16,7 @@ export default function CurrentStory() {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getImg(name) {
 
     return (
@@ -41,26 +33,18 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   one: {
     height: 100,
     width: 100,
     borderRadius: 50,
-    marginBottom: 10
-  }
+    marginBottom: 10,
+  },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.ScrollView.attrs(() => ({
@@ -68,7 +52,7 @@ S.Container = styled.ScrollView.attrs(() => ({
     flexDirection: 'row',
     alignItems: 'flex-start',
     flexWrap: 'wrap',
-  }]
+  }],
 }))`
   flex: 1;
   margin-top: 50px;

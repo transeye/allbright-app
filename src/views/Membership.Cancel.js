@@ -9,7 +9,7 @@ import dayjs from 'dayjs';
 
 import config from '../../config';
 import * as u from '../utils';
-import * as f from '../utils/firebase'
+import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -17,19 +17,11 @@ import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 
 
-/**
- *
- *
- *
- */
+
 export default function MembershipCancel(props) {
 
   const nav = Navi.useNavigation();
@@ -70,11 +62,7 @@ export default function MembershipCancel(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onClubCancel() {
 
     return (
@@ -96,11 +84,7 @@ export default function MembershipCancel(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onInit() {
 
     const stripeId = userState?.stripeCustomerId;
@@ -109,11 +93,7 @@ export default function MembershipCancel(props) {
     return setCurrPayInfo(currPayInfo);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onCancel() {
 
     const products = currPayInfo.data.map(elm => elm.product);
@@ -121,7 +101,7 @@ export default function MembershipCancel(props) {
     if (R.isEmpty(subscriptions)) return;
 
     setIsLoading(true);
-    const payload = { user: userState.id, subscriptions, time: dayjs().unix(), reason: value }
+    const payload = { user: userState.id, subscriptions, time: dayjs().unix(), reason: value };
     const URL_PATHS = subscriptions.map(elm => `${config.BASE_PATH}/api/stripe/cancel?subscription_id=${elm}`);
     await u.mapAsync(URL_PATHS, async url => await fetch(url));
     await f.create('membership_cancel', u.getRandomStr(28), payload);
@@ -131,11 +111,7 @@ export default function MembershipCancel(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

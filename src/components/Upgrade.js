@@ -14,22 +14,14 @@ import LogoImage from '../assets/images/allbright-a.png';
 import Button from './Button';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 const VERSION = DeviceInfo.getVersion();
 const BUILD = DeviceInfo.getBuildNumber();
 const APP_NUM = VERSION + '.' + BUILD;
 
 
-/**
- *
- *
- *
- */
+
 export default function Upgrade() {
 
   const [ currUrl, setCurrUrl ] = React.useState();
@@ -64,16 +56,12 @@ export default function Upgrade() {
     </Modal>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onCheck() {
 
     const settings = await f.getOutAuth('settings', 'upgrade');
     const currSettings = settings[Platform.OS] || {};
-    const isNotForce = !currSettings?.isForce
+    const isNotForce = !currSettings?.isForce;
     const isSameVersion = currSettings?.version === APP_NUM;
     if (isNotForce || isSameVersion) return;
 
@@ -81,11 +69,7 @@ export default function Upgrade() {
     setCurrUrl(currSettings.url);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onUpgrade() {
 
     Linking.openURL(currUrl);
@@ -93,11 +77,7 @@ export default function Upgrade() {
 }
 
 
-/**
- *
- *
- *
- */
+
 function Background(props) {
 
   return (
@@ -116,11 +96,7 @@ function Background(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

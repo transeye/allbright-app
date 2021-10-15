@@ -6,19 +6,11 @@ import * as T from '../src/components/Typography';
 import Header, { BasicHeader } from '../src/components/Header';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 function Example() {
 
   return (
@@ -30,11 +22,7 @@ function Example() {
   );
 }
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -45,11 +33,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

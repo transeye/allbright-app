@@ -1,20 +1,14 @@
 import React from 'react';
-import styled from 'styled-components/native';
-import * as Nav from '@react-navigation/native';
 import * as Notifications from 'expo-notifications';
 
 
-/**
- *
- *
- *
- */
+
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
     shouldPlaySound: false,
-    shouldSetBadge: false
-  })
+    shouldSetBadge: false,
+  }),
 });
 
 
@@ -34,11 +28,7 @@ export default function Notification(props) {
   React.useEffect(onReadyMount, [props.isReadyRef]);
   return null;
 
-  /**
-   *
-   *
-   *
-   */
+
   function onReadyMount() {
 
     // console.log(`props.navRef.current`, props.navRef.current);
@@ -47,22 +37,14 @@ export default function Notification(props) {
     Notifications.addNotificationReceivedListener(onReceive);
     Notifications.addNotificationResponseReceivedListener(onResponse);
 
-    /**
-     *
-     *
-     *
-     */
+
     function onReceive(...args) {
-      console.log(`onReceive:args`, args);
+      console.log('onReceive:args', args);
     }
 
-    /**
-     *
-     *
-     *
-     */
+
     function onResponse(...args) {
-      console.log(`onResponse:args`, args);
+      console.log('onResponse:args', args);
     }
   }
 }

@@ -12,11 +12,7 @@ import Button from '../components/Button';
 import Input from '../components/Input';
 
 
-/**
- *
- *
- *
- */
+
 export function Background(props) {
 
   return (
@@ -35,11 +31,7 @@ export function Background(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Welcome(props) {
 
   const nav = props.navigation;
@@ -73,22 +65,14 @@ export function Welcome(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onContinue() {
     nav.navigate('On.Goals');
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Goals(props) {
 
   const nav = props.navigation;
@@ -120,22 +104,14 @@ export function Goals(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onContinue() {
     nav.navigate('On.Location');
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Location(props) {
 
   const nav = props.navigation;
@@ -168,22 +144,14 @@ export function Location(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onContinue() {
     props.navigation.navigate('On.UserBio');
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export function UserBio(props) {
 
   const nav = props.navigation;
@@ -215,22 +183,14 @@ export function UserBio(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onContinue() {
     nav.navigate('On.Industry');
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Industry(props) {
 
   const nav = props.navigation;
@@ -263,22 +223,14 @@ export function Industry(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onContinue() {
     nav.navigate('On.Picture');
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Picture(props) {
 
   const nav = props.navigation;
@@ -298,7 +250,7 @@ export function Picture(props) {
         </T.H1B>
       </S.InnerContainer>
       <S.SubContainer>
-        <Button onPress={onContinue} isWhite={true}>
+        <Button isWhite={true}>
           CONTINUE
         </Button>
       </S.SubContainer>
@@ -307,11 +259,7 @@ export function Picture(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 function Progress(props) {
 
   return (
@@ -327,11 +275,7 @@ function Progress(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.SuperContainer = styled.View`

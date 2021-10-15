@@ -3,11 +3,7 @@ import dayjs from 'dayjs';
 import config from '../../config';
 
 
-/**
- *
- *
- *
- */
+
 const CLUB_PROD = [
   'prod_HEaURaZeK9OAi0', // Club Digital Subscription
   'prod_IFg37V0wvkyh1h', // Club Membership (Web Funnel)
@@ -21,11 +17,7 @@ const CLUB_PROD = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 export const onCheckIsPaying = async (userState) => {
 
   /**
@@ -52,14 +44,10 @@ export const onCheckIsPaying = async (userState) => {
   if (!stripeInfo?.data?.length) return false;
   const [ subscription ] = stripeInfo.data;
   return subscription.current_period_end > dayjs().unix();
-}
+};
 
 
-/**
- *
- *
- *
- */
+
 export const onCheckIsClub = async (userState) => {
 
   if (!userState?.stripeCustomerId) return false;
@@ -73,4 +61,4 @@ export const onCheckIsClub = async (userState) => {
   const isClub = products.some(currProd => CLUB_PROD.includes(currProd));
   const isActive = stats.some(currStatus => currStatus);
   return isClub && isActive;
-}
+};

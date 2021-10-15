@@ -3,11 +3,7 @@ import PropTypes from 'prop-types';
 import { Animated, Dimensions, Modal, PanResponder, Platform, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 
-/**
- *
- *
- *
- */
+
 const WINDOW_HEIGHT = Dimensions.get('window').height;
 const WINDOW_WIDTH = Dimensions.get('window').width;
 const DRAG_DISMISS_THRESHOLD = 150;
@@ -15,11 +11,7 @@ const STATUS_BAR_OFFSET = (Platform.OS === 'android' ? -25 : 0);
 const isIOS = Platform.OS === 'ios';
 
 
-/**
- *
- *
- *
- */
+
 export default class LightboxOverlay extends React.Component {
 
   static defaultProps = {
@@ -51,22 +43,22 @@ export default class LightboxOverlay extends React.Component {
       onPanResponderMove: Animated.event([null, { useNativeDriver: true, dy: this.state.pan }]),
       onPanResponderTerminationRequest: (evt, gestureState) => true,
       onPanResponderRelease: (evt, gestureState) => {
-        if(Math.abs(gestureState.dy) > DRAG_DISMISS_THRESHOLD) {
+        if (Math.abs(gestureState.dy) > DRAG_DISMISS_THRESHOLD) {
           this.setState({
             isPanning: false,
             target: {
               y: gestureState.dy,
               x: gestureState.dx,
-              opacity: 1 - Math.abs(gestureState.dy / WINDOW_HEIGHT)
-            }
+              opacity: 1 - Math.abs(gestureState.dy / WINDOW_HEIGHT),
+            },
           });
           this.close();
-        } else {
+        } else
           Animated.spring(
             this.state.pan,
             { toValue: 0, ...this.props.springConfig }
           ).start(() => { this.setState({ isPanning: false }); });
-        }
+
       },
     });
   }
@@ -77,16 +69,12 @@ export default class LightboxOverlay extends React.Component {
   }
 
   componentWillReceiveProps(props) {
-    if(this.props.isOpen != props.isOpen && props.isOpen) {
+    if (this.props.isOpen != props.isOpen && props.isOpen)
       this.open();
-    }
+
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   render() {
 
     const {
@@ -113,7 +101,7 @@ export default class LightboxOverlay extends React.Component {
 
     let dragStyle;
 
-    if(isPanning) {
+    if (isPanning) {
       dragStyle = { top: this.state.pan };
       lightboxOpacityStyle.opacity = this.state.pan.interpolate({
         inputRange: [-WINDOW_HEIGHT, 0, WINDOW_HEIGHT],
@@ -145,14 +133,14 @@ export default class LightboxOverlay extends React.Component {
       </Animated.View>
     );
 
-    if (this.props.navigator) {
+    if (this.props.navigator)
       return (
         <View>
           {background}
           {content}
         </View>
       );
-    }
+
 
     return (
       <Modal
@@ -166,11 +154,7 @@ export default class LightboxOverlay extends React.Component {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   open = () => {
 
     this.state.pan.setValue(0);
@@ -203,11 +187,7 @@ export default class LightboxOverlay extends React.Component {
 }
 
 
-/**
- *
- *
- *
- */
+
 const styles = StyleSheet.create({
   background: {
     position: 'absolute',

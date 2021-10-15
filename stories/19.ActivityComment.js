@@ -5,11 +5,7 @@ import * as Utils from './_utils';
 import ActivityComment from '../src/components/ActivityComment';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   const subProps = Utils.getActivityPost();
@@ -22,11 +18,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.ScrollView`

@@ -19,19 +19,11 @@ import CourseCard from '../components/Course.Card';
 import SubMode from '../components/SubMode';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 
 
-/**
- *
- *
- *
- */
+
 const OPTS_A = [
   'All Courses',
   'Diversity & Inclusion',
@@ -48,11 +40,7 @@ const OPTS_A = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 const OPTS_B = [
   'All Tourse Types',
   'Short Courses',
@@ -60,11 +48,7 @@ const OPTS_B = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 export default function Courses(props) {
 
   const nav = Nav.useNavigation();
@@ -101,11 +85,7 @@ export default function Courses(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInnerContent() {
 
     const currWinA = [0, currOff.a];
@@ -135,11 +115,7 @@ export default function Courses(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onClear() {
 
     return RN.unstable_batchedUpdates(() => {
@@ -169,11 +145,7 @@ export default function Courses(props) {
     setIsLoading(false);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetCourses() {
 
     const maybeCache = await AsyncStorage.getItem(c.CACHE_COURSES);
@@ -191,22 +163,14 @@ export default function Courses(props) {
     await AsyncStorage.setItem(c.CACHE_COURSES, writeCache);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getCourse(elm) {
 
     const subProps = { key: elm?.sys?.id, ...elm };
     return <CourseCard {...subProps} />;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getCollection(elm) {
 
     const onPress = () => nav.navigate('Courses.Collection', elm);
@@ -228,11 +192,7 @@ export default function Courses(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function ModeFilter(props) {
 
   const initOpts = props.opts ?? [OPTS_A[0], OPTS_B[0]];
@@ -270,11 +230,7 @@ export function ModeFilter(props) {
     </Modal>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onSearch() {
 
     const byExclude = e => ![OPTS_A[0], OPTS_B[0]].includes(e);
@@ -284,11 +240,7 @@ export function ModeFilter(props) {
     props.setOpts(currOpts);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getOption(elm) {
 
     const isSelect = opts.includes(elm);
@@ -304,11 +256,7 @@ export function ModeFilter(props) {
       </SA.Option>
     );
 
-    /**
-     *
-     *
-     *
-     */
+
     function onChange(prev) {
       const noElm = e => e !== elm;
       if (!prev.includes(elm)) return prev.concat(elm);
@@ -318,22 +266,14 @@ export function ModeFilter(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
-  img: { height: 380 }
+  img: { height: 380 },
 });
 
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -345,8 +285,8 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
     paddingTop: 10,
-    paddingBottom: 60
-  }]
+    paddingBottom: 60,
+  }],
 }))`
 `;
 
@@ -413,11 +353,7 @@ S.InfoContainer = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SA = {};
 
 SA.Container = styled.View`
@@ -455,8 +391,8 @@ SA.TouchClose = styled.TouchableOpacity`
 
 SA.ScrollView = styled.ScrollView.attrs(p => ({
   contentContainerStyle: [{
-    paddingHorizontal: 15
-  }]
+    paddingHorizontal: 15,
+  }],
 }))`
 `;
 

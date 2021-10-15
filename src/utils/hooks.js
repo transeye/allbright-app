@@ -1,8 +1,4 @@
-/**
- *
- *
- *
- */
+
 import React from 'react';
 import RN, { AppState } from 'react-native';
 import * as Recoil from 'recoil';
@@ -14,26 +10,17 @@ import * as R from 'ramda';
 import dayjs from 'dayjs';
 
 import config from '../../config';
-import * as u from './index';
 import * as c from '../constants';
 import * as s from '../utils/stream';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
 
 
-/**
- *
- *
- *
- */
+
 dayjs.extend(calendar);
 
 
-/**
- *
- *
- *
- */
+
 const TIME_ONLINE = {
   sameDay: '[last seen today at] HH:mm',
   lastDay: '[last seen yesterday at] HH:mm',
@@ -42,11 +29,7 @@ const TIME_ONLINE = {
 };
 
 
-/**
- *
- *
- *
- */
+
 export function useAppState() {
 
   const appStateRef = React.useRef(AppState.currentState);
@@ -54,20 +37,13 @@ export function useAppState() {
   React.useEffect(onAttach, []);
   return appState;
 
-  /**
-   *
-   *
-   *
-   */
+
   function onAttach() {
 
     AppState.addEventListener('change', onChange);
     return () => AppState.removeEventListener('change', onChange);
 
-    /**
-     *
-     *
-     */
+
     function onChange(nextState) {
 
       const isHidden = appStateRef.current.match(/inactive|background/);
@@ -79,11 +55,7 @@ export function useAppState() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function useGetInfoUsers(ids) {
 
   const connIds = Recoil.useRecoilValue(A.connIds);
@@ -95,11 +67,7 @@ export function useGetInfoUsers(ids) {
   const onNext = () => setCurrWindow(currWin => currWin + 50);
   return [ (subUsers || users), onSearch, onNext ];
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getUsers() {
 
     const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
@@ -110,11 +78,7 @@ export function useGetInfoUsers(ids) {
     setUsers(prev => (prev ?? []).concat(data));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSearcher() {
 
     if (!users) return;
@@ -122,11 +86,7 @@ export function useGetInfoUsers(ids) {
     return new Searcher(users, {keySelector: maybeName, threshold: 0.5});
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onSearch(name) {
 
     if (!name) return setSubUsers(undefined);
@@ -159,23 +119,15 @@ export function useWatchChannel(opts) {
   React.useEffect(() => { onInitChannel(); }, []);
   React.useEffect(onAttach, [channel]);
 
-  /**
-   *
-   *
-   *
-   */
+
   return {
     isTyping,
     onlineStatus,
     channel,
-    messages
+    messages,
   };
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onInitChannel() {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
@@ -188,11 +140,7 @@ export function useWatchChannel(opts) {
     RN.unstable_batchedUpdates(() => { onParseState(state); setChannel(currChannel); });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onAttach() {
 
     if (!channel) return; // wait to load
@@ -209,22 +157,14 @@ export function useWatchChannel(opts) {
       channel.off('message.new', onNewMessage);
     };
 
-    /**
-     *
-     *
-     *
-     */
+
     function onNewMessage(evt) { setMessages(prev => prev.concat(toChatPaneFormat(evt.message))); }
     function onTypingStart(evt) { evt.user.id !== userState.id && setIsTyping(true); }
     function onTypingStop(evt) { setIsTyping(false); }
     function onPresence(evt) { onParseState({members: [evt]}); }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onParseState(currState) {
 
     const [ { user } ] = currState.members.filter(e => e.user.id !== userState.id);
@@ -234,10 +174,7 @@ export function useWatchChannel(opts) {
     setOnlineStatus(dayjs(user.created_at).calendar(null, TIME_ONLINE));
   }
 
-  /**
-   *
-   *
-   */
+
   function toChatPaneFormat(raw) {
 
     return {
@@ -251,12 +188,8 @@ export function useWatchChannel(opts) {
 }
 
 
-/**
- *
- *
- *
- */
-export function useStreamFeed(name, id, topOpts={}) {
+
+export function useStreamFeed(name, id, topOpts = {}) {
 
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ data, setData ] = React.useState();
@@ -265,11 +198,7 @@ export function useStreamFeed(name, id, topOpts={}) {
   React.useEffect(onAttach, [client]);
   return { isLoading, store: data, onRefresh: onGetInitData, onNext, client };
 
-  /**
-   *
-   *
-   *
-   */
+
   function onAttach() {
 
     if (!client) return;
@@ -277,20 +206,12 @@ export function useStreamFeed(name, id, topOpts={}) {
     currBase.subscribe(onGetInitData).then(onSuccess, onError);
     return () => currBase.unsubscribe();
 
-    /**
-     *
-     *
-     *
-     */
+
     function onSuccess() {}
     function onError() {}
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetInitData() {
 
     setIsLoading(true);
@@ -312,11 +233,7 @@ export function useStreamFeed(name, id, topOpts={}) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onNext() {
 
     const currClient = await s.connect();
@@ -329,22 +246,14 @@ export function useStreamFeed(name, id, topOpts={}) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function useFireDoc(col, id) {
 
   const [ data, setData ] = React.useState();
   React.useEffect(onAttach, []);
   return data;
 
-  /**
-   *
-   *
-   *
-   */
+
   function onAttach() {
 
     const ref = f.firestore().collection(col).doc(id);
@@ -354,22 +263,14 @@ export function useFireDoc(col, id) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function usePinActivities() {
 
   const [ activities, setActivities ] = React.useState();
   React.useEffect(() => { onFetch(); }, []);
   return activities;
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onFetch() {
 
     const client = await s.connect();
@@ -384,11 +285,7 @@ export function usePinActivities() {
     setActivities(currRes.map((e, i) => R.merge(e, arrReactions[i])));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getReactionSummary(reactions) {
 
     const latest_reactions = reactions?.results?.reduce(byTypeGroup, {});
@@ -396,11 +293,7 @@ export function usePinActivities() {
     return { reaction_counts, latest_reactions };
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function byTypeGroup(acc, elm) {
 
     if (acc[elm.kind]) {
@@ -412,11 +305,7 @@ export function usePinActivities() {
     return acc;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function byTypeCount(acc, elm) {
 
     if (acc[elm.kind]) {
@@ -429,11 +318,7 @@ export function usePinActivities() {
   }
 }
 
-/**
- *
- *
- *
- */
+
 export function useToggleEdit(collection, docId) {
 
   const [userState, setUserState] = Recoil.useRecoilState(A.userState);
@@ -441,11 +326,7 @@ export function useToggleEdit(collection, docId) {
 
   return [isAppended, onToggle];
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onToggle() {
 
     const arrayFn = isAppended ? 'removeAllFromArray' : 'appendMissingElements';

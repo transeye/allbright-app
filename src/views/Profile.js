@@ -22,20 +22,12 @@ import ImageInitials from '../components/ImageInitials';
 import Example from '../assets/images/41.png';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 const IMG_HEIGHT = 100;
 
 
-/**
- *
- *
- *
- */
+
 const SECTIONS = [
   { key: 'bio',           txt: 'About Me'                       },
   { key: 'jobTitle',      txt: 'Job Title'                      },
@@ -50,11 +42,7 @@ const SECTIONS = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 export default function Profile(props) {
 
   const nav = Navi.useNavigation();
@@ -100,16 +88,12 @@ export default function Profile(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSection(acc, elm, idx) {
 
     if (!currInfo[elm?.key]) return acc;
 
-    if (elm.key === 'goals') {
+    if (elm.key === 'goals')
       acc.push(
         <S.Section key={elm.key}>
           <T.XS>{elm.txt}</T.XS>
@@ -118,7 +102,7 @@ export default function Profile(props) {
           </SO.Container>
         </S.Section>
       );
-    } else {
+     else {
 
       const subProps = {opacity: 1};
       if (elm.onPress) subProps.onPress = () => elm.onPress(currInfo[elm.key]);
@@ -136,11 +120,7 @@ export default function Profile(props) {
     return acc;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getOption(elm) {
 
     return (
@@ -149,34 +129,22 @@ export default function Profile(props) {
           {elm}
         </T.CMX>
       </SO.Option>
-    )
+    );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onInit() {
 
     const data = await f.get('users', params.id);
     setCurrInfo(data);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onBack() {
     props.navigation.goBack();
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onOptions() {
 
     const otps = {
@@ -193,28 +161,20 @@ export default function Profile(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   image: {
     width: '100%',
     height: IMG_HEIGHT,
     borderTopLeftRadius: 10,
-    borderTopRightRadius: 10
+    borderTopRightRadius: 10,
   },
   btn: { flex: 1 },
   sml: { width: 50 },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -227,8 +187,8 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
     paddingHorizontal: 15,
-    paddingBottom: 80
-  }]
+    paddingBottom: 80,
+  }],
 }))`
 `;
 
@@ -289,11 +249,7 @@ S.ConnectButton = styled(ConnectButton)`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SO = {};
 
 SO.Container = styled.View`

@@ -2,11 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 
 
-/**
- *
- *
- *
- */
+
 export const H1 = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -17,11 +13,7 @@ export const H1 = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const H1B = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -33,11 +25,7 @@ export const H1B = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const H1C = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -48,11 +36,7 @@ export const H1C = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const H2 = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -63,11 +47,7 @@ export const H2 = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const H3 = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -79,11 +59,7 @@ export const H3 = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const H4 = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -95,11 +71,7 @@ export const H4 = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const B1 = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -109,11 +81,7 @@ export const B1 = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const B4 = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -124,29 +92,21 @@ export const B4 = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const C = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
   font-size: 12px;
   line-height: 15px;
   letter-spacing: 1px;
-  font-weight: ${p => p.weight || "bold"};
+  font-weight: ${p => p.weight || 'bold'};
   color: ${p => p.color || p.theme.txt.primo};
   opacity: ${p => p.opacity ?? 1};
   ${p => p.textAlign && `textAlign: ${p.textAlign}`}
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const CMX = styled.Text`
   /* font-family: 'HK Grotesk'; */
   /* letter-spacing: 1px; */
@@ -159,11 +119,7 @@ export const CMX = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const CM = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -176,21 +132,13 @@ export const CM = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const CMB = styled(CM)`
   font-weight: bold;
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const CS = styled.Text`
   flex-shrink: 1;
   /* font-family: 'HK Grotesk'; */
@@ -203,21 +151,13 @@ export const CS = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const CSB = styled(CS)`
   font-weight: bold;
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const CL = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -229,11 +169,7 @@ export const CL = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const CXL = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -246,11 +182,7 @@ export const CXL = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const XS = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
@@ -263,11 +195,7 @@ export const XS = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const I = styled.Text`
   font-style: normal;
   font-weight: bold;
@@ -276,11 +204,7 @@ export const I = styled.Text`
 `;
 
 
-/**
- *
- *
- *
- */
+
 export const Y = styled.Text`
   font-family: 'HK Grotesk';
   font-weight: ${p => p?.weight ?? 'normal'};

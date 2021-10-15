@@ -1,32 +1,17 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import RN, { RefreshControl, FlatList } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Navi from '@react-navigation/native';
-import { Settings } from 'react-native-fbsdk-next';
 import * as R from 'ramda';
 
-import * as c from '../constants';
-import * as firebase from '../utils/firebase';
-import config from '../../config';
-import * as stream from '../utils/stream'
 import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
-import * as T from '../components/Typography';
 import WhatsYourMind from '../components/WhatsYourMind';
 import { Placeholders } from '../components/ActivityLoading';
 import Activity from '../components/Activity';
-import SisterBanner from '../components/SisterBanner';
 import ToDoCheckList from '../components/ToDoCheckList';
 
 
-/**
- *
- *
- *
- *
- */
-export default function Feed(props) {
+
+export default function Feed() {
 
   const pinActivities = H.usePinActivities();
   const { store, isLoading, onRefresh, onNext } = H.useStreamFeed('public', 'base');
@@ -46,11 +31,7 @@ export default function Feed(props) {
     />
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function renderHeader() {
 
     return (
@@ -63,11 +44,7 @@ export default function Feed(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getCurrActivities() {
 
     if (isLoading || !pinActivities || !store?.results) return [];
@@ -76,12 +53,8 @@ export default function Feed(props) {
     return pinActivities?.concat(currStore);
   }
 
-  /**
-   *
-   *
-   *
-   */
-  function renderItem(elm, idx) {
+
+  function renderItem(elm) {
 
     // if (idx > 0 && idx % 2 === 0) {
     //   acc.push(<FeedCarousel key={idx} />);
@@ -93,19 +66,15 @@ export default function Feed(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 
-S.FlatList = styled.FlatList.attrs(p => ({
+S.FlatList = styled.FlatList.attrs(() => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
-    paddingTop: 0
-  }]
+    paddingTop: 0,
+  }],
 }))`
   flex: 1;
 `;

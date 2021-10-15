@@ -136,7 +136,7 @@ export default function Groups(props) {
         <U.Space height={5} />
         <T.CSB>{elm?.name}</T.CSB>
       </S.MyGroupContainer>
-    );å
+    );
 
     /**
      *

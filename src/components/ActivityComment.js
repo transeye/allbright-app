@@ -1,24 +1,18 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { StyleSheet } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import updateLocalePlugin from 'dayjs/plugin/updateLocale';
 import relativeTimePlugin from 'dayjs/plugin/relativeTime';
 import dayjs from 'dayjs';
 
 import * as A from '../atoms';
-import * as U from './Utils';
 import * as T from './Typography';
 import ImageInitials from './ImageInitials';
 import { TinyButton } from './Button';
 
 
-/**
- *
- *
- *
- */
+
 dayjs.extend(updateLocalePlugin);
 dayjs.extend(relativeTimePlugin);
 
@@ -46,11 +40,7 @@ const relativeTime = {
 };
 
 
-/**
- *
- *
- *
- */
+
 export default function ActivityComment(props) {
 
   const currAtom = A.onActivityWithId(props.id);
@@ -64,11 +54,7 @@ export default function ActivityComment(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getComment(elm) {
 
     const setCurrReply = props.setCurrReply;
@@ -78,23 +64,17 @@ export default function ActivityComment(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Comment(props) {
 
   dayjs.updateLocale('en', {relativeTime});
   const nav = Navi.useNavigation();
   const [ isView, setIsView ] = React.useState(false);
   const replies = props.latest_children?.reply;
-  const likes = props.latest_children?.like;
   const time = dayjs(props.created_at).fromNow(true);
   const actor = {...props.user, ...props.user.data};
   const onProfile = () => nav.push('Profile', actor);
   const numReplies = replies?.length;
-  const numLikes = likes?.length;
 
   return (
     <S.InnerContainer>
@@ -115,11 +95,7 @@ export function Comment(props) {
     </S.InnerContainer>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getMaybeMore() {
 
     if (isView) return replies?.map(getReply);
@@ -134,22 +110,14 @@ export function Comment(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getReply(elm) {
 
     const subProps = {key: elm.id, ...elm};
     return <Reply {...subProps} />;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onStartReply() {
 
     if (!props.setCurrReply) return;
@@ -158,11 +126,7 @@ export function Comment(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Reply(props) {
 
   const nav = Navi.useNavigation();
@@ -183,11 +147,7 @@ export function Reply(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -231,11 +191,7 @@ S.TinyButton = styled(TinyButton)`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SR = {};
 
 SR.Container = styled.View`
@@ -251,11 +207,7 @@ SR.InnerInfo = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const TT = {};
 
 TT.C = styled(T.C)`

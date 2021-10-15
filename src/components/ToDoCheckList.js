@@ -18,19 +18,11 @@ import * as A from '../atoms';
 import SubMode from './SubMode';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 
 
-/**
- *
- *
- *
- */
+
 const SECTIONS = [
   {
     title: 'Enable Notifications',
@@ -51,15 +43,11 @@ const SECTIONS = [
     title: 'Start an Academy Course',
     sub: 'Be at the top of your game with our extensive range of world-class courses.',
     tick: 'academy',
-  }
+  },
 ];
 
 
-/**
- *
- *
- *
- */
+
 const PROFILE_KEYS = [
   'bio',
   'jobTitle',
@@ -73,11 +61,7 @@ const PROFILE_KEYS = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 export default function ToDoCheckList(props) {
 
   const nav = Navi.useNavigation();
@@ -119,11 +103,7 @@ export default function ToDoCheckList(props) {
     </React.Fragment>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSection(elm, idx) {
 
     const isDone = dones.includes(elm.tick);
@@ -141,11 +121,7 @@ export default function ToDoCheckList(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
    function onCheckDone() {
 
     const currDones = [];
@@ -156,11 +132,7 @@ export default function ToDoCheckList(props) {
     return currDones;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onPressType(currTick) {
 
     return () => {
@@ -171,11 +143,7 @@ export default function ToDoCheckList(props) {
     };
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGoConnect() {
 
     setIsOpen(false);
@@ -183,11 +151,7 @@ export default function ToDoCheckList(props) {
     nav.navigate('Connect');
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onProfile() {
 
     setIsOpen(false);
@@ -195,11 +159,7 @@ export default function ToDoCheckList(props) {
     nav.navigate('Profile.Edit');
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGoAcademy() {
 
     setIsOpen(false);
@@ -207,11 +167,7 @@ export default function ToDoCheckList(props) {
     nav.navigate('Academy');
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onNotifications() {
 
     const opts = { ios: { allowAlert: true, allowBadge: true, allowSound: true, allowAnnouncements: true } };
@@ -219,11 +175,7 @@ export default function ToDoCheckList(props) {
     if (resAction.granted) return onPushToken();
     return onShowDenyMessage();
 
-    /**
-     *
-     *
-     *
-     */
+
     async function onPushToken() {
 
       const { data, type } = await Notifications.getDevicePushTokenAsync();
@@ -240,11 +192,11 @@ export default function ToDoCheckList(props) {
                 fields: {
                   data: { stringValue: data },
                   type: { stringValue: type },
-                }
-              }
-            }]
-          }
-        }]
+                },
+              },
+            }],
+          },
+        }],
       };
 
       const client = StreamChat.getInstance(config.STREAM_PUBLIC);
@@ -255,22 +207,14 @@ export default function ToDoCheckList(props) {
     }
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onShowDenyMessage() {
 
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`

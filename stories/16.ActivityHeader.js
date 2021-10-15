@@ -5,19 +5,11 @@ import * as Utils from './_utils';
 import ActivityHeader from '../src/components/ActivityHeader';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 function Wrapper(props) {
 
   const subProps = Utils.getActivityPost();
@@ -30,11 +22,7 @@ function Wrapper(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -45,11 +33,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

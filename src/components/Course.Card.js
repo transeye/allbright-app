@@ -16,11 +16,7 @@ import * as T from '../components/Typography';
 import Button from '../components/Button';
 
 
-/**
- *
- *
- *
- */
+
 export default function CourseCard(props) {
 
   const nav = Navi.useNavigation();
@@ -63,11 +59,7 @@ export default function CourseCard(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onBookMark() {
 
     const hasAlreadyMark = marks?.find(elm => elm.sys.id === props.sys.id);
@@ -78,21 +70,13 @@ export default function CourseCard(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
-  img: { width: '100%', height: 190 }
+  img: { width: '100%', height: 190 },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`

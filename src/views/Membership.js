@@ -16,11 +16,7 @@ import * as T from '../components/Typography';
 import { BasicHeader } from '../components/Header';
 
 
-/**
- *
- *
- *
- */
+
 export default function Membership(props) {
 
   const nav = Navi.useNavigation();
@@ -65,65 +61,53 @@ export default function Membership(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInnerContent() {
 
     const onSubscribe = () => nav.navigate('Subscribe');
     const onAppleManage = () => Linking.openURL('itms-apps://apps.apple.com/account/subscriptions');
     const onCancel = () => nav.navigate('Membership.Cancel');
 
-    if (isCancel) {
+    if (isCancel)
       return null;
-    }
 
-    if (!currPayInfo) {
+
+    if (!currPayInfo)
       return (
         <S.TouchSection onPress={onSubscribe}>
           <T.C>JOIN ALLBRIGHT DIGITAL</T.C>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );
-    }
 
-    if (currPayInfo.provider === 'ios') {
+
+    if (currPayInfo.provider === 'ios')
       return (
         <S.TouchSection onPress={onAppleManage}>
           <T.C>MANAGE SUBSCRIPTION</T.C>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );
-    }
 
-    if (currPayInfo.provider === 'stripe') {
+
+    if (currPayInfo.provider === 'stripe')
       return (
         <S.TouchSection onPress={onCancel}>
           <T.C>CANCEL MEMBERSHIP</T.C>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );
-    }
+
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onPressAction() {
 
     if (!userState.isPaid) return nav.navigate('Subscribe');
     return nav.navigate('Membership.Cancel');
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onInit() {
 
     const revId = userState?.pg ? `production-${userState?.pg}` : userState?.id;
@@ -138,37 +122,29 @@ export default function Membership(props) {
     if (!R.isEmpty(stripeInfo?.data)) return onStripeInfo(stripeInfo);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onApplePay(info) {
 
-    if (info.allPurchasedProductIdentifiers.includes('APPSTORE_DIGITAL_QUARTERLY')) {
+    if (info.allPurchasedProductIdentifiers.includes('APPSTORE_DIGITAL_QUARTERLY'))
       return setCurrPayInfo({
         provider: 'ios',
         type: 'Digital Membership',
         recurrence: 'Quarterly (Every 3 Months)',
-        nextPay: dayjs(info.latestExpirationDate).format('DD/MM/YY')
+        nextPay: dayjs(info.latestExpirationDate).format('DD/MM/YY'),
       });
-    }
 
-    if (info.allPurchasedProductIdentifiers.includes('APPSTORE_DIGITAL_YEARLY')) {
+
+    if (info.allPurchasedProductIdentifiers.includes('APPSTORE_DIGITAL_YEARLY'))
       return setCurrPayInfo({
         provider: 'ios',
         type: 'Digital Membership',
         recurrence: 'Annualy',
-        nextPay: dayjs(info.latestExpirationDate).format('DD/MM/YY')
+        nextPay: dayjs(info.latestExpirationDate).format('DD/MM/YY'),
       });
-    }
+
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onStripeInfo(info) {
 
     const [ subscription ] = info.data;
@@ -181,11 +157,7 @@ export default function Membership(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

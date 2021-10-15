@@ -9,11 +9,7 @@ import * as T from '../components/Typography';
 import EventCard from '../components/Event.Card';
 
 
-/**
- *
- *
- *
- */
+
 export default function OnDemand(props) {
 
   const [ isRefresh, setIsRefresh ] = React.useState(false);
@@ -28,44 +24,28 @@ export default function OnDemand(props) {
     </S.ScrollView>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetEvents() {
 
     const data = await f.onFetchOnDemandEvents();
     setEvents(data.sort(byTime));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onRefresh() {
 
     const data = await f.onFetchOnDemandEvents();
     setEvents(data.sort(byTime));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function byTime(a, b) {
     return Number(b.startTime) - Number(a.startTime);
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.ScrollView = styled.ScrollView.attrs(p => ({

@@ -1,43 +1,18 @@
-/**
- *
- *
- *
- */
+
 import React from 'react';
 import * as Recoil from 'recoil';
 import { Easing } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
-import styled from 'styled-components/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 
-
-/**
- *
- *
- *
- */
 import * as Atoms from '../atoms';
 
-
-/**
- *
- *
- *
- */
 import * as I from '../components/Icons';
-import * as T from '../components/Typography';
-import Button from '../components/Button';
-import Header, { BasicHeader, getHeader } from '../components/Header';
+import { getHeader } from '../components/Header';
 import TabsHeader from '../components/TabsHeader';
 
-
-/**
- *
- *
- *
- */
 import AppStart from './AppStart';
 import Register from './Register';
 import * as On from './Onboarding';
@@ -70,7 +45,6 @@ import ConnectList from './Connect.List';
 // import MembersSearch from './Members.Search'; - could delete this component
 import Profile from './Profile';
 import ProfileEdit from './Profile.Edit';
-import Labs from './Labs';
 import Activity from './Activity';
 import Courses from './Courses';
 import CoursesCollection from './Courses.Collection';
@@ -95,11 +69,7 @@ const OnStack = createStackNavigator();
 const NOTCH = DeviceInfo.hasNotch();
 
 
-/**
- *
- *
- *
- */
+
 export default function AppNavigator() {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
@@ -110,11 +80,7 @@ export default function AppNavigator() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function PreAuthStack() {
 
   return (
@@ -126,11 +92,7 @@ export function PreAuthStack() {
     </Stack.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSubProps() {
 
     return {
@@ -140,19 +102,15 @@ export function PreAuthStack() {
         headerShown: false,
         transitionSpec: {
           open:  { animation: 'timing', config: { duration: 200, easing: Easing.out(Easing.poly(4)) } },
-          close: { animation: 'timing', config: { duration: 500, easing: Easing.out(Easing.poly(4)) } }
-        }
+          close: { animation: 'timing', config: { duration: 500, easing: Easing.out(Easing.poly(4)) } },
+        },
       },
     };
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export function OnShortStack() {
 
   return (
@@ -161,11 +119,7 @@ export function OnShortStack() {
     </Stack.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSubProps() {
 
     return {
@@ -175,19 +129,15 @@ export function OnShortStack() {
         headerShown: false,
         transitionSpec: {
           open:  { animation: 'timing', config: { duration: 200, easing: Easing.out(Easing.poly(4)) } },
-          close: { animation: 'timing', config: { duration: 500, easing: Easing.out(Easing.poly(4)) } }
-        }
+          close: { animation: 'timing', config: { duration: 500, easing: Easing.out(Easing.poly(4)) } },
+        },
       },
     };
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export function PostAuthStack() {
 
   return (
@@ -235,20 +185,16 @@ export function PostAuthStack() {
       screenOptions: {
         transitionSpec: {
           open:  { animation: 'timing', config: { duration: 200, easing: Easing.out(Easing.poly(4)) } },
-          close: { animation: 'timing', config: { duration: 500, easing: Easing.out(Easing.poly(4)) } }
-        }
-      }
+          close: { animation: 'timing', config: { duration: 500, easing: Easing.out(Easing.poly(4)) } },
+        },
+      },
     };
   }
 }
 
 
-/**
- *
- *
- *
- */
-export function Onboarding(props) {
+
+export function Onboarding() {
 
   return (
     <OnStack.Navigator {...getSubProps()}>
@@ -261,11 +207,7 @@ export function Onboarding(props) {
     </OnStack.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSubProps() {
 
     return {
@@ -275,20 +217,16 @@ export function Onboarding(props) {
         cardOverlay: On.Background,
         cardStyle: { backgroundColor: 'transparent' },
         cardStyleInterpolator: opts => ({
-          cardStyle: { opacity: opts.current.progress }
-        })
-      }
+          cardStyle: { opacity: opts.current.progress },
+        }),
+      },
     };
   }
 }
 
 
-/**
- *
- *
- *
- */
-export function TabNavigator(props) {
+
+export function TabNavigator() {
 
   return (
     <Tab.Navigator {...subProps()}>
@@ -300,11 +238,7 @@ export function TabNavigator(props) {
     </Tab.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function subProps() {
 
     const size = NOTCH ? 30 : 28;
@@ -316,7 +250,7 @@ export function TabNavigator(props) {
         activeTintColor: 'rgb(6, 189, 182)',
         inactiveTintColor: 'rgb(158, 158, 158)',
         labelStyle: { marginBottom: NOTCH ? 0 : 5 },
-        style: { height: NOTCH ? 80 : 55 }
+        style: { height: NOTCH ? 80 : 55 },
       },
       screenOptions: opts => ({
         tabBarIcon: subOpts => {
@@ -325,19 +259,15 @@ export function TabNavigator(props) {
           if (opts.route.name === 'Home') { subProps.width = (size + 2); subProps.height = (size + 2); }
           if (opts.route.name === 'Connect') { subProps.width = (size + 5); subProps.height = (size + 5); }
           const CurrIcon = I[opts.route.name];
-          return <CurrIcon {...subProps} />
-        }
-      })
+          return <CurrIcon {...subProps} />;
+        },
+      }),
     };
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Home() {
 
   return (
@@ -349,11 +279,7 @@ export function Home() {
     </Top.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSubProps() {
 
     const TABS = [
@@ -373,11 +299,7 @@ export function Home() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Academy() {
 
   return (
@@ -387,16 +309,12 @@ export function Academy() {
     </Top.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSubProps() {
 
     const TABS = [
       'All Courses',
-      'My Courses'
+      'My Courses',
     ];
 
     return {
@@ -407,11 +325,7 @@ export function Academy() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Events() {
 
   return (
@@ -422,11 +336,7 @@ export function Events() {
     </Top.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSubProps() {
 
     const TABS = [
@@ -444,11 +354,7 @@ export function Events() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function EditPart() {
 
   return (
@@ -460,11 +366,7 @@ export function EditPart() {
     </Top.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSubProps() {
 
     const TABS = [

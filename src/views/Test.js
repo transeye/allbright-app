@@ -88,126 +88,78 @@ export default function Test(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onGetColorScheme() {
     const currScheme = Appearance.getColorScheme();
     setColorScheme(currScheme);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onNavigate() {
     navigation.navigate('Events', { screen: 'On-demand'});
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onCheckStripe() {
 
     const currId = userState.stripeCustomerId;
     const CHECK_PAY = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${currId}&status=active`;
-    console.log(`CHECK_PAY`, CHECK_PAY);
+    console.log('CHECK_PAY', CHECK_PAY);
     const isPaid = await (await fetch(CHECK_PAY)).json();
-    console.log(`isPaid`, isPaid);
+    console.log('isPaid', isPaid);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onSchedule() {
     const content = { title: 'Time\'s up!', body: 'Change sides!', sound: 'default' };
     const trigger = { seconds: 10 };
     Notifications.scheduleNotificationAsync({ content, trigger });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onCheckPermission() {
     const data = await Notifications.getPermissionsAsync();
     setCheckInfo(data);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onAskPermission() {
     const opts = { ios: { allowAlert: true, allowBadge: true, allowSound: true, allowAnnouncements: true } };
     const data = await Notifications.requestPermissionsAsync(opts);
     setAskInfo(data);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetDevicePushTokenAsync() {
     const data = await Notifications.getDevicePushTokenAsync();
     setDeviceToken(data);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetExpoPushTokenAsync() {
     const data = await Notifications.getExpoPushTokenAsync();
     setExpoToken(data);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetScheduleAsync() {
     const data = await Notifications.getAllScheduledNotificationsAsync();
     setSchedule(data);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetStorageData() {
 
     const data = await AsyncStorage.getItem(c.USER_INFO);
     setStorageData(JSON.parse(data));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onFinishFalse() {
     await AsyncStorage.setItem(c.IS_ONBOARDING_FINISH, JSON.stringify(false));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onFireStore() {
 
     const data = {okok: 'boom', hello: ['one', 'two', 222]};
@@ -215,11 +167,7 @@ export default function Test(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

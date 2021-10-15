@@ -1,16 +1,6 @@
-/**
- *
- *
- *
- */
 'use strict';
 
 
-/**
- *
- *
- *
- */
 export const USER_INFO = '@USER_INFO';
 export const IS_BOARDING = '@IS_BOARDING';
 export const HAS_WATCH = '@HAS_WATCH';
@@ -24,11 +14,6 @@ export const CHAT_TOKEN = '@CHAT_TOKEN';
 export const FEED_TOKEN = '@FEED_TOKEN';
 
 
-/**
- *
- *
- *
- */
 export const CACHE_FEED = '@CACHE_FEED';
 export const CACHE_CHANNELS = '@CACHE_CHANNELS';
 export const CACHE_GROUPS = '@CACHE_GROUPS';

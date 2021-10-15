@@ -14,19 +14,10 @@ import ActivityHeader from './ActivityHeader';
 import ActivityComment from './ActivityComment';
 import RichText from './RichText';
 
-/**
- *
- *
- *
- */
+
 const {width: WIDTH} = Dimensions.get('window');
 
-/**
- *
- *
- *
- *
- */
+
 export default function Activity(props) {
 
   const nav = Navi.useNavigation();
@@ -69,30 +60,26 @@ export default function Activity(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getImages() {
 
-    const [one, two, tre, ...rest] = urls;
+    const [one, two, tre] = urls;
     const num = urls.length;
 
-    if (num === 1) {
+    if (num === 1)
       return <Image uri={one} />;
-    }
 
-    if (num === 2) {
+
+    if (num === 2)
       return (
         <S.ImagesContainer >
           <Image style={SS.due} resizeMode={'cover'} uri={one} />
           <Image style={SS.due} resizeMode={'cover'} uri={two} />
         </S.ImagesContainer>
       );
-    }
 
-    if (num === 3) {
+
+    if (num === 3)
       return (
         <React.Fragment>
           <Image style={SS.one} resizeMode={'cover'} uri={one} />
@@ -103,16 +90,12 @@ export default function Activity(props) {
           </S.ImagesContainer>
         </React.Fragment>
       );
-    }
+
 
     return null;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getReactionSummary() {
 
     return (
@@ -133,11 +116,7 @@ export default function Activity(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getLikeText() {
 
     const byNotMe = e => e.user_id !== userState.id;
@@ -155,22 +134,14 @@ export default function Activity(props) {
     return `${fullName} and ${count?.like - 1} others`;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSummary() {
     const like = Math.max(activity?.reaction_counts?.like || 0) || undefined;
     const comm = Math.max(activity?.reaction_counts?.comm || 0) || undefined;
     return {like, comm};
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function checkHasMe() {
 
     if (!likes) return false;
@@ -178,11 +149,7 @@ export default function Activity(props) {
     return ids.includes(userState.id);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onPressLike() {
 
     if (hasMe) {
@@ -204,21 +171,13 @@ export default function Activity(props) {
     return setActivity(newActivity);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onPressActivity() {
     if (props.noLink) return;
     nav.push('Activity', activity);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getActivity() {
 
     const reactions = {
@@ -238,22 +197,14 @@ export default function Activity(props) {
   }
 }
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   mrg: {marginRight: 5},
   one: {height: 150, borderRadius: 5, marginHorizontal: 3},
   due: {width: (WIDTH / 2) - 5, height: 150, borderRadius: 4},
 });
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`

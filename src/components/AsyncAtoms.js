@@ -16,21 +16,13 @@ import * as A from '../atoms';
 import * as H from '../utils/hooks';
 
 
-/**
- *
- *
- *
- */
+
 const VERSION = DeviceInfo.getVersion();
 const BUILD = DeviceInfo.getBuildNumber();
 const APP_NUM = VERSION + '.' + BUILD;
 
 
-/**
- *
- *
- *
- */
+
 export default function AsyncAtoms(props) {
 
   const appState = H.useAppState();
@@ -43,11 +35,7 @@ export default function AsyncAtoms(props) {
   React.useEffect(() => { onInit(); }, []);
   return null;
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onInit() {
 
     const maybeUser = await u.getAsyncStorage(c.USER_INFO);
@@ -64,11 +52,7 @@ export default function AsyncAtoms(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onAppStateChange() {
 
     if (appState !== 'active' || !userState?.id) return;

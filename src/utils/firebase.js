@@ -9,37 +9,27 @@
  *  - https://firebase.google.com/docs/firestore/reference/rest
  *  - https://stackoverflow.com/q/46806545
  *  - https://stackoverflow.com/q/38233687
- */
-'use strict';
+ */'use strict';
 
 import { Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import dayjs from 'dayjs';
 import * as utils from './index';
-import baseConfig from '../../config';
 import * as c from '../constants';
 
 
-/**
- *
- *
- *
- */
+
 const config = {
-  apiKey: "AIzaSyA5knxokt6MN24qqLpdsUJd4lGf_YX7I2s",
-  authDomain: "allbright-496e8.firebaseapp.com",
-  projectId: "allbright-496e8",
-  storageBucket: "allbright-496e8.appspot.com",
-  messagingSenderId: "812776786652",
-  appId: "1:812776786652:web:3157ebdd6527bbd09e8219"
+  apiKey: 'AIzaSyA5knxokt6MN24qqLpdsUJd4lGf_YX7I2s',
+  authDomain: 'allbright-496e8.firebaseapp.com',
+  projectId: 'allbright-496e8',
+  storageBucket: 'allbright-496e8.appspot.com',
+  messagingSenderId: '812776786652',
+  appId: '1:812776786652:web:3157ebdd6527bbd09e8219',
 };
 
 
-/**
- *
- *
- *
- */
+
 export const baseAuth = 'https://identitytoolkit.googleapis.com';
 export const baseStorage = 'https://firebasestorage.googleapis.com';
 export const baseFirestore = 'https://firestore.googleapis.com';
@@ -66,7 +56,7 @@ export const login = async (email, password) => {
 
   const PATH_URL = [
     `${baseAuth}/v1/accounts`,
-    `signInWithPassword?key=${config.apiKey}`
+    `signInWithPassword?key=${config.apiKey}`,
   ].join(':');
 
   const payload = {
@@ -85,16 +75,12 @@ export const login = async (email, password) => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const reset = async email => {
 
   const PATH_URL = [
     `${baseAuth}/v1/accounts`,
-    `sendOobCode?key=${config.apiKey}`
+    `sendOobCode?key=${config.apiKey}`,
   ].join(':');
 
   const payload = {
@@ -130,7 +116,7 @@ export const signup = async (email, password, extras) => {
 
   const PATH_URL = [
     `${baseAuth}/v1/accounts`,
-    `signUp?key=${config.apiKey}`
+    `signUp?key=${config.apiKey}`,
   ].join(':');
 
   const payload = {
@@ -149,17 +135,13 @@ export const signup = async (email, password, extras) => {
   try {
     const response = await (await fetch(PATH_URL, opts)).json();
     return [ response, null ];
-  } catch(currError) {
+  } catch (currError) {
     return [ null, currError ];
   }
 };
 
 
-/**
- *
- *
- *
- */
+
 export const onTokenExpired = () => {
 
   const TITLE = 'Session expired';
@@ -169,11 +151,7 @@ export const onTokenExpired = () => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const getAccessToken = async () => {
 
   const currTime = dayjs().unix();
@@ -200,11 +178,7 @@ export const getAccessToken = async () => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const authUpdate = async data => {
 
   const PATH_URL = `https://identitytoolkit.googleapis.com/v1/accounts:update?key=${config.apiKey}`;
@@ -217,7 +191,7 @@ export const authUpdate = async data => {
   };
 
   return await (await fetch(PATH_URL, opts)).json();
-}
+};
 
 
 /**
@@ -257,7 +231,7 @@ export const getOutAuth = async (collection, doc) => {
 
   const name = `projects/${config.projectId}/databases/(default)/documents/${collection}/${doc}`;
   const PATH_URL = `${baseFirestore}/v1beta1/${name}`;
-  const headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
+  const headers = {'Content-Type': 'application/json', 'Accept': 'application/json'};
 
   const opts = { method: 'GET', headers };
   const raw = await (await fetch(PATH_URL, opts)).json();
@@ -305,7 +279,7 @@ export const query = async (collection, queryOpts) => {
   const raw = await (await fetch(PATH_URL, opts)).json();
   if (raw.error || raw[0]?.error) console.log('query:raw.error', raw.error || raw[0]?.error);
   if (raw.length === 1 && !raw[0].documents && !raw[0].document) return [];
-  return raw.map(elm => utils.mapObj(elm.document.fields, utils.fromRawFire))
+  return raw.map(elm => utils.mapObj(elm.document.fields, utils.fromRawFire));
 };
 
 
@@ -365,13 +339,7 @@ export const create = async (collection, doc, data) => {
 };
 
 
-/**
- *
- *
- *
- *
- *
- */
+
 export const patch = async (collection, doc, data) => {
 
   const name = `projects/${config.projectId}/databases/(default)/documents/${collection}/${doc}`;
@@ -397,11 +365,7 @@ export const patch = async (collection, doc, data) => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const commit = async writes => {
 
   const PATH_URL = `${baseFirestore}/v1/projects/${config.projectId}/databases/(default)/documents:commit`;
@@ -454,11 +418,7 @@ export const upload = async file => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const getConnections = async () => {
 
   const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
@@ -474,11 +434,7 @@ export const getConnections = async () => {
   // console.log(`getConnections:${currUserInfo.firstName}:${currUserInfo.id}`, JSON.stringify(queryResult, null, 2));
   return queryResult.reduce(byOthersInfo, {});
 
-  /**
-   *
-   *
-   *
-   */
+
   function byOthersInfo(acc, elm) {
 
     const { requesterId, receiverId } = elm;
@@ -487,13 +443,9 @@ export const getConnections = async () => {
     acc[otherId] = { isMe: amRequester, state: elm.state, id: elm.id };
     return acc;
   }
-}
+};
 
-/**
- *
- *
- *
- */
+
 export const onFetchOnDemandEvents = async () => {
 
   const opts = {
@@ -502,8 +454,8 @@ export const onFetchOnDemandEvents = async () => {
         value: { arrayValue: {values: [{booleanValue: false}, {stringValue: ''}]}},
         field: { fieldPath: 'recordedEventVideoUrl' },
         op: 'NOT_IN',
-      }
-    }
+      },
+    },
   };
 
   return await query('events', opts);
@@ -566,11 +518,11 @@ export const joinEvent = async (evt, user, opts = {}) => {
  *  removeAllFromArray vs appendMissingElements
  */
 export const leaveEvent = async (evt, user) => {
-  
+
   const eventAttendee = evt.attendees.find(
     (attendee) => attendee?.id === user.id,
   );
-  
+
   const fields = utils.mapObj(eventAttendee, toStoreFields);
   const values = eventAttendee ? [{mapValue: {fields}}] : [{stringValue: user.id}];
   const updateToEvent = {
@@ -587,7 +539,7 @@ export const leaveEvent = async (evt, user) => {
         },
       },
     ],
-  }
+  };
 
   const updateToUser = {
     update: {
@@ -623,20 +575,16 @@ export const readArticle = async (article, user) => {
     updateTransforms: [{
       fieldPath: 'readBy',
       appendMissingElements: {
-        values: [{stringValue: user.id }]
-      }
-    }]
+        values: [{stringValue: user.id }],
+      },
+    }],
   };
 
   return await commit([updateToArticles]);
 };
 
 
-/**
- *
- *
- *
- */
+
 export function toSimple(key, objValue) {
 
   const [ currKey ] = Object.keys(objValue);
@@ -647,12 +595,8 @@ export function toSimple(key, objValue) {
 }
 
 
-/**
- *
- *
- *
- */
-function toStoreFields(key, elm, idx) {
+
+function toStoreFields(key, elm) {
 
   const currType = Object.prototype.toString.call(elm);
   if (currType === '[object String]') return {stringValue: elm};

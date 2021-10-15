@@ -3,18 +3,13 @@
  *
  *  Resources:
  *  - https://styled-components.com/docs/api#themeprovider
- */
-'use strict';
+ */'use strict';
 
 
 import { DefaultTheme } from '@react-navigation/native';
 
 
-/**
- *
- *
- *
- */
+
 export const dark = {
   bg: {
     zero: 'rgb(24, 26, 27)',
@@ -23,17 +18,13 @@ export const dark = {
     msg: { me: 'rgb(0, 169, 162)', em: 'rgb(183, 173, 166)'},
   },
   txt: {
-    primo: 'rgb(218, 220, 225)'
+    primo: 'rgb(218, 220, 225)',
   },
   isDark: true,
 };
 
 
-/**
- *
- *
- *
- */
+
 export const light = {
   bg: {
     zero: 'rgb(249, 244, 241)',
@@ -42,17 +33,13 @@ export const light = {
     msg: { me: 'rgb(6, 189, 182)', em: 'rgb(243, 233, 226)'},
   },
   txt: {
-    primo: 'rgb(45, 45, 47)'
+    primo: 'rgb(45, 45, 47)',
   },
   isDark: false,
 };
 
 
-/**
- *
- *
- *
- */
+
 export const NavLight = {
   ...DefaultTheme,
   colors: {
@@ -60,15 +47,11 @@ export const NavLight = {
     background: 'rgb(249, 244, 241)',
     card: 'rgb(255, 255, 255)',
     border: 'rgb(242, 231, 223)',
-  }
+  },
 };
 
 
-/**
- *
- *
- *
- */
+
 export const NavDark = {
   ...DefaultTheme,
   colors: {
@@ -76,5 +59,5 @@ export const NavDark = {
     background: 'rgb(24, 26, 27)',
     card: 'rgb(36, 38, 39)',
     border: 'rgb(58, 59, 61)',
-  }
+  },
 };

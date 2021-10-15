@@ -3,11 +3,7 @@ import { Modal, ActivityIndicator } from 'react-native';
 import styled from 'styled-components/native';
 
 
-/**
- *
- *
- *
- */
+
 export default function Loading(props) {
 
   return (
@@ -16,15 +12,11 @@ export default function Loading(props) {
         <ActivityIndicator size={'large'} />
       </S.Container>
     </Modal>
-  )
+  );
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

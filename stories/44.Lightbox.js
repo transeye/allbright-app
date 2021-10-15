@@ -3,28 +3,16 @@ import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native
 import Lightbox from '../src/components/Lightbox';
 
 
-/**
- *
- *
- *
- */
+
 class SearchView extends React.Component {
 
-  /**
-   *
-   *
-   *
-   */
+
   constructor(props) {
     super(props);
     this.state = { marginTop: new Animated.Value(20) };
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   render() {
 
     return (
@@ -34,11 +22,7 @@ class SearchView extends React.Component {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   onClose = () => {
 
     Animated.timing(this.state.marginTop, {
@@ -53,11 +37,7 @@ class SearchView extends React.Component {
 }
 
 
-/**
- *
- *
- *
- */
+
 export default class SearchLightbox extends React.Component {
 
   render() {
@@ -82,11 +62,7 @@ export default class SearchLightbox extends React.Component {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   container: {
     flex: 1,
@@ -111,5 +87,5 @@ const SS = StyleSheet.create({
     width: '100%',
     height: 50,
     // marginTop: 20,
-  }
+  },
 });

@@ -7,11 +7,7 @@ import * as c from '../src/constants';
 import * as firebase from '../src/utils/firebase';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrStory() {
 
   return (
@@ -24,59 +20,43 @@ export default function CurrStory() {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onExecQuery() {
 
     const connReceive = await firebase.query('connections', {
       op: 'EQUAL',
       field: { fieldPath: 'receiverId' },
-      value: { stringValue: 'c69dc632d5a7524d3541c14634145232' }
+      value: { stringValue: 'c69dc632d5a7524d3541c14634145232' },
     });
 
     const connIncomin = await firebase.query('connections', {
       op: 'EQUAL',
       field: { fieldPath: 'requesterId' },
-      value: { stringValue: 'c69dc632d5a7524d3541c14634145232' }
+      value: { stringValue: 'c69dc632d5a7524d3541c14634145232' },
     });
 
-    console.log(`connReceive`, JSON.stringify(connReceive, null, 2));
-    console.log(`connIncomin`, JSON.stringify(connIncomin, null, 2));
+    console.log('connReceive', JSON.stringify(connReceive, null, 2));
+    console.log('connIncomin', JSON.stringify(connIncomin, null, 2));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetOwnFire() {
 
     const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
     const user = JSON.parse(maybeUser);
     const data = await firebase.get('users', user.id);
-    console.log(`data`, JSON.stringify(data, null, 2));
+    console.log('data', JSON.stringify(data, null, 2));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onGetStorage() {
 
     console.log('INIT');
     const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
-    if (maybeUser) console.log('maybeUser', maybeUser);
+    if (maybeUser) {console.log('maybeUser', maybeUser);}
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onCheckToken() {
 
     const accessToken = await firebase.getAccessToken();
@@ -84,25 +64,17 @@ export default function CurrStory() {
     const PATH_URL = `${config.BASE_ANALYTICS}/check-token`;
     console.log('START', PATH_URL);
     const data = await (await fetch(PATH_URL, opts)).json();
-    console.log(`onCheckToken`, data);
+    console.log('onCheckToken', data);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onAsyncClear() {
     await AsyncStorage.clear();
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

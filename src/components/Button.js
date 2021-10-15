@@ -5,11 +5,7 @@ import * as R from 'ramda';
 import * as T from './Typography';
 
 
-/**
- *
- *
- *
- */
+
 export default function Button(props) {
 
   const currScheme = useColorScheme();
@@ -21,27 +17,23 @@ export default function Button(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getChildren() {
 
-    if (props.isLoading) {
+    if (props.isLoading)
       return <S.ActivityIndicator />;
-    }
+
 
     const arrayChildren = React.Children.toArray(props.children);
-    if (!R.isEmpty(arrayChildren) && R.all(React.isValidElement, arrayChildren)) {
+    if (!R.isEmpty(arrayChildren) && R.all(React.isValidElement, arrayChildren))
       return props.children;
-    }
 
-    if (props.isWhite || props.isTertiary) {
+
+    if (props.isWhite || props.isTertiary)
       return (
         <TT.C>{props.name || props.children}</TT.C>
       );
-    }
+
 
     return (
       <TT.C color={'rgb(255, 255, 255)'}>
@@ -52,16 +44,12 @@ export default function Button(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function TinyButton(props) {
 
   const subProps = {
     onPress: props.onPress,
-    ...props
+    ...props,
   };
 
   return (
@@ -70,20 +58,16 @@ export function TinyButton(props) {
     </SS.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getChildren() {
 
-    if (props.isLoading) {
+    if (props.isLoading)
       return <S.ActivityIndicator />;
-    }
 
-    if (React.isValidElement(props.children)) {
+
+    if (React.isValidElement(props.children))
       return props.children;
-    }
+
 
     return (
       <TT.C>
@@ -94,11 +78,7 @@ export function TinyButton(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`
@@ -126,11 +106,7 @@ S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
 `;
 
 
-/**
- *
- *
- *
- */
+
 const TT = {};
 
 TT.C = styled(T.C)`
@@ -138,11 +114,7 @@ TT.C = styled(T.C)`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SS = {};
 
 SS.Container = styled.TouchableOpacity`

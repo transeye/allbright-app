@@ -4,11 +4,7 @@ import OnShort from '../src/views/Onboarding.Short';
 import * as Atoms from '../src/atoms';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -17,11 +13,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

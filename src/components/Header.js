@@ -50,17 +50,13 @@ export default function Header(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getCurrentName() {
 
     if (myTabName === 'Connect') return <T.H2>Connect</T.H2>;
     if (myTabName === 'Academy') return <T.H2>Academy</T.H2>;
     if (myTabName === 'Events') return <T.H2>Events</T.H2>;
-    if (myTabName === 'Edit') return <I.EditLogo />
+    if (myTabName === 'Edit') return <I.EditLogo />;
     return <I.Logo width={136} />;
   }
 }
@@ -110,11 +106,7 @@ export function getHeader(opts) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -148,8 +140,8 @@ S.BasicContainer = styled.View`
 
 S.Absolute = styled.View`
   position: absolute;
-  ${p => p.left && `left: 0px;`}
-  ${p => p.right && `right: 0px;`}
+  ${p => p.left && 'left: 0px;'}
+  ${p => p.right && 'right: 0px;'}
 `;
 
 S.MenuContainer = styled.View`

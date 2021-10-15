@@ -15,20 +15,11 @@ import Activity from '../components/Activity';
 import ActivityLoading from '../components/ActivityLoading';
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 
 
-/**
- *
- *
- *
- *
- */
+
 export default function ActivityPage(props) {
 
   const params = props.route.params;
@@ -62,11 +53,7 @@ export default function ActivityPage(props) {
     </S.SuperContainer>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInnerContent() {
 
     if (!activity) return <ActivityLoading />;
@@ -74,11 +61,7 @@ export default function ActivityPage(props) {
     return <Activity {...subProps} />;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getMaybeReplyPreview() {
 
     if (!currReply) return null;
@@ -93,11 +76,7 @@ export default function ActivityPage(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onMountUpdate() {
 
     if (activity) return console.log('ActivityPage:noRender');
@@ -105,11 +84,7 @@ export default function ActivityPage(props) {
     setActivity(R.head(data?.results));
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onPost() {
 
     setIsLoading(true);
@@ -124,11 +99,7 @@ export default function ActivityPage(props) {
     Keyboard.dismiss();
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onReply() {
 
     setIsLoading(true);
@@ -147,17 +118,13 @@ export default function ActivityPage(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getActivity() {
 
     const reactions = {
       own: true,
       counts: true,
-      recent: true
+      recent: true,
     };
 
     const opts = {
@@ -173,11 +140,7 @@ export default function ActivityPage(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({

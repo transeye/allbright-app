@@ -8,11 +8,7 @@ import Input from '../src/components/Input';
 import Button from '../src/components/Button';
 
 
-/**
- *
- *
- *
- */
+
 const FAKE = Array(15).fill().map((_, idx) => idx);
 
 
@@ -32,11 +28,7 @@ export default function CurrentStory() {
     </S.SuperContainer>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getOne(elm, idx) {
 
     if (elm === 5) {
@@ -56,26 +48,18 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
  const styles = StyleSheet.create({
   scroll: {
     backgroundColor: 'pink',
     marginHorizontal: 20,
     height: 200,
-    width: 200
+    width: 200,
   },
 });
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.SuperContainer = styled.ScrollView`

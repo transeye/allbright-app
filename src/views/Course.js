@@ -24,11 +24,7 @@ import TabsHeader from '../components/TabsHeader';
 import ImageInitials from '../components/ImageInitials';
 
 
-/**
- *
- *
- *
- */
+
 dayjs.extend(duration);
 
 
@@ -46,7 +42,7 @@ export default function Course(props) {
   const params = props.route.params;
   const paramsLesson = R.head(params.lessonActivitiesCollection?.items ?? []);
   const videoRef = React.useRef(null);
-  const navigation = Nav.useNavigation();
+  const nav = Nav.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const [ rawData, setRawData ] = React.useState();
   const [ info, setInfo ] = React.useState(params);
@@ -90,11 +86,7 @@ export default function Course(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getVideoContent() {
 
     const videoProps = {
@@ -105,14 +97,14 @@ export default function Course(props) {
       resizeMode:'contain',
     };
 
-    if (userState?.isPaid || params?.isFree) {
+    if (userState?.isPaid || params?.isFree)
       return (
         <React.Fragment>
           <ActivityIndicator />
           {videoUrl && <S.Video {...videoProps}/>}
         </React.Fragment>
       );
-    }
+
 
     return (
       <S.UpgradeContainer>
@@ -125,21 +117,13 @@ export default function Course(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onOnlyText(elm) {
 
     return elm.content.map(e => e?.value || '');
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getGetInfo() {
 
     const { id } = props.route.params.sys;
@@ -154,11 +138,7 @@ export default function Course(props) {
     });
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function getVideoRaw() {
 
     if (!currLesson) return;
@@ -172,11 +152,7 @@ export default function Course(props) {
     setUserState(currRes);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function getActivity(elm) {
 
     const subProps = {
@@ -198,19 +174,11 @@ export default function Course(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const Top = createMaterialTopTabNavigator();
 
 
-/**
- *
- *
- *
- */
+
 export function SubTabCourse(props) {
 
   return (
@@ -227,11 +195,7 @@ export function SubTabCourse(props) {
     </Top.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSubProps() {
 
     const TABS = [];
@@ -247,11 +211,7 @@ export function SubTabCourse(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function Introduction(props) {
 
   return (
@@ -265,11 +225,7 @@ export function Introduction(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function AuthorBio(props) {
 
   const authorName = props?.lesson?.lessonAuthor;
@@ -292,11 +248,7 @@ export function AuthorBio(props) {
     </S.InnerContainer>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onOnlyText(elm) {
 
     return elm.content.map(e => e?.value || '');
@@ -304,11 +256,7 @@ export function AuthorBio(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export function ReadingList(props) {
 
   return (
@@ -321,22 +269,14 @@ export function ReadingList(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   text: { fontFamily: 'HK Grotesk', fontSize: 16, lineHeight: 22 },
-  link: { color: 'rgb(6, 189, 182)' }
-})
+  link: { color: 'rgb(6, 189, 182)' },
+});
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.SafeArea = styled.View`
@@ -424,11 +364,7 @@ S.Button = styled(Button)`
   align-items: center;
 `;
 
-/**
- *
- *
- *
- */
+
 const II = {};
 
 II.Lock = styled(I.Lock)`

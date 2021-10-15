@@ -3,11 +3,7 @@ import styled from 'styled-components/native';
 import * as Icons from '../src/components/Icons';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -16,14 +12,10 @@ export default function CurrentStory() {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getIcon(name) {
 
-    if (typeof Icons[name] !== 'function') return null;
+    if (typeof Icons[name] !== 'function') {return null;}
     const CurrIcon = Icons[name];
 
     return (
@@ -36,17 +28,13 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.ScrollView.attrs(() => ({
   contentContainerStyle: [{
-    justifyContent: 'center'
-  }]
+    justifyContent: 'center',
+  }],
 }))`
   flex: 1;
   margin-top: 50px;

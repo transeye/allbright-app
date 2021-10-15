@@ -4,11 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 
 
-/**
- *
- *
- *
- */
+
 function Home({ navigation }) {
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -22,11 +18,7 @@ function Home({ navigation }) {
 }
 
 
-/**
- *
- *
- *
- */
+
 function Profile({ navigation }) {
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -37,20 +29,12 @@ function Profile({ navigation }) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 const SuperStack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 function MyStack() {
 
   return (
@@ -60,11 +44,7 @@ function MyStack() {
     </Stack.Navigator>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSubProps() {
 
     return {
@@ -72,19 +52,15 @@ function MyStack() {
         headerShown: false,
         cardOverlayEnabled: true,
         cardStyleInterpolator: opts => ({
-          cardStyle: { opacity: opts.current.progress }
-        })
-      }
+          cardStyle: { opacity: opts.current.progress },
+        }),
+      },
     };
   }
 }
 
 
-/**
- *
- *
- *
- */
+
 function MySuperStack() {
 
   return (
@@ -95,11 +71,7 @@ function MySuperStack() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export default function App() {
 
   return (

@@ -2,11 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 
 
-/**
- *
- *
- *
- */
+
 export default function SubMode(props) {
 
   return (
@@ -23,11 +19,7 @@ export default function SubMode(props) {
 
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

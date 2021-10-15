@@ -7,11 +7,7 @@ import * as I from './Icons';
 import SubMode from './SubMode';
 
 
-/**
- *
- *
- *
- */
+
 export default function Select(props) {
 
   const [ isOpen, setIsOpen ] = React.useState(false);
@@ -46,11 +42,7 @@ export default function Select(props) {
     </React.Fragment>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getOption(elm) {
 
     const isActive = props.isMulti ? props.values.includes(elm) : props.value === elm;
@@ -68,22 +60,16 @@ export default function Select(props) {
       </S.TouchOption>
     );
 
-    /**
-     *
-     *
-     */
+
     function onPressMulti() {
-      if (isActive) {
+      if (isActive)
         props.onSelect(props.values.filter(e => e !== elm));
-      } else {
+       else
         props.onSelect(props.values.concat(elm));
-      }
+
     }
 
-    /**
-     *
-     *
-     */
+
     function onPressSingle() {
 
       props.onSelect(elm);
@@ -93,11 +79,7 @@ export default function Select(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`
@@ -149,11 +131,7 @@ S.TouchClose = styled.TouchableOpacity`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const TT = {};
 
 TT.CXL = styled(T.CXL)`

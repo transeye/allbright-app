@@ -13,11 +13,7 @@ import * as Atoms from '../atoms';
 import Button from './Button';
 
 
-/**
- *
- *
- *
- */
+
 export default function SisterBanner(props) {
 
   const nav = Navi.useNavigation();
@@ -43,20 +39,16 @@ export default function SisterBanner(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getButtonState() {
 
-    if (userState.isPaid) {
+    if (userState.isPaid)
       return (
         <S.Button onPress={onPress}>
           MEET YOUR MATCHES
         </S.Button>
       );
-    }
+
 
     return (
       <S.Button onPress={onPress}>
@@ -67,11 +59,7 @@ export default function SisterBanner(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onPress() {
 
     if (userState.isPaid) return nav.navigate('SisterMatching');
@@ -80,20 +68,12 @@ export default function SisterBanner(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const SS = StyleSheet.create({
   img: { width: Dimensions.get('window').width, height: 185 },
 });
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -119,11 +99,7 @@ S.Line = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const II = {};
 
 II.Lock = styled(I.Lock)`

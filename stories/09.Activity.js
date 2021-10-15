@@ -10,27 +10,15 @@ import * as Utils from './_utils';
 import Activity from '../src/components/Activity';
 
 
-/**
- *
- *
- *
- */
+
 // console.log('Constants.manifest', Constants.manifest)
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 function Wrapper(props) {
 
   const subProps = {
@@ -46,11 +34,7 @@ function Wrapper(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -61,11 +45,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

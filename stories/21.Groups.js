@@ -3,11 +3,7 @@ import styled from 'styled-components/native';
 import Groups from '../src/views/Groups';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -18,11 +14,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.ScrollView`

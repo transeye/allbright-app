@@ -15,11 +15,7 @@ import ImageInitials from '../components/ImageInitials';
 import Button, { TinyButton } from '../components/Button';
 
 
-/**
- *
- *
- *
- */
+
 export default function List(props) {
 
   const nav = Navi.useNavigation();
@@ -43,11 +39,7 @@ export default function List(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInnerAction() {
 
     const id = props.uid ?? props.id;
@@ -60,11 +52,7 @@ export default function List(props) {
     return <TinyButton isLoading={isLoading} onPress={onConnect}><I.Profile /></TinyButton>;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onAccept() {
 
     setIsLoading(true);
@@ -75,11 +63,7 @@ export default function List(props) {
     setIsLoading(false);
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onConnect() {
 
     const payload = {
@@ -99,11 +83,7 @@ export default function List(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.TouchableOpacity`

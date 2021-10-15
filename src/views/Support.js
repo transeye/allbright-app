@@ -1,12 +1,11 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { Platform, TouchableWithoutFeedback } from 'react-native';
+import { Platform, TouchableWithoutFeedback } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 
 import config from '../../config';
-import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import { BasicHeader } from '../components/Header';
@@ -14,11 +13,7 @@ import SubMode from '../components/SubMode';
 import * as Atoms from '../atoms';
 import Button from '../components/Button';
 
-/**
- *
- *
- *
- */
+
 const requestOptions = [
   {
     title: 'Academy',
@@ -44,9 +39,9 @@ const requestOptions = [
     title: 'Diversity & Inclusion',
     email: 'digital@allbright.co',
   },
-  { 
-    title: 'Events', 
-    email: 'programming@allbright.co'
+  {
+    title: 'Events',
+    email: 'programming@allbright.co',
   },
   {
     title: 'London Events & Private Hire',
@@ -79,19 +74,11 @@ const requestOptions = [
 ];
 
 
-/**
- *
- *
- *
- */
+
 const NOTCH = DeviceInfo.hasNotch();
 
 
-/**
- *
- *
- *
- */
+
 export default function Support(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
@@ -152,11 +139,7 @@ export default function Support(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getType(elm) {
 
     const onPress = () => {
@@ -176,11 +159,7 @@ export default function Support(props) {
     );
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onPressAction() {
 
     const request = requestOptions.find(elm => elm.title === reqType);
@@ -204,28 +183,24 @@ export default function Support(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
   flex: 1;
 `;
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
+S.ScrollView = styled.ScrollView.attrs(() => ({
   contentContainerStyle: [{
     paddingHorizontal: 15,
     paddingVertical: 10,
-  }]
+  }],
 }))`
   flex: 1;
   margin-top: 10px;
 `;
 
-S.AvoidingContainer = styled.KeyboardAvoidingView.attrs(props => ({
+S.AvoidingContainer = styled.KeyboardAvoidingView.attrs(() => ({
   keyboardVerticalOffset: NOTCH ? -25 : 0,
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
   contentContainerStyle: [{ flex: 1 }],
@@ -271,11 +246,7 @@ S.BottomContainer = styled.View`
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SM = {};
 
 SM.Container = styled.View`
@@ -298,7 +269,7 @@ SM.InnerTop = styled.View`
   border-color: ${p => p.theme.bg.due};
 `;
 
-S.KeyboardAvoidingView = styled.KeyboardAvoidingView.attrs(props => ({
+S.KeyboardAvoidingView = styled.KeyboardAvoidingView.attrs(() => ({
   keyboardVerticalOffset: 20,
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
 }))`

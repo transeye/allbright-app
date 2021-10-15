@@ -4,19 +4,11 @@ import { createStackNavigator } from '@react-navigation/stack';
 import ToDoCheckList from '../src/components/ToDoCheckList';
 
 
-/**
- *
- *
- *
- */
+
 const Stack = createStackNavigator();
 
 
-/**
- *
- *
- *
- */
+
 function Wrapper() {
 
   return (
@@ -27,11 +19,7 @@ function Wrapper() {
 }
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -42,11 +30,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

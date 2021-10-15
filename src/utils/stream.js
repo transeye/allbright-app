@@ -1,8 +1,3 @@
-/**
- *
- *
- *
- */
 'use strict';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -12,11 +7,7 @@ import config from '../../config';
 import * as c from '../constants';
 
 
-/**
- *
- *
- *
- */
+
 export const connect = async () => {
 
   const accessToken = await AsyncStorage.getItem(c.FEED_TOKEN);
@@ -24,11 +15,7 @@ export const connect = async () => {
 };
 
 
-/**
- *
- *
- *
- */
+
 export const getPublic = async id => {
 
   const client = await connect();
@@ -36,11 +23,7 @@ export const getPublic = async id => {
   return await client?.feed('public', id).get(opts);
 };
 
-/**
- *
- *
- *
- */
+
 export const userUpdate = async (id, payload) => {
 
   const clientChat = StreamChat.getInstance(config.STREAM_PUBLIC);
@@ -50,11 +33,7 @@ export const userUpdate = async (id, payload) => {
   await clientChat.partialUpdateUser({id: id, set: payload});
 };
 
-/**
- *
- *
- *
- */
+
 export const getChannels = async () => {
 
 

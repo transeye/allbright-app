@@ -3,11 +3,7 @@ import styled from 'styled-components/native';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
 
-/**
- *
- *
- *
- */
+
 export default function Subscribe(props) {
 
   return (
@@ -18,11 +14,7 @@ export default function Subscribe(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

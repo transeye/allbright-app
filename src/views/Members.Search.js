@@ -16,11 +16,7 @@ import Button, { TinyButton } from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
 
 
-/**
- *
- *
- *
- */
+
 export default function MembersSearch(props) {
 
   const nav = Navi.useNavigation();
@@ -45,11 +41,7 @@ export default function MembersSearch(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getInnerContent() {
 
     if (isLoading) return <ActivityIndicator />;
@@ -58,11 +50,7 @@ export default function MembersSearch(props) {
     return null;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   async function onInit() {
 
     const PATH_URL = `${config.BASE_ANALYTICS}/topUsers`;
@@ -114,11 +102,7 @@ export default function MembersSearch(props) {
   }
 
 
-  /**
-   *
-   *
-   *
-   */
+
   function getSearchRes(elm) {
 
     const { jobTitle, jobCompany } = elm;
@@ -141,38 +125,34 @@ export default function MembersSearch(props) {
       </S.SearchResContainer>
     );
 
-    /**
-     *
-     *
-     *
-     */
+
     function getInnerAction() {
 
       const { state, isMe } = connIds[id] ?? {};
 
-      if (state === 'ACCEPTED') {
+      if (state === 'ACCEPTED')
         return (
           <TinyButton onPress={onPressMes}>
             MESSAGE
           </TinyButton>
         );
-      }
 
-      if (state === 'PENDING' && isMe) {
+
+      if (state === 'PENDING' && isMe)
         return (
           <TinyButton onPress={onPressMes}>
             REQUESTED
           </TinyButton>
         );
-      };
 
-      if (state === 'PENDING' && !isMe) {
+
+      if (state === 'PENDING' && !isMe)
         return (
           <TinyButton style={{backgroundColor: 'rgb(6, 189, 182)'}} onPress={onPressMes}>
             ACCEPT
           </TinyButton>
         );
-      }
+
 
       if (state === 'REJECTED') return null;
 
@@ -186,11 +166,7 @@ export default function MembersSearch(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -219,7 +195,7 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
   contentContainerStyle: [{
     paddingTop: 10,
     paddingBottom: 20,
-  }]
+  }],
 }))`
   flex: 1;
 `;

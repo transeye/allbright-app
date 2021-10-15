@@ -4,11 +4,7 @@ import styled from 'styled-components/native';
 import Welcome from '../src/views/On.Welcome';
 
 
-/**
- *
- *
- *
- */
+
 export default function CurrentStory() {
 
   return (
@@ -19,11 +15,7 @@ export default function CurrentStory() {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`

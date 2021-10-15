@@ -14,11 +14,7 @@ import ImageInitials from '../components/ImageInitials';
 import Button, { TinyButton } from '../components/Button';
 
 
-/**
- *
- *
- *
- */
+
 export default function EventAttendees(props) {
 
   const { attendees } = props.route.params;
@@ -33,11 +29,7 @@ export default function EventAttendees(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function getUserRow(elm) {
 
     const { jobTitle, jobCompany } = elm;
@@ -58,11 +50,7 @@ export default function EventAttendees(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -76,11 +64,7 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
 `;
 
 
-/**
- *
- *
- *
- */
+
 const SC = {};
 
 SC.Container = styled.TouchableOpacity`

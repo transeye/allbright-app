@@ -19,11 +19,7 @@ import { BasicHeader } from '../components/Header';
 import * as Cards from '../components/Cards';
 
 
-/**
- *
- *
- *
- */
+
 export default function GroupMembers(props) {
 
   const nav = Navi.useNavigation();
@@ -46,21 +42,13 @@ export default function GroupMembers(props) {
     </S.Container>
   );
 
-  /**
-   *
-   *
-   *
-   */
+
   function onGetKey(elm) {
 
     return elm.user.uid ?? elm.user.id;
   }
 
-  /**
-   *
-   *
-   *
-   */
+
   function onGetUser(elm) {
 
     return (<Cards.List {...elm.item.user} />);
@@ -68,11 +56,7 @@ export default function GroupMembers(props) {
 }
 
 
-/**
- *
- *
- *
- */
+
 const S = {};
 
 S.Container = styled.View`
@@ -101,7 +85,7 @@ S.FlatList = styled.FlatList.attrs(p => ({
   contentContainerStyle: [{
     paddingTop: 10,
     paddingBottom: 20,
-  }]
+  }],
 }))`
   flex: 1;
 `;
