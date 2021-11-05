@@ -6,7 +6,7 @@ import * as R from 'ramda';
 
 import config from '../../config';
 import * as c from '../constants';
-import * as firebase from '../utils/firebase';
+import * as f from '../utils/firebase';
 import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -50,11 +50,14 @@ export default function ConnectList(props) {
 
 
   async function getIdsData() {
-
     const currIds = R.pluck('key', ids);
-    const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
-    const opts = { method: 'POST', body: JSON.stringify(currIds) };
-    const response = await (await fetch(PATH_URL, opts)).json();
+
+    const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(currIds),
+    })).json();
+
     setUsers(response);
   }
 }

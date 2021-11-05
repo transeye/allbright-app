@@ -108,10 +108,14 @@ export default function Connect(props) {
     if (!searchText || searchText.length < 3) return;
     setIsLoading(true);
     const id = setTimeout(async () => {
-      const url = `${config.BASE_ANALYTICS}/user?search=${searchText}`;
-      const data = await (await fetch(url)).json();
+      const data = await (await fetch(`${config.BASE_PATH}/api/search/users`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ searchText, maxResults: 30 }),
+      })).json();
+
       RN.unstable_batchedUpdates(() => {
-        setSearchRes(data.slice(0, 30));
+        setSearchRes(data);
         setIsLoading(false);
       });
     }, 100);
@@ -176,9 +180,12 @@ export function SectionPending(props) {
     const usersIds = users.map(elm => elm.user.id);
     const hasAlreadySubset = R.all(id => usersIds.includes(id), currIds);
     // if (hasAlreadySubset) return setUsers(users.filter(elm => currIds.includes(elm.user.id)));
-    const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
-    const opts = { method: 'POST', body: JSON.stringify(currIds) };
-    const response = await (await fetch(PATH_URL, opts)).json();
+    const opts = {
+      method: 'POST',
+      headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(currIds),
+    };
+    const response = await (await fetch(`${config.BASE_PATH}/api/users`, opts)).json();
     const data = response.map((elm, idx) => ({ ...ids[idx], user: elm }));
     setUsers(data);
   }
@@ -247,8 +254,7 @@ export function SectionRecommend(props) {
     if (!userState.isPaid) return null;
     const maybeSisters = await AsyncStorage.getItem(c.CACHE_SISTER);
     if (maybeSisters) return setSisters(JSON.parse(maybeSisters).filter(byAlreadyInConns));
-    const PATH_URL = `${config.BASE_ANALYTICS}/topUsers`;
-    const data = await (await fetch(PATH_URL)).json();
+    const data = await (await fetch(`${config.BASE_PATH}/api/top-users`)).json();
     setSisters(data.filter(byAlreadyInConns));
     await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
   }
@@ -296,9 +302,12 @@ export function SectionAccept(props) {
 
     if (!ids) return; // still loading
     const currIds = R.pluck('key', ids);
-    const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
-    const opts = { method: 'POST', body: JSON.stringify(currIds) };
-    const response = await (await fetch(PATH_URL, opts)).json();
+    const opts = {
+      method: 'POST',
+      headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(currIds),
+    };
+    const response = await (await fetch(`${config.BASE_PATH}/api/users`, opts)).json();
     const data = response.map(elm => ({ ...ids[elm?.id], user: elm }));
     setUsers(data);
   }

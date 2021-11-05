@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import config from '../../config';
 import * as c from '../constants';
 import * as u from '../utils';
+import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -53,9 +54,7 @@ export default function MembersSearch(props) {
 
   async function onInit() {
 
-    const PATH_URL = `${config.BASE_ANALYTICS}/topUsers`;
-    const topUsers = await (await fetch(PATH_URL)).json();
-    // console.log(`topUsers`, JSON.stringify(topUsers, null, 2));
+    const topUsers = await (await fetch(`${config.BASE_PATH}/api/top-users`)).json();
 
     RN.unstable_batchedUpdates(() => {
       setBaseUsers(topUsers);
@@ -90,10 +89,15 @@ export default function MembersSearch(props) {
     if (!searchText || searchText.length < 3) return;
     setIsLoading(true);
     const id = setTimeout(async () => {
-      const url = `${config.BASE_ANALYTICS}/user?search=${searchText}`;
-      const data = await (await fetch(url)).json();
+
+      const data = await (await fetch(`${config.BASE_PATH}/api/search/users`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ searchText, maxResults: 20 }),
+      })).json();
+
       RN.unstable_batchedUpdates(() => {
-        setSearchRes(data.slice(0, 20).map(elm => elm.item));
+        setSearchRes(data.map(elm => elm.item));
         setIsLoading(false);
       });
     }, 100);

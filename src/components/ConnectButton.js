@@ -106,9 +106,12 @@ export default function ConnectButton(props) {
   async function onGoChatPane() {
 
     setIsLoading(true);
-    const PATH_URL = `${config.BASE_ANALYTICS}/query/user?id=${props.id}`;
-    const { maybeUser } = await (await fetch(PATH_URL)).json();
-    nav.push('ChatPane', {members: [maybeUser]});
+    const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify([props.id]),
+    })).json();
+    nav.push('ChatPane', { members: response });
     return setIsLoading(false);
   }
 }

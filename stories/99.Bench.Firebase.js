@@ -14,7 +14,6 @@ export default function CurrStory() {
     <S.Container>
       <S.Button onPress={onGetStorage}>GET STORAGE</S.Button>
       <S.Button onPress={onGetOwnFire}>GET FIREBASE</S.Button>
-      <S.Button onPress={onCheckToken}>CHECK TOKEN</S.Button>
       <S.Button onPress={onAsyncClear}>CLEAR STORAGE</S.Button>
       <S.Button onPress={onExecQuery}>EXECUTE QUERY</S.Button>
     </S.Container>
@@ -53,18 +52,7 @@ export default function CurrStory() {
 
     console.log('INIT');
     const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
-    if (maybeUser) {console.log('maybeUser', maybeUser);}
-  }
-
-
-  async function onCheckToken() {
-
-    const accessToken = await firebase.getAccessToken();
-    const opts = { headers: { authorization: accessToken } };
-    const PATH_URL = `${config.BASE_ANALYTICS}/check-token`;
-    console.log('START', PATH_URL);
-    const data = await (await fetch(PATH_URL, opts)).json();
-    console.log('onCheckToken', data);
+    if (maybeUser) {console.log('maybeUser', maybeUser);
   }
 
 

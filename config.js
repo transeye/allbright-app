@@ -7,12 +7,8 @@ export default {
   ALLBRIGHT: 'f6effedad55debd98fbdc801cf03a407',
 
 
-  // BASE_PATH: 'http://192.168.1.9:3000',
+  // BASE_PATH: 'http://localhost:3000',
   BASE_PATH: 'https://www.allbrightcollective.com',
-
-
-  // BASE_ANALYTICS: 'http://192.168.1.33:7000',
-  BASE_ANALYTICS: 'https://allbright-analytics.herokuapp.com',
 
 
   CAT_BASE: 'https://api.revenuecat.com/v1/subscribers',

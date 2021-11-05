@@ -1,23 +1,18 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { createStackNavigator } from '@react-navigation/stack';
+import {createStackNavigator} from '@react-navigation/stack';
 import * as R from 'ramda';
 
 import config from '../config';
 import * as A from '../src/atoms';
 import * as U from '../src/components/Utils';
-import * as T from '../src/components/Typography';
+import * as f from '../utils/firebase';
 import ConnectButton from '../src/components/ConnectButton';
-
-
 
 const Stack = createStackNavigator();
 
-
-
 export default function CurrentStory() {
-
   return (
     <Stack.Navigator>
       <Stack.Screen name="Story" component={Wrapper} />
@@ -25,12 +20,11 @@ export default function CurrentStory() {
   );
 }
 
-
-
 export function Wrapper() {
-
   const connIds = Recoil.useRecoilValue(A.connIds);
-  React.useEffect(() =>  { onInit(); }, []);
+  React.useEffect(() => {
+    onInit();
+  }, []);
 
   return (
     <S.ScrollView>
@@ -44,27 +38,24 @@ export function Wrapper() {
     </S.ScrollView>
   );
 
-
   async function onInit() {
-
-    const PATH_URL = `${config.BASE_ANALYTICS}/topUsers`;
-    const data = await (await fetch(PATH_URL)).json();
+    const PATH_URL = `${config.PATH}/api/top-users`;
+    const data = await (
+      await fetch(PATH_URL, { headers: { authorization: `Bearer ${await f.getAccessToken()}` } })
+    ).json();
     const ids = R.pluck('id', data);
   }
 }
 
-
-
-
-
 const S = {};
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
+S.ScrollView = styled.ScrollView.attrs((p) => ({
   showsVerticalScrollIndicator: false,
-  contentContainerStyle: [{
-    paddingTop: 100,
-
-  }],
+  contentContainerStyle: [
+    {
+      paddingTop: 100,
+    },
+  ],
 }))`
   flex: 1;
   padding: 0px 20px;

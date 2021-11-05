@@ -69,11 +69,12 @@ export function useGetInfoUsers(ids) {
 
 
   async function getUsers() {
-
-    const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
     const currSize = [ currWindow, currWindow + 50 ];
-    const opts = { method: 'POST', body: JSON.stringify(ids.slice(...currSize)) };
-    const response = await (await fetch(PATH_URL, opts)).json();
+    const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(ids.slice(...currSize)),
+    })).json();
     const data = response.map(elm => ({ ...connIds[elm?.id], user: elm }));
     setUsers(prev => (prev ?? []).concat(data));
   }

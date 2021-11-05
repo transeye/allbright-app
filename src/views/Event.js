@@ -287,9 +287,13 @@ export default function Event(props) {
 
     if (!event.attendees) return;
     const ids = event?.attendees?.slice(0, 100).map(elm => elm.id ?? elm);
-    const PATH_URL = `${config.BASE_ANALYTICS}/query/users`;
-    const opts = { method: 'POST', body: JSON.stringify(ids) };
-    const usersRaw = await (await fetch(PATH_URL, opts)).json();
+
+    const usersRaw = await (await fetch(`${config.BASE_PATH}/api/users`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(ids),
+    })).json();
+
     const users = usersRaw?.filter(e => e)?.map(toScoreProfile)?.sort(byRank);
     setUsers(users);
   }

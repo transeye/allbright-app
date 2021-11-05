@@ -111,7 +111,7 @@ export default function Profile() {
   const [website, setWebsite] = React.useState(userState.website);
   const [linkedin, setLinkedin] = React.useState(userState.linkedin);
   const [bio, setBio] = React.useState(userState.bio);
-  const subProps = {...userState, imageSrc: maybeFileImg?.path || userState.profileImageUrl || userState.imageSrc};
+  const subProps = {...userState, imageSrc: maybeFileImg?.path || userState.imageSrc || userState.profileImageUrl};
 
   return (
     <S.Container>
@@ -239,6 +239,7 @@ export default function Profile() {
 
 
     const payload = u.clean({
+      imageSrc: profileImageUrl,
       profileImageUrl,
       jobTitle,
       jobCompany,
@@ -255,18 +256,10 @@ export default function Profile() {
 
     await f.patch('users', userState.id, payload);
     const newUserState = await f.get('users', userState.id);
-    await f.authUpdate({displayName: name, photoUrl: profileImageUrl});
+    await f.authUpdate({ photoURL: profileImageUrl });
     const token = await f.getAccessToken();
     const opts = {headers: {authorization: `Bearer ${token}`}};
     await fetch(`${config.BASE_PATH}/api/user.firebase`, opts);
-    await fetch(`${config.BASE_ANALYTICS}/refresh`);
-
-
-    const clientChat = StreamChat.getInstance(config.STREAM_PUBLIC);
-    const clientFeed = await s.connect();
-    const { data } = await clientFeed.user(userState.id).get();
-    await clientFeed.user(userState.id).update({...data, ...payload});
-    await clientChat.partialUpdateUser({id: userState.id, set: payload});
 
 
     await u.pause(1000);
