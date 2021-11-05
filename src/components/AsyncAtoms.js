@@ -6,6 +6,7 @@ import Purchases from 'react-native-purchases';
 import DeviceInfo from 'react-native-device-info';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as c from '../constants';
@@ -37,29 +38,35 @@ export default function AsyncAtoms(props) {
 
 
   async function onInit() {
+    try {
+      const maybeUser = await u.getAsyncStorage(c.USER_INFO);
+      const maybeIsBoarding = await AsyncStorage.getItem(c.IS_BOARDING);
+      const maybeHasWatch = await AsyncStorage.getItem(c.HAS_WATCH);
+      const maybeConnsIds = await AsyncStorage.getItem(c.CONNECTIONS_IDS);
+      if (maybeUser?.id) var maybeFire = await f.get('users', maybeUser?.id);
 
-    const maybeUser = await u.getAsyncStorage(c.USER_INFO);
-    const maybeIsBoarding = await AsyncStorage.getItem(c.IS_BOARDING);
-    const maybeHasWatch = await AsyncStorage.getItem(c.HAS_WATCH);
-    const maybeConnsIds = await AsyncStorage.getItem(c.CONNECTIONS_IDS);
-    if (maybeUser?.id) var maybeFire = await f.get('users', maybeUser?.id);
-
-    RN.unstable_batchedUpdates(() => {
-      if (maybeFire) setUserState(maybeFire);
-      if (maybeIsBoarding) setIsBoarding(JSON.parse(maybeIsBoarding));
-      if (maybeConnsIds) setConnIds(JSON.parse(maybeConnsIds));
-      props.setIsLoading(false);
-    });
+      RN.unstable_batchedUpdates(() => {
+        if (maybeFire) setUserState(maybeFire);
+        if (maybeIsBoarding) setIsBoarding(JSON.parse(maybeIsBoarding));
+        if (maybeConnsIds) setConnIds(JSON.parse(maybeConnsIds));
+        props.setIsLoading(false);
+      });
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
   async function onAppStateChange() {
-
-    if (appState !== 'active' || !userState?.id) return;
-    const isPaid = await a.onCheckIsPaying(userState);
-    const isClub = await a.onCheckIsClub(userState);
-    const payload = { lastActiveAt: dayjs().unix(), isPaid, isClub, version: APP_NUM };
-    await f.patch('users', userState.id, payload);
-    setUserState(prev => ({...prev, isPaid, isClub}));
+    try {
+      if (appState !== 'active' || !userState?.id) return;
+      const isPaid = await a.onCheckIsPaying(userState);
+      const isClub = await a.onCheckIsClub(userState);
+      const payload = { lastActiveAt: dayjs().unix(), isPaid, isClub, version: APP_NUM };
+      await f.patch('users', userState.id, payload);
+      setUserState(prev => ({...prev, isPaid, isClub}));
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 }

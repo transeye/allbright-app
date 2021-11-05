@@ -5,6 +5,7 @@ import RN, { Platform, Keyboard } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 
 import * as s from '../utils/stream';
 import * as A from '../atoms';
@@ -80,8 +81,12 @@ export default function ActivityPage(props) {
   async function onMountUpdate() {
 
     if (activity) return console.log('ActivityPage:noRender');
-    const data = await getActivity();
-    setActivity(R.head(data?.results));
+    try {
+      const data = await getActivity();
+      setActivity(R.head(data?.results));
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -91,12 +96,16 @@ export default function ActivityPage(props) {
     const client = await s.connect();
     const targetFeeds = ['notification:' + activity.actor.id];
     const args = ['comm', activity.id, {text: textValue}, {targetFeeds}];
-    await client.reactions.add(...args);
-    const data = await getActivity();
-    setActivity(R.head(data?.results));
-    setText(undefined);
-    setIsLoading(false);
-    Keyboard.dismiss();
+    try {
+      await client.reactions.add(...args);
+      const data = await getActivity();
+      setActivity(R.head(data?.results));
+      setText(undefined);
+      setIsLoading(false);
+      Keyboard.dismiss();
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -106,16 +115,20 @@ export default function ActivityPage(props) {
     const client = await s.connect();
     const targetFeeds = ['notification:' + currReply.user_id];
     const args = ['reply', currReply.id, {text: textValue}, {targetFeeds}];
-    const reply = await client.reactions.addChild(...args);
-    const data = await getActivity();
+    try {
+      const reply = await client.reactions.addChild(...args);
+      const data = await getActivity();
 
-    RN.unstable_batchedUpdates(() => {
-      setActivity(R.head(data?.results));
-      setText(undefined);
-      setCurrReply(undefined);
-      setIsLoading(false);
-      Keyboard.dismiss();
-    });
+      RN.unstable_batchedUpdates(() => {
+        setActivity(R.head(data?.results));
+        setText(undefined);
+        setCurrReply(undefined);
+        setIsLoading(false);
+        Keyboard.dismiss();
+      });
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 

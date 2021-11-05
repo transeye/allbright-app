@@ -12,6 +12,7 @@ import * as MediaLibrary from 'expo-media-library';
 import ImagePicker from 'react-native-image-crop-picker';
 import { StreamChat } from 'stream-chat';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as firebase from '../utils/firebase';
@@ -183,24 +184,32 @@ export function CustomTabBar(props) {
 
     if (R.isEmpty(currGoals)) return;
     setIsLoading(true);
-    const currUser = await firebase.patch('users', userState.id, {goals: currGoals});
-    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
-    props.navigation.navigate('Photo');
-    setIsLoading(false);
+    try {
+      const currUser = await firebase.patch('users', userState.id, {goals: currGoals});
+      await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
+      props.navigation.navigate('Photo');
+      setIsLoading(false);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
   async function onConfirmPhoto() {
 
     if (!currImage) return;
-    const currUser = await firebase.get('users', userState.id);
-    const newAuthUser = await firebase.authUpdate({ photoURL: currUser.profileImageUrl });
-    await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(false));
-    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
-    RN.unstable_batchedUpdates(() => {
-      setIsBoarding(false);
-      setUserState(currUser);
-    });
+    try {
+      const currUser = await firebase.get('users', userState.id);
+      const newAuthUser = await firebase.authUpdate({ photoURL: currUser.profileImageUrl });
+      await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(false));
+      await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
+      RN.unstable_batchedUpdates(() => {
+        setIsBoarding(false);
+        setUserState(currUser);
+      });
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -400,18 +409,22 @@ export function Photo(props) {
   async function onPressCamera() {
 
     setIsLoading(true);
-    const file = await ImagePicker.openPicker(OPTS_PICKER);
-    const response = await firebase.upload(file);
-    const IMAGE_URL = `${firebase.baseImage}/${response.name}_800x800?alt=media`;
-    await firebase.patch('users', userState.id, {profileImageUrl: IMAGE_URL});
-    await s.userUpdate(userState.id, {profileImageUrl: IMAGE_URL});
-    await utils.pause(4000);
+    try {
+      const file = await ImagePicker.openPicker(OPTS_PICKER);
+      const response = await firebase.upload(file);
+      const IMAGE_URL = `${firebase.baseImage}/${response.name}_800x800?alt=media`;
+      await firebase.patch('users', userState.id, {profileImageUrl: IMAGE_URL});
+      await s.userUpdate(userState.id, {profileImageUrl: IMAGE_URL});
+      await utils.pause(4000);
 
-    RN.unstable_batchedUpdates(() => {
-      setIsLoading(false);
-      setImageUrl(IMAGE_URL);
-      setCurrImage(IMAGE_URL);
-    });
+      RN.unstable_batchedUpdates(() => {
+        setIsLoading(false);
+        setImageUrl(IMAGE_URL);
+        setCurrImage(IMAGE_URL);
+      });
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 }
 

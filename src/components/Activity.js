@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { StyleSheet, Dimensions } from 'react-native';
 import * as Navi from '@react-navigation/native';
+import * as Sentry from '@sentry/react-native';
 
 import * as h from '../utils/hooks';
 import * as A from '../atoms';
@@ -151,24 +152,28 @@ export default function Activity(props) {
 
 
   async function onPressLike() {
+    try {
+      if (hasMe) {
+        const isMe = (elm) => elm.user_id === userState.id;
+        const [reaction] = likes.filter(isMe);
+        await client.reactions.delete(reaction.id);
+      } else {
+        const targetFeeds = ['notification:' + activity.actor.id];
+        const args = ['like', activity.id, null, {targetFeeds}];
+        await client.reactions.add(...args);
+      }
+      const activityData = await getActivity();
+      const data = activityData.results[0];
+      const newActivity = {
+        ...data,
+        channelId: props.channelId,
+        actor: activity.actor,
+      };
 
-    if (hasMe) {
-      const isMe = (elm) => elm.user_id === userState.id;
-      const [reaction] = likes.filter(isMe);
-      await client.reactions.delete(reaction.id);
-    } else {
-      const targetFeeds = ['notification:' + activity.actor.id];
-      const args = ['like', activity.id, null, {targetFeeds}];
-      await client.reactions.add(...args);
+      return setActivity(newActivity);
+    } catch (err) {
+      Sentry.captureException(err);
     }
-    const activityData = await getActivity();
-    const data = activityData.results[0];
-    const newActivity = {
-      ...data,
-      channelId: props.channelId,
-      actor: activity.actor,
-    };
-    return setActivity(newActivity);
   }
 
 

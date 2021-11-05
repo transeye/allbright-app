@@ -12,6 +12,7 @@ import * as A from '../atoms';
 import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
+import * as Sentry from '@sentry/react';
 
 
 
@@ -56,29 +57,34 @@ export function All() {
   async function getData() {
 
     const PATH_URL = `${config.BASE_PATH}/api/content?editAll=true`;
-    const data = await (await fetch(PATH_URL)).json();
+
     const fbArticleData = await firebase.list('articles');
     const fbAuthorData = await firebase.list('authors');
 
-    const byNotLocalised = article => [feature, ...subFeatures, ...sponsored].every(a => a.sys.id !== article.sys.id);
-    const byPopular = (a, b) => b.score - a.score;
-    const byLatest = (a, b) => b.firstPublished - a.firstPublished;
+    try {
+      const data = await (await fetch(PATH_URL)).json();
+      const byNotLocalised = article => [feature, ...subFeatures, ...sponsored].every(a => a.sys.id !== article.sys.id);
+      const byPopular = (a, b) => b.score - a.score;
+      const byLatest = (a, b) => b.firstPublished - a.firstPublished;
 
-    const feature = addFbInfo(u.getPath(FEATURE, data));
-    const subFeatures = u.getPath(SUBFEATURES, data).map(addFbInfo);
-    const sponsored = u.getPath(SPONSORED, data).map(addFbInfo);
-    const trending = u.getPath(ARTICLES, data)?.filter(byNotLocalised).map(addFbInfo).sort(byPopular);
-    const more = trending.splice(4).sort(byLatest);
+      const feature = addFbInfo(u.getPath(FEATURE, data));
+      const subFeatures = u.getPath(SUBFEATURES, data).map(addFbInfo);
+      const sponsored = u.getPath(SPONSORED, data).map(addFbInfo);
+      const trending = u.getPath(ARTICLES, data)?.filter(byNotLocalised).map(addFbInfo).sort(byPopular);
+      const more = trending.splice(4).sort(byLatest);
 
-    setArticles({feature, subFeatures, trending, sponsored, more});
+      setArticles({feature, subFeatures, trending, sponsored, more});
 
 
-    function addFbInfo(article) {
+      function addFbInfo(article) {
 
-      const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
-      const fbAuthor = fbAuthorData.find(a => a.email === article.author);
+        const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
+        const fbAuthor = fbAuthorData.find(a => a.email === article.author);
 
-      return {...article, ...fbArticle, author: fbAuthor || null};
+        return {...article, ...fbArticle, author: fbAuthor || null};
+      }
+    } catch (err) {
+      Sentry.captureException(err);
     }
   }
 }
@@ -118,28 +124,32 @@ export function User(props) {
     };
 
     const PATH_URL = `${config.BASE_PATH}/api/content?editAll=${page}&condition=${CONDITIONS[page]}`;
-    const data = await (await fetch(PATH_URL)).json();
+    try {
+      const data = await (await fetch(PATH_URL)).json();
 
-    const byLatest = (a, b) => b.firstPublished - a.firstPublished;
-    const byPopular = (a, b) => b.score - a.score;
+      const byLatest = (a, b) => b.firstPublished - a.firstPublished;
+      const byPopular = (a, b) => b.score - a.score;
 
-    const SORT = {
-      saved: byLatest,
-      followed: byLatest,
-      recommended: byPopular,
-    };
+      const SORT = {
+        saved: byLatest,
+        followed: byLatest,
+        recommended: byPopular,
+      };
 
-    const [top, ...rest] = u.getPath(ARTICLES, data).map(addFbInfo).sort(SORT[page]);
+      const [top, ...rest] = u.getPath(ARTICLES, data).map(addFbInfo).sort(SORT[page]);
 
-    setArticles({top, rest});
+      setArticles({top, rest});
 
 
-    function addFbInfo(article) {
+      function addFbInfo(article) {
 
-      const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
-      const fbAuthor = fbAuthorData.find(a => a.email === article.author);
+        const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
+        const fbAuthor = fbAuthorData.find(a => a.email === article.author);
 
-      return {...article, ...fbArticle, author: fbAuthor || null};
+        return {...article, ...fbArticle, author: fbAuthor || null};
+      }
+    } catch (err) {
+      Sentry.captureException(err);
     }
   }
 }

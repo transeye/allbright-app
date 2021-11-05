@@ -4,6 +4,7 @@ import * as Sentry from '@sentry/react-native';
 import './globals';
 import { name as appName } from './app.json';
 import App from './src/App';
+import config from './config';
 
 
 
@@ -14,8 +15,10 @@ LogBox.ignoreLogs([
 
 
 
-Sentry.init({dsn: 'https://37952651e4334e7b960bd783dd369f59@o614253.ingest.sentry.io/5749632'});
-
+Sentry.init({
+  dsn: config.SENTRY_DSN,
+  environment: config.isProd ? 'production' : 'development'
+});
 
 
 AppRegistry.registerComponent(appName, () => App);

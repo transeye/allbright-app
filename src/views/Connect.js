@@ -7,6 +7,7 @@ import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
 import { BlurView } from 'expo-blur';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 import dayjs from 'dayjs';
 
 import config from '../../config';
@@ -185,9 +186,13 @@ export function SectionPending(props) {
       headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(currIds),
     };
-    const response = await (await fetch(`${config.BASE_PATH}/api/users`, opts)).json();
-    const data = response.map((elm, idx) => ({ ...ids[idx], user: elm }));
-    setUsers(data);
+    try {
+      const response = await (await fetch(`${config.BASE_PATH}/api/users`, opts)).json();
+      const data = response.map((elm, idx) => ({ ...ids[idx], user: elm }));
+      setUsers(data);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -252,11 +257,15 @@ export function SectionRecommend(props) {
   async function getRandom() {
 
     if (!userState.isPaid) return null;
-    const maybeSisters = await AsyncStorage.getItem(c.CACHE_SISTER);
-    if (maybeSisters) return setSisters(JSON.parse(maybeSisters).filter(byAlreadyInConns));
-    const data = await (await fetch(`${config.BASE_PATH}/api/top-users`)).json();
-    setSisters(data.filter(byAlreadyInConns));
-    await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
+    try {
+      const maybeSisters = await AsyncStorage.getItem(c.CACHE_SISTER);
+      if (maybeSisters) return setSisters(JSON.parse(maybeSisters).filter(byAlreadyInConns));
+      const data = await (await fetch(`${config.BASE_PATH}/api/top-users`)).json();
+      setSisters(data.filter(byAlreadyInConns));
+      await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -307,9 +316,13 @@ export function SectionAccept(props) {
       headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(currIds),
     };
-    const response = await (await fetch(`${config.BASE_PATH}/api/users`, opts)).json();
-    const data = response.map(elm => ({ ...ids[elm?.id], user: elm }));
-    setUsers(data);
+    try {
+      const response = await (await fetch(`${config.BASE_PATH}/api/users`, opts)).json();
+      const data = response.map(elm => ({ ...ids[elm?.id], user: elm }));
+      setUsers(data);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 

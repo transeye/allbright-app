@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { ActivityIndicator, Dimensions, FlatList, StyleSheet } from 'react-native';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as c from '../constants';
@@ -51,14 +52,17 @@ export default function ConnectList(props) {
 
   async function getIdsData() {
     const currIds = R.pluck('key', ids);
+    try {
+      const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(currIds),
+      })).json();
 
-    const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
-      method: 'POST',
-      headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(currIds),
-    })).json();
-
-    setUsers(response);
+      setUsers(response);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 }
 

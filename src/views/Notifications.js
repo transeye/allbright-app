@@ -6,6 +6,7 @@ import DeviceInfo from 'react-native-device-info';
 import * as Nav from '@react-navigation/native';
 import * as stream from 'getstream';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 
@@ -117,12 +118,15 @@ export function Notification(props) {
 
 
   async function onPress() {
-
-    nav.push('Activity', {id: currId});
-    const client = await s.connect();
-    const ref = client.feed('notification', userState.id);
-    const res = await ref.get({mark_read: [props.id]});
-    setIsRead(true);
+    try {
+      nav.push('Activity', {id: currId});
+      const client = await s.connect();
+      const ref = client.feed('notification', userState.id);
+      const res = await ref.get({mark_read: [props.id]});
+      setIsRead(true);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 

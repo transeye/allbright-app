@@ -5,6 +5,7 @@ import RN, { Dimensions, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
+import * as Sentry from '@sentry/react-native';
 import DeviceInfo from 'react-native-device-info';
 
 import config from '../../config';
@@ -91,10 +92,14 @@ export default function SisterMatching(props) {
 
     const maybeSisters = await AsyncStorage.getItem(c.CACHE_SISTER);
     if (maybeSisters) return setSisters(JSON.parse(maybeSisters).filter(byAlreadyInConns));
-    const PATH_URL = `${config.BASE_PATH}/api/top-users`;
-    const data = await (await fetch(PATH_URL)).json();
-    setSisters(data.filter(byAlreadyInConns));
-    await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
+    try {
+      const PATH_URL = `${config.BASE_PATH}/api/top-users`;
+      const data = await (await fetch(PATH_URL)).json();
+      setSisters(data.filter(byAlreadyInConns));
+      await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 

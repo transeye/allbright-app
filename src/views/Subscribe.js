@@ -17,6 +17,7 @@ import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
+import * as Sentry from '@sentry/react-native';
 
 
 
@@ -284,12 +285,7 @@ export default function Subscribe(props) {
       return nav.goBack();
     } catch (error) {
       console.log('ERR:', Object.keys(error));
-      console.log('error.code', error.code);
-      console.log('error.message', error.message);
-      console.log('error.domain', error.domain);
-      console.log('error.userInfo', error.userInfo);
-      console.log('error.nativeStackIOS', error.nativeStackIOS);
-      console.log('error.userCancelled', error.userCancelled);
+      Sentry.captureException(error);
       return onError();
     }
   }

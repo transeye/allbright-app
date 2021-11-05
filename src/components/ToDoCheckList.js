@@ -7,6 +7,7 @@ import * as Notifications from 'expo-notifications';
 import * as Navi from '@react-navigation/native';
 import { StreamChat } from 'stream-chat';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as u from '../utils';
@@ -169,11 +170,14 @@ export default function ToDoCheckList(props) {
 
 
   async function onNotifications() {
-
-    const opts = { ios: { allowAlert: true, allowBadge: true, allowSound: true, allowAnnouncements: true } };
-    const resAction = await Notifications.requestPermissionsAsync(opts);
-    if (resAction.granted) return onPushToken();
-    return onShowDenyMessage();
+    try {
+      const opts = { ios: { allowAlert: true, allowBadge: true, allowSound: true, allowAnnouncements: true } };
+      const resAction = await Notifications.requestPermissionsAsync(opts);
+      if (resAction.granted) return onPushToken();
+      return onShowDenyMessage();
+    } catch (err) {
+      Sentry.captureException(err);
+    }
 
 
     async function onPushToken() {

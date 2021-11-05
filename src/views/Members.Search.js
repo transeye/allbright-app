@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import RN, { ActivityIndicator } from 'react-native';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
+import * as Sentry from '@sentry/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import config from '../../config';
@@ -54,12 +55,16 @@ export default function MembersSearch(props) {
 
   async function onInit() {
 
-    const topUsers = await (await fetch(`${config.BASE_PATH}/api/top-users`)).json();
+    try {  
+      const topUsers = await (await fetch(`${config.BASE_PATH}/api/top-users`)).json();
 
-    RN.unstable_batchedUpdates(() => {
-      setBaseUsers(topUsers);
-      setIsLoading(false);
-    });
+      RN.unstable_batchedUpdates(() => {
+        setBaseUsers(topUsers);
+        setIsLoading(false);
+      });
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
   /**

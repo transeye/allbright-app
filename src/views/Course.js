@@ -9,6 +9,7 @@ import Markdown from 'react-native-markdown-display';
 import duration from 'dayjs/plugin/duration';
 import { Video } from 'expo-av';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 import dayjs from 'dayjs';
 
 import config from '../../config';
@@ -128,14 +129,18 @@ export default function Course(props) {
 
     const { id } = props.route.params.sys;
     const PATH_URL = config.BASE_PATH + '/api/content?course=' + id;
-    const data = await (await fetch(PATH_URL)).json();
-    const lesson = R.head(data.lesson.lessonActivitiesCollection.items);
+    try {
+      const data = await (await fetch(PATH_URL)).json();
+      const lesson = R.head(data.lesson.lessonActivitiesCollection.items);
 
-    RN.unstable_batchedUpdates(() => {
-      setRawData(data);
-      setInfo(data.lesson);
-      setCurrLesson(lesson);
-    });
+      RN.unstable_batchedUpdates(() => {
+        setRawData(data);
+        setInfo(data.lesson);
+        setCurrLesson(lesson);
+      });
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -144,12 +149,16 @@ export default function Course(props) {
     if (!currLesson) return;
     const [ , VIMEO_ID ] = currLesson.vimeoUrl.match(/https:\/\/vimeo.com\/(\d*)\//);
     const PATH_URL = `https://player.vimeo.com/video/${VIMEO_ID}/config`;
-    const data = await (await fetch(PATH_URL)).json();
-    const HLS = data.request.files.hls;
-    setVideoUrl(HLS.cdns[HLS.default_cdn].url);
-    const payload = { todos: { ...(userState.todos || {}), watch: true } };
-    const currRes = await f.patch('users', userState.id, payload);
-    setUserState(currRes);
+    try {
+      const data = await (await fetch(PATH_URL)).json();
+      const HLS = data.request.files.hls;
+      setVideoUrl(HLS.cdns[HLS.default_cdn].url);
+      const payload = { todos: { ...(userState.todos || {}), watch: true } };
+      const currRes = await f.patch('users', userState.id, payload);
+      setUserState(currRes);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 

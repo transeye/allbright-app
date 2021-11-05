@@ -2,6 +2,7 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
+import * as Sentry from '@sentry/react-native';
 import dayjs from 'dayjs';
 
 import config from '../../config';
@@ -54,11 +55,15 @@ export default function ConnectButton(props) {
     };
 
     setIsLoading(true); await u.pause(1000);
-    const result = await f.create('connections', payload.id, payload);
-    const newConn = { isMe: true, state: 'PENDING', id: payload.id };
-    const nextConnsIds = { ...connIds, [props.id]: newConn };
-    setConnIds(nextConnsIds);
-    setIsLoading(false);
+    try {
+      await f.create('connections', payload.id, payload);
+      const newConn = { isMe: true, state: 'PENDING', id: payload.id };
+      const nextConnsIds = { ...connIds, [props.id]: newConn };
+      setConnIds(nextConnsIds);
+      setIsLoading(false);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -86,10 +91,14 @@ export default function ConnectButton(props) {
 
     setIsLoading(true); await u.pause(1000);
     const currConn = {...connIds[props.id], state: 'ACCEPTED'};
-    await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
-    const nextConnsIds = { ...connIds, [props.id]: currConn };
-    setConnIds(nextConnsIds);
-    setIsLoading(false);
+    try {
+      await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
+      const nextConnsIds = { ...connIds, [props.id]: currConn };
+      setConnIds(nextConnsIds);
+      setIsLoading(false);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -106,13 +115,17 @@ export default function ConnectButton(props) {
   async function onGoChatPane() {
 
     setIsLoading(true);
-    const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
-      method: 'POST',
-      headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify([props.id]),
-    })).json();
-    nav.push('ChatPane', { members: response });
-    return setIsLoading(false);
+    try {
+      const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify([props.id]),
+      })).json();
+      nav.push('ChatPane', { members: response });
+      return setIsLoading(false);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 }
 

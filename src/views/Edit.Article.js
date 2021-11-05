@@ -5,6 +5,7 @@ import {StyleSheet, Dimensions, ActivityIndicator, Linking, StatusBar} from 'rea
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import dayjs from 'dayjs';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as f from '../utils/firebase';
@@ -87,20 +88,24 @@ export default function EditArticle(props) {
 
     pageRef.current.scrollTo({y: 0, animated: true});
     const PATH_URL = `${config.BASE_PATH}/api/content?editSingle=${params.id}`;
-    const {article} = await (await fetch(PATH_URL)).json();
-    const fbArticleData = await f.list('articles');
-    const fbAuthorData = await f.list('authors');
-    await f.readArticle(params, userState);
+    try {
+      const {article} = await (await fetch(PATH_URL)).json();
+      const fbArticleData = await f.list('articles');
+      const fbAuthorData = await f.list('authors');
+      await f.readArticle(params, userState);
 
-    setArticle(addFbInfo());
+      setArticle(addFbInfo());
 
 
-    function addFbInfo() {
+      function addFbInfo() {
 
-      const fbArticle = fbArticleData.find(a => a.id === article.sys?.id);
-      const fbAuthor = fbAuthorData.find(a => a.email === article.author);
+        const fbArticle = fbArticleData.find(a => a.id === article.sys?.id);
+        const fbAuthor = fbAuthorData.find(a => a.email === article.author);
 
-      return {...article, ...fbArticle, author: fbAuthor || null};
+        return {...article, ...fbArticle, author: fbAuthor || null};
+      }
+    } catch (err) {
+      Sentry.captureException(err);
     }
   }
 

@@ -7,6 +7,7 @@ import Purchases from 'react-native-purchases';
 import DeviceInfo from 'react-native-device-info';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as utils from '../utils/index';
@@ -138,9 +139,13 @@ export default function Login(props) {
 
     const PATH_URL = `${config.BASE_PATH}/api/user.tokens`;
     const opts = { method: 'OPTIONS', headers: { authorization: `Bearer ${authRes.idToken}` } };
-    const tokens = await (await fetch(PATH_URL, opts)).json();
-    await AsyncStorage.setItem(c.FEED_TOKEN, tokens.feed);
-    await AsyncStorage.setItem(c.CHAT_TOKEN, tokens.chat);
+    try {
+      const tokens = await (await fetch(PATH_URL, opts)).json();
+      await AsyncStorage.setItem(c.FEED_TOKEN, tokens.feed);
+      await AsyncStorage.setItem(c.CHAT_TOKEN, tokens.chat);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
 
 
     const connIds = await firebase.getConnections();

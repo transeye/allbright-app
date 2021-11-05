@@ -7,6 +7,7 @@ import { StreamChat } from 'stream-chat';
 import calendar from 'dayjs/plugin/calendar';
 import { Searcher } from 'fast-fuzzy';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 import dayjs from 'dayjs';
 
 import config from '../../config';
@@ -70,13 +71,17 @@ export function useGetInfoUsers(ids) {
 
   async function getUsers() {
     const currSize = [ currWindow, currWindow + 50 ];
-    const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
-      method: 'POST',
-      headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(ids.slice(...currSize)),
-    })).json();
-    const data = response.map(elm => ({ ...connIds[elm?.id], user: elm }));
-    setUsers(prev => (prev ?? []).concat(data));
+    try {
+      const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(ids.slice(...currSize)),
+      })).json();
+      const data = response.map(elm => ({ ...connIds[elm?.id], user: elm }));
+      setUsers(prev => (prev ?? []).concat(data));
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -130,15 +135,18 @@ export function useWatchChannel(opts) {
 
 
   async function onInitChannel() {
-
-    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
-    if (!client._user) await client.connectUser({id: userState.id}, token);
-    const currIds = R.uniq(R.pluck('id', [...opts.members, userState]));
-    const currChannel = client.channel('messaging', {members: currIds});
-    const state = await currChannel.watch({presence: true});
-    await currChannel.markRead();
-    RN.unstable_batchedUpdates(() => { onParseState(state); setChannel(currChannel); });
+    try {
+      const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+      const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
+      if (!client._user) await client.connectUser({id: userState.id}, token);
+      const currIds = R.uniq(R.pluck('id', [...opts.members, userState]));
+      const currChannel = client.channel('messaging', {members: currIds});
+      const state = await currChannel.watch({presence: true});
+      await currChannel.markRead();
+      RN.unstable_batchedUpdates(() => { onParseState(state); setChannel(currChannel); });
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -225,13 +233,17 @@ export function useStreamFeed(name, id, topOpts = {}) {
     const baseOpts = {limit: 20, reactions: { recent: true, counts: true }};
     const currOpts = R.mergeDeepRight(baseOpts, topOpts);
     const currRes = await currClient?.feed(name, id).get(currOpts);
-    await AsyncStorage.setItem(currKey, JSON.stringify(currRes));
+    try {
+      await AsyncStorage.setItem(currKey, JSON.stringify(currRes));
 
-    RN.unstable_batchedUpdates(() => {
-      setData(currRes);
-      setClient(currClient);
-      setIsLoading(false);
-    });
+      RN.unstable_batchedUpdates(() => {
+        setData(currRes);
+        setClient(currClient);
+        setIsLoading(false);
+      });
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -240,9 +252,13 @@ export function useStreamFeed(name, id, topOpts = {}) {
     const currClient = await s.connect();
     const baseOpts = { offset: data.results.length, limit: 20, reactions: { recent: true, counts: true }};
     const currOpts = R.mergeDeepRight(baseOpts, topOpts);
-    const currRes = await currClient?.feed(name, id).get(currOpts);
-    currRes.results = [...data.results, ...currRes.results];
-    setData(currRes);
+    try {
+      const currRes = await currClient?.feed(name, id).get(currOpts);
+      currRes.results = [...data.results, ...currRes.results];
+      setData(currRes);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 }
 
@@ -273,17 +289,20 @@ export function usePinActivities() {
 
 
   async function onFetch() {
+    try {
+      const client = await s.connect();
+      const pins = await f.get('settings', 'pinned-activities');
+      if (!pins?.data || R.isEmpty(pins?.data)) return setActivities([]);
+      const { results } = await client.getActivities({ids: pins?.data});
+      const currRes = results.map(e => ({...e, createdAt: dayjs(e.time).unix()}));
 
-    const client = await s.connect();
-    const pins = await f.get('settings', 'pinned-activities');
-    if (!pins?.data || R.isEmpty(pins?.data)) return setActivities([]);
-    const { results } = await client.getActivities({ids: pins?.data});
-    const currRes = results.map(e => ({...e, createdAt: dayjs(e.time).unix()}));
-
-    const opts = pins?.data.map(id => ({activity_id: id, limit: 50}));
-    const arrRes = await Promise.all(opts.map(opt => client.reactions.filter(opt)));
-    const arrReactions = arrRes.map(getReactionSummary);
-    setActivities(currRes.map((e, i) => R.merge(e, arrReactions[i])));
+      const opts = pins?.data.map(id => ({activity_id: id, limit: 50}));
+      const arrRes = await Promise.all(opts.map(opt => client.reactions.filter(opt)));
+      const arrReactions = arrRes.map(getReactionSummary);
+      setActivities(currRes.map((e, i) => R.merge(e, arrReactions[i])));
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -356,7 +375,11 @@ export function useToggleEdit(collection, docId) {
       }],
     };
 
-    await f.commit([updateToCollection, updateToUser]);
+    try {
+      await f.commit([updateToCollection, updateToUser]);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
     const nextUserState = await f.get('users', userState.id);
     setUserState(nextUserState);
     setIsAppended(!isAppended);

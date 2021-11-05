@@ -6,6 +6,7 @@ import * as Navi from '@react-navigation/native';
 import Purchases from 'react-native-purchases';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as u from '../utils';
@@ -118,8 +119,12 @@ export default function Membership(props) {
     if (!userState?.stripeCustomerId) return;
     const stripeId = userState?.stripeCustomerId;
     const URL_PATH = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${stripeId}&status=active`;
-    const stripeInfo = await (await fetch(URL_PATH)).json();
-    if (!R.isEmpty(stripeInfo?.data)) return onStripeInfo(stripeInfo);
+    try {
+      const stripeInfo = await (await fetch(URL_PATH)).json();
+      if (!R.isEmpty(stripeInfo?.data)) return onStripeInfo(stripeInfo);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 

@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 
 import * as c from '../constants';
 import * as f from '../utils/firebase';
@@ -54,7 +55,10 @@ export default function MyEvents(props) {
 
     const currUser = await f.get('users', userState.id);
     if (!currUser?.events) return setIsLoading(false);
-    const currEvents = await Promise.all(currUser?.events?.map(id => f.get('events', id)));
+    const currEvents = await Promise.all(currUser?.events?.map(id => f.get('events', id)))
+    .catch((err) => {
+      Sentry.captureException(err);
+    });
     const data = currEvents?.filter(byHasInfo)?.sort(byRecentFirst);
     setMyEvents(data);
     setIsLoading(false);

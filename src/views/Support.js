@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import { Platform, TouchableWithoutFeedback } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as I from '../components/Icons';
@@ -175,10 +176,14 @@ export default function Support(props) {
     }, null, 2);
 
     const opts = { method: 'POST', 'Content-Type': 'application/json', body };
-    await fetch(`${config.BASE_PATH}/api/dot-digital/email/contact-allbright`, opts);
-    setReqType();
-    setMessage();
-    nav.push('Settings');
+    try {
+      await fetch(`${config.BASE_PATH}/api/dot-digital/email/contact-allbright`, opts);
+      setReqType();
+      setMessage();
+      nav.push('Settings');
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 }
 

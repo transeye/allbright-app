@@ -9,6 +9,7 @@ import { BlurView } from 'expo-blur';
 import calendar from 'dayjs/plugin/calendar';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as c from '../constants';
@@ -196,7 +197,11 @@ function ChatInput(props) {
   async function onPressSubmit(evt) {
     evt.preventDefault();
     setText('');
-    await props.channel.sendMessage({text});
+    try {
+      await props.channel.sendMessage({text});
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 }
 

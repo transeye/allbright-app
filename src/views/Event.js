@@ -14,6 +14,7 @@ import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import { StreamChat } from 'stream-chat';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as utils from '../utils';
@@ -377,8 +378,12 @@ export default function Event(props) {
     });
 
     const opts = { method: 'POST', 'Content-Type': 'application/json', body };
-    await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-confirmation`, opts);
-    if (event.confirmByEmail) await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-info-required`, opts);
+    try {
+      await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-confirmation`, opts);
+      if (event.confirmByEmail) await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-info-required`, opts);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
@@ -504,8 +509,12 @@ function RsvpSubView(props) {
       };
 
       const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-      await client.addDevice(data, 'apn', userState.id);
-      await f.commit([updateUser]);
+      try {
+        await client.addDevice(data, 'apn', userState.id);
+        await f.commit([updateUser]);
+      } catch (err) {
+        Sentry.captureException(err);
+      }
     }
 
 

@@ -202,7 +202,11 @@ export default function Register() {
     const PATH_URL_DOT = `${config.BASE_PATH}/api/dot-digital/contact/create`;
     const dotOpts = { method: 'POST', 'Content-Type': 'application/json', body: JSON.stringify(dot) };
     const currDotId = await (await fetch(PATH_URL_DOT, dotOpts)).json();
-    await u.fetchy(`${config.BASE_PATH}/api/dot-digital/email/digital-registration?dotDigitalId=${currDotId}`);
+    try {
+      await u.fetchy(`${config.BASE_PATH}/api/dot-digital/email/digital-registration?dotDigitalId=${currDotId}`);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
 
 
     const newUser = {
@@ -222,29 +226,33 @@ export default function Register() {
     };
 
 
+    try {  
     const currOwnInfo = await firebase.create('users', authRes.localId, newUser);
-    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
-    await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(true));
+      await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
+      await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(true));
 
 
-    const PATH_URL = `${config.BASE_PATH}/api/user.tokens`;
-    const body = JSON.stringify(currOwnInfo);
-    const headers = { authorization: `Bearer ${authRes.idToken}`, 'Content-Type': 'application/json' };
-    const opts = { method: 'POST', headers, body };
-    const [ tokensRes, tokensError ] = await u.fetchy(PATH_URL, opts);
-    if (tokensError) Sentry.captureException(tokensError);
-    await AsyncStorage.setItem(c.FEED_TOKEN, tokensRes?.feed);
-    await AsyncStorage.setItem(c.CHAT_TOKEN, tokensRes?.chat);
+      const PATH_URL = `${config.BASE_PATH}/api/user.tokens`;
+      const body = JSON.stringify(currOwnInfo);
+      const headers = { authorization: `Bearer ${authRes.idToken}`, 'Content-Type': 'application/json' };
+      const opts = { method: 'POST', headers, body };
+      const [ tokensRes, tokensError ] = await u.fetchy(PATH_URL, opts);
+      if (tokensError) Sentry.captureException(tokensError);
+      await AsyncStorage.setItem(c.FEED_TOKEN, tokensRes?.feed);
+      await AsyncStorage.setItem(c.CHAT_TOKEN, tokensRes?.chat);
 
 
-    await Purchases.setup(config.CAT_PUBLIC_KEY, currOwnInfo?.id);
+      await Purchases.setup(config.CAT_PUBLIC_KEY, currOwnInfo?.id);
 
 
-    RN.unstable_batchedUpdates(() => {
-      setUserState(currOwnInfo);
-      setIsBoarding(true);
-      setIsLoading(false);
-    });
+      RN.unstable_batchedUpdates(() => {
+        setUserState(currOwnInfo);
+        setIsBoarding(true);
+        setIsLoading(false);
+      });
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 

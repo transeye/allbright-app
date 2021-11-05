@@ -1,5 +1,6 @@
 'use strict';
 
+export const isProd = process.env.NODE_ENV === 'production' || process.env.NEXT_PUBLIC_BACKEND === 'prod';
 
 export default {
 
@@ -20,6 +21,7 @@ export default {
   CLUB_PRODUCT_ID: 'prod_IrqMyyfUgWRpD2',
   DIGIAL_PRODUCT_ID: 'prod_IrqSF0cmCS7dEI',
 
+  SENTRY_DSN: 'https://3b52d2c813bd4be2b49e1d1c1f3d8487@o647082.ingest.sentry.io/5759558',
 
   STREAM_PUBLIC: '3suahg46tpm9',
   STREAM_APP_ID: '1117468',

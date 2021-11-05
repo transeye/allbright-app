@@ -7,6 +7,7 @@ import DeviceInfo from 'react-native-device-info';
 import * as Nav from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import * as R from 'ramda';
+import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as c from '../constants';
@@ -139,9 +140,13 @@ export default function Courses(props) {
     const clause = JSON.stringify(currOpts);
     const query = `courses=true&clause=${clause}`;
     const PATH_URL = config.BASE_PATH + '/api/content?' + query;
-    const data = await (await fetch(PATH_URL)).json();
+    try {
+      const data = await (await fetch(PATH_URL)).json();
 
-    setSubCourses(data);
+      setSubCourses(data);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
     setIsLoading(false);
   }
 
@@ -153,14 +158,18 @@ export default function Courses(props) {
 
     const PATH_URL_A = config.BASE_PATH + '/api/content?courses=true';
     const PATH_URL_B = config.BASE_PATH + '/api/content?collections=true';
-    const dataA = await (await fetch(PATH_URL_A)).json();
-    const dataB = await (await fetch(PATH_URL_B)).json();
-    const data = {...dataA, ...dataB};
-    setCourses(data);
-    setIsLoading(false);
+    try {
+      const dataA = await (await fetch(PATH_URL_A)).json();
+      const dataB = await (await fetch(PATH_URL_B)).json();
+      const data = {...dataA, ...dataB};
+      setCourses(data);
+      setIsLoading(false);
 
-    const writeCache = JSON.stringify(data);
-    await AsyncStorage.setItem(c.CACHE_COURSES, writeCache);
+      const writeCache = JSON.stringify(data);
+      await AsyncStorage.setItem(c.CACHE_COURSES, writeCache);
+    }  catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
 
