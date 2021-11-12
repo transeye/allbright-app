@@ -42,7 +42,8 @@ export default function Register() {
   const [ firstName, setFirstName ] = React.useState();
   const [ lastName, setLastName ] = React.useState();
   const [ email, setEmail ] = React.useState();
-  const [ location, setLocation ] = React.useState();
+  const [ city, setCity ] = React.useState();
+  const [ country, setCountry ] = React.useState();
   const [ phone, setPhone ] = React.useState();
   const [ password, setPassword ] = React.useState();
   const [ communityRuleAgree, setCommunityRuleAgree ] = React.useState(false);
@@ -56,7 +57,7 @@ export default function Register() {
         <SubMode onClose={() => setIsLocOpen(false)}>
           <React.Fragment>
             <SM.InnerTop>
-              <T.B1>Location</T.B1>
+              <T.B1>Country</T.B1>
               <SM.TouchClose onPress={() => setIsLocOpen(false)}>
                 <I.Cross width={32} height={32} />
               </SM.TouchClose>
@@ -105,10 +106,17 @@ export default function Register() {
             autoCompleteType={'email'}
             autoCorrect={false}
           />
+          <U.Space height={10} />
+          <S.Input
+            value={city}
+            onChangeText={txt => setCity(txt)}
+            placeholder={'City'}
+            autoCapitalize={'words'}
+          />
           <TouchableWithoutFeedback onPress={onOpenLocation}>
-            <S.InnerView hasError={hasErrors.location}>
-              <TT.CXL opacity={location?.Name ? 1 : 0.3}>
-                {location?.Name || 'Location'}
+            <S.InnerView hasError={hasErrors.country}>
+              <TT.CXL opacity={country ? 1 : 0.3}>
+                {country || 'Country'}
               </TT.CXL>
               <I.ShortArrow
                 width={20}
@@ -183,6 +191,7 @@ export default function Register() {
     await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.idToken);
     await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
 
+    const location = (city ? city + ', ' : '') + country;
 
     const dot = {
       registeredDate: dayjs().format('DD/MM/YYYY'),
@@ -190,7 +199,9 @@ export default function Register() {
       membership: 'Digital Membership',
       status: 'Registered',
       source: 'Digital Application',
-      country: location?.Code,
+      city: city,
+      country: country,
+      location: location,
       book: 'digital_members',
       email: email.trim(),
       firstName: firstName.trim(),
@@ -208,14 +219,15 @@ export default function Register() {
       Sentry.captureException(err);
     }
 
-
     const newUser = {
       id: authRes.localId,
       firstName: firstName.trim(),
       lastName: lastName.trim(),
       name: displayName,
       email: email.trim(),
-      country: location?.Code,
+      city: city,
+      country: country,
+      location: location,
       phoneNumber: phone.trim(),
       communityRulesAgreed: communityRuleAgree,
       registerForMarketingEmails: registerMarketing,
@@ -226,7 +238,7 @@ export default function Register() {
     };
 
 
-    try {  
+    try {
     const currOwnInfo = await firebase.create('users', authRes.localId, newUser);
       await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
       await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(true));
@@ -265,20 +277,20 @@ export default function Register() {
   function onSetRandom() {
 
     const inst = Chance();
-    const first = inst.first({gender: 'female'});
-    const last = inst.last({nationality: 'en'});
-    const email = `${first}.${last}@example.com`.toLowerCase();
-    const phone = '+44 ' + inst.phone({country: 'uk', mobile: true});
-    const location = {Code: 'GB', Name: 'United Kingdom'};
-    const password = 'Correct123';
+    const firstRandom = inst.first({gender: 'female'});
+    const lastRandom = inst.last({nationality: 'en'});
+    const emailRandom = `${firstRandom}.${lastRandom}@example.com`.toLowerCase();
+    const phoneRandom = '+44 ' + inst.phone({country: 'uk', mobile: true});
+    const countryRandom = {Code: 'GB', Name: 'United Kingdom'};
+    const passwordRandom = 'Correct123';
 
     RN.unstable_batchedUpdates(() => {
-      setFirstName(first);
-      setLastName(last);
-      setEmail(email);
-      setLocation(location);
-      setPhone(phone);
-      setPassword(password);
+      setFirstName(firstRandom);
+      setLastName(lastRandom);
+      setEmail(emailRandom);
+      setCountry(countryRandom);
+      setPhone(phoneRandom);
+      setPassword(passwordRandom);
       setCommunityRuleAgree(true);
       setRegisterMarketing(true);
     });
@@ -288,7 +300,7 @@ export default function Register() {
   function getCountry(elm) {
 
     const onPress = () => {
-      setLocation(elm);
+      setCountry(elm);
       setPhone(elm.Prefix + ' ');
       setIsLocOpen(false);
     };
@@ -314,7 +326,7 @@ export default function Register() {
     if (!email?.trim()) maybeErrors.email = 'Email is required';
     if (!password?.trim()) maybeErrors.password = 'Password is required';
     if (!communityRuleAgree) maybeErrors.communityRuleAgree = 'Community rules are required';
-    if (!location) maybeErrors.location = 'Location is required';
+    if (!country) maybeErrors.country = 'Country is required';
     if (R.isEmpty(maybeErrors)) return;
     setHasErrors(maybeErrors);
     setIsLoading(false);

@@ -7,6 +7,7 @@ import * as Navi from '@react-navigation/native';
 
 import config from '../../config';
 import * as u from '../utils';
+import countries from '../utils/countries';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
@@ -93,6 +94,7 @@ const INDUSTRIES = [
   'Career/Business Coach',
 ];
 
+const COUNTRIES = countries.map(elm => elm.Name);
 
 
 export default function Profile() {
@@ -105,7 +107,8 @@ export default function Profile() {
   const [jobCompany, setJobCompany] = React.useState(userState.jobCompany);
   const [jobLevel, setJobLevel] = React.useState(userState.jobLevel);
   const [jobIndustry, setJobIndustry] = React.useState(userState.jobIndustry);
-  const [location, setLocation] = React.useState(userState.location);
+  const [city, setCity] = React.useState(userState.city);
+  const [country, setCountry] = React.useState(userState.country);
   const [goals, setGoals] = React.useState(userState?.goals || '');
   const [instagram, setInstagram] = React.useState(userState.instagram);
   const [website, setWebsite] = React.useState(userState.website);
@@ -145,9 +148,15 @@ export default function Profile() {
             placeholder={'Company Name'}
           />
           <S.Input
-            value={location}
-            onChangeText={setLocation}
-            placeholder={'Location'}
+            value={city}
+            onChangeText={setCity}
+            placeholder={'City'}
+          />
+          <Select
+            value={country}
+            options={COUNTRIES}
+            onSelect={(e) => setCountry(e)}
+            placeholder={'Country'}
           />
           <S.TextArea
             value={bio}
@@ -236,7 +245,7 @@ export default function Profile() {
     setIsLoading(true);
     const maybeRes = maybeFileImg ? await f.upload(maybeFileImg) : undefined;
     const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_800x800?alt=media` : subProps.imageSrc;
-
+    const location = (city ? city + ', ' : '') + country;
 
     const payload = u.clean({
       imageSrc: profileImageUrl,
@@ -245,6 +254,8 @@ export default function Profile() {
       jobCompany,
       jobLevel,
       jobIndustry,
+      city,
+      country,
       location,
       goals,
       bio,

@@ -151,7 +151,7 @@ export function getUser() {
       'jobLevel': '',
       'jobTitle': inst.profession(),
       'linkedin': '',
-      'location': inst.country({ full: true }),
+      'country': inst.country({ full: true }),
       'talkAbout': '',
       'wantsNews': false,
       'website': '',

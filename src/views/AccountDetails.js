@@ -32,8 +32,11 @@ export default function AccountDetails(props) {
         <T.XS>Phone number</T.XS>
         <T.CL opacity={1}>{userState.phoneNumber ?? '-'}</T.CL>
         <U.Space height={20} />
-        <T.XS>Location</T.XS>
-        <T.CL opacity={1}>United Kingdom</T.CL>
+        <T.XS>City</T.XS>
+        <T.CL opacity={1}>{userState.city ? userState.city : '-'}</T.CL>
+        <U.Space height={20} />
+        <T.XS>Country</T.XS>
+        <T.CL opacity={1}>{userState.country ? userState.country : '-'}</T.CL>
       </S.Section>
     </S.Container>
   );
