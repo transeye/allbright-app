@@ -64,15 +64,15 @@ PODS:
     - DoubleConversion
     - glog
   - glog (0.3.5)
-  - libwebp (1.2.1):
-    - libwebp/demux (= 1.2.1)
-    - libwebp/mux (= 1.2.1)
-    - libwebp/webp (= 1.2.1)
-  - libwebp/demux (1.2.1):
+  - libwebp (1.2.0):
+    - libwebp/demux (= 1.2.0)
+    - libwebp/mux (= 1.2.0)
+    - libwebp/webp (= 1.2.0)
+  - libwebp/demux (1.2.0):
     - libwebp/webp
-  - libwebp/mux (1.2.1):
+  - libwebp/mux (1.2.0):
     - libwebp/demux
-  - libwebp/webp (1.2.1)
+  - libwebp/webp (1.2.0)
   - Purchases (3.10.6):
     - PurchasesCoreSwift (= 3.10.6)
   - PurchasesCoreSwift (3.10.6)
@@ -353,9 +353,9 @@ PODS:
     - Sentry (= 6.1.4)
   - RNSVG (12.1.0):
     - React
-  - SDWebImage (5.12.1):
-    - SDWebImage/Core (= 5.12.1)
-  - SDWebImage/Core (5.12.1)
+  - SDWebImage (5.11.1):
+    - SDWebImage/Core (= 5.11.1)
+  - SDWebImage/Core (5.11.1)
   - SDWebImageWebPCoder (0.6.1):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.7)
@@ -609,7 +609,7 @@ SPEC CHECKSUMS:
   FBSDKShareKit: 70889c97c62f0c6b3ccb8b999e73a85f19024001
   Folly: b73c3869541e86821df3c387eb0af5f65addfab4
   glog: 40a13f7840415b9a77023fbcae0f1e6f43192af3
-  libwebp: 98a37e597e40bfdb4c911fc98f2c53d0b12d05fc
+  libwebp: e90b9c01d99205d03b6bb8f2c8c415e5a4ef66f0
   Purchases: 520fdb59140fed96932a30d02a3ec04858cb541c
   PurchasesCoreSwift: 31c2a3d7394432abbe64d46f0933835de0b33033
   PurchasesHybridCommon: 013c8072b73e752a206779747e88c068fbf999ec
@@ -646,7 +646,7 @@ SPEC CHECKSUMS:
   RNScreens: f0d7a2a440a8ba9f4574ca1ddb3368f473891be4
   RNSentry: e86fb2e2fec0365644f4b582938bf66be515acce
   RNSVG: ce9d996113475209013317e48b05c21ee988d42e
-  SDWebImage: 4dc3e42d9ec0c1028b960a33ac6b637bb432207b
+  SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
   Sentry: 9d055e2de30a77685e86b219acf02e59b82091fc
   TOCropViewController: 3105367e808b7d3d886a74ff59bf4804e7d3ab38
