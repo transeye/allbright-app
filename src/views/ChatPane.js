@@ -189,7 +189,6 @@ function ChatInput(props) {
     return {
       value: text,
       onChangeText: txt => { props.channel.keystroke(); setText(txt); },
-      onSubmitEditing: onPressSubmit,
     };
   }
 
