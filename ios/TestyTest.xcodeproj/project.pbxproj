@@ -22,6 +22,8 @@
 		6DBAE96F3CB249E5ADD828B7 /* Gotham-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D531EEC65DC449568FB875E3 /* Gotham-Medium.ttf */; };
 		7924E5A3796DCF63C6C81FD0 /* libPods-TestyTest-TestyTestTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FC5AF0620FC023AC9125B858 /* libPods-TestyTest-TestyTestTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		ABF27F8C2763AA2800503F43 /* libCodePush.a in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF27F892763A9F400503F43 /* libCodePush.a */; };
+		ABF27F8E2763AA4400503F43 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF27F8D2763AA4400503F43 /* libz.tbd */; };
 		B0D5D51AF648EB419C208E33 /* libPods-TestyTest-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E5EACCA6FF29E6AD8A2C43CB /* libPods-TestyTest-tvOS.a */; };
 		C8D38928DE704FE785FF2F44 /* HK-Grotesk-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5D566088194C4A098C851D6E /* HK-Grotesk-Medium.ttf */; };
 		E9303473A8214599A0EB4456 /* Gotham-Book.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AD904759BE4F4809883A7DCA /* Gotham-Book.ttf */; };
@@ -41,6 +43,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = 2D02E47A1E0B4A5D006451C7;
 			remoteInfo = "TestyTest-tvOS";
+		};
+		ABF27F882763A9F400503F43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ABF27F832763A9F400503F43 /* CodePush.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 134814201AA4EA6300B7C361;
+			remoteInfo = CodePush;
+		};
+		ABF27F8A2763A9F400503F43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ABF27F832763A9F400503F43 /* CodePush.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = F886647B1F4ADB500036D01B;
+			remoteInfo = "CodePush-tvOS";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -69,6 +85,8 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = TestyTest/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		8C6E13E6E3894765E674E26F /* Pods-TestyTest-tvOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest-tvOS.debug.xcconfig"; path = "Target Support Files/Pods-TestyTest-tvOS/Pods-TestyTest-tvOS.debug.xcconfig"; sourceTree = "<group>"; };
 		99B93E73677603F88F7D49C1 /* Pods-TestyTest-tvOSTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest-tvOSTests.debug.xcconfig"; path = "Target Support Files/Pods-TestyTest-tvOSTests/Pods-TestyTest-tvOSTests.debug.xcconfig"; sourceTree = "<group>"; };
+		ABF27F832763A9F400503F43 /* CodePush.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = CodePush.xcodeproj; path = "../node_modules/react-native-code-push/ios/CodePush.xcodeproj"; sourceTree = "<group>"; };
+		ABF27F8D2763AA4400503F43 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		AD904759BE4F4809883A7DCA /* Gotham-Book.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Gotham-Book.ttf"; path = "../src/assets/fonts/Gotham-Book.ttf"; sourceTree = "<group>"; };
 		AFF0F2A0161C097E04D099D7 /* Pods-TestyTest-TestyTestTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest-TestyTestTests.debug.xcconfig"; path = "Target Support Files/Pods-TestyTest-TestyTestTests/Pods-TestyTest-TestyTestTests.debug.xcconfig"; sourceTree = "<group>"; };
 		BCD0615F3B55C12D0F9F3A26 /* Pods-TestyTest.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TestyTest.debug.xcconfig"; path = "Target Support Files/Pods-TestyTest/Pods-TestyTest.debug.xcconfig"; sourceTree = "<group>"; };
@@ -94,6 +112,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ABF27F8E2763AA4400503F43 /* libz.tbd in Frameworks */,
+				ABF27F8C2763AA2800503F43 /* libCodePush.a in Frameworks */,
 				5023AF545129FDC1A54FF62D /* libPods-TestyTest.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -152,6 +172,7 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				ABF27F8D2763AA4400503F43 /* libz.tbd */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				ED2971642150620600B7C4FE /* JavaScriptCore.framework */,
 				5408550598FAB80754589FFB /* libPods-TestyTest.a */,
@@ -191,6 +212,7 @@
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
+				ABF27F832763A9F400503F43 /* CodePush.xcodeproj */,
 			);
 			name = Libraries;
 			sourceTree = "<group>";
@@ -220,6 +242,15 @@
 				00E356EE1AD99517003FC87E /* TestyTestTests.xctest */,
 				2D02E47B1E0B4A5D006451C7 /* TestyTest-tvOS.app */,
 				2D02E4901E0B4A5D006451C7 /* TestyTest-tvOSTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		ABF27F842763A9F400503F43 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ABF27F892763A9F400503F43 /* libCodePush.a */,
+				ABF27F8B2763A9F400503F43 /* libCodePush.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -345,6 +376,12 @@
 			mainGroup = 83CBB9F61A601CBA00E9B192;
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = ABF27F842763A9F400503F43 /* Products */;
+					ProjectRef = ABF27F832763A9F400503F43 /* CodePush.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* TestyTest */,
@@ -354,6 +391,23 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		ABF27F892763A9F400503F43 /* libCodePush.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libCodePush.a;
+			remoteRef = ABF27F882763A9F400503F43 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		ABF27F8B2763A9F400503F43 /* libCodePush.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libCodePush.a;
+			remoteRef = ABF27F8A2763A9F400503F43 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		00E356EC1AD99517003FC87E /* Resources */ = {

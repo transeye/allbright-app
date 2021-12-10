@@ -6,6 +6,8 @@
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
 	<string>AllBright</string>
+	<key>CodePushDeploymentKey</key>
+	<string>nf7QOUExYL7dpyhnmKJPoLomV0MAQZC7axhFK</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

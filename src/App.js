@@ -5,6 +5,7 @@ import { ThemeProvider } from 'styled-components/native';
 import { StreamChat } from 'stream-chat';
 import { NavigationContainer } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import codePush from 'react-native-code-push';
 
 import config from '../config';
 import * as c from './constants';
@@ -91,7 +92,11 @@ export function SubAppCheckBelow() {
   }
 }
 
-export default function App() {
+const codePushOptions = {
+  checkFrequency: codePush.CheckFrequency.ON_APP_START,
+};
+
+const App = () => {
 
   return (
     <Recoil.RecoilRoot>
@@ -99,3 +104,5 @@ export default function App() {
     </Recoil.RecoilRoot>
   );
 }
+
+export default codePush(codePushOptions)(App);
