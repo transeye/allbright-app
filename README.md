@@ -45,10 +45,10 @@ appcenter login
 Once you have code to push, run 
 
 ```
-appcenter codepush release-react -a allbright-software/AllbrightApp -d Production --target-binary-version "11.1.x"
+appcenter codepush release-react -a allbright-software/AllbrightApp -d Production --target-binary-version "11.1"
 ```
 
-This will update all versions on 11.1, which is the most recent Xcode build - on the next Xcode build version, update this README to push to 11.2.x.
+This will update all versions on 11.1, which is the most recent Xcode build - on the next Xcode build version, update this README to push to 11.2.
 
 This will load the new code on app start, within ten minutes of the code push.
 
