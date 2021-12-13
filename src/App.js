@@ -92,10 +92,6 @@ export function SubAppCheckBelow() {
   }
 }
 
-const codePushOptions = {
-  checkFrequency: codePush.CheckFrequency.ON_APP_START,
-};
-
 const App = () => {
 
   return (
@@ -105,4 +101,4 @@ const App = () => {
   );
 }
 
-export default codePush(codePushOptions)(App);
+export default codePush()(App);
