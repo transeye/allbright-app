@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
+import analytics from '@react-native-firebase/analytics';
 import dayjs from 'dayjs';
 
 import config from '../../config';
@@ -60,6 +61,11 @@ export default function ConnectButton(props) {
       const newConn = { isMe: true, state: 'PENDING', id: payload.id };
       const nextConnsIds = { ...connIds, [props.id]: newConn };
       setConnIds(nextConnsIds);
+
+      await analytics().logEvent('Connect', {
+        action: 'Request to Connect',
+      });
+
       setIsLoading(false);
     } catch (err) {
       Sentry.captureException(err);
@@ -94,6 +100,11 @@ export default function ConnectButton(props) {
     try {
       await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
       const nextConnsIds = { ...connIds, [props.id]: currConn };
+
+      await analytics().logEvent('Connect', {
+        action: 'Accept Connection',
+      });
+
       setConnIds(nextConnsIds);
       setIsLoading(false);
     } catch (err) {
@@ -121,6 +132,10 @@ export default function ConnectButton(props) {
         headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
         body: JSON.stringify([props.id]),
       })).json();
+      await analytics().logEvent('Connect', {
+        action: 'Click Message',
+        label: 'New Chat Started',
+      });
       nav.push('ChatPane', { members: response });
       return setIsLoading(false);
     } catch (err) {

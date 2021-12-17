@@ -6,6 +6,7 @@ import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
+import analytics from '@react-native-firebase/analytics';
 
 import * as s from '../utils/stream';
 import * as A from '../atoms';
@@ -99,6 +100,12 @@ export default function ActivityPage(props) {
     try {
       await client.reactions.add(...args);
       const data = await getActivity();
+
+      await analytics().logEvent('Engagement', {
+        action: 'Click Post',
+        label: 'Post a Comment on ' + activity.id,
+      });
+
       setActivity(R.head(data?.results));
       setText(undefined);
       setIsLoading(false);
@@ -118,6 +125,11 @@ export default function ActivityPage(props) {
     try {
       const reply = await client.reactions.addChild(...args);
       const data = await getActivity();
+
+      await analytics().logEvent('Engagement', {
+        action: 'Click Reply',
+        label: 'Reply to Comment ' + currReply.id,
+      });
 
       RN.unstable_batchedUpdates(() => {
         setActivity(R.head(data?.results));

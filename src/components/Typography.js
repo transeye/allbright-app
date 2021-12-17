@@ -151,6 +151,10 @@ export const CS = styled.Text`
 `;
 
 
+export const Link = styled(CS) `
+  text-decoration: underline
+`;
+
 
 export const CSB = styled(CS)`
   font-weight: bold;

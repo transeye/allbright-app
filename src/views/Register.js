@@ -10,6 +10,7 @@ import * as Haptic from 'expo-haptics';
 import { Chance } from 'chance';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import countries from '../utils/countries';
@@ -24,6 +25,7 @@ import * as Atoms from '../atoms';
 import { BasicHeader } from '../components/Header';
 import SubMode from '../components/SubMode';
 import Loading from '../components/Loading';
+const LINK_POLICY = `${config.BASE_PATH}/privacy`;
 
 
 /**
@@ -143,7 +145,7 @@ export default function Register() {
           <U.Space height={10} />
           <T.CS>
             By creating an account with AllBright you agree to our Terms
-            of Use and acknowledge that you’ve read our Privacy Policy.
+            of Use and acknowledge that you’ve read and agree to our <T.Link onPress={() => RN.Linking.openURL(LINK_POLICY)}>Privacy Policy</T.Link>.
           </T.CS>
           <S.TickContainer onPress={() => setCommunityRuleAgree(!communityRuleAgree)}>
             <S.TickWrapper hasError={hasErrors.communityRuleAgree}>
@@ -190,6 +192,7 @@ export default function Register() {
     await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
     await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.idToken);
     await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
+    await AsyncStorage.setItem(c.CAN_TRACK, 'true');
 
     const location = (city ? city + ', ' : '') + country;
 
@@ -256,6 +259,8 @@ export default function Register() {
 
       await Purchases.setup(config.CAT_PUBLIC_KEY, currOwnInfo?.id);
 
+
+      await analytics().logSignUp({method: 'app'});
 
       RN.unstable_batchedUpdates(() => {
         setUserState(currOwnInfo);

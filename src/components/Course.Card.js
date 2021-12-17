@@ -5,6 +5,7 @@ import { StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
+import analytics from '@react-native-firebase/analytics';
 import * as R from 'ramda';
 
 import config from '../../config';
@@ -24,7 +25,6 @@ export default function CourseCard(props) {
   const userState = Recoil.useRecoilValue(A.userState);
   const [ marks, setMarks ] = Recoil.useRecoilState(A.bookmarks);
   const isMarked = marks?.find(elm => elm.sys.id === props.sys.id);
-  const onPress = () => nav.navigate('Course', props);
   const currTag = (props?.courseTags || [])[0]?.toUpperCase();
 
   return (
@@ -59,8 +59,23 @@ export default function CourseCard(props) {
     </S.Container>
   );
 
+  async function onPress() {
 
-  function onBookMark() {
+    await analytics().logEvent('Academy', {
+      action: 'Click Content',
+      value: +(!userState.isFree || userState.isPaidUser),
+      course: props.lessonName,
+    });
+
+    nav.navigate('Course', props);
+  }
+
+  async function onBookMark() {
+
+    await analytics().logEvent('Academy', {
+      action: 'Bookmark Content',
+      course: props.lessonName,
+    });
 
     const hasAlreadyMark = marks?.find(elm => elm.sys.id === props.sys.id);
     if (!hasAlreadyMark) return setMarks(marks?.concat(props));

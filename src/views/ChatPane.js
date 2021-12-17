@@ -10,6 +10,7 @@ import calendar from 'dayjs/plugin/calendar';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as c from '../constants';
@@ -198,6 +199,12 @@ function ChatInput(props) {
     setText('');
     try {
       await props.channel.sendMessage({text});
+
+      await analytics().logEvent('Connect', {
+        action: 'Click Submit',
+        label: 'Chat message sent',
+      });
+
     } catch (err) {
       Sentry.captureException(err);
     }

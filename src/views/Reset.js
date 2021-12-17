@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { Alert, Platform, Keyboard, StatusBar } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as u from '../utils';
@@ -73,6 +74,11 @@ export default function ResetPassword(props) {
     await f.reset(email);
     setEmail(undefined);
     Keyboard.dismiss();
+
+    await analytics().logEvent('User', {
+      action: 'Reset password request',
+    });
+
     setIsLoading(false);
 
     Alert.alert('Success', [

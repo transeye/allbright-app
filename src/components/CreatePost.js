@@ -6,6 +6,7 @@ import DeviceInfo from 'react-native-device-info';
 import * as MediaLibrary from 'expo-media-library';
 import FastImage from 'react-native-fast-image';
 import ImagePicker from 'react-native-image-crop-picker';
+import analytics from '@react-native-firebase/analytics';
 
 import * as u from '../utils';
 import * as s from '../utils/stream';
@@ -149,6 +150,11 @@ export default function CreatePost(props) {
     const opts = { verb: 'post', post: textValue || '', object: '{}' };
     if (currentPhotos) opts.assets = await getCurrImages();
     await currBase.addActivity(opts);
+
+    await analytics().logEvent('Engagement', {
+      action: 'New Post',
+      label: props.postingTo ?? 'Posting to Feed',
+    });
 
     await u.pause(5000);
     setIsLoading(false);

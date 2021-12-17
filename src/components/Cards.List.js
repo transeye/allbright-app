@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { StyleSheet } from 'react-native';
 import * as Navi from '@react-navigation/native';
+import analytics from '@react-native-firebase/analytics';
 import dayjs from 'dayjs';
 
 import config from '../../config';
@@ -44,7 +45,6 @@ export default function List(props) {
 
     const id = props.uid ?? props.id;
     const { state, isMe } = connIds[id] ?? {};
-    const onPressChat = () => nav.navigate('ChatPane', {members: [props]});
     if (id === config.ALLBRIGHT) return (<TinyButton name={'MESSAGE'} onPress={onPressChat} />);
     if (state === 'ACCEPTED') return (<TinyButton name={'MESSAGE'} onPress={onPressChat} />);
     if (state === 'PENDING' && isMe) return (<TinyButton name={'REQUESTED'} />);
@@ -53,6 +53,15 @@ export default function List(props) {
   }
 
 
+  async function onPressChat() {
+
+    await analytics().logEvent('Connect', {
+      action: 'Message User',
+    });
+
+    nav.navigate('ChatPane', {members: [props]});
+  }
+
   async function onAccept() {
 
     setIsLoading(true);
@@ -60,6 +69,11 @@ export default function List(props) {
     const currConn = {...connIds[id], state: 'ACCEPTED'};
     await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
     setConnsIds({ ...connIds, [id]: currConn });
+
+    await analytics().logEvent('Connect', {
+      action: 'Accept User',
+    });
+
     setIsLoading(false);
   }
 
@@ -78,6 +92,11 @@ export default function List(props) {
     const result = await f.create('connections', payload.id, payload);
     const nextConnsIds = { ...connIds, [payload.receiverId]: { isMe: true, state: 'PENDING', id: payload.id } };
     setConnsIds(nextConnsIds);
+
+    await analytics().logEvent('Connect', {
+      action: 'Add User',
+    });
+
     setIsLoading(false);
   }
 }

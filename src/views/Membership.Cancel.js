@@ -6,6 +6,7 @@ import * as Navi from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as u from '../utils';
@@ -105,6 +106,12 @@ export default function MembershipCancel(props) {
     const URL_PATHS = subscriptions.map(elm => `${config.BASE_PATH}/api/stripe/cancel?subscription_id=${elm}`);
     await u.mapAsync(URL_PATHS, async url => await fetch(url));
     await f.create('membership_cancel', u.getRandomStr(28), payload);
+
+    await analytics().logEvent('User', {
+      action: 'Click Submit',
+      label: 'Cancel subscription: ' + subscriptions,
+    });
+
     setIsLoading(false);
     return nav.goBack();
   }

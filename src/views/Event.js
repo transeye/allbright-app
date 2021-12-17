@@ -15,6 +15,7 @@ import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import { StreamChat } from 'stream-chat';
 import * as Sentry from '@sentry/react-native';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as utils from '../utils';
@@ -353,6 +354,11 @@ export default function Event(props) {
     const nextUserState = await f.get('users', userState.id);
     const nextInfo = await f.get('events', event.id);
     await onDotDigital();
+
+    await analytics().logEvent('Events', {
+      action: 'Click RSVP',
+      label: event.title,
+    });
 
     RN.unstable_batchedUpdates(() => {
       setEvent(nextInfo);

@@ -1,10 +1,12 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import * as R from 'ramda';
+import analytics from '@react-native-firebase/analytics';
 
 import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
 import WhatsYourMind from '../components/WhatsYourMind';
+import PrivacyModal from '../components/PrivacyModal';
 import { Placeholders } from '../components/ActivityLoading';
 import Activity from '../components/Activity';
 import ToDoCheckList from '../components/ToDoCheckList';
@@ -18,19 +20,29 @@ export default function Feed() {
   const activities = getCurrActivities();
 
   return (
-    <S.FlatList
-      ListHeaderComponent={renderHeader()}
-      ListEmptyComponent={<Placeholders />}
-      onEndReached={onNext}
-      onEndReachedThreshold={0.8}
-      refreshing={isLoading}
-      onRefresh={onRefresh}
-      data={activities}
-      renderItem={renderItem}
-      keyExtractor={e => e.id}
-    />
+    <>
+      <PrivacyModal/>
+      <S.FlatList
+        ListHeaderComponent={renderHeader()}
+        ListEmptyComponent={<Placeholders />}
+        onEndReached={onNext}
+        onEndReachedThreshold={0.8}
+        refreshing={isLoading}
+        onRefresh={refreshFeed}
+        data={activities}
+        renderItem={renderItem}
+        keyExtractor={e => e.id}
+      />
+    </>
   );
 
+
+  async function refreshFeed(){
+    await analytics().logEvent('User', {
+      action: 'Refresh Feed',
+    });
+    onRefresh();
+  }
 
   function renderHeader() {
 

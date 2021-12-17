@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import RN, { Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
+import analytics from '@react-native-firebase/analytics';
 import dayjs from 'dayjs';
 
 import * as c from '../constants';
@@ -32,7 +33,10 @@ export default function Sister(props) {
   const nav = Navi.useNavigation();
 
   return (
-    <S.Container onPress={() => nav.navigate('Profile', props)}>
+    <S.Container onPress={() => {
+      nav.navigate('Profile', props);
+      onMemberPress();
+    }}>
       <ImageInitials size={'pxl'} {...props} />
       <U.Space height={10} />
       <T.H4 numberOfLines={1} textAlign={'center'}>
@@ -52,6 +56,12 @@ export default function Sister(props) {
     const ini = (props?.jobTitle || props?.jobLevel || '').trim();
     const end = (props?.jobIndustry || props?.jobCompany || '').trim();
     return [ini, end].join(' · ');
+  }
+
+  async function onMemberPress(){
+    await analytics().logEvent('Connect', {
+      action: 'View Sister Profile',
+    });
   }
 }
 

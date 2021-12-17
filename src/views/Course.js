@@ -147,8 +147,14 @@ export default function Course(props) {
   async function getVideoRaw() {
 
     if (!currLesson) return;
-    const [ , VIMEO_ID ] = currLesson.vimeoUrl.match(/https:\/\/vimeo.com\/(\d*)\//);
-    const PATH_URL = `https://player.vimeo.com/video/${VIMEO_ID}/config`;
+    let PATH_URL;
+    try {
+      const regex = currLesson.vimeoUrl[currLesson.vimeoUrl.length - 1] === '/' ? /https:\/\/vimeo.com\/(\d*)\// : /https:\/\/vimeo.com\/(\d*)/;
+      const [ , VIMEO_ID ] = currLesson.vimeoUrl?.match(regex);
+      PATH_URL = `https://player.vimeo.com/video/${VIMEO_ID}/config`;
+    } catch (err) {
+      Sentry.captureException('Inproperly formatted Vimeo URL');
+    }
     try {
       const data = await (await fetch(PATH_URL)).json();
       const HLS = data.request.files.hls;

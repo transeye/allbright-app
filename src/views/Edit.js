@@ -5,6 +5,7 @@ import {StyleSheet, Dimensions} from 'react-native';
 import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
 import dayjs from 'dayjs';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as firebase from '../utils/firebase';
@@ -160,7 +161,10 @@ function EditVertical(props) {
   const nav = Navi.useNavigation();
 
   return (
-    <SV.Card onPress={() => nav.navigate('Edit.Article', props)} isCarousel={props.img === 'carousel'}>
+    <SV.Card onPress={() => {
+      nav.navigate('Edit.Article', props);
+      onPress();
+      }} isCarousel={props.img === 'carousel'}>
       <FastImage style={SS[props.img]} source={{uri: props.heroImage.image.url}} />
       <ArticleInfo {...props} />
     </SV.Card>
@@ -173,13 +177,23 @@ function EditHorizontal(props) {
   const nav = Navi.useNavigation();
 
   return (
-    <SH.Card onPress={() => nav.navigate('Edit.Article', props)}>
+    <SH.Card onPress={() => {
+      nav.navigate('Edit.Article', props);
+      onPress(props.title);
+      }}>
       <FastImage style={SS[props.img]} source={{uri: props.heroImage.image.url}} />
       <ArticleInfo {...props} />
     </SH.Card>
   );
 }
 
+async function onPress(title){
+  await analytics().logEvent('Edit', {
+    action: 'Click Content',
+    value: title,
+  });
+
+}
 
 function ArticleInfo(props) {
 

@@ -12,6 +12,7 @@ export const ACCESS_TOKEN = '@ACCESS_TOKEN';
 export const ACCESS_TOKEN_TIME = '@ACCESS_TOKEN_TIME';
 export const CHAT_TOKEN = '@CHAT_TOKEN';
 export const FEED_TOKEN = '@FEED_TOKEN';
+export const CAN_TRACK = '@CAN_TRACK';
 
 
 export const CACHE_FEED = '@CACHE_FEED';

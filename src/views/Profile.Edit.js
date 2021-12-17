@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import {  Platform } from 'react-native';
 import ImagePicker from 'react-native-image-crop-picker';
 import * as Navi from '@react-navigation/native';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as u from '../utils';
@@ -272,6 +273,11 @@ export default function Profile() {
     const opts = {headers: {authorization: `Bearer ${token}`}};
     await fetch(`${config.BASE_PATH}/api/user.firebase`, opts);
 
+
+    await analytics().logEvent('User', {
+      action: 'Edit Profile',
+      label: 'Update contact details',
+    });
 
     await u.pause(1000);
     setUserState(newUserState);

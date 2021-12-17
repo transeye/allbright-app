@@ -3,6 +3,7 @@ import styled from 'styled-components/native';
 import FastImage from 'react-native-fast-image';
 import { BlurView } from 'expo-blur';
 import DeviceInfo from 'react-native-device-info';
+import analytics from '@react-native-firebase/analytics';
 
 import LogoImage from '../assets/images/allbright-a.png';
 import * as U from '../components/Utils';
@@ -105,7 +106,10 @@ export function Goals(props) {
   );
 
 
-  function onContinue() {
+  async function onContinue() {
+    await analytics().logEvent('User', {
+      action: 'Save Goals',
+    });
     nav.navigate('On.Location');
   }
 }

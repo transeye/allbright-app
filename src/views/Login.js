@@ -8,6 +8,7 @@ import DeviceInfo from 'react-native-device-info';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as utils from '../utils/index';
@@ -19,7 +20,7 @@ import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
 import { BasicHeader } from '../components/Header';
-
+const LINK_POLICY = `${config.BASE_PATH}/privacy`;
 
 
 const NOTCH = DeviceInfo.hasNotch();
@@ -69,6 +70,10 @@ export default function Login(props) {
             placeholder={'Password'}
             secureTextEntry={true}
           />
+          <U.Space height={20} />
+          <T.CS>
+            By logging in you acknowledge that you’ve read and agree to our <T.Link onPress={() => RN.Linking.openURL(LINK_POLICY)}>Privacy Policy</T.Link>.
+          </T.CS>
           <U.Space height={20} />
           <TinyButton style={SS.center} onPress={onForgotPass}>
             FORGOT PASSWORD?
@@ -128,7 +133,7 @@ export default function Login(props) {
     await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
     await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.idToken);
     await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
-
+    await AsyncStorage.setItem(c.CAN_TRACK, 'true');
 
     const currOwnInfo = await firebase.get('users', authRes.localId);
     currOwnInfo.isPaid = await a.onCheckIsPaying(currOwnInfo);
@@ -150,7 +155,7 @@ export default function Login(props) {
 
     const connIds = await firebase.getConnections();
     setConnIds(connIds);
-
+    await analytics().logLogin({method: 'app'});
 
     RN.unstable_batchedUpdates(() => {
       setUserState(currOwnInfo);

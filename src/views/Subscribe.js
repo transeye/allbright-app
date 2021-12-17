@@ -5,6 +5,7 @@ import RN, { Alert } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Purchases, { PURCHASE_TYPE } from 'react-native-purchases';
+import analytics from '@react-native-firebase/analytics';
 import * as Navi from '@react-navigation/native';
 
 import config from '../../config';
@@ -280,6 +281,13 @@ export default function Subscribe(props) {
       const resPurchase = await Purchases.purchasePackage(optsPay, null, PURCHASE_TYPE.SUBS);
       const nextState = await f.patch('users', userState.id, {isPaid: true});
       setUserState(nextState);
+
+      await analytics().logEvent('User', {
+        action: 'Click Subscribe',
+        label: 'Digital Subscription',
+        length: 'Payment Terms: ' + currSel,
+      });
+
       setIsLoading(false);
       Alert.alert('Success', 'You have upgraded successfully', optsAlert);
       return nav.goBack();

@@ -34,8 +34,8 @@ export default function EditArticle(props) {
   const userState = Recoil.useRecoilValue(A.userState);
   const pageRef = React.useRef(null);
   const [article, setArticle] = React.useState({});
-  const [isFollowing, toggleFollow] = h.useToggleEdit('authors', params.author?.id);
-  const [isSaved, toggleSave] = h.useToggleEdit('articles', params.id);
+  const [isFollowing, toggleFollow] = h.useToggleEdit('authors', params.author?.id, params.author?.name);
+  const [isSaved, toggleSave] = h.useToggleEdit('articles', params.id, params.title);
   const datePublished = dayjs.unix(params.firstPublished).format('DD MMMM YYYY').toUpperCase();
   const topic = params.topic.toUpperCase();
 

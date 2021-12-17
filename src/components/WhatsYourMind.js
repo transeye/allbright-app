@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
+import analytics from '@react-native-firebase/analytics';
 
 import * as U from './Utils';
 import * as T from './Typography';
@@ -32,7 +33,13 @@ export default function WhatsYourMind(props) {
   );
 
 
-  function onOpenPost() {
+  async function onOpenPost() {
+
+    await analytics().logEvent('Engagement', {
+      action: 'Create New Post',
+      label: 'Writing post in ' + props.postingTo,
+    });
+
     setIsOpen(true);
   }
 }

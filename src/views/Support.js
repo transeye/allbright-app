@@ -5,6 +5,7 @@ import { Platform, TouchableWithoutFeedback } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as I from '../components/Icons';
@@ -180,6 +181,12 @@ export default function Support(props) {
       await fetch(`${config.BASE_PATH}/api/dot-digital/email/contact-allbright`, opts);
       setReqType();
       setMessage();
+
+      await analytics().logEvent('User', {
+        action: 'Click Submit',
+        label: 'Contact Form: ' + reqType,
+      });
+
       nav.push('Settings');
     } catch (err) {
       Sentry.captureException(err);

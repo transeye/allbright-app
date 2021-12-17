@@ -9,6 +9,7 @@ import { Searcher } from 'fast-fuzzy';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 import dayjs from 'dayjs';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as c from '../constants';
@@ -339,7 +340,7 @@ export function usePinActivities() {
 }
 
 
-export function useToggleEdit(collection, docId) {
+export function useToggleEdit(collection, docId, docName) {
 
   const [userState, setUserState] = Recoil.useRecoilState(A.userState);
   const [isAppended, setIsAppended] = React.useState(userState[collection]?.includes(docId));
@@ -381,6 +382,13 @@ export function useToggleEdit(collection, docId) {
       Sentry.captureException(err);
     }
     const nextUserState = await f.get('users', userState.id);
+
+    let action = isAppended ? 'Remove saved ' : 'Saved ';
+    await analytics().logEvent('Edit', {
+      action: action + collection,
+      value: docName,
+    });
+
     setUserState(nextUserState);
     setIsAppended(!isAppended);
   }

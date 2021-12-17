@@ -6,6 +6,7 @@ import * as Navi from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StreamChat } from 'stream-chat';
+import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as A from '../atoms';
@@ -86,6 +87,16 @@ export default function Settings(props) {
 
 
   async function onLogout() {
+
+  let membership;
+  if (currUser?.isClub)  membership = 'Club';
+  else if (currUser?.isPaid)  membership = 'Digital+';
+  else membership = 'Registered';
+
+  await analytics().logEvent('User', {
+    action: 'Log out',
+    label: 'Membership: ' + membership,
+  });
 
     await AsyncStorage.clear();
 

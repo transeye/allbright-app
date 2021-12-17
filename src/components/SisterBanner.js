@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import RN, { Dimensions, StyleSheet } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
+import analytics from '@react-native-firebase/analytics';
 
 import * as U from './Utils';
 import * as T from './Typography';
@@ -60,9 +61,14 @@ export default function SisterBanner(props) {
   }
 
 
-  function onPress() {
+  async function onPress() {
 
-    if (userState.isPaid) return nav.navigate('SisterMatching');
+    if (userState.isPaid) {
+      await analytics().logEvent('Connect', {
+        action: 'Click Sisterhood Matching',
+      });
+      return nav.navigate('SisterMatching');
+    }
     nav.navigate('Subscribe');
   }
 }

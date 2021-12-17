@@ -5,6 +5,7 @@ import {RefreshControl} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
+import analytics from '@react-native-firebase/analytics';
 
 import * as c from '../constants';
 import * as f from '../utils/firebase';
@@ -135,6 +136,12 @@ export default function Group(props) {
     const currUserState =  await f.get('users', userState.id);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
     setUserState(currUserState);
+
+    await analytics().logEvent('Connect', {
+      action: 'New Group member',
+      label: 'New Member in ' + info.name,
+    });
+
     setIsBtnLoading(false);
  }
 
@@ -170,6 +177,12 @@ export default function Group(props) {
     const currUserState = await f.get('users', userState.id);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
     setUserState(currUserState);
+
+    await analytics().logEvent('Connect', {
+      action: 'Group member Leave',
+      label: 'Member left ' + info.name,
+    });
+
     setIsBtnLoading(false);
  }
 }

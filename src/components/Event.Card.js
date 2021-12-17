@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { StyleSheet } from 'react-native';
 import * as Navi from '@react-navigation/native';
+import analytics from '@react-native-firebase/analytics';
 import FastImage from 'react-native-fast-image';
 import dayjs from 'dayjs';
 
@@ -14,7 +15,10 @@ import * as T from '../components/Typography';
 export default function EventCard(elm) {
 
   const nav = Navi.useNavigation();
-  const subProps = { key: elm.id, onPress: () => nav.push('Event', elm) };
+  const subProps = { key: elm.id, onPress: () => {
+    nav.push('Event', elm);
+    onEventPress(elm);
+   }};
   const isFull = elm.ticketCapacity <= getAttendeesNumber();
 
   return (
@@ -60,6 +64,13 @@ export default function EventCard(elm) {
 
     const toTotal = (a, e) => a + 1 + (+e.guests || 0);
     return elm?.attendees?.reduce(toTotal, 0);
+  }
+
+  async function onEventPress(el){
+    await analytics().logEvent('Events', {
+      action: 'Click Content ',
+      label: el.title,
+    });
   }
 }
 

@@ -52,6 +52,8 @@
 	<string>Need microphone access for uploading videos</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app uses the photo library for your profile picture and posts on Connect</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>This allows AllBright to understand how you discovered us</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Gotham-Book.ttf</string>

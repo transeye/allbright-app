@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import { StyleSheet, Dimensions } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
+import analytics from '@react-native-firebase/analytics';
 
 import * as h from '../utils/hooks';
 import * as A from '../atoms';
@@ -169,6 +170,11 @@ export default function Activity(props) {
         channelId: props.channelId,
         actor: activity.actor,
       };
+
+      await analytics().logEvent('Engagement', {
+        action: 'Click Like',
+        label: 'Reply a Post / Comment in ' + activity.id,
+      });
 
       return setActivity(newActivity);
     } catch (err) {
