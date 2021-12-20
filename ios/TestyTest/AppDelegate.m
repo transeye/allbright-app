@@ -13,6 +13,10 @@
 #import <React/RCTLinkingManager.h>
 #import <Firebase.h>
 
+#import <AppCenterReactNative.h>
+#import <AppCenterReactNativeAnalytics.h>
+#import <AppCenterReactNativeCrashes.h>
+
 @interface AppDelegate () <RCTBridgeDelegate>
 @property (nonatomic, strong) UMModuleRegistryAdapter *moduleRegistryAdapter;
 @end
@@ -36,6 +40,10 @@
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
   [super application:application didFinishLaunchingWithOptions:launchOptions];
+  
+  [AppCenterReactNative register];
+  [AppCenterReactNativeAnalytics registerWithInitiallyEnabled:true];
+  [AppCenterReactNativeCrashes registerWithAutomaticProcessing];
   return YES;
 }
 
