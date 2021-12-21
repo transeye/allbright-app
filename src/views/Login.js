@@ -13,7 +13,7 @@ import analytics from '@react-native-firebase/analytics';
 import config from '../../config';
 import * as utils from '../utils/index';
 import * as firebase from '../utils/firebase';
-import * as a from '../utils/api';
+import isPaidUser from '../utils/isPaidUser';
 import * as c from '../constants';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -136,7 +136,7 @@ export default function Login(props) {
     await AsyncStorage.setItem(c.CAN_TRACK, 'true');
 
     const currOwnInfo = await firebase.get('users', authRes.localId);
-    currOwnInfo.isPaid = await a.onCheckIsPaying(currOwnInfo);
+    currOwnInfo.isPaid = await isPaidUser(currOwnInfo);
     const payload = { lastActiveAt: dayjs().unix(), isPaid: currOwnInfo.isPaid, version: APP_NUM };
     await firebase.patch('users', authRes.localId, payload);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));

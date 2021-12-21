@@ -11,7 +11,8 @@ import * as Sentry from '@sentry/react-native';
 import config from '../../config';
 import * as c from '../constants';
 import * as u from '../utils';
-import * as a from '../utils/api';
+import isPaidUser from '../utils/isPaidUser';
+import isClubUser from '../utils/isClubUser';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as H from '../utils/hooks';
@@ -60,8 +61,8 @@ export default function AsyncAtoms(props) {
   async function onAppStateChange() {
     try {
       if (appState !== 'active' || !userState?.id) return;
-      const isPaid = await a.onCheckIsPaying(userState);
-      const isClub = await a.onCheckIsClub(userState);
+      const isPaid = await isPaidUser(userState);
+      const isClub = await isClubUser(userState);
       const payload = { lastActiveAt: dayjs().unix(), isPaid, isClub, version: APP_NUM };
       await f.patch('users', userState.id, payload);
       setUserState(prev => ({...prev, isPaid, isClub}));
