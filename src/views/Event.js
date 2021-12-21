@@ -13,6 +13,7 @@ import { Video } from 'expo-av';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
+import advancedFormat from 'dayjs/plugin/advancedFormat';
 import { StreamChat } from 'stream-chat';
 import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
@@ -33,6 +34,7 @@ import Select from '../components/Select';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
+dayjs.extend(advancedFormat);
 
 
 dayjs.extend(updateLocalePlugin);
@@ -320,7 +322,7 @@ export default function Event(props) {
 
     if (!event) return;
     const start = dayjs.unix(event.startTime).format('ddd D MMM, YYYY | hh:mm');
-    const end = dayjs.unix(event.endTime).format('hh:mmA');
+    const end = dayjs.unix(event.endTime).format('hh:mmA z');
     return start + ' - ' + end;
   }
 

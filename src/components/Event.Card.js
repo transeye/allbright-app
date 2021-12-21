@@ -5,11 +5,17 @@ import * as Navi from '@react-navigation/native';
 import analytics from '@react-native-firebase/analytics';
 import FastImage from 'react-native-fast-image';
 import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+import advancedFormat from 'dayjs/plugin/advancedFormat';
 
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 
+dayjs.extend(utc);
+dayjs.extend(timezone);
+dayjs.extend(advancedFormat);
 
 
 export default function EventCard(elm) {
@@ -33,7 +39,7 @@ export default function EventCard(elm) {
       </S.ImageContainer>
       <S.InfoContainer>
         <T.C color={'rgb(6, 189, 182)'}>
-          {dayjs.unix(+elm.startTime).format('ddd D MMM | h:mmA')} GMT
+          {dayjs.unix(+elm.startTime).format('ddd D MMM | h:mmA z')}
         </T.C>
         <U.Space height={5} />
         <T.CMB numberOfLines={3}>
