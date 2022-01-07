@@ -118,7 +118,7 @@ export default function Register() {
           <TouchableWithoutFeedback onPress={onOpenLocation}>
             <S.InnerView hasError={hasErrors.country}>
               <TT.CXL opacity={country ? 1 : 0.3}>
-                {country || 'Country'}
+                {country?.Name || 'Country'}
               </TT.CXL>
               <I.ShortArrow
                 width={20}
@@ -194,7 +194,7 @@ export default function Register() {
     await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
     await AsyncStorage.setItem(c.CAN_TRACK, 'true');
 
-    const location = (city ? city + ', ' : '') + country;
+    const location = (city ? city + ', ' : '') + country?.Name;
 
     const dot = {
       registeredDate: dayjs().format('DD/MM/YYYY'),
@@ -203,7 +203,7 @@ export default function Register() {
       status: 'Registered',
       source: 'Digital Application',
       city: city,
-      country: country,
+      country: country?.Name,
       location: location,
       book: 'digital_members',
       email: email.trim(),
@@ -229,7 +229,7 @@ export default function Register() {
       name: displayName,
       email: email.trim(),
       city: city,
-      country: country,
+      country: country?.Name,
       location: location,
       phoneNumber: phone.trim(),
       communityRulesAgreed: communityRuleAgree,
