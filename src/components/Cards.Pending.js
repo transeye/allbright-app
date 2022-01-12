@@ -1,35 +1,16 @@
 import React from 'react';
-import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { Image } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { BlurView } from 'expo-blur';
 import * as Navi from '@react-navigation/native';
 
-import * as c from '../constants';
-import * as u from '../utils';
-import * as f from '../utils/firebase';
-import * as H from '../utils/hooks';
 import * as I from '../components/Icons';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Imgs from '../assets/example/_index.js';
-import * as Atoms from '../atoms';
 import ImageInitials from '../components/ImageInitials';
-import Button, { TinyButton } from '../components/Button';
 import ConnectButton from './ConnectButton';
 
-
-
-const FAKE_IMGS = [ Imgs.AA, Imgs.AJ, Imgs.CE, Imgs.AC ];
-
-
-
 Pending.defaultProps = {
-  isMe: undefined,
-  displayName: 'Foo Bar',
-  jobTitle: 'Manager',
-  jobCompany: 'Lui',
+  isMe: false,
+  displayName: 'Jane Bloggs',
 };
 
 

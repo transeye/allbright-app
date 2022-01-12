@@ -1,26 +1,21 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { ActivityIndicator, Dimensions, StyleSheet, Image, RefreshControl } from 'react-native';
+import RN, { Dimensions, StyleSheet, RefreshControl } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
-import { BlurView } from 'expo-blur';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
-import dayjs from 'dayjs';
 
 import config from '../../config';
 import * as c from '../constants';
 import * as f from '../utils/firebase';
 import * as u from '../utils';
 import * as A from '../atoms';
-import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
-import * as Imgs from '../assets/example/_index.js';
-import Button, { TinyButton } from '../components/Button';
+import { TinyButton } from '../components/Button';
 import ConnectButton from '../components/ConnectButton';
 import ImageInitials from '../components/ImageInitials';
 import SisterBanner from '../components/SisterBanner';
@@ -189,7 +184,8 @@ export function SectionPending(props) {
     try {
       const response = await (await fetch(`${config.BASE_PATH}/api/users`, opts)).json();
       const data = response.map((elm, idx) => ({ ...ids[idx], user: elm }));
-      setUsers(data);
+      const allData = await Promise.all(data.map(getConnectionData));
+      setUsers(allData);
     } catch (err) {
       Sentry.captureException(err);
     }
@@ -319,12 +315,12 @@ export function SectionAccept(props) {
     try {
       const response = await (await fetch(`${config.BASE_PATH}/api/users`, opts)).json();
       const data = response.map(elm => ({ ...ids[elm?.id], user: elm }));
-      setUsers(data);
+      const allData = await Promise.all(data.map(getConnectionData));
+      setUsers(allData);
     } catch (err) {
       Sentry.captureException(err);
     }
   }
-
 
   function getAcceptConn(elm) {
 
@@ -348,8 +344,14 @@ export function SectionAccept(props) {
       </SA.Container>
     );
   }
+
 }
 
+async function getConnectionData(elm){
+
+  const {jobCompany, jobIndustry, jobLevel, jobTitle} = await f.get('users', elm.user.id);
+  return ({user: {...elm.user, jobCompany, jobIndustry, jobLevel, jobTitle}});
+}
 
 
 const SS = StyleSheet.create({

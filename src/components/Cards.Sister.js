@@ -1,32 +1,12 @@
 import React from 'react';
-import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { Image } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 import analytics from '@react-native-firebase/analytics';
-import dayjs from 'dayjs';
 
-import * as c from '../constants';
-import * as f from '../utils/firebase';
-import * as u from '../utils';
-import * as A from '../atoms';
-import * as I from './Icons';
 import * as U from './Utils';
 import * as T from './Typography';
-import * as Imgs from '../assets/example/_index.js';
 import ImageInitials from './ImageInitials';
 import ConnectButton from './ConnectButton';
-
-
-
-Sister.defaultProps = {
-  displayName: 'Foo Bar',
-  jobTitle: 'Manager',
-  jobCompany: 'Lui',
-};
-
-
 
 export default function Sister(props) {
 
@@ -53,9 +33,10 @@ export default function Sister(props) {
 
   function getSomeJob() {
 
-    const ini = (props?.jobTitle || props?.jobLevel || '').trim();
-    const end = (props?.jobIndustry || props?.jobCompany || '').trim();
-    return [ini, end].join(' · ');
+    const ini = (props?.jobTitle || props?.jobLevel)?.trim();
+    const end = (props?.jobIndustry || props?.jobCompany)?.trim();
+    const jobDisplay = (ini || end ? [ini, end].join(' · ') : '');
+    return jobDisplay;
   }
 
   async function onMemberPress(){
