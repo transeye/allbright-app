@@ -117,7 +117,7 @@ export default function Register() {
           />
           <TouchableWithoutFeedback onPress={onOpenLocation}>
             <S.InnerView hasError={hasErrors.country}>
-              <TT.CXL opacity={country ? 1 : 0.3}>
+              <TT.CXL opacity={country?.Name ? 1 : 0.3}>
                 {country?.Name || 'Country'}
               </TT.CXL>
               <I.ShortArrow
