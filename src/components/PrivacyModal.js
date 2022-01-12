@@ -93,7 +93,7 @@ background: rgba(0, 0, 0, 0.2);
 
 S.HeaderContainer = styled.View`
 margin-top: ${NOTCH ? 80 : 50}px;
-background: rgb(248, 244, 241);
+background: ${p => p.theme.bg.primo};
 border-top-left-radius: 10px;
 border-top-right-radius: 10px;
 padding-top: 40px;
@@ -102,7 +102,7 @@ padding-top: 40px;
 S.InnerContainer = styled.ScrollView`
 flex: 1;
 position: relative;
-background: rgb(248, 244, 241);
+background: ${p => p.theme.bg.primo};
 border-top-left-radius: 10px;
 border-top-right-radius: 10px;
 padding: 0px 15px;
