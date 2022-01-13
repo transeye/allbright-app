@@ -3,6 +3,7 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { Platform, TouchableWithoutFeedback } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
+import RN from 'react-native';
 import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
@@ -15,6 +16,7 @@ import SubMode from '../components/SubMode';
 import * as Atoms from '../atoms';
 import Button from '../components/Button';
 
+const LINK_FAQ = `${config.BASE_PATH}/FAQs`;
 
 const requestOptions = [
   {
@@ -113,8 +115,8 @@ export default function Support(props) {
             <T.CM>
               Having trouble? Send us a message and
               we’ll aim to get back to you within 24
-              hours. Otherwise, try visiting our
-              FAQs for a quick answer.
+              hours. Otherwise, try visiting
+              our <TT.Link onPress={() => RN.Linking.openURL(LINK_FAQ)}>FAQs</TT.Link> for a quick answer.
             </T.CM>
             <TouchableWithoutFeedback onPress={() => setIsTypeOpen(true)}>
               <S.InnerView>
@@ -309,4 +311,11 @@ SM.TouchClose = styled.TouchableOpacity`
   width: 35px;
   height: 35px;
   border-radius: 20px;
+`;
+
+
+const TT = {};
+
+TT.Link = styled(T.Link)`
+font-size: 16px
 `;
