@@ -28,10 +28,20 @@ $ npx uri-scheme open allbright://chat/jane --ios
 
 
 ```sh
- # open xCode
+ # Open xCode
 $ open ios/TestyTest.xcworkspace
-# choose "Any iOS Device (arm64)"
-# and under "Product" select "Archive"
+# Set build to ‘Any iOS Device’
+# under TestyTest -> Overview -> increase version number by 1
+# Product -> Archive (once loaded, opens Window -> Organiser)
+# Distribute App
+# keep App Store Connect selected
+# Click Next then Upload
+# From here: private key & certification in keychain required to progress
+# Click through final steps, ensuring Automatic Manage Signing is selected
+# Once prepared for distribution, click Upload
+# Test app in TestFlight
+# Submit for Apple Review
+
 ```
 
 ## CodePush

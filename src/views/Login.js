@@ -69,6 +69,7 @@ export default function Login(props) {
             hasError={hasErrors.password}
             placeholder={'Password'}
             secureTextEntry={true}
+            onSubmitEditing={onLogin}
           />
           <U.Space height={20} />
           <T.CS>
