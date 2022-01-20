@@ -16,8 +16,8 @@ export default function Events() {
   const [ isRefresh, setIsRefresh ] = React.useState(false);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ searchText, onChangeText ] = React.useState();
-  const [ searchRes, setSearchRes ] = React.useState();
   const [ events, setEvents ] = React.useState();
+  const [ filteredEvents, setFilteredEvents ] = React.useState();
   React.useEffect(() => { onGetEvents(); }, []);
   React.useEffect(onSearchChange, [searchText]);
 
@@ -32,12 +32,7 @@ export default function Events() {
         )}
       </S.SearchContainer>
       {isLoading && <S.ActivityIndicator />}
-      {!searchText &&
-      events?.slice(0, 50)?.map(e => (
-        <EventCard key={e.id} {...e} />
-      ))}
-      {searchText &&
-      searchRes?.slice(0, 50)?.map(e => (
+      { filteredEvents?.slice(0, 50)?.map(e => (
         <EventCard key={e.id} {...e} />
       ))}
     </S.ScrollView>
@@ -76,24 +71,27 @@ export default function Events() {
 
     const data = await firebase.query('events', query);
     setEvents(data.filter(e => e.status !== 'DRAFT'));
+    setFilteredEvents(data.filter(e => e.status !== 'DRAFT'));
   }
 
   function onSearchChange() {
-    if (!searchText || searchText.length < 3) return;
-    setIsLoading(true);
-    const id = setTimeout(async () => {
-      let copy = [...events];
-      copy = copy.filter(isSearchTerm);
-      copy = copy.sort(oldestFirst);
-      setIsLoading(false);
-
-      RN.unstable_batchedUpdates(() => {
-        setSearchRes(copy);
+    if (!searchText || searchText.length < 3) setFilteredEvents(events);
+    else {
+      setIsLoading(true);
+      const id = setTimeout(async () => {
+        let copy = [...events];
+        copy = copy.filter(isSearchTerm);
+        copy = copy.sort(oldestFirst);
         setIsLoading(false);
-      });
-    }, 100);
 
-    return () => { clearTimeout(id); setIsLoading(false); };
+        RN.unstable_batchedUpdates(() => {
+          setFilteredEvents(copy);
+          setIsLoading(false);
+        });
+      }, 100);
+
+      return () => { clearTimeout(id); setIsLoading(false); };
+    }
 
 
     function oldestFirst(a, b) {
