@@ -77,28 +77,6 @@ export default function Connect(props) {
     setIsRefresh(false);
   }
 
-  /**
-   *
-   *  {
-   *    item: {
-   *      name: 'Berta Maso',
-   *      id: 30753,
-   *      profileImageUrl: null,
-   *      jobTitle: null,
-   *      jobLevel: null,
-   *      jobIndustry: 'Business Consulting and Management',
-   *      jobCompany: null,
-   *      createdAt: '2020-06-19T15:49:20.774Z',
-   *      lastActiveAt: '2020-11-01T00:00:00.000Z',
-   *      country: 'UK'
-   *    },
-   *    original: 'Berta Maso',
-   *    key: 'berta maso',
-   *    score: 0.66,
-   *    match: { index: 0, length: 4 }
-   *  }
-   *
-   */
   function onSearchChange() {
 
     if (!searchText || searchText.length < 3) return;
