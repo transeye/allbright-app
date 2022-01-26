@@ -1,6 +1,13 @@
 name: Push to master branch
 
-on: workflow_dispatch
+on: 
+  workflow_dispatch:
+
+  push:
+    branches:    
+      - 'master'
+    paths:
+      - 'src/**'
 
 jobs:
   deploy:
@@ -14,6 +21,6 @@ jobs:
       - name: Deploy to Codepush
         uses: NishanthShankar/codepush-action@master
         with:
-          args: release-react -d Staging -a allbright-software/AllbrightApp --target-binary-version "11.1.3"
+          args: release-react -d Production --app allbright-software/AllbrightApp --description ${{ github.sha }} --target-binary-version "11.1.3"
         env:
-          APPCENTER_ACCESS_TOKEN: '3528e99386e0929f900c021db76eed97602eb8d2'
+          APPCENTER_ACCESS_TOKEN: ${{ secrets.APPCENTER_ACCESS_TOKEN }}
