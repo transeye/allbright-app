@@ -1,16 +1,26 @@
 name: Remind dev to update codepush.yml
 
 on: 
-  workflow_dispatch:
   pull_request:
-    types: synchronize
+    types: [opened, synchronize]
 
 jobs:
   remind:
     name: Remind
     runs-on: ubuntu-latest
     steps:
-      uses: github-actions-up-and-running/pr-comment@v1.0.0
-      with:
-        repo-token: ${{ secrets.PRODUCT_GITHUB_TOKEN }}
-        message: If your PR includes non-JavaScript files 🤖 make sure to increase TARGET_VERSION in .github/workflows/codepush.yml 🚀
+      - uses: dorny/paths-filter@v2
+        id: changes
+        with:
+          filters: |
+            ios:
+              - 'ios/**'
+            codepush:
+              - '.github/workflows/codepush.yml'
+      - name: Challenge pull request
+        if: steps.changes.outputs.ios == 'true' && steps.changes.outputs.codepush == 'false'
+        uses: andrewmusgrave/automatic-pull-request-review@0.0.5
+        with:
+          repo-token: ${{ secrets.PRODUCT_GITHUB_TOKEN }}
+          event: REQUEST_CHANGES
+          body: 'If your PR includes non-JavaScript files 🤖 make sure to increase TARGET_VERSION in .github/workflows/codepush.yml 🚀'
