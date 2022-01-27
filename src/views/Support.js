@@ -113,7 +113,7 @@ export default function Support(props) {
         <S.AvoidingContainer>
           <S.ScrollView>
             <T.CM>
-              Having trouble? Send us a message and
+              If you are having trouble, send us a message and
               we’ll aim to get back to you within 24
               hours. Otherwise, try visiting
               our <TT.Link onPress={() => RN.Linking.openURL(LINK_FAQ)}>FAQs</TT.Link> for a quick answer.
