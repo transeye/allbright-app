@@ -6,11 +6,13 @@ import { StreamChat } from 'stream-chat';
 import { NavigationContainer } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import codePush from 'react-native-code-push';
+import * as Notifications from 'expo-notifications';
 
 import config from '../config';
 import * as c from './constants';
 import * as H from './utils/hooks';
 import * as A from './atoms';
+import * as f from './utils/firebase';
 import * as Theme from './components/Theme';
 import StackNavigator from './views/_index';
 import AsyncAtoms from './components/AsyncAtoms';
@@ -29,6 +31,7 @@ export function SubAppCheckBelow() {
   const [isLoading, setIsLoading] = React.useState(true);
   const userState = Recoil.useRecoilValue(A.userState);
   React.useEffect(() => {onConnect();}, [userState, appState]);
+  React.useEffect(() => {checkDeviceToken();}, [userState, appState]);
 
   const isDark = (currScheme === 'dark');
   const currTheme = isDark ? Theme.dark : Theme.light;
@@ -54,6 +57,44 @@ export function SubAppCheckBelow() {
     if (appState === 'inactive' && client._user)  return await client.disconnectUser();
     if (appState === 'active' && !client._user)  return await client.connectUser({id: userState.id}, token);
 
+  }
+
+
+  async function checkDeviceToken() {
+    if (!userState?.id)  return;
+    try {
+      const settings = await Notifications.getPermissionsAsync();
+      if (
+        [
+          Notifications.IosAuthorizationStatus.PROVISIONAL ||
+          Notifications.IosAuthorizationStatus.AUTHORIZED,
+        ].includes(settings.ios?.status) ||
+        settings.granted
+      ) {
+        const { data, type } = await Notifications.getDevicePushTokenAsync();
+        const updateUser = {
+          update: { name: `projects/allbright-496e8/databases/(default)/documents/users/${userState.id}` },
+          updateMask: { fieldPaths: [] },
+          currentDocument: { exists: true },
+          updateTransforms: [{
+            fieldPath: 'pushTokens',
+            appendMissingElements: {
+              values: [{
+                mapValue: {
+                  fields: {
+                    data: { stringValue: data },
+                    type: { stringValue: type },
+                  },
+                },
+              }],
+            },
+          }],
+        };
+        await f.commit([updateUser]);
+      }
+    } catch (err) {
+      console.log(err);
+    }
   }
 
 
@@ -99,6 +140,6 @@ const App = () => {
       <SubAppCheckBelow />
     </Recoil.RecoilRoot>
   );
-}
+};
 
 export default codePush(App);

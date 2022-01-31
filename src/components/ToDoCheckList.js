@@ -176,6 +176,7 @@ export default function ToDoCheckList(props) {
       if (resAction.granted) return onPushToken();
       return onShowDenyMessage();
     } catch (err) {
+      console.error(err);
       Sentry.captureException(err);
     }
 
