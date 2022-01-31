@@ -7,6 +7,7 @@ import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
 
 import * as h from '../utils/hooks';
+import * as s from '../utils/stream';
 import * as A from '../atoms';
 import * as U from './Utils';
 import * as T from './Typography';
@@ -27,7 +28,6 @@ export default function Activity(props) {
   const userState = Recoil.useRecoilValue(A.userState);
   const [activity, setActivity] = Recoil.useRecoilState(currAtom);
   React.useEffect(() => { setActivity(props); }, []);
-  const {client} = h.useStreamFeed('public', props.channelId || 'base');
   const likes = activity?.latest_reactions?.like;
   const count = React.useMemo(getSummary, [activity]);
   const hasMe = React.useMemo(checkHasMe, [activity]);
@@ -44,7 +44,6 @@ export default function Activity(props) {
         <U.Space height={10} />
         {urls && getImages()}
         <U.Space height={10} />
-        {/* {hasSummary && getReactionSummary()} */}
         <S.ActionContainer isShort={props.isShort}>
           <S.IconWrapper onPress={onPressLike}>
             <I.Heart isActive={hasMe} style={SS.mrg} />
@@ -98,45 +97,6 @@ export default function Activity(props) {
   }
 
 
-  function getReactionSummary() {
-
-    return (
-      <S.ReactionSummary>
-        {count.like && (
-          <S.View style={{ marginRight: 'auto' }}>
-            <I.HeartActive width={15} height={15} />
-            <U.Space width={5} />
-            <T.Y>{getLikeText()}</T.Y>
-          </S.View>
-        )}
-        {count.comm && (
-          <S.View style={{ marginLeft: 'auto' }}>
-            <T.Y>{count.comm} comments</T.Y>
-          </S.View>
-        )}
-      </S.ReactionSummary>
-    );
-  }
-
-
-  function getLikeText() {
-
-    const byNotMe = e => e.user_id !== userState.id;
-
-    if (hasMe && count?.like === 1) return 'You';
-    const [currLike] = likes.filter(byNotMe);
-    const currUser = currLike?.user?.data;
-    const first = currUser?.firstName;
-    const last = currUser?.lastName?.length > 20 ? '' : currUser?.lastName;
-    const fullName = (first + ' ' + last).trim();
-    if (count?.like === 1) return fullName;
-
-    if (hasMe && count?.like == 2) return `You and ${fullName}`;
-    if (hasMe && count?.like >= 3) return `You, ${fullName} and ${count?.like - 2} others`;
-    return `${fullName} and ${count?.like - 1} others`;
-  }
-
-
   function getSummary() {
     const like = Math.max(activity?.reaction_counts?.like || 0) || undefined;
     const comm = Math.max(activity?.reaction_counts?.comm || 0) || undefined;
@@ -154,6 +114,7 @@ export default function Activity(props) {
 
   async function onPressLike() {
     try {
+      const client = await s.connect();
       if (hasMe) {
         const isMe = (elm) => elm.user_id === userState.id;
         const [reaction] = likes.filter(isMe);
@@ -163,7 +124,7 @@ export default function Activity(props) {
         const args = ['like', activity.id, null, {targetFeeds}];
         await client.reactions.add(...args);
       }
-      const activityData = await getActivity();
+      const activityData = await getActivity(client);
       const data = activityData.results[0];
       const newActivity = {
         ...data,
@@ -189,8 +150,7 @@ export default function Activity(props) {
   }
 
 
-  async function getActivity() {
-
+  async function getActivity(client) {
     const reactions = {
       own: true,
       counts: true,
@@ -204,7 +164,8 @@ export default function Activity(props) {
       reactions,
     };
 
-    return await client.feed('public', activity.channelId || 'base').get(opts);
+
+    return await client.feed('public', 'base').get(opts);
   }
 }
 
