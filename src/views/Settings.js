@@ -81,7 +81,7 @@ export default function Settings(props) {
       { name: 'LOG OUT',            onPress: () => { onLogout(); }                 },
     ];
 
-    if (__DEV__ && currUser.dev) curr.unshift({name: 'TEST', onPress: () => nav.push('Test')});
+    if (__DEV__ || currUser.dev) curr.unshift({name: 'TEST', onPress: () => nav.push('Test')});
     return curr;
   }
 
