@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import * as Recoil from 'recoil';
-import {StyleSheet, Dimensions, ActivityIndicator, Linking, StatusBar} from 'react-native';
+import {StyleSheet, Dimensions, ActivityIndicator, Linking} from 'react-native';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import dayjs from 'dayjs';
@@ -17,7 +17,6 @@ import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import {BasicHeader} from '../components/Header';
 import Button from '../components/Button';
-
 
 const MONEY_CATEGORIES = [
   'Investing',
@@ -289,7 +288,7 @@ S.Article = styled.ScrollView`
   margin-bottom: 100px;
 `;
 
-S.ActivityIndicator = styled.ActivityIndicator`
+S.ActivityIndicator = styled(ActivityIndicator)`
   margin: 20px 0 800px;
 `;
 
