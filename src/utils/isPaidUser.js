@@ -25,7 +25,7 @@ export default async (userState) => {
   if (!userState?.stripeCustomerId) return false;
   const stripeId = userState?.stripeCustomerId;
   const URL_PATH = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${stripeId}&status=all`;
-  const subs = await (await fetch(URL_PATH)).json();
+  const { data: subs } = await (await fetch(URL_PATH)).json();
 
   if (!subs?.length) return false;
   const isActive = subs.some(sub => sub.status === 'active');

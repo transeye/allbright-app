@@ -18,10 +18,10 @@ export default async (userState) => {
   if (!userState?.stripeCustomerId) return false;
   const stripeId = userState?.stripeCustomerId;
   const URL_PATH = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${stripeId}&status=all`;
-  const subs = await (await fetch(URL_PATH)).json();
-  if (!subs?.data?.length) return false;
+  const { data: subs } = await (await fetch(URL_PATH)).json();
+  if (!subs?.length) return false;
 
-  for (let sub of subs.data) {
+  for (let sub of subs) {
     const isClub = CLUB_PROD.includes(sub.plan.product);
     const getStatus = subscription => ['active', 'canceled', 'past_due'].some(string => string.includes(subscription.status));
     const isNotExpired = (sub.current_period_end > dayjs().unix() && getStatus(sub));
