@@ -1,27 +1,17 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import {StyleSheet, Dimensions} from 'react-native';
+import {StyleSheet, Dimensions, ActivityIndicator} from 'react-native';
 import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
 import dayjs from 'dayjs';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
-import * as firebase from '../utils/firebase';
 import * as A from '../atoms';
-import * as u from '../utils';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Sentry from '@sentry/react';
-
-
-
-const FEATURE = ['localisedContent', 'feature'];
-const SUBFEATURES = ['localisedContent', 'subFeaturesCollection', 'items'];
-const SPONSORED = ['localisedContent', 'sponsoredCollection', 'items'];
-const ARTICLES = ['articleCollection', 'items'];
-
 
 
 export function All() {
@@ -30,7 +20,7 @@ export function All() {
   React.useEffect(() => {getData();}, []);
   const articleKeys = Object.keys(articles);
 
-  if (!articleKeys.length || articleKeys.some(key => !articles[key])) return null;
+  if (!articleKeys.length || articleKeys.some(key => !articles[key])) return <S.ActivityIndicator />;
 
   return (
     <S.Container showsVerticalScrollIndicator={false}>
@@ -57,33 +47,11 @@ export function All() {
 
   async function getData() {
 
-    const PATH_URL = `${config.BASE_PATH}/api/content?editAll=true`;
-
-    const fbArticleData = await firebase.list('articles');
-    const fbAuthorData = await firebase.list('authors');
+    const PATH_URL = `${config.BASE_PATH}/api/content?edit=true`;
 
     try {
       const data = await (await fetch(PATH_URL)).json();
-      const byNotLocalised = article => [feature, ...subFeatures, ...sponsored].every(a => a.sys.id !== article.sys.id);
-      const byPopular = (a, b) => b.score - a.score;
-      const byLatest = (a, b) => b.firstPublished - a.firstPublished;
-
-      const feature = addFbInfo(u.getPath(FEATURE, data));
-      const subFeatures = u.getPath(SUBFEATURES, data).map(addFbInfo);
-      const sponsored = u.getPath(SPONSORED, data).map(addFbInfo);
-      const trending = u.getPath(ARTICLES, data)?.filter(byNotLocalised).map(addFbInfo).sort(byPopular);
-      const more = trending.splice(4).sort(byLatest);
-
-      setArticles({feature, subFeatures, trending, sponsored, more});
-
-
-      function addFbInfo(article) {
-
-        const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
-        const fbAuthor = fbAuthorData.find(a => a.email === article.author);
-
-        return {...article, ...fbArticle, author: fbAuthor || null};
-      }
+      setArticles(data);
     } catch (err) {
       Sentry.captureException(err);
     }
@@ -95,60 +63,43 @@ export function User(props) {
 
   const page = props.route.name.toLowerCase();
   const [articles, setArticles] = React.useState({});
+  const [hasFetched, setHasFetched] = React.useState(false);
   const userState = Recoil.useRecoilValue(A.userState);
+  const content = page === 'followed' ? 'authors' : 'articles';
   React.useEffect(() => {getData();}, [userState]);
 
   return (
     <S.Container showsVerticalScrollIndicator={false}>
-      {articles.top?.id ? (
-        <>
-          <EditVertical {...articles.top} img="feature" />
-          {articles.rest.map(e => <EditVertical key={e.sys.id} {...e} img="more" />)}
-        </>
-      ) : (
-        <T.H2>You have no {page} articles</T.H2>
-      )}
+      {
+        hasFetched ? 
+          articles.top?.id ? (
+            <>
+              <EditVertical {...articles.top} img="feature" />
+              {articles.rest.map(e => <EditVertical key={e.sys.id} {...e} img="more" />)}
+            </>
+          ) : (
+            <T.H2>You have no {page} {content}</T.H2>
+          ) 
+        : <S.ActivityIndicator />
+        }
     </S.Container>
   );
 
 
   async function getData() {
 
-    const fbArticleData = await firebase.list('articles');
-    const fbAuthorData = await firebase.list('authors');
-    const authorIds = userState.authors.map(a => fbAuthorData.find(d => d.id === a).email);
-
     const CONDITIONS = {
       saved: userState.articles,
-      followed: authorIds,
+      followed: userState.authors,
       recommended: userState.goals,
     };
 
-    const PATH_URL = `${config.BASE_PATH}/api/content?editAll=${page}&condition=${CONDITIONS[page]}`;
     try {
+      const PATH_URL = `${config.BASE_PATH}/api/content?edit=${page}&condition=${CONDITIONS[page]}`;
       const data = await (await fetch(PATH_URL)).json();
-
-      const byLatest = (a, b) => b.firstPublished - a.firstPublished;
-      const byPopular = (a, b) => b.score - a.score;
-
-      const SORT = {
-        saved: byLatest,
-        followed: byLatest,
-        recommended: byPopular,
-      };
-
-      const [top, ...rest] = u.getPath(ARTICLES, data).map(addFbInfo).sort(SORT[page]);
-
-      setArticles({top, rest});
-
-
-      function addFbInfo(article) {
-
-        const fbArticle = fbArticleData.find(a => a.id === article.sys.id);
-        const fbAuthor = fbAuthorData.find(a => a.email === article.author);
-
-        return {...article, ...fbArticle, author: fbAuthor || null};
-      }
+      const [top, ...rest] = data;
+      setHasFetched(true);
+      return setArticles({top, rest});
     } catch (err) {
       Sentry.captureException(err);
     }
@@ -238,6 +189,10 @@ const S = {};
 
 S.Container = styled.ScrollView`
   padding: 16px;
+`;
+
+S.ActivityIndicator = styled(ActivityIndicator)`
+  margin: 100px 0;
 `;
 
 S.Carousel = styled.View`
