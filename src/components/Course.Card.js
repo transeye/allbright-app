@@ -2,19 +2,14 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { StyleSheet } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import analytics from '@react-native-firebase/analytics';
-import * as R from 'ramda';
 
-import config from '../../config';
-import * as c from '../constants';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
-import Button from '../components/Button';
 
 
 
@@ -26,6 +21,7 @@ export default function CourseCard(props) {
   const [ marks, setMarks ] = Recoil.useRecoilState(A.bookmarks);
   const isMarked = marks?.find(elm => elm.sys.id === props.sys.id);
   const currTag = (props?.courseTags || [])[0]?.toUpperCase();
+  const showLock = !userState.isPaid && !props.isFree;
 
   return (
     <S.Container onPress={onPress}>
@@ -39,7 +35,7 @@ export default function CourseCard(props) {
         <T.C color={'white'}>{nums}</T.C>
       </S.VideoContainer>
       <S.AbsoluteTopLeft>
-        {!userState?.isPaid && (
+        {showLock && (
           <S.LockContainer>
             <I.Lock size={13} fill={'white'} />
           </S.LockContainer>
@@ -95,13 +91,13 @@ const SS = StyleSheet.create({
 const S = {};
 
 S.Container = styled.TouchableOpacity`
-  position: relative;
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
+  border-radius: 4px;
   border-width: 1px;
   margin: 0px 15px;
   margin-bottom: 10px;
-  border-radius: 4px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  position: relative;
 `;
 
 S.InfoContainer = styled.View`
@@ -109,56 +105,56 @@ S.InfoContainer = styled.View`
 `;
 
 S.TagContainer = styled.View`
-  z-index: 1;
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 3px 10px;
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 4px;
+  padding: 3px 10px;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 1;
 `;
 
 S.VideoContainer = styled.View`
-  z-index: 1;
-  position: absolute;
-  top: 162px;
-  right: 12px;
-  padding: 2px 4px;
-  width: 40px;
+  align-items: center;
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 4px;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  align-items: center;
+  padding: 2px 4px;
+  position: absolute;
+  right: 12px;
+  top: 162px;
+  width: 40px;
+  z-index: 1;
 `;
 
 S.AbsoluteTopLeft = styled.View`
-  z-index: 1;
-  position: absolute;
-  top: 12px;
-  left: 12px;
+  align-items: center;
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
+  left: 12px;
+  position: absolute;
+  top: 12px;
+  z-index: 1;
 `;
 
 S.LockContainer = styled.View`
-  padding: 4px 5px;
+  align-items: center;
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 4px;
   display: flex;
   flex-direction: row;
-  align-items: center;
   margin-right: 5px;
+  padding: 4px 5px;
 `;
 
 S.BookmarkContainer = styled.TouchableOpacity`
-  padding: 4px 5px;
+  align-items: center;
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 4px;
   display: flex;
   flex-direction: row;
-  align-items: center;
+  padding: 4px 5px;
 `;

@@ -50,6 +50,7 @@ import Courses from './Courses';
 import CoursesCollection from './Courses.Collection';
 import Course from './Course';
 import MyCourses from './MyCourses';
+import Collections from './Collections';
 import Test from './Test';
 import Report from './Report';
 import SisterMatching from './SisterMatching';
@@ -306,6 +307,7 @@ export function Academy() {
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="All Courses" component={Courses} />
       <Top.Screen name="My Courses"  component={MyCourses} />
+      <Top.Screen name="Collections" component={Collections} />
     </Top.Navigator>
   );
 
@@ -315,6 +317,7 @@ export function Academy() {
     const TABS = [
       'All Courses',
       'My Courses',
+      'Collections',
     ];
 
     return {

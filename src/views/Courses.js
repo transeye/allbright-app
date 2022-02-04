@@ -1,11 +1,9 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { StyleSheet, Dimensions, Modal } from 'react-native';
+import RN, { Modal } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
-import * as Nav from '@react-navigation/native';
-import FastImage from 'react-native-fast-image';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 
@@ -17,8 +15,6 @@ import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
 import CourseCard from '../components/Course.Card';
-import SubMode from '../components/SubMode';
-
 
 
 const NOTCH = DeviceInfo.hasNotch();
@@ -26,7 +22,6 @@ const NOTCH = DeviceInfo.hasNotch();
 
 
 const OPTS_A = [
-  'All Courses',
   'Diversity & Inclusion',
   'Personal Development',
   'Pivoting',
@@ -43,7 +38,7 @@ const OPTS_A = [
 
 
 const OPTS_B = [
-  'All Tourse Types',
+  'Her Story',
   'Short Courses',
   'Be Inspired',
 ];
@@ -52,14 +47,14 @@ const OPTS_B = [
 
 export default function Courses(props) {
 
-  const nav = Nav.useNavigation();
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ isLoading, setIsLoading ] = React.useState(true);
   const [ isOpen, setIsOpen ] = React.useState(false);
   const [ opts, setOpts ] = React.useState();
-  const [ currOff, setCurrOff ] = React.useState({a: 5, b: 5});
+  const [ currOff, setCurrOff ] = React.useState(5);
   const [ courses, setCourses ] = React.useState();
   const [ subCourses, setSubCourses ] = React.useState();
+  const [ showAccessCourses, setShowAccessCourses ] = React.useState(false);
   React.useEffect(() => { onGetCourses(); }, []);
   React.useEffect(() => { onSubCourses(); }, [opts]);
 
@@ -81,6 +76,9 @@ export default function Courses(props) {
           setIsOpen={setIsOpen}
           setOpts={setOpts}
           opts={opts}
+          canFilter={!userState.isClub}
+          showAccessCourses={showAccessCourses}
+          setShowAccessCourses={setShowAccessCourses}
         />
       )}
     </S.Container>
@@ -89,29 +87,19 @@ export default function Courses(props) {
 
   function getInnerContent() {
 
-    const currWinA = [0, currOff.a];
-    const currWinB = [0, currOff.b];
+    const currWin = [0, currOff];
     if (isLoading) return <S.ActivityIndicator />;
     const currData = subCourses ? subCourses : courses;
-    const currPage = currData?.lessonCollection?.items?.slice(...currWinA);
-    const currColl = currData.courseCollection?.items?.slice(...currWinB);
-    const onMoreA = () => setCurrOff(prev => ({...prev, a: prev.a + 5}));
-    const onMoreB = () => setCurrOff(prev => ({...prev, b: prev.b + 5}));
+    const hasLimitedAccess = showAccessCourses && !userState.isPaid;
+    const lessons = currData?.lessonCollection?.items;
+    const shownLessons = hasLimitedAccess ? lessons.filter(e => e.isFree) : lessons;
+    const currPage = shownLessons?.slice(...currWin);
+    const onMore = () => setCurrOff(prev => (prev + 5));
 
     return (
       <React.Fragment>
         {currPage?.map(getCourse)}
-        <S.MoreButton onPress={onMoreA} name={'SHOW MORE'} />
-        {currColl && (
-          <React.Fragment>
-            <S.Separator />
-            <S.SectionContainer>
-              <T.H4>Collections</T.H4>
-            </S.SectionContainer>
-            {currColl.map(getCollection)}
-            <S.MoreButton onPress={onMoreB} name={'SHOW MORE'} />
-          </React.Fragment>
-        )}
+        {currOff < shownLessons?.length && <S.MoreButton onPress={onMore} name={'SHOW MORE'} />}
       </React.Fragment>
     );
   }
@@ -123,6 +111,7 @@ export default function Courses(props) {
       setOpts(undefined);
       setIsOpen(false);
       setSubCourses(undefined);
+      setShowAccessCourses(false);
     });
   }
 
@@ -133,16 +122,14 @@ export default function Courses(props) {
    */
   async function onSubCourses() {
 
-    if (!opts || R.isEmpty(opts)) return;
+    if (!opts || R.isEmpty(opts)) return setSubCourses(courses);
     setIsLoading(true);
 
-    const currOpts = opts?.filter(e => ![OPTS_A[0], OPTS_B[0]].includes(e));
-    const clause = JSON.stringify(currOpts);
+    const clause = JSON.stringify(opts);
     const query = `courses=true&clause=${clause}`;
     const PATH_URL = config.BASE_PATH + '/api/content?' + query;
     try {
       const data = await (await fetch(PATH_URL)).json();
-
       setSubCourses(data);
     } catch (err) {
       Sentry.captureException(err);
@@ -156,12 +143,9 @@ export default function Courses(props) {
     const maybeCache = await AsyncStorage.getItem(c.CACHE_COURSES);
     if (maybeCache) { setCourses(JSON.parse(maybeCache)); setIsLoading(false); }
 
-    const PATH_URL_A = config.BASE_PATH + '/api/content?courses=true';
-    const PATH_URL_B = config.BASE_PATH + '/api/content?collections=true';
+    const PATH_URL = config.BASE_PATH + '/api/content?courses=true';
     try {
-      const dataA = await (await fetch(PATH_URL_A)).json();
-      const dataB = await (await fetch(PATH_URL_B)).json();
-      const data = {...dataA, ...dataB};
+      const data = await (await fetch(PATH_URL)).json();
       setCourses(data);
       setIsLoading(false);
 
@@ -178,33 +162,12 @@ export default function Courses(props) {
     const subProps = { key: elm?.sys?.id, ...elm };
     return <CourseCard {...subProps} />;
   }
-
-
-  function getCollection(elm) {
-
-    const onPress = () => nav.navigate('Courses.Collection', elm);
-    const subProps = { key: elm.sys?.id, onPress };
-
-    return (
-      <S.Collection {...subProps}>
-        <FastImage style={SS.img} source={{uri: elm.courseCardImage?.url}} />
-        <S.InfoContainer>
-          <T.H3>{elm.courseName}</T.H3>
-          <U.Space height={5} />
-          <T.CS opacity={0.7}>
-            {elm.coursesCollection.total} courses
-          </T.CS>
-        </S.InfoContainer>
-      </S.Collection>
-    );
-  }
 }
-
 
 
 export function ModeFilter(props) {
 
-  const initOpts = props.opts ?? [OPTS_A[0], OPTS_B[0]];
+  const initOpts = props.opts ?? [];
   const [ opts, setOpts ] = React.useState(initOpts);
 
   return (
@@ -219,6 +182,17 @@ export function ModeFilter(props) {
         </SA.InnerTop>
         <SA.ScrollView>
           <U.Space height={20} />
+          {props.canFilter &&
+            <S.TickBoxWrapper>
+              <S.TickBox
+                onPress={() => props.setShowAccessCourses(!props.showAccessCourses)}
+                showAccessCourses={props.showAccessCourses}
+              >
+                {props.showAccessCourses && <I.Tick color={'white'} height={'27px'} width={'27px'}/>}
+              </S.TickBox>
+              <T.CXL>Only show courses available with my membership</T.CXL>
+            </S.TickBoxWrapper>
+          }
           <T.H3>Categories</T.H3>
           <SA.OptionsContainer>
             {OPTS_A.map(getOption)}
@@ -242,8 +216,7 @@ export function ModeFilter(props) {
 
   function onSearch() {
 
-    const byExclude = e => ![OPTS_A[0], OPTS_B[0]].includes(e);
-    const currOpts = opts?.filter(byExclude);
+    const currOpts = opts;
     props.setIsOpen(false);
     if (R.isEmpty(currOpts)) return props.setOpts();
     props.setOpts(currOpts);
@@ -276,12 +249,6 @@ export function ModeFilter(props) {
 
 
 
-const SS = StyleSheet.create({
-  img: { height: 380 },
-});
-
-
-
 
 const S = {};
 
@@ -299,9 +266,7 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
 }))`
 `;
 
-S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
-  // size: 'large'
-}))`
+S.ActivityIndicator = styled.ActivityIndicator`
   margin-top: 15px;
 `;
 
@@ -347,21 +312,21 @@ S.SectionContainer = styled.View`
   margin-bottom: 10px;
 `;
 
-S.Collection = styled.TouchableOpacity`
-  position: relative;
-  border-width: 1px;
-  margin: 0px 15px;
-  margin-bottom: 10px;
-  border-radius: 4px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+S.TickBox = styled.TouchableOpacity`
+  background-color: ${p => p.showAccessCourses ? '#77C8C3' : p.theme.bg.due};
+  border: ${p => p.showAccessCourses ? 'none' : 'solid 0.5px #C1BBB6'};
+  display: flex;
+  height: 27px;
+  margin-horizontal: 12px;
+  width: 27px;
 `;
 
-S.InfoContainer = styled.View`
-  padding: 15px;
+S.TickBoxWrapper = styled.View`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 0 0 20px 0;
 `;
-
-
 
 const SA = {};
 

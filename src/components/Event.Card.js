@@ -24,7 +24,7 @@ export default function EventCard(elm) {
   const subProps = { key: elm.id, onPress: () => {
     nav.push('Event', elm);
     onEventPress(elm);
-   }};
+  }};
   const isFull = elm.ticketCapacity <= getAttendeesNumber();
 
   return (
@@ -60,6 +60,11 @@ export default function EventCard(elm) {
           <S.TopRight>
             <T.XS opacity={1} color={'white'}>SOLD OUT</T.XS>
           </S.TopRight>
+        )}
+        {elm.showLock && (
+          <S.BottomRight>
+            <I.Lock color={'rgb(65, 65, 67)'}/>
+          </S.BottomRight>
         )}
       </S.InfoContainer>
     </S.Container>
@@ -151,4 +156,14 @@ S.TopRight = styled.View`
   align-items: center;
   z-index: 1;
 
+`;
+
+S.BottomRight = styled.View`
+  position: absolute;
+  bottom: 0; right: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
 `;

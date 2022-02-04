@@ -1,10 +1,11 @@
 import React from 'react';
+import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { RefreshControl } from 'react-native';
 import dayjs from 'dayjs';
 
-import config from '../../config';
-import * as f from '../utils/firebase';
+import * as A from '../atoms';
+import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import * as firebase from '../utils/firebase';
 import EventCard from '../components/Event.Card';
@@ -13,13 +14,15 @@ import EventCard from '../components/Event.Card';
 
 export default function Events() {
 
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ isRefresh, setIsRefresh ] = React.useState(false);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ searchText, onChangeText ] = React.useState();
   const [ events, setEvents ] = React.useState();
   const [ filteredEvents, setFilteredEvents ] = React.useState();
+  const [ showAccessEvents, setShowAccessEvents ] = React.useState(false);
   React.useEffect(() => { onGetEvents(); }, []);
-  React.useEffect(onSearchChange, [searchText]);
+  React.useEffect(onFilterChange, [searchText, showAccessEvents]);
 
   return (
     <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
@@ -31,10 +34,19 @@ export default function Events() {
           </S.SearchClose>
         )}
       </S.SearchContainer>
+      {!userState.isClub &&
+        <S.TickBoxWrapper>
+          <S.TickBox
+            onPress={() => setShowAccessEvents(!showAccessEvents)}
+            showAccessEvents={showAccessEvents}
+          >
+          {showAccessEvents && <I.Tick color={'white'} height={'27px'} width={'27px'}/>}
+          </S.TickBox>
+          <T.CM>Only show events available with my membership</T.CM>
+        </S.TickBoxWrapper>
+      }
       {isLoading && <S.ActivityIndicator />}
-      { filteredEvents?.slice(0, 50)?.map(e => (
-        <EventCard key={e.id} {...e} />
-      ))}
+      { filteredEvents?.slice(0, 100)?.map(getEvent) }
     </S.ScrollView>
   );
 
@@ -70,16 +82,20 @@ export default function Events() {
     };
 
     const data = await firebase.query('events', query);
-    setEvents(data.filter(e => e.status !== 'DRAFT'));
-    setFilteredEvents(data.filter(e => e.status !== 'DRAFT'));
+    const liveData = data.filter(e => e.status !== 'DRAFT');
+    setEvents(liveData);
+    setFilteredEvents(liveData);
   }
 
-  function onSearchChange() {
-    if (!searchText || searchText.length < 3) setFilteredEvents(events);
+  function onFilterChange() {
+
+    let unsearchedEvents = events;
+    if (showAccessEvents) unsearchedEvents = unsearchedEvents.filter(isAvailableToMe);
+    if (!searchText || searchText.length < 3) setFilteredEvents(unsearchedEvents);
     else {
       setIsLoading(true);
       const id = setTimeout(async () => {
-        let copy = [...events];
+        let copy = [...unsearchedEvents];
         copy = copy.filter(isSearchTerm);
         copy = copy.sort(oldestFirst);
         setIsLoading(false);
@@ -103,6 +119,30 @@ export default function Events() {
       return title.includes(searchText.toLowerCase());
     }
   }
+
+  function getEvent(props, index) {
+
+    const showLock = !isAvailableToMe(props);
+
+    const subProps = {
+      key: props.id,
+      index: index,
+      ...props,
+    };
+
+    return <EventCard showLock={showLock} {...subProps} />;
+  }
+
+  function isAvailableToMe(props) {
+
+    if (props.isFree) return true;
+
+    switch (props.memberAccess) {
+      case 'REGISTERED': return true;
+      case 'CLUB': return !!userState.isClub;
+      default: return !!userState.isPaid;
+    }
+  }
 }
 
 
@@ -112,13 +152,27 @@ const S = {};
 S.ScrollView = styled.ScrollView.attrs(p => ({
   showsVerticalScrollIndicator: false,
 }))`
-  padding-top: 10px;
 `;
-
 
 S.SearchContainer = styled.View`
   position: relative;
   padding-bottom: 10px;
+`;
+
+S.TickBoxWrapper = styled.View`
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  padding: 10px 0 18px 17px;
+`;
+
+S.TickBox = styled.TouchableOpacity`
+  background-color: ${p => p.showAccessEvents ? '#77C8C3' : p.theme.bg.due};
+  border: ${p => p.showAccessEvents ? 'none' : 'solid 0.5px #C1BBB6'};
+  display: flex;
+  height: 27px;
+  margin-right: 12px;
+  width: 27px;
 `;
 
 S.SearchInput = styled.TextInput.attrs(p => ({
