@@ -114,8 +114,7 @@ export default function Support(props) {
           <S.ScrollView>
             <T.CM>
               If you are having trouble, send us a message and
-              we’ll aim to get back to you within 24
-              hours. Otherwise, try visiting
+              we’ll get back to you as soon as we can. Otherwise, try visiting
               our <TT.Link onPress={() => RN.Linking.openURL(LINK_FAQ)}>FAQs</TT.Link> for a quick answer.
             </T.CM>
             <TouchableWithoutFeedback onPress={() => setIsTypeOpen(true)}>
