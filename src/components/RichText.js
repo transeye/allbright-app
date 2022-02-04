@@ -2,7 +2,6 @@ import React from 'react';
 import styled from 'styled-components/native';
 import { useNavigation } from '@react-navigation/native';
 import * as R from 'ramda';
-import RN from 'react-native';
 
 import * as T from './Typography';
 import MoreText from './MoreText';
@@ -69,6 +68,8 @@ export default function RichText(props) {
 
         return acc;
       } catch (error) {
+        // console.log('error', error);
+        // console.log(`currKey`, currKey, block, block.entityRanges);
         return acc;
       }
     }, store);
@@ -92,7 +93,7 @@ export default function RichText(props) {
 
 
       function onPress() {
-        RN.Linking.openURL(elm.data.url);
+        navigation.push('Profile', elm.data);
       }
     }
   }
