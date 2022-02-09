@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { Keyboard } from 'react-native';
+import { Keyboard } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import * as R from 'ramda';
@@ -9,7 +9,6 @@ import dayjs from 'dayjs';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
-import * as u from '../utils';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
@@ -29,9 +28,9 @@ export default function MembershipCancel(props) {
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const [ currPayInfo, setCurrPayInfo ] = React.useState();
-  const [ value, onChangeText ] = React.useState();
+  const [ reasonText, setReasonText ] = React.useState();
   React.useEffect(() => { onInit(); }, []);
-  const subProps = { onChangeText, value };
+  const subProps = { setReasonText, reasonText };
   if (userState.isClub) return onClubCancel();
 
   return (
@@ -97,15 +96,15 @@ export default function MembershipCancel(props) {
 
   async function onCancel() {
 
-    const products = currPayInfo.data.map(elm => elm.product);
     const subscriptions = currPayInfo.data.map(elm => elm.id);
     if (R.isEmpty(subscriptions)) return;
 
     setIsLoading(true);
-    const payload = { user: userState.id, subscriptions, time: dayjs().unix(), reason: value };
-    const URL_PATHS = subscriptions.map(elm => `${config.BASE_PATH}/api/stripe/cancel?subscription_id=${elm}`);
-    await u.mapAsync(URL_PATHS, async url => await fetch(url));
-    await f.create('membership_cancel', u.getRandomStr(28), payload);
+    const payload = { reason: reasonText };
+    const URL_PATH = `${config.BASE_PATH}/api/user.cancel-membership`;
+    const authToken = await f.getAccessToken();
+    const headers = { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json'  };
+    await fetch(URL_PATH, {method: 'POST', headers, body: JSON.stringify(payload)});
 
     await analytics().logEvent('User', {
       action: 'Click Submit',
