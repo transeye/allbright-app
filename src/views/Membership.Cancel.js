@@ -5,7 +5,6 @@ import { Keyboard } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import * as R from 'ramda';
-import dayjs from 'dayjs';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
@@ -88,15 +87,15 @@ export default function MembershipCancel(props) {
   async function onInit() {
 
     const stripeId = userState?.stripeCustomerId;
-    const URL_PATH = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${stripeId}&status=active`;
-    const currPayInfo = await (await fetch(URL_PATH)).json();
-    return setCurrPayInfo(currPayInfo);
+    const URL_PATH = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${stripeId}&status=all`;
+    const { data:currentSubs } = await (await fetch(URL_PATH)).json();
+    currentSubs.filter((s) => s.status === 'active' || s.status === 'trialing');
+    return setCurrPayInfo(currentSubs);
   }
 
 
   async function onCancel() {
-
-    const subscriptions = currPayInfo.data.map(elm => elm.id);
+    const subscriptions = currPayInfo.map(elm => elm.id);
     if (R.isEmpty(subscriptions)) return;
 
     setIsLoading(true);
