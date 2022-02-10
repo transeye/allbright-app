@@ -61,7 +61,7 @@ export default function AsyncAtoms(props) {
     try {
       if (appState !== 'active' || !userState?.id) return;
       const subscription = await getSubscription(userState);
-      const isPaid = subscription.id;
+      const isPaid = !!subscription.id;
       const isClub = subscription.isClub;
       const payload = { lastActiveAt: dayjs().unix(), isPaid, isClub, version: APP_NUM };
       await f.patch('users', userState.id, payload);

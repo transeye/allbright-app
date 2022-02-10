@@ -137,7 +137,8 @@ export default function Login(props) {
     await AsyncStorage.setItem(c.CAN_TRACK, 'true');
 
     const currOwnInfo = await firebase.get('users', authRes.localId);
-    currOwnInfo.isPaid = await getSubscription(currOwnInfo).id;
+    const subscription = await getSubscription(currOwnInfo);
+    currOwnInfo.isPaid = !!subscription.id;
     const payload = { lastActiveAt: dayjs().unix(), isPaid: currOwnInfo.isPaid, version: APP_NUM };
     await firebase.patch('users', authRes.localId, payload);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));

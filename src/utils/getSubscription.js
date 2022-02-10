@@ -5,14 +5,21 @@ import * as Sentry from '@sentry/browser';
 import config from '../../config';
 
 export default async function getSubscription(userState = {}) {
-  if (userState.registrationIntentType === 'CLUB') return { isClub: true, id: 'pending' };
+  if (userState.registrationIntentType === 'CLUB')
+    return {
+      id: 'pending',
+      isClub: true,
+      next: '-',
+      plan: '-',
+      start: '-',
+      type: 'PENDING' };
 
   if (userState.stripeCustomerId) {
     try {
       const URL_PATH = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${userState.stripeCustomerId}&status=all`;
       const {data: stripeSubs} = await (await fetch(URL_PATH)).json();
       const activeStripeSubs = stripeSubs.filter((s) => s.status !== 'canceled');
-      
+
       if (activeStripeSubs.length > 1){
         Sentry.captureMessage(
           `Customer ${userState.stripeCustomerId} has multiple active subscriptions`
