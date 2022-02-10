@@ -237,15 +237,27 @@ export default function Event(props) {
       return <Button name="EVENT WAS LIVE" isTertiary onPress={() => {}} />;
 
 
-    if (!isAvailableToMe())
+    if (!isAvailableToMe()) {
 
-      return (
-        <Button onPress={() => nav.navigate('Subscribe')}>
-          UPGRADE TO UNLOCK
-          <U.Space width={5} />
-          <I.Lock style={{marginTop: -2}} fill="white" />
-        </Button>
-      );
+      if (event.memberAccess === 'DIGITAL') {
+        return (
+          <Button onPress={() => nav.navigate('Subscribe')}>
+            UPGRADE TO UNLOCK
+            <U.Space width={5} />
+            <I.Lock style={{marginTop: -2}} fill="white" />
+          </Button>
+        );
+      } else {
+        return (
+          <Button onPress={() => RN.Linking.openURL(`${config.BASE_PATH}/club/register`)}>
+            UPGRADE TO UNLOCK
+            <U.Space width={5} />
+            <I.Lock style={{marginTop: -2}} fill="white" />
+          </Button>
+        );
+
+      }
+    }
 
 
     if (isFull) return <Button name="EVENT FULL" isTertiary onPress={() => {}} />;
