@@ -28,7 +28,7 @@ export default function ConnectList(props) {
   const [ offset, setOffset ] = React.useState(0);
   const { ids, total } = React.useMemo(getPage, [connIds, offset]);
   React.useEffect(() => { getIdsData(); }, [ids]);
-  const name = `Pending Connections (${total})`;
+  const name = `${params.type === 'PENDING' ? 'Pending' : 'My'} Connections (${total})`;
 
   return (
     <S.Container>
@@ -53,7 +53,7 @@ export default function ConnectList(props) {
   async function getIdsData() {
     const currIds = R.pluck('key', ids);
     try {
-      const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
+      const response = await (await fetch(`${config.BASE_PATH}/api/users.get-by-ids`, {
         method: 'POST',
         headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(currIds),

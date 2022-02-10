@@ -10,6 +10,7 @@ import DeviceInfo from 'react-native-device-info';
 
 import config from '../../config';
 import * as c from '../constants';
+import * as f from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
@@ -31,7 +32,7 @@ export default function SisterMatching(props) {
   const nav = Navi.useNavigation();
   const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
   const [ sisters, setSisters ] = React.useState();
-  React.useEffect(() => { getRandom(); }, [connIds]);
+  React.useEffect(() => { getRecommended(); }, [connIds]);
 
   return (
     <S.ScrollView>
@@ -88,16 +89,16 @@ export default function SisterMatching(props) {
   );
 
 
-  async function getRandom() {
+  async function getRecommended() {
 
     const maybeSisters = await AsyncStorage.getItem(c.CACHE_SISTER);
     if (maybeSisters) return setSisters(JSON.parse(maybeSisters).filter(byAlreadyInConns));
     try {
-      const PATH_URL = `${config.BASE_PATH}/api/top-users`;
-      const data = await (await fetch(PATH_URL)).json();
+      const data = await (await fetch(`${config.BASE_PATH}/api/users.get-recommended`, { headers: { authorization: `Bearer ${await f.getAccessToken()}` } })).json();
       setSisters(data.filter(byAlreadyInConns));
       await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
     } catch (err) {
+      console.error(err);
       Sentry.captureException(err);
     }
   }

@@ -25,7 +25,7 @@ import * as Cards from '../components/Cards';
 
 export default function Connect(props) {
 
-  const [ connIds, setConnsIds ] = Recoil.useRecoilState(A.connIds);
+  const [, setConnsIds ] = Recoil.useRecoilState(A.connIds);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ isRefresh, setIsRefresh ] = React.useState(false);
   const [ searchText, onChangeText ] = React.useState();
@@ -72,7 +72,6 @@ export default function Connect(props) {
 
     setIsRefresh(true);
     const data = await f.getConnections();
-    // console.log(`onRefresh:data`, JSON.stringify(data, null, 2));
     setConnsIds({...data});
     setIsRefresh(false);
   }
@@ -100,14 +99,20 @@ export default function Connect(props) {
 
   function getSearchRes(elm) {
 
-    const id = elm.item.uid ?? elm.item.id;
-    return (<Cards.List key={id} {...elm.item} />);
+    if (elm.item) {
+      const id = elm.item?.uid ?? elm.item?.id;
+      return (<Cards.List key={id} {...elm.item} />);
+    } else {
+      const id = elm.uid ?? elm.id;
+      return (<Cards.List key={id} {...elm} />);
+    }
+
   }
 }
 
 
 
-export function SectionPending(props) {
+export function SectionPending() {
 
   const nav = Navi.useNavigation();
   const connIds = Recoil.useRecoilValue(A.connIds);
@@ -179,19 +184,19 @@ export function SectionPending(props) {
 
 
 
-export function SectionRecommend(props) {
+export function SectionRecommend() {
 
   const nav = Navi.useNavigation();
   const connIds = Recoil.useRecoilValue(A.connIds);
   const userState = Recoil.useRecoilValue(A.userState);
   const [ sisters, setSisters ] = React.useState();
-  React.useEffect(() => { getRandom(); }, [userState.isPaid]);
+  React.useEffect(() => { getRecommended(); }, [userState.isPaid]);
 
   return (
     <React.Fragment>
       <SC.RowContainer>
         <T.H4>Recommended Connections</T.H4>
-        <TinyButton onPress={onGoRecom}>
+        <TinyButton onPress={onClickSeeAllRecommended}>
           {userState.isPaid ? 'SEE ALL' : 'GET ACCESS'}
         </TinyButton>
       </SC.RowContainer>
@@ -221,23 +226,23 @@ export function SectionRecommend(props) {
   }
 
 
-  function onGoRecom() {
-
+  function onClickSeeAllRecommended() {
     if (userState.isPaid) return nav.navigate('SisterMatching');
     nav.navigate('Subscribe');
   }
 
 
-  async function getRandom() {
+  async function getRecommended() {
 
     if (!userState.isPaid) return null;
     try {
       const maybeSisters = await AsyncStorage.getItem(c.CACHE_SISTER);
       if (maybeSisters) return setSisters(JSON.parse(maybeSisters).filter(byAlreadyInConns));
-      const data = await (await fetch(`${config.BASE_PATH}/api/top-users`)).json();
+      const data = await (await fetch(`${config.BASE_PATH}/api/users.get-recommended`, { headers: { authorization: `Bearer ${await f.getAccessToken()}` } })).json();
       setSisters(data.filter(byAlreadyInConns));
       await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
     } catch (err) {
+      console.error(err);
       Sentry.captureException(err);
     }
   }

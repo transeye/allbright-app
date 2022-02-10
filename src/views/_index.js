@@ -42,7 +42,6 @@ import Group from './Group';
 import GroupMembers from './Group.Members';
 import Connect from './Connect';
 import ConnectList from './Connect.List';
-// import MembersSearch from './Members.Search'; - could delete this component
 import Profile from './Profile';
 import ProfileEdit from './Profile.Edit';
 import Activity from './Activity';
@@ -275,7 +274,6 @@ export function Home() {
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="Feed"    component={Feed}          />
       <Top.Screen name="Groups"  component={Groups}        />
-      {/* <Top.Screen name="Members" component={MembersSearch} /> */}
       {/* <Top.Screen name="Labs"    component={Labs}          /> */}
     </Top.Navigator>
   );
@@ -286,7 +284,6 @@ export function Home() {
     const TABS = [
       'Feed',
       'Groups',
-      // 'Members',
       // 'Labs'
     ];
 

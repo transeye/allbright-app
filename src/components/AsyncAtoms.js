@@ -66,6 +66,9 @@ export default function AsyncAtoms(props) {
       const payload = { lastActiveAt: dayjs().unix(), isPaid, isClub, version: APP_NUM };
       await f.patch('users', userState.id, payload);
       setUserState(prev => ({...prev, isPaid, isClub}));
+
+      const connections = await f.getConnections();
+      setConnIds({...connections});
     } catch (err) {
       Sentry.captureException(err);
     }

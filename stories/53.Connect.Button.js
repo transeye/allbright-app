@@ -39,7 +39,7 @@ export function Wrapper() {
   );
 
   async function onInit() {
-    const PATH_URL = `${config.PATH}/api/top-users`;
+    const PATH_URL = `${config.PATH}/api/users.get-recommended`;
     const data = await (
       await fetch(PATH_URL, { headers: { authorization: `Bearer ${await f.getAccessToken()}` } })
     ).json();
