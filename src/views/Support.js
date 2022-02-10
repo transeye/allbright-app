@@ -9,6 +9,7 @@ import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
+import * as f from '../utils/firebase';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import { BasicHeader } from '../components/Header';
@@ -18,63 +19,21 @@ import Button from '../components/Button';
 
 const LINK_FAQ = `${config.BASE_PATH}/FAQs`;
 
-const requestOptions = [
-  {
-    title: 'Academy',
-    email: 'digital@allbright.co',
-  },
-  {
-    title: 'Club Membership Enquiry',
-    email: 'membership@allbright.co',
-  },
-  {
-    title: 'Corporate Enquiry',
-    email: 'membership@allbright.co',
-  },
-  {
-    title: 'Cultural Programming',
-    email: 'programming@allbright.co',
-  },
-  {
-    title: 'Digital Membership Enquiry',
-    email: 'digital@allbright.co',
-  },
-  {
-    title: 'Diversity & Inclusion',
-    email: 'digital@allbright.co',
-  },
-  {
-    title: 'Events',
-    email: 'programming@allbright.co',
-  },
-  {
-    title: 'London Events & Private Hire',
-    email: 'events@allbright.co',
-  },
-  {
-    title: 'London Memberships',
-    email: 'membership@allbright.co',
-  },
-  {
-    title: 'Mayfair Reservations',
-    email: 'mayfairreservations@allbright.co',
-  },
-  {
-    title: 'Partnerships',
-    email: 'sarah@allbright.co',
-  },
-  {
-    title: 'Press',
-    email: 'charlotte.wood@allbright.co',
-  },
-  {
-    title: 'Technical Support',
-    email: 'digital@allbright.co',
-  },
-  {
-    title: 'Other',
-    email: 'digital@allbright.co',
-  },
+const types = [
+  'Academy',
+  'Club Membership Enquiry',
+  'Corporate Enquiry',
+  'Cultural Programming',
+  'Digital Membership Enquiry',
+  'Diversity & Inclusion',
+  'Events',
+  'London Events & Private Hire',
+  'London Memberships',
+  'Mayfair Reservations',
+  'Partnerships',
+  'Press',
+  'Technical Support',
+  'Other',
 ];
 
 
@@ -90,7 +49,6 @@ export default function Support(props) {
   const [ isTypeOpen, setIsTypeOpen ] = React.useState(false);
   const [ reqType, setReqType ] = React.useState();
   const [ message, setMessage ] = React.useState();
-  const types = requestOptions.map(r => r.title);
 
   return (
     <S.Container>
@@ -165,21 +123,15 @@ export default function Support(props) {
 
   async function onPressAction() {
 
-    const request = requestOptions.find(elm => elm.title === reqType);
-
-    const body = JSON.stringify({
-      toAddress: request.email,
-      name: userState.name,
-      phone: userState.phoneNumber,
-      email: userState.email,
-      type: request.title,
-      message,
-      source: 'iOS',
-    }, null, 2);
-
-    const opts = { method: 'POST', 'Content-Type': 'application/json', body };
+    const authToken = await f.getAccessToken();
+    const headers = { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json'  };
+    
+    const body = JSON.stringify({ email: userState.email, phone: userState.phone, name: userState.name, type: reqType, message, source: 'iOS' });
+    const opts = { method: 'POST', headers, body };
+    
     try {
-      await fetch(`${config.BASE_PATH}/api/dot-digital/email/contact-allbright`, opts);
+      const res = await fetch(`${config.BASE_PATH}/api/user.contact-allbright`, opts);
+      if (!res.ok) throw new Error(res)
       setReqType();
       setMessage();
 
