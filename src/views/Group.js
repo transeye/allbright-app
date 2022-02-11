@@ -46,7 +46,7 @@ export default function Group(props) {
           postingTo={`Posting to ${info.name}`}
           toFeed={'public:' + info.id}
         />
-        {userState.isPaid ? store?.results?.reduce(getSingleFeed, []) : <Placeholders />}
+        {!isLoading ? store?.results?.reduce(getSingleFeed, []) : <Placeholders />}
       </S.ScrollView>
     </S.Container>
   );
