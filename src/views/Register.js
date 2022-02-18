@@ -223,21 +223,22 @@ export default function Register() {
     }
 
     const newUser = {
-      id: authRes.localId,
-      firstName: firstName.trim(),
-      lastName: lastName.trim(),
-      name: displayName,
-      email: email.trim(),
       city: city,
-      country: country?.Name,
-      location: location,
-      phoneNumber: phone.trim(),
       communityRulesAgreed: communityRuleAgree,
-      registerForMarketingEmails: registerMarketing,
-      stripeCustomerId: stripeRes?.id,
+      country: country?.Name,
       createdAt: dayjs().unix(),
-      lastActiveAt: dayjs().unix(),
       dotDigitalId: currDotId,
+      email: email.trim(),
+      firstName: firstName.trim(),
+      id: authRes.localId,
+      lastActiveAt: dayjs().unix(),
+      lastName: lastName.trim(),
+      location: location,
+      name: displayName,
+      phoneNumber: phone.trim(),
+      registerForMarketingEmails: registerMarketing,
+      registrationSource: 'ios',
+      stripeCustomerId: stripeRes?.id,
     };
 
 
