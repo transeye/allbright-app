@@ -88,7 +88,7 @@ S.Container = styled.TouchableOpacity`
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  opacity: ${props => props.isDisable ? 0.4 : 1};
+  opacity: ${props => props.disabled ? 0.4 : 1};
   background: ${props => {
     if (props.background) return props.background;
     if (props.isSecondary) return 'rgb(40, 83, 107)';

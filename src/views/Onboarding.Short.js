@@ -155,7 +155,7 @@ export function CustomTabBar(props) {
       isLoading,
       key: subKey,
       onPress: onPressNext,
-      isDisable: !isOk,
+      disabled: !isOk,
     };
   }
 

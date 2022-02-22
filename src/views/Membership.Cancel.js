@@ -53,6 +53,7 @@ export default function MembershipCancel(props) {
       </S.InnerContainer>
       <S.SubContainer>
         <S.Button
+          disabled={isLoading}
           isLoading={isLoading}
           name={'CANCEL MY MEMBERSHIP'}
           onPress={onCancel}
