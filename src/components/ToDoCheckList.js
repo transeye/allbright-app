@@ -1,28 +1,23 @@
 import React from 'react';
+import RN from 'react-native';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { Modal } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Notifications from 'expo-notifications';
 import * as Navi from '@react-navigation/native';
-import { StreamChat } from 'stream-chat';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as u from '../utils';
-import * as f from '../utils/firebase';
 import * as U from './Utils';
 import * as I from './Icons';
 import * as T from './Typography';
 import * as A from '../atoms';
-import SubMode from './SubMode';
-
-
+import confirmDeviceToken from '../utils/confirmDeviceToken';
 
 const NOTCH = DeviceInfo.hasNotch();
-
-
 
 const SECTIONS = [
   {
@@ -47,8 +42,6 @@ const SECTIONS = [
   },
 ];
 
-
-
 const PROFILE_KEYS = [
   'bio',
   'jobTitle',
@@ -61,15 +54,14 @@ const PROFILE_KEYS = [
   'linkedin',
 ];
 
-
-
-export default function ToDoCheckList(props) {
+export default function ToDoCheckList() {
 
   const nav = Navi.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const connIds = Recoil.useRecoilValue(A.connIds);
   const [ isOpen, setIsOpen ] = React.useState(false);
-  const dones = React.useMemo(onCheckDone, [userState, connIds]);
+  const [ notificationStatus, setNotificationStatus ] = React.useState(getNotificationStatus());
+  const dones = React.useMemo(onCheckDone, [userState, connIds, notificationStatus]);
   const isNotComplete = (dones.length < 4);
 
   return (
@@ -124,13 +116,21 @@ export default function ToDoCheckList(props) {
 
 
    function onCheckDone() {
-
     const currDones = [];
-    if (!R.isEmpty(userState.pushTokens || [])) currDones.push('notifications');
+    if (notificationStatus === 'AUTHORIZED') currDones.push('notifications');
     if (!R.isEmpty(connIds)) currDones.push('connect');
     if (Object.keys(userState).some(k => PROFILE_KEYS.includes(k))) currDones.push('profile');
     if (userState?.todos?.watch) currDones.push('academy');
     return currDones;
+  }
+
+  async function getNotificationStatus(){
+    const currentPermissions = await Notifications.getPermissionsAsync();
+    setNotificationStatus(Notifications.IosAuthorizationStatus[currentPermissions.ios.status]);
+    if ( notificationStatus === 'AUTHORIZED') {
+      const nextUserState = await confirmDeviceToken(userState);
+      setUserState(nextUserState);
+    }
   }
 
 
@@ -171,50 +171,19 @@ export default function ToDoCheckList(props) {
 
   async function onNotifications() {
     try {
-      const opts = { ios: { allowAlert: true, allowBadge: true, allowSound: true, allowAnnouncements: true } };
-      const resAction = await Notifications.requestPermissionsAsync(opts);
-      if (resAction.granted) return onPushToken();
-      return onShowDenyMessage();
+      if (notificationStatus === 'NOT_DETERMINED') {
+        const opts = { ios: { allowAlert: true, allowBadge: true, allowSound: true, allowAnnouncements: true } };
+        const resAction = await Notifications.requestPermissionsAsync(opts);
+        if (resAction.granted) {
+          const nextUserState = await confirmDeviceToken(userState);
+          setUserState(nextUserState);
+        }
+      } else RN.Linking.openURL(`App-Prefs:NOTIFICATIONS_ID&path=${config.BUNDLE_ID}`);
+
     } catch (err) {
       console.error(err);
       Sentry.captureException(err);
     }
-
-
-    async function onPushToken() {
-
-      const { data, type } = await Notifications.getDevicePushTokenAsync();
-
-      const updateUser = {
-        update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
-        updateMask: { fieldPaths: [] },
-        currentDocument: { exists: true },
-        updateTransforms: [{
-          fieldPath: 'pushTokens',
-          appendMissingElements: {
-            values: [{
-              mapValue: {
-                fields: {
-                  data: { stringValue: data },
-                  type: { stringValue: type },
-                },
-              },
-            }],
-          },
-        }],
-      };
-
-      const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-      await client.addDevice(data, 'apn', userState.id);
-      await f.commit([updateUser]);
-      const nextUserState = await f.get('users', userState.id);
-      setUserState(nextUserState);
-    }
-  }
-
-
-  function onShowDenyMessage() {
-
   }
 }
 

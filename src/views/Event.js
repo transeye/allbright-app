@@ -25,6 +25,7 @@ import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
+import confirmDeviceToken from '../utils/confirmDeviceToken';
 import { Tick } from '../components/Input';
 import { BasicHeader } from '../components/Header';
 import Button, { TinyButton } from '../components/Button';
@@ -495,51 +496,18 @@ function RsvpSubView(props) {
     async function onAskPermission() {
 
       const currPerm = await Notifications.getPermissionsAsync();
-      if (currPerm.granted) { onPushToken(); return currPerm; }
+      if (currPerm.granted) {
+        await confirmDeviceToken(userState);
+        return currPerm;
+      }
 
       const opts = { ios: { allowAlert: true, allowBadge: true, allowSound: true, allowAnnouncements: true } };
       const resAction = await Notifications.requestPermissionsAsync(opts);
-      if (resAction.granted) { onPushToken(); return resAction; }
-      onShowDenyMessage();
-      return resAction;
-    }
-
-
-    async function onPushToken() {
-
-      const { data, type } = await Notifications.getDevicePushTokenAsync();
-
-      const updateUser = {
-        update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
-        updateMask: { fieldPaths: [] },
-        currentDocument: { exists: true },
-        updateTransforms: [{
-          fieldPath: 'pushTokens',
-          appendMissingElements: {
-            values: [{
-              mapValue: {
-                fields: {
-                  data: { stringValue: data },
-                  type: { stringValue: type },
-                },
-              },
-            }],
-          },
-        }],
-      };
-
-      const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-      try {
-        await client.addDevice(data, 'apn', userState.id);
-        await f.commit([updateUser]);
-      } catch (err) {
-        Sentry.captureException(err);
+      if (resAction.granted) {
+        await confirmDeviceToken(userState);
+        return resAction;
       }
-    }
-
-
-    function onShowDenyMessage() {
-
+      return resAction;
     }
   }
 }

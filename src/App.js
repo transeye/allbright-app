@@ -18,6 +18,8 @@ import StackNavigator from './views/_index';
 import AsyncAtoms from './components/AsyncAtoms';
 import Notification from './components/Notification';
 import Upgrade from './components/Upgrade';
+import confirmDeviceToken from './utils/confirmDeviceToken';
+
 
 
 
@@ -71,26 +73,7 @@ export function SubAppCheckBelow() {
         ].includes(settings.ios?.status) ||
         settings.granted
       ) {
-        const { data, type } = await Notifications.getDevicePushTokenAsync();
-        const updateUser = {
-          update: { name: `projects/allbright-496e8/databases/(default)/documents/users/${userState.id}` },
-          updateMask: { fieldPaths: [] },
-          currentDocument: { exists: true },
-          updateTransforms: [{
-            fieldPath: 'pushTokens',
-            appendMissingElements: {
-              values: [{
-                mapValue: {
-                  fields: {
-                    data: { stringValue: data },
-                    type: { stringValue: type },
-                  },
-                },
-              }],
-            },
-          }],
-        };
-        await f.commit([updateUser]);
+        confirmDeviceToken(userState);
       }
     } catch (err) {
       console.log(err);

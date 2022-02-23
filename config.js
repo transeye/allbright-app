@@ -11,6 +11,7 @@ export default {
   // BASE_PATH: 'http://localhost:3000',
   BASE_PATH: 'https://www.allbrightcollective.com',
 
+  BUNDLE_ID: 'com.mightybell.allbright',
 
   CAT_BASE: 'https://api.revenuecat.com/v1/subscribers',
   CAT_PUBLIC_KEY: 'FXYprPgMuzuzcFITzgQqPeMYOfyvxdCH',
