@@ -127,7 +127,7 @@ export function SectionPending() {
       <SC.RowContainer>
         <T.H4>Pending Connections ({total})</T.H4>
         <TinyButton onPress={onSeeAll}>
-          SEE ALL
+          See all
         </TinyButton>
       </SC.RowContainer>
       <SC.SideScroll>
@@ -268,7 +268,7 @@ export function SectionAccept(props) {
       <SC.RowContainer>
         <T.H4>My Connections ({total})</T.H4>
         <TinyButton onPress={onSeeAll}>
-          SEE ALL
+          See all
         </TinyButton>
       </SC.RowContainer>
       <SC.RowsWrapContainer>
@@ -319,7 +319,7 @@ export function SectionAccept(props) {
           {elm.user?.displayName}
         </T.H4>
         <U.Space height={10} />
-        <T.C style={SS.center} color={'rgb(65, 65, 67)'} opacity={0.7}>
+        <T.C style={SS.center} opacity={0.7}>
           {elm.user?.jobIndustry}
         </T.C>
         <U.Space height={15} />

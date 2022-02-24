@@ -85,7 +85,7 @@ export default function Membership(props) {
     if (!currPayInfo)
       return (
         <S.TouchSection onPress={onSubscribe}>
-          <T.C>JOIN ALLBRIGHT DIGITAL</T.C>
+          <T.C>Join AllBright Plus</T.C>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );
@@ -94,7 +94,7 @@ export default function Membership(props) {
     if (currPayInfo.provider === 'ios')
       return (
         <S.TouchSection onPress={onAppleManage}>
-          <T.C>MANAGE SUBSCRIPTION</T.C>
+          <T.C>Manage subscription</T.C>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );
@@ -103,7 +103,7 @@ export default function Membership(props) {
     if (currPayInfo.provider === 'stripe')
       return (
         <S.TouchSection onPress={onCancel}>
-          <T.C>CANCEL MEMBERSHIP</T.C>
+          <T.C>Cancel membership</T.C>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );
@@ -151,5 +151,5 @@ S.Color = styled.View`
   width: 8px;
   height: 8px;
   border-radius: 8px;
-  background: ${p => p.isCancel ? 'rgb(250, 125, 0)' : p.isPaid ? 'rgb(6, 189, 182)' : 'rgb(235, 87, 87)'};
+  background: ${p => p.isCancel ? 'rgb(250, 125, 0)' : (p.isPaid ? p.theme.colours.teal : 'rgb(235, 87, 87)')};
 `;

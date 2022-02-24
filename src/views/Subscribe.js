@@ -3,14 +3,12 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { Alert } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import Purchases, { PURCHASE_TYPE } from 'react-native-purchases';
 import analytics from '@react-native-firebase/analytics';
 import * as Navi from '@react-navigation/native';
 
 import config from '../../config';
 import * as u from '../utils';
-import * as c from '../constants';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as I from '../components/Icons';
@@ -21,18 +19,13 @@ import { BasicHeader } from '../components/Header';
 import * as Sentry from '@sentry/react-native';
 
 
-
 const NOTCH = DeviceInfo.hasNotch();
 const LINK_TERMS = `${config.BASE_PATH}/terms-conditions`;
-
-
 
 const PRICE = {
   H: { a: '£99.99', b:  '£8.33/MONTH' },
   L: { a: '£39.99', b: '£13.33/MONTH' },
 };
-
-
 
 const COPY_TEXT = [
   'Access to 150+ Academy training courses',
@@ -44,15 +37,6 @@ const COPY_TEXT = [
   'Access to curated groups',
   'Tailored learning resources',
 ];
-
-
-
-const FAKE_USERS = [
-  'AAAA',
-  'BBBB',
-];
-
-
 
 const IDS = [
   'DIGITAL',
@@ -90,10 +74,10 @@ export default function Subscribe(props) {
         <S.RowOptions>
           <S.HighValue onPress={() => setCurrSel('HIGH')} isSel={currSel === 'HIGH'}>
             <S.HighValueTitle isSel={currSel === 'HIGH'}>
-              <T.C>BEST VALUE</T.C>
+              <T.C>Best Value</T.C>
             </S.HighValueTitle>
             <S.HighValueInner>
-              <T.C>12 MONTHS</T.C>
+              <T.C>12 months</T.C>
               <U.Space height={5} />
               <T.H2>{PRICE.H.a}</T.H2>
               <U.Space height={5} />
@@ -102,7 +86,7 @@ export default function Subscribe(props) {
           </S.HighValue>
           <U.Space width={10} />
           <S.LowValue onPress={() => setCurrSel('LOW')} isSel={currSel === 'LOW'}>
-            <T.C>3 MONTHS</T.C>
+            <T.C>3 months</T.C>
             <U.Space height={5} />
             <T.H2>{PRICE.L.a}</T.H2>
             <U.Space height={5} />
@@ -113,7 +97,7 @@ export default function Subscribe(props) {
           Terms & Conditions
         </T.CS>
         <S.Button isLoading={isLoading} onPress={onTrySubscribe}>
-          SUBSCRIBE
+          Subscribe
         </S.Button>
       </S.InnerContainer>
     </S.Container>
@@ -353,7 +337,7 @@ S.RowOptions = styled.View`
 S.HighValue = styled.TouchableOpacity`
   flex: 1;
   border-radius: 4px;
-  border: 2px solid ${p => p.isSel ? 'rgb(6, 189, 182)' : p.theme.bg.due};
+  border: 2px solid ${p => p.isSel ? p.theme.colours.cta : p.theme.bg.due};
   background: ${p => p.theme.bg.primo};
 `;
 
@@ -363,7 +347,7 @@ S.HighValueTitle = styled.View`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  background: ${p => p.isSel ? 'rgb(6, 189, 182)' : p.theme.bg.due};
+  background: ${p => p.isSel ? p.theme.colours.cta : p.theme.bg.due};
 `;
 
 S.HighValueInner = styled.View`
@@ -381,7 +365,7 @@ S.LowValue = styled.TouchableOpacity`
   justify-content: center;
   align-items: center;
   padding: 10px 0px;
-  border: 2px solid ${p => p.isSel ? 'rgb(6, 189, 182)' : p.theme.bg.due};
+  border: 2px solid ${p => p.isSel ? p.theme.colours.cta : p.theme.bg.due};
   background: ${p => p.theme.bg.primo};
   border-radius: 4px;
 `;

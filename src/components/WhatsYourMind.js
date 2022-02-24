@@ -5,6 +5,7 @@ import analytics from '@react-native-firebase/analytics';
 import * as U from './Utils';
 import * as T from './Typography';
 import * as I from  './Icons';
+import * as theme from '../components/Theme';
 import ImageInitials from './ImageInitials';
 import CreatePost from './CreatePost';
 
@@ -27,7 +28,7 @@ export default function WhatsYourMind(props) {
       <U.Space width={10} />
       <T.CL>What's on your mind?</T.CL>
       <S.IconWrapper>
-        <I.Plus color={'rgb(6, 189, 182)'} />
+        <I.Plus color={theme.colours.teal}/>
       </S.IconWrapper>
     </S.Container>
   );

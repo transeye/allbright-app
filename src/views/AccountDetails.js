@@ -61,20 +61,3 @@ S.Section = styled.View`
   padding: 10px 15px;
   margin-top: 20px;
 `;
-
-S.TouchSection = styled.TouchableOpacity`
-  background: ${p => p.theme.bg.primo};
-  padding: 15px 15px;
-  margin-top: 20px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-`;
-
-S.Color = styled.View`
-  width: 8px;
-  height: 8px;
-  border-radius: 8px;
-  background: ${p => p.isPaid ? 'rgb(6, 189, 182)' : 'rgb(235, 87, 87)'};
-`;

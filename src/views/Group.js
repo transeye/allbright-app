@@ -74,11 +74,11 @@ export default function Group(props) {
             style={{flex: 1}}
             isTertiary={true}
             onPress={onLeave}
-            name={'LEAVE'}
+            name={'Leave'}
           />
           <U.Space width={10} />
           <Button onPress={onViewMembers} style={{flex: 1}}>
-            <T.C color={'white'}>VIEW MEMBERS</T.C>
+            <T.C color={'white'}>View members</T.C>
             <U.Space width={5} />
             <I.Connect color={'white'} />
           </Button>

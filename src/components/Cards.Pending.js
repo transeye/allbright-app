@@ -31,11 +31,11 @@ export default function Pending(props) {
         {props.user?.displayName ?? props.user?.name}
       </T.H4>
       <U.Space height={5} />
-      <T.C numberOfLines={1} textAlign={'center'} color={'rgb(65, 65, 67)'} opacity={0.7}>
+      <T.C numberOfLines={1} textAlign={'center'} opacity={0.7}>
         {props.user?.jobTitle}
       </T.C>
       <U.Space height={5} />
-      <T.C numberOfLines={1} textAlign={'center'} color={'rgb(65, 65, 67)'} opacity={0.7}>
+      <T.C numberOfLines={1} textAlign={'center'} opacity={0.7}>
         {props.user?.jobCompany?.toUpperCase()}
       </T.C>
       <S.ConnectButton id={props.user.id} />

@@ -25,12 +25,11 @@ export default function MembershipCancel(props) {
 
   const nav = Navi.useNavigation();
   const [ isLoading, setIsLoading ] = React.useState(false);
-  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const [ currPayInfo, setCurrPayInfo ] = React.useState();
   const [ reasonText, setReasonText ] = React.useState();
   React.useEffect(() => { onInit(); }, []);
   const subProps = { setReasonText, reasonText };
-  if (userState.isClub) return onClubCancel();
+  if (A.userState.isClub) return onClubCancel();
 
   return (
     <S.Container>
@@ -55,7 +54,7 @@ export default function MembershipCancel(props) {
         <S.Button
           disabled={isLoading}
           isLoading={isLoading}
-          name={'CANCEL MY MEMBERSHIP'}
+          name={'Cancel my membership'}
           onPress={onCancel}
         />
       </S.SubContainer>
@@ -76,9 +75,7 @@ export default function MembershipCancel(props) {
             to cancel get in touch with our club team at:
           </T.CM>
           <U.Space height={20} />
-          <T.CMB>
-            membership@allbright.co
-          </T.CMB>
+          <T.CMB>membership@allbright.co</T.CMB>
         </S.InnerContainer>
       </S.Container>
     );
@@ -87,7 +84,7 @@ export default function MembershipCancel(props) {
 
   async function onInit() {
 
-    const stripeId = userState?.stripeCustomerId;
+    const stripeId = A.userState?.stripeCustomerId;
     const URL_PATH = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${stripeId}&status=all`;
     const { data:currentSubs } = await (await fetch(URL_PATH)).json();
     currentSubs.filter((s) => s.status === 'active' || s.status === 'trialing');
@@ -130,7 +127,7 @@ S.InnerContainer = styled.TouchableOpacity`
 `;
 
 S.TextArea = styled.TextInput.attrs(p => ({
-  placeholderTextColor: p.theme.isDark ? 'rgba(185, 185, 187, 0.5)' : 'rgba(65, 65, 67, 0.5)',
+  placeholderTextColor: p.theme.txt.placeholder,
   placeholder: 'Help us improve...',
   multiline: true,
 }))`

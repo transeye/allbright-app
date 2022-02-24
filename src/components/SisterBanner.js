@@ -43,17 +43,13 @@ export default function SisterBanner(props) {
 
   function getButtonState() {
 
-    if (userState.isPaid)
-      return (
-        <S.Button onPress={onPress}>
-          MEET YOUR MATCHES
-        </S.Button>
-      );
-
+    if (userState.isPaid) {
+      return <S.Button onPress={onPress}>Meet your matches</S.Button>;
+    }
 
     return (
       <S.Button onPress={onPress}>
-        UPGRADE TO UNLOCK
+        Upgrade to unlock
         <U.Space width={5} />
         <II.Lock fill={'white'} />
       </S.Button>

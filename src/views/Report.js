@@ -1,13 +1,12 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { Platform, StyleSheet, Alert } from 'react-native';
+import { StyleSheet, Alert } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
 
-import config from '../../config';
 import * as f from '../utils/firebase';
 import * as u from '../utils';
 import * as U from '../components/Utils';
@@ -15,8 +14,6 @@ import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
 import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
-
-
 
 const REASONS_PROFILE = [
   'Fake account',
@@ -27,8 +24,6 @@ const REASONS_PROFILE = [
   'Something else',
 ];
 
-
-
 const REASONS_FEED = [
   'Spam',
   'False information',
@@ -38,15 +33,11 @@ const REASONS_FEED = [
   'Something else',
 ];
 
-
-
 const ALERT_MSG = [
   'Thank you for keeping the AllBright',
   'community safe. We received your',
   'report and will be in touch soon.',
 ].join('');
-
-
 
 const USER_KEYS = [
   'id',
@@ -58,10 +49,7 @@ const USER_KEYS = [
   'email',
 ];
 
-
-
 const NOTCH = DeviceInfo.hasNotch();
-
 
 
 export default function Report(props) {
@@ -204,13 +192,13 @@ S.Option = styled.TouchableOpacity`
   border: 0.5px solid rgba(85, 85, 87, 0.3);
   background: ${p => p.theme.bg.primo};
   ${p => p.isSelect && `
-    background: rgb(6, 189, 182);
+    background: ${p.theme.colours.cta};
     border: 0.5px solid rgba(6, 189, 182, 0.3);
   `}
 `;
 
 S.TextArea = styled.TextInput.attrs(p => ({
-  placeholderTextColor: p.theme.isDark ? 'rgba(185, 185, 187, 0.5)' : 'rgba(65, 65, 67, 0.5)',
+  placeholderTextColor: p.theme.txt.placeholder,
 }))`
   font-size: 16px;
   min-height: 150px;

@@ -1,10 +1,9 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { KeyboardAvoidingView, Dimensions, Image, Platform, Modal } from 'react-native';
+import { Dimensions, Image, Platform, Modal } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as MediaLibrary from 'expo-media-library';
-import FastImage from 'react-native-fast-image';
 import ImagePicker from 'react-native-image-crop-picker';
 import analytics from '@react-native-firebase/analytics';
 
@@ -17,7 +16,6 @@ import * as T from './Typography';
 import * as Atoms from '../atoms';
 import Button from './Button';
 import ImageInitials from './ImageInitials';
-import CameraRoll from './CameraRoll';
 
 
 
@@ -318,7 +316,7 @@ S.PreviewInfo = styled.View`
 `;
 
 S.TextArea = styled.TextInput.attrs(p => ({
-  placeholderTextColor: p.theme.isDark ? 'rgba(185, 185, 187, 0.5)' : 'rgba(65, 65, 67, 0.5)',
+  placeholderTextColor: p.theme.txt.placeholder,
   placeholder: 'What\'s on your mind?',
   multiline: true,
 }))`

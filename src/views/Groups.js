@@ -1,12 +1,8 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 
-import * as c from '../constants';
-import config from '../../config';
 import * as utils from '../utils';
 import * as firebase from '../utils/firebase';
 import * as U from '../components/Utils';

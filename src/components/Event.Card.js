@@ -38,7 +38,7 @@ export default function EventCard(elm) {
         <FastImage style={SS.img} source={{uri: elm.cardImage}} />
       </S.ImageContainer>
       <S.InfoContainer>
-        <T.C color={'rgb(6, 189, 182)'}>
+        <T.C color={p => p.theme.isDark ? p.theme.colours.teal : p.theme.colours.cta}>
           {dayjs.unix(+elm.startTime).format('ddd D MMM | h:mmA z')}
         </T.C>
         <U.Space height={5} />
@@ -63,7 +63,7 @@ export default function EventCard(elm) {
         )}
         {elm.showLock && (
           <S.BottomRight>
-            <I.Lock color={'rgb(65, 65, 67)'}/>
+            <I.Lock />
           </S.BottomRight>
         )}
       </S.InfoContainer>

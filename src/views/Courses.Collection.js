@@ -2,7 +2,6 @@ import React from 'react';
 import styled from 'styled-components/native';
 
 import * as T from '../components/Typography';
-import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
 import CourseCard from '../components/Course.Card';
 
@@ -11,7 +10,6 @@ import CourseCard from '../components/Course.Card';
 export default function CourseCollection(props) {
 
   const params = props.route.params;
-  // console.log(`params`, params);
 
   return (
     <S.Container>

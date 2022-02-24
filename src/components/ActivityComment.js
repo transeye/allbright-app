@@ -212,5 +212,5 @@ const TT = {};
 
 TT.C = styled(T.C)`
   margin-left: 20px;
-  color: rgb(65, 65, 67);
+  color: ${p => p.theme.txt.placeholder};
 `;

@@ -6,7 +6,6 @@ import { StreamChat } from 'stream-chat';
 import * as stream from 'getstream';
 
 import config from '../../config';
-import * as c from '../constants';
 import * as H from '../utils/hooks';
 import * as A from '../atoms';
 
@@ -89,6 +88,6 @@ S.SubContainer = styled.View`
 
 S.T = styled.Text`
   font-size: 14px;
-  color: rgb(255, 255, 255);
+  color: white;
   font-weight: 600;
 `;

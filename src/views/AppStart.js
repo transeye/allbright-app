@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { StatusBar, StyleSheet, Animated, Easing, Dimensions } from 'react-native';
+import { StatusBar, StyleSheet, Animated, Dimensions } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
@@ -8,9 +8,7 @@ import { BlurView } from 'expo-blur';
 
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import * as Icons from '../components/Icons';
 import Button from '../components/Button';
-import Input from '../components/Input';
 import * as Imgs from '../assets/example/_index.js';
 
 
@@ -107,7 +105,7 @@ export default function AppStart(props) {
           <S.SubContainer>
             <Animated.View style={{opacity: nameAnim, width: '100%'}}>
               <Button onPress={() => nav.push('Register')}>
-                JOIN ALLBRIGHT
+                Join AllBright
               </Button>
               <U.Space height={10} />
               <Button
@@ -116,7 +114,7 @@ export default function AppStart(props) {
                 onPress={() => nav.push('Login')}
               >
                 <T.C color={'rgb(228, 230, 235)'}>
-                  LOGIN
+                  Login
                 </T.C>
               </Button>
             </Animated.View>

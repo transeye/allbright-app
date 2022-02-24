@@ -159,9 +159,7 @@ export default function Register() {
         </S.ScrollView>
       </S.KeyboardAvoidingView>
       <S.SubContainer>
-        <Button isLoading={isLoading} onPress={onRegister}>
-          SIGN UP
-        </Button>
+        <Button isLoading={isLoading} onPress={onRegister}>Sign up</Button>
       </S.SubContainer>
     </S.Container>
   );

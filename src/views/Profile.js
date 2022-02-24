@@ -1,15 +1,10 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { StyleSheet, ActionSheetIOS } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import FastImage from 'react-native-fast-image';
+import { StyleSheet, ActionSheetIOS } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
-import dayjs from 'dayjs';
 
-import config from '../../config';
-import * as c from '../constants';
 import * as f from '../utils/firebase';
 import * as u from '../utils';
 import * as U from '../components/Utils';
@@ -19,7 +14,6 @@ import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
 import ConnectButton from '../components/ConnectButton';
 import ImageInitials from '../components/ImageInitials';
-import Example from '../assets/images/41.png';
 
 
 
@@ -62,7 +56,7 @@ export default function Profile(props) {
             <I.ShortArrow />
           </S.IconWrapper>
           <T.H1C>{u.trimStr(currInfo?.name, 18)}</T.H1C>
-          {isMe && <S.TinyButton onPress={() => nav.push('Profile.Edit')} name={'EDIT'} />}
+          {isMe && <S.TinyButton onPress={() => nav.push('Profile.Edit')} name={'Edit'} />}
         </S.Header>
         <S.InfoContainer>
           <S.ImageWrapper>
@@ -269,5 +263,5 @@ SO.Option = styled.View`
   border-radius: 20px;
   margin: 10px 10px 0px 0px;
   border: 0.5px solid rgba(6, 189, 182, 0.3);
-  background: rgb(6, 189, 182);
+  background: ${p => p.theme.colours.cta};
 `;

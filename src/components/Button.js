@@ -36,7 +36,7 @@ export default function Button(props) {
 
 
     return (
-      <TT.C color={'rgb(255, 255, 255)'}>
+      <TT.C color={'white'}>
         {props.name || props.children}
       </TT.C>
     );
@@ -94,7 +94,7 @@ S.Container = styled.TouchableOpacity`
     if (props.isSecondary) return 'rgb(40, 83, 107)';
     if (props.isTertiary) return props.theme.bg.due;
     if (props.isWhite) return props.theme.bg.primo;
-    return 'rgb(6, 189, 182)';
+    return props.theme.colours.cta;
   }};
 `;
 

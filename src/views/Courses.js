@@ -66,7 +66,7 @@ export default function Courses(props) {
       <S.Button onPress={() => setIsOpen(true)}>
         <T.C color={'white'}>FILTER</T.C>
         <S.IconWrapper>
-          {subCourses && <S.Cirlce />}
+          {subCourses && <S.Circle />}
           <I.Filter color={'white'} />
         </S.IconWrapper>
       </S.Button>
@@ -289,13 +289,13 @@ S.IconWrapper = styled.View`
   margin-top: -2px
 `;
 
-S.Cirlce = styled.View`
+S.Circle = styled.View`
   position: absolute;
   z-index: 2;
   width: 8px;
   height: 8px;
   border-radius: 10px;
-  background: rgb(250, 150, 0);
+  background: ${p => p.theme.colours.teal};
   top: 2px;
   right: 0px;
 `;
@@ -403,7 +403,7 @@ SA.Option = styled.TouchableOpacity`
   border: 0.5px solid rgba(85, 85, 87, 0.3);
   background: ${p => p.theme.bg.due};
   ${p => p.isSelect && `
-    background: rgb(6, 189, 182);
+    background: ${p.theme.colours.cta};
     border: 0.5px solid rgba(6, 189, 182, 0.3);
   `}
 `;

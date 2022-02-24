@@ -2,7 +2,7 @@ import React from 'react';
 import RN from 'react-native';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { StyleSheet, Animated, Easing, ActivityIndicator } from 'react-native';
+import { StyleSheet, Animated, ActivityIndicator } from 'react-native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import * as Navi from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -10,11 +10,9 @@ import DeviceInfo from 'react-native-device-info';
 import FastImage from 'react-native-fast-image';
 import * as MediaLibrary from 'expo-media-library';
 import ImagePicker from 'react-native-image-crop-picker';
-import { StreamChat } from 'stream-chat';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 
-import config from '../../config';
 import * as firebase from '../utils/firebase';
 import * as utils from '../utils';
 import * as s from '../utils/stream';
@@ -24,7 +22,6 @@ import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
-import { BasicHeader } from '../components/Header';
 import * as Imgs from '../assets/example/_index.js';
 
 
@@ -508,7 +505,7 @@ S.GoalOption = styled.TouchableOpacity`
   margin: 10px 10px 0px 0px;
   border: 0.5px solid rgba(85, 85, 87, 0.3);
   ${p => p.isSelect && `
-    background: rgb(6, 189, 182);
+    background: ${p => p.theme.colours.cta};
     border: 0.5px solid rgba(6, 189, 182, 0.3);
   `}
 `;
@@ -563,6 +560,6 @@ SS.Dot = styled.View`
   width: ${p => p.isSelect ? 30 : 12}px;
   height: 12px;
   border-radius: 10px;
-  background: ${p => p.isSelect ? 'rgb(6, 189, 182)' : p.theme.bg.due};
+  background: ${p => p.isSelect ? p.theme.colours.cta : p.theme.bg.due};
   margin: 0px 5px;
 `;

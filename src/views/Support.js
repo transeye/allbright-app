@@ -94,7 +94,7 @@ export default function Support(props) {
       <S.BottomContainer>
         <Button
           onPress={onPressAction}
-          name={'SUBMIT REQUEST'}
+          name={'Submit request'}
         />
       </S.BottomContainer>
     </S.Container>
@@ -188,7 +188,7 @@ S.InnerView = styled.View`
 `;
 
 S.TextArea = styled.TextInput.attrs(p => ({
-  placeholderTextColor: p.theme.isDark ? 'rgba(185, 185, 187, 0.5)' : 'rgba(65, 65, 67, 0.5)',
+  placeholderTextColor: p.theme.txt.placeholder,
 }))`
   margin-top: 10px;
   min-height: 110px;

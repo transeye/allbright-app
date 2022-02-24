@@ -1,7 +1,7 @@
 
 import React from 'react';
 import * as Recoil from 'recoil';
-import { Easing } from 'react-native';
+import RN, { Easing } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -12,6 +12,7 @@ import * as Atoms from '../atoms';
 import * as I from '../components/Icons';
 import { getHeader } from '../components/Header';
 import TabsHeader from '../components/TabsHeader';
+import * as theme from '../components/Theme';
 
 import AppStart from './AppStart';
 import Register from './Register';
@@ -242,12 +243,14 @@ export function TabNavigator() {
   function subProps() {
 
     const size = NOTCH ? 30 : 28;
+    const currScheme = RN.useColorScheme();
+    const isDark = (currScheme === 'dark');
 
     return {
       initialRouteName: 'Home',
       tabBarOptions: {
         showLabel: true,
-        activeTintColor: 'rgb(6, 189, 182)',
+        activeTintColor: isDark ? theme.colours.teal : theme.colours.cta,
         inactiveTintColor: 'rgb(158, 158, 158)',
         labelStyle: { marginBottom: NOTCH ? 0 : 5 },
         style: { height: NOTCH ? 80 : 55 },
@@ -255,7 +258,7 @@ export function TabNavigator() {
       screenOptions: opts => ({
         tabBarIcon: subOpts => {
           const subProps = {width: size, height: size, color: 'rgb(158, 158, 158)'};
-          if (subOpts.focused) subProps.color = 'rgb(6, 189, 182)';
+          if (subOpts.focused) subProps.color = isDark ? theme.colours.teal : theme.colours.cta;
           if (opts.route.name === 'Home') { subProps.width = (size + 2); subProps.height = (size + 2); }
           if (opts.route.name === 'Connect') { subProps.width = (size + 5); subProps.height = (size + 5); }
           const CurrIcon = I[opts.route.name];

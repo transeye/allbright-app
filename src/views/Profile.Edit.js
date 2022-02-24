@@ -339,7 +339,7 @@ S.Input = styled.TextInput`
 `;
 
 S.TextArea = styled.TextInput.attrs(p => ({
-  placeholderTextColor: p.theme.isDark ? 'rgba(185, 185, 187, 0.5)' : 'rgba(65, 65, 67, 0.5)',
+  placeholderTextColor: p.theme.txt.placeholder,
 }))`
   font-family: 'HK Grotesk';
   margin-top: 10px;
@@ -379,7 +379,7 @@ S.GoalOption = styled.TouchableOpacity`
   align-items: center;
   padding: 10px 10px;
   border-radius: 20px;
-  background: rgb(6, 189, 182);
+  background: ${p => p.theme.colours.cta};
   border: 0.5px solid rgba(6, 189, 182, 0.3);
   margin: 10px 10px 0px 0px;
 `;

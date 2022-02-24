@@ -45,10 +45,10 @@ export default function List(props) {
 
     const id = props.uid ?? props.id;
     const { state, isMe } = connIds[id] ?? {};
-    if (id === config.ALLBRIGHT) return (<TinyButton name={'MESSAGE'} onPress={onPressChat} />);
-    if (state === 'ACCEPTED') return (<TinyButton name={'MESSAGE'} onPress={onPressChat} />);
-    if (state === 'PENDING' && isMe) return (<TinyButton name={'REQUESTED'} />);
-    if (state === 'PENDING' && !isMe) return (<S.Button name={'ACCEPT'} isLoading={isLoading} onPress={onAccept} />);
+    if (id === config.ALLBRIGHT) return (<TinyButton name={'Message'} onPress={onPressChat} />);
+    if (state === 'ACCEPTED') return (<TinyButton name={'Message'} onPress={onPressChat} />);
+    if (state === 'PENDING' && isMe) return (<TinyButton name={'Requested'} />);
+    if (state === 'PENDING' && !isMe) return (<S.Button name={'Accept'} isLoading={isLoading} onPress={onAccept} />);
     return <TinyButton isLoading={isLoading} onPress={onConnect}><I.Profile /></TinyButton>;
   }
 

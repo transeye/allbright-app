@@ -10,6 +10,7 @@ import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
+import * as theme from '../components/Theme';
 
 
 
@@ -20,7 +21,7 @@ export default function CourseCard(props) {
   const userState = Recoil.useRecoilValue(A.userState);
   const [ marks, setMarks ] = Recoil.useRecoilState(A.bookmarks);
   const isMarked = marks?.find(elm => elm.sys.id === props.sys.id);
-  const currTag = (props?.courseTags || [])[0]?.toUpperCase();
+  const currTag = (props?.courseTags || [])[0];
   const showLock = !userState.isPaid && !props.isFree;
 
   return (
@@ -40,8 +41,8 @@ export default function CourseCard(props) {
             <I.Lock size={13} fill={'white'} />
           </S.LockContainer>
         )}
-        <S.BookmarkContainer onPress={onBookMark}>
-          <I.Bookmark size={13} fill={isMarked ? 'rgb(250, 125, 0)' : 'white'} />
+        <S.BookmarkContainer onPress={onBookMark} bgColour={isMarked ? 'white' : 'black'}>
+          <I.Bookmark size={13} fill={isMarked ? theme.colours.cta : 'white'} />
         </S.BookmarkContainer>
       </S.AbsoluteTopLeft>
       <FastImage style={SS.img} source={{uri: props.coverImage?.url}} />
@@ -152,7 +153,7 @@ S.LockContainer = styled.View`
 
 S.BookmarkContainer = styled.TouchableOpacity`
   align-items: center;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: ${p => p.bgColour};
   border-radius: 4px;
   display: flex;
   flex-direction: row;

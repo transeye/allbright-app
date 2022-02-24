@@ -15,6 +15,7 @@ import * as U from './Utils';
 import * as I from './Icons';
 import * as T from './Typography';
 import * as A from '../atoms';
+import * as theme from './Theme';
 import confirmDeviceToken from '../utils/confirmDeviceToken';
 
 const NOTCH = DeviceInfo.hasNotch();
@@ -71,7 +72,7 @@ export default function ToDoCheckList() {
           <S.SuperContainer>
             <S.InnerContainer>
               <S.CloseWrapper onPress={() => setIsOpen(false)}>
-                <I.Cross fill={'#414143'} />
+                <I.Cross fill={theme.colours.pebbleBlack} />
               </S.CloseWrapper>
               <U.Space height={NOTCH ? 60 : 30} />
               <T.H1B color={'white'}>
@@ -105,10 +106,10 @@ export default function ToDoCheckList() {
       <S.SectionContainer key={idx} onPress={onPressType(elm.tick)}>
         <U.Column>
           <T.H4 color={'white'}>{elm.title}</T.H4>
-          {elm.sub && <T.CL color={'white'} opacity={0.7}>{elm.sub}</T.CL>}
+          {elm.sub && <T.CL color={'white'} opacity={0.9}>{elm.sub}</T.CL>}
         </U.Column>
         <S.TickWrapper isDone={isDone}>
-          {isDone && <I.Tick color={'rgba(250, 125, 0)'} />}
+          {isDone && <I.Tick color={theme.colours.teal} />}
         </S.TickWrapper>
       </S.SectionContainer>
     );
@@ -195,7 +196,7 @@ S.Container = styled.TouchableOpacity`
   flex: 1;
   flex-grow: 0;
   padding: 10px 10px;
-  background: rgb(6, 189, 182);
+  background: ${p => p.theme.colours.cta};
   border-radius: 8px;
   margin: 0px 15px;
   margin-top: 15px;
@@ -213,7 +214,7 @@ S.InnerContainer = styled.View`
   margin-top: ${NOTCH ? 80 : 50}px;
   flex: 1;
   position: relative;
-  background: rgb(6, 189, 182);
+  background: ${p => p.theme.colours.cta};
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
   padding: 0px 15px;

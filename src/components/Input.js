@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { TextInput } from 'react-native';
+
 import * as I from './Icons';
 import * as T from './Typography';
 
@@ -118,5 +118,5 @@ ST.TickWrapper = styled.View`
 
 ST.Placeholder = styled.View`
   font-size: 14px;
-  color: rgba(65, 65, 67, 0.6);
+  color: ${p => p.theme.txt.placeholder};
 `;

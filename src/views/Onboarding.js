@@ -10,7 +10,6 @@ import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import Button from '../components/Button';
-import Input from '../components/Input';
 
 
 
@@ -284,7 +283,7 @@ const S = {};
 
 S.SuperContainer = styled.View`
   position: relative;
-  background: rgb(6, 189, 182);
+  background: ${p => p.theme.colours.cta}
   flex: 1;
 `;
 

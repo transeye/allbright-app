@@ -10,7 +10,6 @@ import config from '../../config';
 import * as u from '../utils';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
-import * as U from './Utils';
 import * as I from './Icons';
 import * as T from './Typography';
 import Button from './Button';
@@ -36,7 +35,7 @@ export default function ConnectButton(props) {
 
     return (
       <S.Button isLoading={isLoading} onPress={onAskConnect} {...props}>
-        <T.C color={'rgb(255, 255, 255)'}>CONNECT</T.C>
+        <T.C color={'rgb(255, 255, 255)'}>Connect</T.C>
         <S.IconWrapper>
           <I.Profile fill={'rgb(255, 255, 255)'} />
         </S.IconWrapper>
@@ -77,7 +76,7 @@ export default function ConnectButton(props) {
 
     return (
       <S.Pending {...props}>
-        <T.C color={'white'}>REQUESTED</T.C>
+        <T.C color={'white'}>Requested</T.C>
       </S.Pending>
     );
   }
@@ -87,7 +86,7 @@ export default function ConnectButton(props) {
 
     return (
       <S.Button isLoading={isLoading} onPress={onAcceptConnect} {...props}>
-        <T.C color={'white'}>ACCEPT</T.C>
+        <T.C color={'white'}>Accept</T.C>
       </S.Button>
     );
   }
@@ -117,7 +116,7 @@ export default function ConnectButton(props) {
 
     return (
       <S.Message isLoading={isLoading} onPress={onGoChatPane} {...props}>
-        <T.C>MESSAGE</T.C>
+        <T.C>Message</T.C>
       </S.Message>
     );
   }

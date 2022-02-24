@@ -23,6 +23,7 @@ import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
 import TabsHeader from '../components/TabsHeader';
 import ImageInitials from '../components/ImageInitials';
+import * as theme from '../components/Theme';
 
 
 
@@ -75,9 +76,7 @@ export default function Course(props) {
             <S.Button onPress={async () => await Linking.openURL(worksheet)}>
               <I.Download fill={'white'} />
               <U.Space width={10} />
-              <T.C color={'white'}>
-                DOWNLOAD COURSE WORKSHEET
-              </T.C>
+              <T.C color={'white'}>Download course worksheet</T.C>
             </S.Button>
           )}
         </S.InnerPadding>
@@ -110,7 +109,7 @@ export default function Course(props) {
     return (
       <S.UpgradeContainer>
         <Button onPress={() => nav.navigate('Subscribe')}>
-          <T.C color={'white'}>UPGRADE TO UNLOCK</T.C>
+          <T.C color={'white'}>Upgrade to unlock</T.C>
           <U.Space width={5} />
           <II.Lock fill={'white'} />
         </Button>
@@ -287,7 +286,7 @@ export function ReadingList(props) {
 
 const SS = StyleSheet.create({
   text: { fontFamily: 'HK Grotesk', fontSize: 16, lineHeight: 22 },
-  link: { color: 'rgb(6, 189, 182)' },
+  link: { color: theme.colours.cta },
 });
 
 
@@ -372,7 +371,6 @@ S.UpgradeContainer = styled.View`
 `;
 
 S.Button = styled(Button)`
-  border-radius: 10px;
   margin: 20px 0px;
   display: flex;
   flex-direction: row;

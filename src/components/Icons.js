@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import Svg, { G, Polygon, Path, Polyline } from 'react-native-svg';
+import * as theme from './Theme';
 
 
 
@@ -59,7 +60,6 @@ export function Video(props) {
 
 
 export function Bookmark(props) {
-
   return (
     <Svg width={props.size ?? 24} height={props.size ?? 24} viewBox="0 0 384 512" {...props}>
       <S.Path
@@ -167,7 +167,7 @@ export function Tick(props) {
     <Svg grow={props.grow} width="14" height="12" viewBox="0 0 14 12" fill="none" {...props}>
       <Path
         d="M4.91995 7.55559C4.63928 7.83597 4.18451 7.83585 3.90399 7.55533L2.30551 5.95686C2.02532 5.67667 1.57119 5.67618 1.29039 5.95576L0.455622 6.78693C0.173964 7.06738 0.173472 7.5232 0.454523 7.80425L3.90372 11.2535C4.18435 11.5341 4.63932 11.5341 4.91995 11.2535L13.492 2.68143C13.7726 2.40081 13.7726 1.94583 13.492 1.66521L12.6627 0.835974C12.3822 0.555454 11.9274 0.555337 11.6468 0.835712L4.91995 7.55559Z"
-        fill={props.color || '#06BDB6'}
+        fill={props.color || theme.colours.cta}
       />
     </Svg>
   );
@@ -196,7 +196,7 @@ export function Play(props) {
 export function Location(props) {
 
   return (
-    <Svg width="18" height="18" color={'rgb(6, 189, 182)'} viewBox="0 0 18 18" fill="none" {...props}>
+    <Svg width="18" height="18" color={theme.colours.cta} viewBox="0 0 18 18" fill="none" {...props}>
       <Path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -212,7 +212,7 @@ export function Location(props) {
 export function Poll(props) {
 
   return (
-    <Svg width="22" height="22" color="rgba(65, 65, 67, 1)" viewBox="0 0 24 24" {...props}>
+    <Svg width="22" height="22" color={theme.colours.pebbleBlack} viewBox="0 0 24 24" {...props}>
       <Path
         fill="currentColor"
         d="M20.222 9.16h-1.334c.015-.09.028-.182.028-.277V6.57c0-.98-.797-1.777-1.778-1.777H3.5V3.358c0-.414-.336-.75-.75-.75s-.75.336-.75.75V20.83c0 .415.336.75.75.75s.75-.335.75-.75v-1.434h10.556c.98 0 1.778-.797 1.778-1.777v-2.313c0-.095-.014-.187-.028-.278h4.417c.98 0 1.778-.798 1.778-1.778v-2.31c0-.983-.797-1.78-1.778-1.78zM17.14 6.293c.152 0 .277.124.277.277v2.31c0 .154-.125.28-.278.28H3.5V6.29h13.64zm-2.807 9.014v2.312c0 .153-.125.277-.278.277H3.5v-2.868h10.556c.153 0 .277.126.277.28zM20.5 13.25c0 .153-.125.277-.278.277H3.5V10.66h16.722c.153 0 .278.124.278.277v2.313z"
@@ -226,7 +226,7 @@ export function Poll(props) {
 export function Camera(props) {
 
   return (
-    <Svg viewBox="0 0 36 32" color="rgba(65, 65, 67, 1)" width="20" height="20" {...props}>
+    <Svg viewBox="0 0 36 32" color={theme.colours.pebbleBlack} width="20" height="20" {...props}>
       <S.Path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -402,7 +402,7 @@ export function Group(props) {
 export function ThreeDots(props) {
 
   return (
-    <Svg viewBox="0 0 24 24" color="rgba(65, 65, 67, 1)" width="24" height="24" {...props}>
+    <Svg viewBox="0 0 24 24" color={theme.colours.pebbleBlack} width="24" height="24" {...props}>
       <S.Path
         d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
       />

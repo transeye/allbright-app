@@ -1,9 +1,8 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { StatusBar, Platform, Keyboard, ActivityIndicator, StyleSheet, Alert } from 'react-native';
+import RN, { StatusBar, Platform, Keyboard, StyleSheet, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Purchases from 'react-native-purchases';
 import DeviceInfo from 'react-native-device-info';
 import dayjs from 'dayjs';
 import * as R from 'ramda';
@@ -11,7 +10,6 @@ import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
-import * as utils from '../utils/index';
 import * as firebase from '../utils/firebase';
 import getSubscription from '../utils/getSubscription';
 import * as c from '../constants';
@@ -77,7 +75,7 @@ export default function Login(props) {
           </T.CS>
           <U.Space height={20} />
           <TinyButton style={SS.center} onPress={onForgotPass}>
-            FORGOT PASSWORD?
+            Forgot password?
           </TinyButton>
           <S.InnerBottom>
             <T.XS textAlign={'center'}>
@@ -87,7 +85,7 @@ export default function Login(props) {
         </S.InnerContainer>
         <S.SubContainer>
           <Button
-            name={'LOGIN'}
+            name={'Login'}
             isLoading={isLoading}
             onPress={onLogin}
           />

@@ -112,7 +112,7 @@ export default function Event(props) {
             </S.SafeArea>
             {showGuestSelect && (
               <>
-                <T.C>GUESTS:</T.C>
+                <T.C>Guests:</T.C>
                 <U.Space width={20} />
                 <Select
                   value={guestsCount}
@@ -130,9 +130,7 @@ export default function Event(props) {
         </S.InnerContainer>
         <S.RowContainer>
           <T.H4>Attendees ({event?.attendees?.length})</T.H4>
-          <TinyButton onPress={onSeeAttendees}>
-            SEE ALL
-          </TinyButton>
+          <TinyButton onPress={onSeeAttendees}>See all</TinyButton>
         </S.RowContainer>
         <S.SideScroll>
           {users?.slice(0, 5).map(getUserInfo)}
@@ -210,7 +208,7 @@ export default function Event(props) {
     const isStarted = now > Number(event.startTime);
     const isFinished = now > Number(event.endTime);
     const inProgress = isStarted && !isFinished;
-    const countdownStr = `EVENT LIVE IN: ${dayjs.unix(event.startTime).fromNow(true)}`;
+    const countdownStr = `Event live in: ${dayjs.unix(event.startTime).fromNow(true)}`;
     const amAttendee = userState?.events?.includes(event.id);
     const forTotal = (total, attendee) => total + 1 + (+attendee.guests || 0);
     const totalAttendees = event.attendees?.reduce(forTotal, 0);
@@ -218,7 +216,7 @@ export default function Event(props) {
 
     if (amAttendee && inProgress)
 
-      return <Button name="EVENT LIVE: JOIN NOW" isTertiary onPress={onLaunchEvent} />;
+      return <Button name="Event live: join now" isTertiary onPress={onLaunchEvent} />;
 
 
     if (amAttendee && !isStarted)
@@ -235,7 +233,7 @@ export default function Event(props) {
 
     if (isFinished)
 
-      return <Button name="EVENT WAS LIVE" isTertiary onPress={() => {}} />;
+      return <Button name="Event was live" isTertiary onPress={() => {}} />;
 
 
     if (!isAvailableToMe()) {
@@ -261,12 +259,12 @@ export default function Event(props) {
     }
 
 
-    if (isFull) return <Button name="EVENT FULL" isTertiary onPress={() => {}} />;
+    if (isFull) return <Button name="Event full" isTertiary onPress={() => {}} />;
 
 
     if (isCostAndNeedsPayment)
 
-      return <Button name={amAttendee ? countdownStr : 'BUY TICKETS ON WEB'} onPress={onLaunchWebEvent} />;
+      return <Button name={amAttendee ? countdownStr : 'Buy tickets on web'} onPress={onLaunchWebEvent} />;
 
 
     return <Button name="RSVP" isLoading={isRsvpLoading} onPress={onRsvp} />;

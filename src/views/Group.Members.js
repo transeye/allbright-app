@@ -1,30 +1,15 @@
 import React from 'react';
-import * as Recoil from 'recoil';
-import RN, { ActivityIndicator } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 import styled from 'styled-components/native';
-import * as Navi from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import config from '../../config';
-import * as c from '../constants';
-import * as u from '../utils';
-import * as A from '../atoms';
 import * as H from '../utils/hooks';
-import * as U from '../components/Utils';
-import * as T from '../components/Typography';
-import * as I from '../components/Icons';
-import Button, { TinyButton } from '../components/Button';
-import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
 import * as Cards from '../components/Cards';
 
 
-
 export default function GroupMembers(props) {
 
-  const nav = Navi.useNavigation();
   const members = props.route.params.members;
-  const userState = Recoil.useRecoilValue(A.userState);
   const [ users, onSearch, onNext ] = H.useGetInfoUsers(members);
 
   return (
@@ -88,20 +73,4 @@ S.FlatList = styled.FlatList.attrs(p => ({
   }],
 }))`
   flex: 1;
-`;
-
-S.SearchResContainer = styled.View`
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  padding-top: 15px;
-  padding-horizontal: 15px;
-`;
-
-S.InfoContainer = styled.TouchableOpacity`
-  margin-left: 10px;
-`;
-
-S.ActionContainer = styled.View`
-  margin-left: auto;
 `;

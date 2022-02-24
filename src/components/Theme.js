@@ -8,6 +8,11 @@
 
 import { DefaultTheme } from '@react-navigation/native';
 
+export const colours = {
+  cta: '#00605C',
+  pebbleBlack: '#414143',
+  teal: '#06BDB6',
+};
 
 
 export const dark = {
@@ -15,12 +20,14 @@ export const dark = {
     zero: 'rgb(24, 26, 27)',
     primo: 'rgb(36, 38, 39)',
     due: 'rgb(58, 59, 61)',
-    msg: { me: 'rgb(0, 169, 162)', em: 'rgb(183, 173, 166)'},
+    msg: { me: colours.cta, em: 'rgb(183, 173, 166)'},
   },
   txt: {
     primo: 'rgb(218, 220, 225)',
+    placeholder: 'rgba(185, 185, 187, 0.5)',
   },
   isDark: true,
+  colours: colours,
 };
 
 
@@ -30,12 +37,14 @@ export const light = {
     zero: 'rgb(249, 244, 241)',
     primo: 'rgb(255, 255, 255)',
     due: 'rgb(242, 231, 223)',
-    msg: { me: 'rgb(6, 189, 182)', em: 'rgb(243, 233, 226)'},
+    msg: { me: colours.cta, em: 'rgb(243, 233, 226)'},
   },
   txt: {
     primo: 'rgb(45, 45, 47)',
+    placeholder: 'rgba(65, 65, 67, 0.5)',
   },
   isDark: false,
+  colours: colours,
 };
 
 

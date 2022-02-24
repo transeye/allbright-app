@@ -71,14 +71,14 @@ export default function Settings(props) {
   function getOptions() {
 
     const curr = [
-      { name: 'VIEW PROFILE',       onPress: () => nav.push('Profile', currUser)   },
-      { name: 'ACCOUNT DETAILS',    onPress: () => nav.push('AccountDetails')      },
-      { name: 'MEMBERSHIP',         onPress: () => nav.push('Membership')          },
-      { name: 'INVITE FRIENDS',     onPress: () => { onInviteFriends(); }          },
-      { name: 'SUPPORT',            onPress: () => nav.push('Support')             },
-      { name: 'PRIVACY POLICY',     onPress: () => RN.Linking.openURL(LINK_POLICY) },
-      { name: 'TERMS & CONDITIONS', onPress: () => RN.Linking.openURL(LINK_TERMS)  },
-      { name: 'LOG OUT',            onPress: () => { onLogout(); }                 },
+      { name: 'View Profile',       onPress: () => nav.push('Profile', currUser)   },
+      { name: 'Account Details',    onPress: () => nav.push('AccountDetails')      },
+      { name: 'Membership',         onPress: () => nav.push('Membership')          },
+      { name: 'Invite Friends',     onPress: () => { onInviteFriends(); }          },
+      { name: 'Support',            onPress: () => nav.push('Support')             },
+      { name: 'Privacy Policy',     onPress: () => RN.Linking.openURL(LINK_POLICY) },
+      { name: 'Terms & Conditions', onPress: () => RN.Linking.openURL(LINK_TERMS)  },
+      { name: 'Log Out',            onPress: () => { onLogout(); }                 },
     ];
 
     if (__DEV__ || currUser.dev) curr.unshift({name: 'TEST', onPress: () => nav.push('Test')});

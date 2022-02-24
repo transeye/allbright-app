@@ -1,11 +1,9 @@
 import React from 'react';
-import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { Modal, Platform, Linking } from 'react-native';
+import { Modal, Platform, Linking } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import DeviceInfo from 'react-native-device-info';
 import { BlurView } from 'expo-blur';
-import * as R from 'ramda';
 
 import * as f from '../utils/firebase';
 import * as U from  './Utils';
@@ -105,7 +103,7 @@ S.Container = styled.View`
 `;
 
 S.ImageContainer = styled.View`
-  background: rgb(6, 189, 182);
+  background: ${p => p.theme.colours.cta};
   position: relative;
   flex: 1;
 `;

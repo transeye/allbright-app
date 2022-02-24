@@ -3,7 +3,6 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { Platform, Keyboard } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
@@ -187,8 +186,8 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
 S.ReplyPreview = styled.View`
   height: 50px;
   width: 100%;
-  background: rgb(243, 233, 226);
-  box-shadow: 0px -2px 5px rgb(243, 233, 226);
+  background: ${p => p.theme.bg.primo};
+  box-shadow: 0px -2px 5px ${p => p.theme.bg.primo};
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -206,7 +205,7 @@ S.TextAreaContainer = styled.View`
 `;
 
 S.TextArea = styled.TextInput.attrs(p => ({
-  placeholderTextColor: p.theme.isDark ? 'rgba(185, 185, 187, 0.5)' : 'rgba(65, 65, 67, 0.5)',
+  placeholderTextColor: p.theme.txt.placeholder,
   placeholder: 'Write a comment...',
   multiline: true,
 }))`

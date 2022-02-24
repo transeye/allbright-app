@@ -17,6 +17,7 @@ import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import {BasicHeader} from '../components/Header';
 import Button from '../components/Button';
+import * as theme from '../components/Theme';
 
 const MONEY_CATEGORIES = [
   'Investing',
@@ -50,7 +51,7 @@ export default function EditArticle(props) {
             <U.Space width={20} />
             <T.C weight={500}>{datePublished}</T.C>
             <SA.Save onPress={toggleSave}>
-              <I.Bookmark fill={isSaved ? 'rgb(6, 189, 182)' : 'rgb(242, 231, 223)'} />
+              <I.Bookmark fill={isSaved ? theme.colours.cta : 'rgb(242, 231, 223)'} />
               <U.Space width={5} />
               <T.C weight={500}>{isSaved ? 'Saved' : 'Save'}</T.C>
             </SA.Save>
@@ -67,7 +68,7 @@ export default function EditArticle(props) {
                 <T.C weight={500}>{params.author.jobTitle}</T.C>
               </SA.Author>
               <SA.Button isTertiary={isFollowing} onPress={toggleFollow}>
-                {isFollowing ? 'FOLLOWING' : 'FOLLOW'}
+                {isFollowing ? 'Following' : 'Follow'}
               </SA.Button>
            </SA.Row>
           )}
