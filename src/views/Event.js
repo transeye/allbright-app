@@ -32,6 +32,7 @@ import Button, { TinyButton } from '../components/Button';
 import SubMode from '../components/SubMode';
 import * as Cards from '../components/Cards';
 import Select from '../components/Select';
+import axios from 'axios';
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -89,6 +90,9 @@ export default function Event(props) {
   const isCostAndNeedsPayment = +event.clubPlusAmount && (!isFreeForThisMember || isPhysical);
   const showGuestSelect = isPhysical && event.clubPlusGuests > 0 && !isCostAndNeedsPayment;
   const GUEST_OPTS = [ ...Array(+(event.clubPlusGuests ?? 0)).keys()];
+  const hasPaid = !!event.attendees.find(a => a.id === userState.id)?.paymentId;
+  const now = dayjs().unix();
+  const isWithinTwoDays = (event.startTime - now) < (86400 * 2);
 
   return (
     <S.SafeArea>
@@ -203,7 +207,6 @@ export default function Event(props) {
 
   function getButtonState() {
 
-    const now = dayjs().unix();
     dayjs.updateLocale('en', {relativeTime});
     const isStarted = now > Number(event.startTime);
     const isFinished = now > Number(event.endTime);
@@ -213,13 +216,10 @@ export default function Event(props) {
     const forTotal = (total, attendee) => total + 1 + (+attendee.guests || 0);
     const totalAttendees = event.attendees?.reduce(forTotal, 0);
     const isFull = totalAttendees >= event.ticketCapacity;
+    
+    if (amAttendee && inProgress) return <Button name="Event live: join now" isTertiary onPress={onLaunchEvent} />;
 
-    if (amAttendee && inProgress)
-
-      return <Button name="Event live: join now" isTertiary onPress={onLaunchEvent} />;
-
-
-    if (amAttendee && !isStarted)
+    if (amAttendee && !isStarted) {
 
       return (
         <React.Fragment>
@@ -229,16 +229,14 @@ export default function Event(props) {
           </Button>
         </React.Fragment>
       );
+    }
 
-
-    if (isFinished)
-
-      return <Button name="Event was live" isTertiary onPress={() => {}} />;
-
+    if (isFinished) return <Button name="Event was live" isTertiary onPress={() => {}} />;
 
     if (!isAvailableToMe()) {
 
       if (event.memberAccess === 'DIGITAL') {
+
         return (
           <Button onPress={() => nav.navigate('Subscribe')}>
             UPGRADE TO UNLOCK
@@ -247,6 +245,7 @@ export default function Event(props) {
           </Button>
         );
       } else {
+
         return (
           <Button onPress={() => RN.Linking.openURL(`${config.BASE_PATH}/club/register`)}>
             UPGRADE TO UNLOCK
@@ -258,14 +257,12 @@ export default function Event(props) {
       }
     }
 
-
     if (isFull) return <Button name="Event full" isTertiary onPress={() => {}} />;
 
-
-    if (isCostAndNeedsPayment)
-
+    if (isCostAndNeedsPayment) {
+ 
       return <Button name={amAttendee ? countdownStr : 'Buy tickets on web'} onPress={onLaunchWebEvent} />;
-
+    }
 
     return <Button name="RSVP" isLoading={isRsvpLoading} onPress={onRsvp} />;
 
@@ -280,21 +277,25 @@ export default function Event(props) {
         default: return userState.isPaid;
       }
     }
-  }
 
 
-  function onOptions() {
+    function onOptions() {
+  
+      const opts = {
+        cancelButtonIndex: 0,
+        destructiveButtonIndex: 2,
+      };
 
-    const otps = {
-      options: [ 'Cancel', 'Resend invite email', 'Leave' ],
-      cancelButtonIndex: 0,
-      destructiveButtonIndex: 2,
-    };
-
-    ActionSheetIOS.showActionSheetWithOptions(otps, idx => {
-      if (idx === 0) return;
-      if (idx === 2) return onLeave();
-    });
+      opts.options = (hasPaid && isWithinTwoDays) ? 
+        [ 'Cancel', 'Resend invite email' ] :
+        [ 'Cancel', 'Resend invite email', 'Leave' ]
+      ;
+  
+      ActionSheetIOS.showActionSheetWithOptions(opts, idx => {
+        if (idx === 0) return;
+        if (idx === 2) return onLeave();
+      });
+    }
   }
 
 
@@ -362,11 +363,11 @@ export default function Event(props) {
   async function onRsvp() {
 
     setIsRsvpLoading(true);
-    const evtOpts = {guests: guestsCount || 0, tz: dayjs.tz.guess()};
-    await f.joinEvent(event, userState, evtOpts);
+    const headers = { authorization: `Bearer ${await f.getAccessToken()}`};
+    const body = {eventId: event.id};
+    await axios.post(`${config.BASE_PATH}/api/event.join`, body, {headers});
     const nextUserState = await f.get('users', userState.id);
     const nextInfo = await f.get('events', event.id);
-    await onDotDigital();
 
     await analytics().logEvent('Events', {
       action: 'Click RSVP',
@@ -382,36 +383,17 @@ export default function Event(props) {
   }
 
 
-  async function onDotDigital() {
-
-    const body = JSON.stringify({
-      email: userState.email,
-      firstName: userState.firstName,
-      eventName: event.title,
-      eventLocation: event.location,
-      eventLink: event.linkUrl,
-      startTime: event.startTime,
-      isDigitalOrPhysical: event.isDigitalOrPhysical,
-      name: userState.name,
-      phone: userState.phoneNumber,
-    });
-
-    const opts = { method: 'POST', 'Content-Type': 'application/json', body };
-    try {
-      await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-confirmation`, opts);
-      if (event.confirmByEmail) await fetch(`${config.BASE_PATH}/api/dot-digital/email/event-info-required`, opts);
-    } catch (err) {
-      Sentry.captureException(err);
-    }
-  }
-
-
   async function onLeave() {
 
     setIsRsvpLoading(true);
-    await f.leaveEvent(event, userState);
-    const nextUserState = await f.get('users', userState.id);
+    const headers = { authorization: `Bearer ${await f.getAccessToken()}`};
+    const body = {eventId: event.id};
+    if (hasPaid) await axios.post(`${config.BASE_PATH}/api/event.refund`, body, {headers});
+    else await axios.post(`${config.BASE_PATH}/api/event.leave`, body, {headers});
+
     const nextInfo = await f.get('events', event.id);
+    const nextUserState = await f.get('users', userState.id);
+
     RN.unstable_batchedUpdates(() => {
       setEvent(nextInfo);
       setIsRsvpLoading(false);
