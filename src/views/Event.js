@@ -247,7 +247,7 @@ export default function Event(props) {
       } else {
 
         return (
-          <Button onPress={() => RN.Linking.openURL(`${config.BASE_PATH}/club/register`)}>
+          <Button onPress={() => RN.Linking.openURL('http://promo.allbrightcollective.com/visit-mayfair/')}>
             UPGRADE TO UNLOCK
             <U.Space width={5} />
             <I.Lock style={{marginTop: -2}} fill="white" />
