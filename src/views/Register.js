@@ -239,7 +239,8 @@ export default function Register() {
       name: displayName,
       phoneNumber: phone.trim(),
       registerForMarketingEmails: registerMarketing,
-      registrationSource: signUpType === 'DIGITAL_PLUS' ? 'iosPlus' : 'ios',
+      registrationSource: 'ios',
+      registrationType: signUpType ?? 'FREE',
       stripeCustomerId: stripeRes?.id,
     };
 

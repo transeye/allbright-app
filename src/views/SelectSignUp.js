@@ -24,11 +24,8 @@ export default function SelectSignUp() {
 
   return (
     <S.Container>
-      <BasicHeader  />
+      <BasicHeader name={'Sign up for AllBright'} />
       <S.ScrollView>
-        <T.H1C>Sign up for AllBright</T.H1C>
-        <Space height={26} />
-
         <S.SignUpOption
           onPress={() => setSignUpType('DIGITAL_PLUS')}
           isSelected={signUpType === 'DIGITAL_PLUS'}>
