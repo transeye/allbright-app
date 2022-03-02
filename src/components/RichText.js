@@ -39,13 +39,13 @@ export default function RichText(props) {
     return (
       <T.CMX key={block.key}>
         {block.text}
+        {'\n'}
       </T.CMX>
     );
   }
 
 
   function getMaybeEntities(block) {
-
     const currKey = block.key;
     const chars = block.text.split('');
     const store = { stack: [...block.entityRanges], arr: [] };
@@ -55,7 +55,7 @@ export default function RichText(props) {
 
       try {
         const { offset, length, key } = R.head(acc.stack);
-        const currEnd = (offset + length);
+        const currEnd = offset + length;
         const arrIdx = acc.arr.length - 1;
         const currType = acc.arr[arrIdx]?.type;
         const isEmpty = (arrIdx === -1);
@@ -64,7 +64,9 @@ export default function RichText(props) {
         if (idx < offset && isEmpty) { acc.arr.push({type: 'plain', text: char}); return acc; }
         if (idx < offset) { acc.arr[arrIdx].text += char; return acc; }
         if (idx === offset) { acc.arr.push({type: 'mention', text: char, data: props.editorContent.entityMap[key].data }); return acc; }
-        if (idx > offset && idx < currEnd) { acc.arr[arrIdx].text += char; return acc; }
+        if ((acc.arr[acc.arr.length - 1].text.codePointAt(0) > 127 && char.codePointAt(0) > 127) || idx > offset && idx < currEnd) {
+          acc.arr[arrIdx].text += char; return acc;
+        }
         if (idx === currEnd) { acc.stack.shift(); acc.arr.push({type: 'plain', text: char}); return acc; }
 
         return acc;
@@ -76,10 +78,10 @@ export default function RichText(props) {
 
     const innerText = entities.arr.map(toEntity);
 
-
     return (
       <React.Fragment key={props.id + currKey}>
         {innerText}
+        {'\n'}
       </React.Fragment>
     );
 
@@ -100,19 +102,11 @@ export default function RichText(props) {
 
 
 
-export function Mention(props) {
-
-  return null;
-}
-
-
-
 const S = {};
 
 S.InlineContainer = styled.Text`
   padding: 5px 15px;
 `;
 
-S.ShowMore = styled.Text`
+S.ShowMore = styled.Text``;
 
-`;
