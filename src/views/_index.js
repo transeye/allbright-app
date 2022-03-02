@@ -16,6 +16,7 @@ import * as theme from '../components/Theme';
 
 import AppStart from './AppStart';
 import Register from './Register';
+import SelectSignUp from './SelectSignUp';
 import * as On from './Onboarding';
 import OnShort from './Onboarding.Short';
 import Login from './Login';
@@ -86,10 +87,11 @@ export function PreAuthStack() {
 
   return (
     <Stack.Navigator {...getSubProps()}>
-      <Stack.Screen name="AppStart"   component={AppStart} />
-      <Stack.Screen name="Login"      component={Login}    />
-      <Stack.Screen name="Reset"      component={Reset}    />
-      <Stack.Screen name="Register"   component={Register} />
+      <Stack.Screen name="AppStart" component={AppStart} />
+      <Stack.Screen name="Login" component={Login} />
+      <Stack.Screen name="Reset" component={Reset} />
+      <Stack.Screen name="Register" component={Register} />
+      <Stack.Screen name="SelectSignUp" component={SelectSignUp} />
     </Stack.Navigator>
   );
 

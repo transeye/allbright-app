@@ -11,6 +11,7 @@ import { Chance } from 'chance';
 import * as R from 'ramda';
 import dayjs from 'dayjs';
 import analytics from '@react-native-firebase/analytics';
+import * as Navi from '@react-navigation/native';
 
 import config from '../../config';
 import countries from '../utils/countries';
@@ -36,6 +37,7 @@ const LINK_POLICY = `${config.BASE_PATH}/privacy`;
  */
 export default function Register() {
 
+  const nav = Navi.useNavigation();
   const setUserState = Recoil.useSetRecoilState(Atoms.userState);
   const setIsBoarding = Recoil.useSetRecoilState(Atoms.isBoarding);
   const [ isLoading, setIsLoading ] = React.useState();
@@ -168,7 +170,7 @@ export default function Register() {
   async function onRegister() {
 
 
-    if (isLoading || checkHasErrors()) return;
+    if (isLoading || checkHasErrors()) {return;}
     setIsLoading(true);
 
 
@@ -176,14 +178,14 @@ export default function Register() {
     const extras = { displayName, phoneNumber: phone };
     const [ authRes, authError ] = await firebase.signup(email, password, extras);
     const maybeError = authRes.error || authError;
-    if (maybeError) return onAuthError(authRes);
+    if (maybeError) {return onAuthError(authRes);}
 
 
     const stripeBody = JSON.stringify({email, name: displayName});
     const stripeOpts = { method: 'POST', body: stripeBody };
     const PATH_STRIPE = `${config.BASE_PATH}/api/stripe/customer`;
     const [ stripeRes, stripeError ] = await u.fetchy(PATH_STRIPE, stripeOpts);
-    if (stripeError) Sentry.captureException(stripeError);
+    if (stripeError) {Sentry.captureException(stripeError);}
 
 
     await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refreshToken);
@@ -191,6 +193,8 @@ export default function Register() {
     await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.idToken);
     await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
     await AsyncStorage.setItem(c.CAN_TRACK, 'true');
+
+    const signUpType = await AsyncStorage.getItem(c.SIGNUP_TYPE);
 
     const location = (city ? city + ', ' : '') + country?.Name;
 
@@ -235,7 +239,7 @@ export default function Register() {
       name: displayName,
       phoneNumber: phone.trim(),
       registerForMarketingEmails: registerMarketing,
-      registrationSource: 'ios',
+      registrationSource: signUpType === 'DIGITAL_PLUS' ? 'iosPlus' : 'ios',
       stripeCustomerId: stripeRes?.id,
     };
 
@@ -251,21 +255,26 @@ export default function Register() {
       const headers = { authorization: `Bearer ${authRes.idToken}`, 'Content-Type': 'application/json' };
       const opts = { method: 'POST', headers, body };
       const [ tokensRes, tokensError ] = await u.fetchy(PATH_URL, opts);
-      if (tokensError) Sentry.captureException(tokensError);
+      if (tokensError) {Sentry.captureException(tokensError);}
       await AsyncStorage.setItem(c.FEED_TOKEN, tokensRes?.feed);
       await AsyncStorage.setItem(c.CHAT_TOKEN, tokensRes?.chat);
 
-
       await Purchases.setup(config.CAT_PUBLIC_KEY, currOwnInfo?.id);
-
 
       await analytics().logSignUp({method: 'app'});
 
-      RN.unstable_batchedUpdates(() => {
-        setUserState(currOwnInfo);
+      setUserState(currOwnInfo);
+
+      if (signUpType === 'DIGITAL_PLUS') {
+setTimeout(() => {
+          nav.push('Membership');
+          nav.push('Subscribe');
+        }, 0);
+} else {
         setIsBoarding(true);
         setIsLoading(false);
-      });
+      }
+
     } catch (err) {
       Sentry.captureException(err);
     }
@@ -325,13 +334,13 @@ export default function Register() {
   function checkHasErrors() {
 
     const maybeErrors = {};
-    if (!firstName?.trim()) maybeErrors.firstName = 'First name is required';
-    if (!lastName?.trim()) maybeErrors.lastName = 'Last name is required';
-    if (!email?.trim()) maybeErrors.email = 'Email is required';
-    if (!password?.trim()) maybeErrors.password = 'Password is required';
-    if (!communityRuleAgree) maybeErrors.communityRuleAgree = 'Community rules are required';
-    if (!country) maybeErrors.country = 'Country is required';
-    if (R.isEmpty(maybeErrors)) return;
+    if (!firstName?.trim()) {maybeErrors.firstName = 'First name is required';}
+    if (!lastName?.trim()) {maybeErrors.lastName = 'Last name is required';}
+    if (!email?.trim()) {maybeErrors.email = 'Email is required';}
+    if (!password?.trim()) {maybeErrors.password = 'Password is required';}
+    if (!communityRuleAgree) {maybeErrors.communityRuleAgree = 'Community rules are required';}
+    if (!country) {maybeErrors.country = 'Country is required';}
+    if (R.isEmpty(maybeErrors)) {return;}
     setHasErrors(maybeErrors);
     setIsLoading(false);
     return true;

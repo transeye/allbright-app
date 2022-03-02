@@ -104,7 +104,7 @@ export default function AppStart(props) {
         </Animated.View>
           <S.SubContainer>
             <Animated.View style={{opacity: nameAnim, width: '100%'}}>
-              <Button onPress={() => nav.push('Register')}>
+              <Button onPress={() => nav.push('SelectSignUp')}>
                 Join AllBright
               </Button>
               <U.Space height={10} />

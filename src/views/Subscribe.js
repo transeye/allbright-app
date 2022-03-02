@@ -4,10 +4,12 @@ import styled from 'styled-components/native';
 import RN, { Alert } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import Purchases, { PURCHASE_TYPE } from 'react-native-purchases';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import analytics from '@react-native-firebase/analytics';
 import * as Navi from '@react-navigation/native';
 
 import config from '../../config';
+import * as c from '../constants';
 import * as u from '../utils';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
@@ -58,6 +60,7 @@ export default function Subscribe(props) {
 
   const nav = Navi.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
+  const setIsBoarding = Recoil.useSetRecoilState(A.isBoarding);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ currSel, setCurrSel ] = React.useState('HIGH');
   const onTerms = () => RN.Linking.openURL(LINK_TERMS);
@@ -257,7 +260,7 @@ export default function Subscribe(props) {
     const optsPayLow = { identifier: '$rc_three_month', offeringIdentifier: 'DIGITAL' };
     const optsPayHigh = { identifier: '$rc_annual', offeringIdentifier: 'DIGITAL' };
     const optsPay = currSel === 'HIGH' ? optsPayHigh : optsPayLow;
-    const optsAlert = [{text: 'OK', onPress: () => nav.pop()}];
+
 
     try {
       setIsLoading(true);
@@ -273,8 +276,18 @@ export default function Subscribe(props) {
       });
 
       setIsLoading(false);
-      Alert.alert('Success', 'You have upgraded successfully', optsAlert);
-      return nav.goBack();
+
+      Alert.alert('Success', 'You have upgraded successfully', [{text: 'OK', onPress: async () => {
+        const signUpType = await AsyncStorage.getItem(c.SIGNUP_TYPE);
+        if (signUpType === 'DIGITAL_PLUS') {
+          setIsBoarding(true);
+          await AsyncStorage.removeItem(c.SIGNUP_TYPE);
+        } else {
+          nav.pop();
+          nav.goBack();
+         }
+      }}]);
+
     } catch (error) {
       console.log('ERR:', Object.keys(error));
       Sentry.captureException(error);
@@ -284,10 +297,17 @@ export default function Subscribe(props) {
 
 
   function onError() {
-
-    const optsAlert = [{text: 'OK', onPress: () => nav.pop()}];
     const msg = 'There was an error while processing your payment. Try again or contact us.';
-    Alert.alert('Sorry', msg, optsAlert);
+    Alert.alert('Sorry', msg, [{text: 'OK', onPress: async () => {
+      const signUpType = await AsyncStorage.getItem(c.SIGNUP_TYPE);
+      if (signUpType === 'DIGITAL_PLUS') {
+        setIsBoarding(true);
+        await AsyncStorage.removeItem(c.SIGNUP_TYPE);
+      } else {
+        nav.pop();
+      }
+
+    }}]);
     setIsLoading(false);
   }
 }
