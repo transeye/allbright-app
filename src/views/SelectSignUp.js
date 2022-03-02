@@ -33,7 +33,7 @@ export default function SelectSignUp() {
           <Space height={20} />
           <T.CM>
             Connect with other members, access events online and IRL as well as
-            170_ online courses, industry advice and exclusice partner offers.
+            170+ online courses, industry advice and exclusive partner offers.
           </T.CM>
         </S.SignUpOption>
 
