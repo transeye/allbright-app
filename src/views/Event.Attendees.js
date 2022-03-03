@@ -18,6 +18,7 @@ import Button, { TinyButton } from '../components/Button';
 export default function EventAttendees(props) {
 
   const { attendees } = props.route.params;
+
   const name = `Attendees (${attendees?.length})`;
 
   return (

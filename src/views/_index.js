@@ -4,6 +4,7 @@ import * as Recoil from 'recoil';
 import RN, { Easing } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import { createStackNavigator } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 
@@ -72,15 +73,14 @@ const NOTCH = DeviceInfo.hasNotch();
 
 
 
-export default function AppNavigator() {
-
+export default function AppNavigator(props) {
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const isBoarding = Recoil.useRecoilValue(Atoms.isBoarding);
-  if (userState && !isBoarding) return <PostAuthStack />;
-  if (userState && isBoarding) return <OnShortStack />;
+
+  if (userState && !isBoarding) {return <PostAuthStack />;}
+  if (userState && isBoarding) {return <OnShortStack />;}
   return <PreAuthStack />;
 }
-
 
 
 export function PreAuthStack() {
@@ -141,10 +141,11 @@ export function OnShortStack() {
 
 
 
-export function PostAuthStack() {
+export function PostAuthStack(props) {
+
 
   return (
-    <Stack.Navigator {...getSubProps()}>
+    <Stack.Navigator {...getSubProps(props)}>
       <Stack.Screen name="TabNavigator"       component={TabNavigator}      options={getHeader} />
       <Stack.Screen name="Messages"           component={Messages}          options={{headerShown: false}} />
       <Stack.Screen name="NewMessage"         component={NewMessage}        options={{headerShown: false}} />
@@ -180,8 +181,7 @@ export function PostAuthStack() {
    *  - https://javascript.plainenglish.io/personalised-navigation-transition-effects-with-react-native-fc1493a4b7a9
    *  - https://reactnavigation.org/docs/stack-navigator/#animations
    */
-  function getSubProps() {
-
+  function getSubProps(props) {
     return {
       initialRouteName: 'TabNavigator',
       headerMode: 'screen',
@@ -260,7 +260,7 @@ export function TabNavigator() {
       screenOptions: opts => ({
         tabBarIcon: subOpts => {
           const subProps = {width: size, height: size, color: 'rgb(158, 158, 158)'};
-          if (subOpts.focused) subProps.color = isDark ? theme.colours.teal : theme.colours.cta;
+          if (subOpts.focused) {subProps.color = isDark ? theme.colours.teal : theme.colours.cta;}
           if (opts.route.name === 'Home') { subProps.width = (size + 2); subProps.height = (size + 2); }
           if (opts.route.name === 'Connect') { subProps.width = (size + 5); subProps.height = (size + 5); }
           const CurrIcon = I[opts.route.name];
@@ -294,7 +294,7 @@ export function Home() {
 
     return {
       initialRouteName: 'Feed',
-      lazy: true,
+      lazy: false,
       lazyPlaceholder: () => null,
       tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
     };
@@ -388,3 +388,113 @@ export function EditPart() {
     };
   }
 }
+
+
+export const linkingConfig = {
+  screens: {
+    TabNavigator: {
+      screens: {
+        Academy: {
+          screens: {
+            'All Courses': {
+              path: 'academy/*',
+            },
+            'My Courses': {
+              path: 'academy/saved',
+            },
+          },
+        },
+        Connect: {
+          path: 'connect',
+        },
+        Edit: {
+          screens: {
+            Home: {
+              path: 'edit',
+            },
+            Articles: {
+              path: 'edit/articles',
+            },
+            Preview: {
+              path: 'edit/articles/preview',
+            },
+          },
+        },
+        Events: {
+          screens: {
+            'All Events': {
+              path: 'events',
+            },
+            Join: {
+              path: 'events/join',
+            },
+            'On-demand': {
+              path: 'events/on-demand',
+            },
+            'My Events': {
+              path: 'events/my-events',
+            },
+          },
+        },
+        Home: {
+          screens: {
+            Feed: {
+              path: 'home/feed',
+            },
+            Groups: {
+              path: 'home/groups',
+            },
+          },
+        },
+      },
+    },
+
+    Activity: {
+      path: 'post/:id',
+    },
+
+    'Courses.Collection': {
+      path: 'academy/collection/:collectionSlug',
+    },
+
+    Course: {
+      path: 'academy/course/:courseSlug',
+    },
+
+    'Edit.Article': {
+      path: 'edit/articles/:articleSlug',
+    },
+
+    Event: {
+      path: 'events/:eventId',
+    },
+
+    Group: {
+      path: 'home/groups/:groupId',
+    },
+
+    Messages: {
+      path: 'messages',
+    },
+
+    Notifications: {
+      path: 'activity',
+    },
+
+    Profile: {
+      path: 'member/:id',
+    },
+
+    Settings: {
+      path: 'account',
+    },
+
+    SisterMatching: {
+      path: 'connect/sisterhood',
+    },
+
+    Support: {
+      path: 'contact',
+    },
+  },
+};

@@ -46,16 +46,19 @@ export default function Course(props) {
   const videoRef = React.useRef(null);
   const nav = Nav.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
+  const [ course, setCourse ] = React.useState(params.sys?.id ? params : undefined);
   const [ rawData, setRawData ] = React.useState();
   const [ info, setInfo ] = React.useState(params);
   const [ currLesson, setCurrLesson ] = React.useState(paramsLesson);
   const [ videoUrl, setVideoUrl ] = React.useState();
-  React.useEffect(() => { getGetInfo(); }, []);
+  React.useEffect(() => { onGetCourse(); }, [params.courseSlug]);
+  React.useEffect(() => { getGetInfo(); }, [course?.sys?.id]);
   React.useEffect(() => { getVideoRaw(); }, [currLesson]);
   const title = currLesson?.activityTitle ?? info?.activityTitle;
   const maxLetter = DeviceInfo.hasNotch() ? 30 : 25;
   const worksheet = rawData?.lesson?.courseWorksheet?.url;
   const lessonTxt = currLesson?.activityIntroduction?.json?.content?.map(onOnlyText)?.join('\n\n')?.trim();
+
 
   return (
     <S.Container>
@@ -124,21 +127,40 @@ export default function Course(props) {
   }
 
 
-  async function getGetInfo() {
-
-    const { id } = props.route.params.sys;
-    const PATH_URL = config.BASE_PATH + '/api/content?course=' + id;
+  async function onGetCourse() {
     try {
-      const data = await (await fetch(PATH_URL)).json();
-      const lesson = R.head(data.lesson.lessonActivitiesCollection.items);
+      const data = await (
+        await fetch(`${config.BASE_PATH}/api/content?courses=true`)
+      ).json();
 
-      RN.unstable_batchedUpdates(() => {
-        setRawData(data);
-        setInfo(data.lesson);
-        setCurrLesson(lesson);
-      });
+      const courseData = data?.lessonCollection.items?.find(
+        ({urlSlug}) => urlSlug === params.courseSlug,
+      );
+      setCourse(courseData);
     } catch (err) {
+      console.error(err);
       Sentry.captureException(err);
+      nav.navigate('Courses');
+    }
+  }
+
+
+  async function getGetInfo() {
+    const id = course?.sys?.id;
+    if (id) {
+      const PATH_URL = config.BASE_PATH + '/api/content?course=' + id;
+      try {
+        const data = await (await fetch(PATH_URL)).json();
+        const lesson = R.head(data.lesson.lessonActivitiesCollection.items);
+
+        RN.unstable_batchedUpdates(() => {
+          setRawData(data);
+          setInfo(data.lesson);
+          setCurrLesson(lesson);
+        });
+      } catch (err) {
+        Sentry.captureException(err);
+      }
     }
   }
 

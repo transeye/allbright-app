@@ -137,7 +137,10 @@ export default function Messages(props) {
 
   async function onGetChannels() {
 
+    if (!userState?.id)  return;
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
+    if (!client._user) await client.connectUser({id: userState.id}, token);
     const hasOneMessage = { last_message_at: { '$gt': '1970-01-01T00:00:00Z' }};
     const hasMe = { type: 'messaging', members: { '$in': [userState.id] }};
     const filter = { '$and': [ hasOneMessage, hasMe ]};

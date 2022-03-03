@@ -1,9 +1,9 @@
 import React from 'react';
 import * as Recoil from 'recoil';
-import RN, { StatusBar } from 'react-native';
+import RN, { StatusBar, Linking } from 'react-native';
 import { ThemeProvider } from 'styled-components/native';
 import { StreamChat } from 'stream-chat';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, CommonActions, getStateFromPath } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import codePush from 'react-native-code-push';
 import * as Notifications from 'expo-notifications';
@@ -14,7 +14,7 @@ import * as H from './utils/hooks';
 import * as A from './atoms';
 import * as f from './utils/firebase';
 import * as Theme from './components/Theme';
-import StackNavigator from './views/_index';
+import StackNavigator, { linkingConfig } from './views/_index';
 import AsyncAtoms from './components/AsyncAtoms';
 import Notification from './components/Notification';
 import Upgrade from './components/Upgrade';
@@ -32,6 +32,15 @@ export function SubAppCheckBelow() {
   const appState = H.useAppState();
   const [isLoading, setIsLoading] = React.useState(true);
   const userState = Recoil.useRecoilValue(A.userState);
+  const [initialRouteState, setInitialRouteState] = React.useState();
+
+  React.useEffect(() => {
+    if (userState && initialRouteState) {
+      initialRouteState.routes.unshift({ name: 'TabNavigator'});
+      navRef.current?.dispatch(CommonActions.reset(initialRouteState));
+      setInitialRouteState(undefined);
+    }
+  }, [userState, initialRouteState]);
   React.useEffect(() => {onConnect();}, [userState, appState]);
   React.useEffect(() => {checkDeviceToken();}, [userState, appState]);
 
@@ -50,6 +59,7 @@ export function SubAppCheckBelow() {
       </NavigationContainer>
     </ThemeProvider>
   );
+
 
 
   async function onConnect() {
@@ -83,11 +93,37 @@ export function SubAppCheckBelow() {
 
   function getNavProps() {
 
+
+
+    const linking = {
+      prefixes: config.UNIVERSAL_LINKING_PREFIXES,
+      config: linkingConfig,
+      async getInitialURL() {
+        const url = await Linking.getInitialURL();
+        console.debug('URL', url);
+
+        if (url) {
+          const parsedURL = new URL(url);
+          const path = parsedURL.pathname;
+          console.debug('incoming path', path);
+          const routeState = getStateFromPath(path, linkingConfig);
+          console.debug(
+            'route state from path: ',
+            JSON.stringify(routeState, null, 4),
+          );
+          if (routeState) setInitialRouteState(routeState);
+        }
+
+        return url;
+      },
+    };
+
     return {
       ref: navRef,
       onReady: onReady,
       theme: isDark ? Theme.NavDark : Theme.NavLight,
       onStateChange: onStateChange,
+      linking,
  };
 }
 

@@ -33,13 +33,13 @@ export default function EditArticle(props) {
   const params = props.route.params;
   const userState = Recoil.useRecoilValue(A.userState);
   const pageRef = React.useRef(null);
-  const [article, setArticle] = React.useState({});
-  const [isFollowing, toggleFollow] = h.useToggleEdit('authors', params.author?.id, params.author?.name);
-  const [isSaved, toggleSave] = h.useToggleEdit('articles', params.id, params.title);
-  const datePublished = dayjs.unix(params.firstPublished).format('DD MMMM YYYY').toUpperCase();
-  const topic = params.topic.toUpperCase();
+  const [article, setArticle] = React.useState(params.articleSlug ? {} : params);
+  const [isFollowing, toggleFollow] = h.useToggleEdit('authors', article?.author?.id, article?.author?.name);
+  const [isSaved, toggleSave] = h.useToggleEdit('articles', article?.id, article?.title);
+  const datePublished = article?.firstPublished ? dayjs.unix(article.firstPublished).format('DD MMMM YYYY').toUpperCase() : '';
+  const topic = article?.topic?.toUpperCase();
 
-  React.useEffect(() => {getData();}, [params.id]);
+  React.useEffect(() => {getData();}, [params.id, params.articleSlug]);
 
   return (
     <S.Container>
@@ -57,15 +57,15 @@ export default function EditArticle(props) {
             </SA.Save>
           </SA.Row>
           <SA.Title>
-            <T.H2>{params.title}</T.H2>
+            <T.H2>{article?.title}</T.H2>
           </SA.Title>
-          {params.author && (
+          {article?.author && (
             <SA.Row>
-              <FastImage style={SS.author} source={{uri: params.author.imageSrc}} />
+              <FastImage style={SS.author} source={{uri: article?.author?.imageSrc}} />
               <SA.Author>
-                <T.CL opacity={1} numberOfLines={1}>{params.author.name}</T.CL>
+                <T.CL opacity={1} numberOfLines={1}>{article?.author?.name}</T.CL>
                 <U.Space height={6} />
-                <T.C weight={500}>{params.author.jobTitle}</T.C>
+                <T.C weight={500}>{article?.author?.jobTitle}</T.C>
               </SA.Author>
               <SA.Button isTertiary={isFollowing} onPress={toggleFollow}>
                 {isFollowing ? 'Following' : 'Follow'}
@@ -73,23 +73,26 @@ export default function EditArticle(props) {
            </SA.Row>
           )}
         </S.Info>
-        <FastImage style={SS.hero} source={{uri: params.heroImage.image.url}} />
+        <FastImage style={SS.hero} source={{uri: article?.heroImage?.image?.url}} />
         <SA.Body>
-          {article.bodyCollection?.items?.map(getArticleContent) || <S.ActivityIndicator />}
-          {MONEY_CATEGORIES.includes(params.topic) && moneyDisclaimer()}
+          {article?.bodyCollection?.items?.map(getArticleContent) || <S.ActivityIndicator />}
+          {MONEY_CATEGORIES.includes(article?.topic) && moneyDisclaimer()}
         </SA.Body>
-        {params.trending?.length && <Trending />}
+        {article?.trending?.length && <Trending />}
       </S.Article>
     </S.Container>
   );
 
 
   async function getData() {
-
     pageRef.current.scrollTo({y: 0, animated: true});
-    const PATH_URL = `${config.BASE_PATH}/api/content?editSingle=${params.id}`;
+
     try {
-      const {article} = await (await fetch(PATH_URL)).json();
+      const PATH_URL = params.articleSlug
+      ? `${config.BASE_PATH}/api/content?editArticleSlug=${params.articleSlug}`
+      : `${config.BASE_PATH}/api/content?editSingle=${params.id}`;
+
+      const data = await (await fetch(PATH_URL)).json();
       const fbArticleData = await f.list('articles');
       const fbAuthorData = await f.list('authors');
       await f.readArticle(params, userState);
@@ -99,18 +102,21 @@ export default function EditArticle(props) {
 
       function addFbInfo() {
 
-        const fbArticle = fbArticleData.find(a => a.id === article.sys?.id);
-        const fbAuthor = fbAuthorData.find(a => a.email === article.author);
+        const fbArticle = fbArticleData.find(a => a.id === data.article.sys?.id);
+        const fbAuthor = fbAuthorData.find(a => a.email === data.article.author);
 
-        return {...article, ...fbArticle, author: fbAuthor || null};
+        return {...data.article, ...fbArticle, author: fbAuthor || null};
       }
     } catch (err) {
+      console.error(err);
       Sentry.captureException(err);
     }
   }
 
 
   function getArticleContent(content, idx) {
+
+    console.log('content', content.__typename);
 
     switch (content.__typename) {
       case 'Subheading':      return getHeading();

@@ -76,14 +76,23 @@ export default function Event(props) {
   const nav = Navi.useNavigation();
   const videoRef = React.useRef(null);
   const [ userState, setUserState ] = Recoil.useRecoilState(Atoms.userState);
-  const [ event, setEvent ] = React.useState(props.route.params);
+  const [ event, setEvent ] = React.useState(!props.route.params.eventId && props.route.params);
   const [ guestsCount, setGuestsCount ] = React.useState();
   const [ videoUrl, setVideoUrl ] = React.useState();
   const [ isRsvpLoading, setIsRsvpLoading ] = React.useState(false);
   const [ isSubViewOpen, setIsSubViewOpen ] = React.useState(false);
   const [ users, setUsers ] = React.useState();
-  React.useEffect(() => { getUsers(); }, []);
+  React.useEffect(() => {
+    const getEventData = async () => {
+      const eventData = await f.get('events', props.route.params.eventId);
+      setEvent(eventData);
+    };
+    getEventData();
+  }, [props.route.params.eventId]);
+  React.useEffect(() => { getUsers(); }, [event]);
   React.useEffect(() => { getVideoRaw(); }, []);
+
+  if (!event) {return null;}
 
   const isPhysical = event.isDigitalOrPhysical === 'PHYSICAL EVENT';
   const isFreeForThisMember = event.isFreeForMember && userState.isPaid;
@@ -196,7 +205,7 @@ export default function Event(props) {
 
   async function getVideoRaw() {
 
-    if (!event.recordedEventVideoUrl) return;
+    if (!event.recordedEventVideoUrl) {return;}
     const [ , VIMEO_ID ] = event.recordedEventVideoUrl.match(/https:\/\/vimeo.com\/(\d*)\/?/);
     const PATH_URL = `https://player.vimeo.com/video/${VIMEO_ID}/config`;
     const data = await (await fetch(PATH_URL)).json();
@@ -216,8 +225,8 @@ export default function Event(props) {
     const forTotal = (total, attendee) => total + 1 + (+attendee.guests || 0);
     const totalAttendees = event.attendees?.reduce(forTotal, 0);
     const isFull = totalAttendees >= event.ticketCapacity;
-    
-    if (amAttendee && inProgress) return <Button name="Event live: join now" isTertiary onPress={onLaunchEvent} />;
+
+    if (amAttendee && inProgress) {return <Button name="Event live: join now" isTertiary onPress={onLaunchEvent} />;}
 
     if (amAttendee && !isStarted) {
 
@@ -231,7 +240,7 @@ export default function Event(props) {
       );
     }
 
-    if (isFinished) return <Button name="Event was live" isTertiary onPress={() => {}} />;
+    if (isFinished) {return <Button name="Event was live" isTertiary onPress={() => {}} />;}
 
     if (!isAvailableToMe()) {
 
@@ -257,10 +266,10 @@ export default function Event(props) {
       }
     }
 
-    if (isFull) return <Button name="Event full" isTertiary onPress={() => {}} />;
+    if (isFull) {return <Button name="Event full" isTertiary onPress={() => {}} />;}
 
     if (isCostAndNeedsPayment) {
- 
+
       return <Button name={amAttendee ? countdownStr : 'Buy tickets on web'} onPress={onLaunchWebEvent} />;
     }
 
@@ -269,7 +278,7 @@ export default function Event(props) {
 
     function isAvailableToMe() {
 
-      if (event.isFree) return true;
+      if (event.isFree) {return true;}
 
       switch (event.memberAccess) {
         case 'REGISTERED': return true;
@@ -280,20 +289,20 @@ export default function Event(props) {
 
 
     function onOptions() {
-  
+
       const opts = {
         cancelButtonIndex: 0,
         destructiveButtonIndex: 2,
       };
 
-      opts.options = (hasPaid && isWithinTwoDays) ? 
+      opts.options = (hasPaid && isWithinTwoDays) ?
         [ 'Cancel', 'Resend invite email' ] :
         [ 'Cancel', 'Resend invite email', 'Leave' ]
       ;
-  
+
       ActionSheetIOS.showActionSheetWithOptions(opts, idx => {
-        if (idx === 0) return;
-        if (idx === 2) return onLeave();
+        if (idx === 0) {return;}
+        if (idx === 2) {return onLeave();}
       });
     }
   }
@@ -301,7 +310,7 @@ export default function Event(props) {
 
   async function getUsers() {
 
-    if (!event.attendees) return;
+    if (!event.attendees) {return;}
     const ids = event?.attendees?.slice(0, 100).map(elm => elm.id ?? elm);
 
     const usersRaw = await (await fetch(`${config.BASE_PATH}/api/users`, {
@@ -318,11 +327,11 @@ export default function Event(props) {
   function toScoreProfile(elm) {
 
     let score = 0;
-    if (elm.imageSrc) score += 5;
-    if (elm.jobCompany) score += 1;
-    if (elm.jobIndustry) score += 1;
-    if (elm.jobLevel) score += 1;
-    if (elm.jobTitle) score += 1;
+    if (elm.imageSrc) {score += 5;}
+    if (elm.jobCompany) {score += 1;}
+    if (elm.jobIndustry) {score += 1;}
+    if (elm.jobLevel) {score += 1;}
+    if (elm.jobTitle) {score += 1;}
     return { ...elm, score };
   }
 
@@ -332,7 +341,7 @@ export default function Event(props) {
 
   function getParseTime() {
 
-    if (!event) return;
+    if (!event || !event.startTime || !event.endTime) {return;}
     const start = dayjs.unix(event.startTime).format('ddd D MMM, YYYY | hh:mm');
     const end = dayjs.unix(event.endTime).format('hh:mmA z');
     return start + ' - ' + end;
@@ -349,7 +358,7 @@ export default function Event(props) {
 
   function onLaunchEvent() {
 
-    if (!event.linkUrl) return;
+    if (!event.linkUrl) {return;}
     RN.Linking.openURL(event.linkUrl);
   }
 
@@ -388,8 +397,7 @@ export default function Event(props) {
     setIsRsvpLoading(true);
     const headers = { authorization: `Bearer ${await f.getAccessToken()}`};
     const body = {eventId: event.id};
-    if (hasPaid) await axios.post(`${config.BASE_PATH}/api/event.refund`, body, {headers});
-    else await axios.post(`${config.BASE_PATH}/api/event.leave`, body, {headers});
+    if (hasPaid) {await axios.post(`${config.BASE_PATH}/api/event.refund`, body, {headers});} else {await axios.post(`${config.BASE_PATH}/api/event.leave`, body, {headers});}
 
     const nextInfo = await f.get('events', event.id);
     const nextUserState = await f.get('users', userState.id);
@@ -444,9 +452,9 @@ function RsvpSubView(props) {
 
   async function onAcceptNotify() {
 
-    if (IS_EMULATOR) return setHasNotify(!hasNotify);
+    if (IS_EMULATOR) {return setHasNotify(!hasNotify);}
     const nextPerm = await onAskPermission();
-    if (!nextPerm.granted) return;
+    if (!nextPerm.granted) {return;}
     setHasNotify(true);
 
     /**

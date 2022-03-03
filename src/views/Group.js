@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import analytics from '@react-native-firebase/analytics';
+import * as Sentry from '@sentry/react-native';
 
 import * as c from '../constants';
 import * as f from '../utils/firebase';
@@ -22,34 +23,57 @@ import Activity from '../components/Activity';
 
 
 export default function Group(props) {
+  const params = props.route.params;
 
   const nav = Navi.useNavigation();
-  const info = props.route.params;
   const [userState, setUserState] = Recoil.useRecoilState(A.userState);
   const [isBtnLoading, setIsBtnLoading] = React.useState(false);
-  const {isLoading, onRefresh, store} = H.useStreamFeed('public', info.id);
-  const isMember = userState?.groups?.includes(info.id);
+  const [ group, setGroup ] = React.useState(params.groupId ? {} : params);
+  React.useEffect(() => { onGetGroup(); }, [params.groupId]);
+  const {isLoading, onRefresh, store} = H.useStreamFeed('public', params.groupId || params.id);
+  const isMember = userState?.groups?.includes(params.groupId || params.id);
 
   return (
     <S.Container>
-      <BasicHeader noBorder={true} name={info.name} />
+      <BasicHeader noBorder={true} name={group?.name} />
       <S.ScrollView refreshControl={<RefreshControl refreshing={isLoading} onRefresh={onRefresh} />}>
         <S.InnerInfo>
-          <S.Image source={{uri: info.imageSrc ?? info.headerImageUrl}} />
-          <T.H3>{info.name}</T.H3>
+          <S.Image source={{uri: group?.imageSrc ?? group?.headerImageUrl}} />
+          <T.H3>{group?.name}</T.H3>
           <U.Space height={10} />
-          <T.CM>{info.description}</T.CM>
+          <T.CM>{group?.description}</T.CM>
           <U.Space height={20} />
           {getButtonAction()}
         </S.InnerInfo>
         <WhatsYourMind
-          postingTo={`Posting to ${info.name}`}
-          toFeed={'public:' + info.id}
+          postingTo={`Posting to ${group?.name}`}
+          toFeed={'public:' + group?.id}
         />
         {!isLoading ? store?.results?.reduce(getSingleFeed, []) : <Placeholders />}
       </S.ScrollView>
     </S.Container>
   );
+
+  async function onGetGroup() {
+    if (!params.groupId) return;
+
+    const byCustom = (a, b) => Number(b.order ?? 0) - Number(a.order ?? 0);
+    const byDelete = elm => !elm?.deleted;
+    const isPrivate = elm => elm.members.includes(userState.id) || !elm.isPrivate;
+
+    try {
+      const rawData = await f.list('groups');
+      const data = rawData.filter(byDelete).filter(isPrivate).sort(byCustom);
+      const groupData = data?.find(({id})=> { return id === params.groupId; });
+      console.log(groupData.headerImageUrl);
+      setGroup(groupData);
+
+    } catch (err) {
+      console.error(err);
+      Sentry.captureException(err);
+    }
+
+  }
 
 
   function getSingleFeed(acc, elm, idx) {
@@ -58,7 +82,7 @@ export default function Group(props) {
     //   acc.push(<FeedCarousel key={idx} />);
     // }
 
-    const subProps = {key: elm.id, isShort: true, ...elm, channelId: info.id};
+    const subProps = {key: elm.id, isShort: true, ...elm, channelId: group.id};
     acc.push(<Activity {...subProps} />);
     return acc;
  }
@@ -108,7 +132,7 @@ export default function Group(props) {
   async function onJoin() {
 
     const updateToGroups = {
-      update: {name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + info.id},
+      update: {name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + group.id},
       updateMask: {fieldPaths: []},
       currentDocument: {exists: true},
       updateTransforms: [{
@@ -126,7 +150,7 @@ export default function Group(props) {
       updateTransforms: [{
         fieldPath: 'groups',
         appendMissingElements: {
-          values: [{stringValue: info.id}],
+          values: [{stringValue: group.id}],
        },
      }],
    };
@@ -139,7 +163,7 @@ export default function Group(props) {
 
     await analytics().logEvent('Connect', {
       action: 'New Group member',
-      label: 'New Member in ' + info.name,
+      label: 'New Member in ' + group.name,
     });
 
     setIsBtnLoading(false);
@@ -149,7 +173,7 @@ export default function Group(props) {
   async function onLeave() {
 
     const updateToGroups = {
-      update: {name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + info.id},
+      update: {name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + group.id},
       updateMask: {fieldPaths: []},
       currentDocument: {exists: true},
       updateTransforms: [{
@@ -167,7 +191,7 @@ export default function Group(props) {
       updateTransforms: [{
         fieldPath: 'groups',
         removeAllFromArray: {
-          values: [{stringValue: info.id}],
+          values: [{stringValue: group.id}],
        },
      }],
    };
@@ -180,7 +204,7 @@ export default function Group(props) {
 
     await analytics().logEvent('Connect', {
       action: 'Group member Leave',
-      label: 'Member left ' + info.name,
+      label: 'Member left ' + group.name,
     });
 
     setIsBtnLoading(false);

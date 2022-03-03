@@ -11,6 +11,11 @@ export default {
   // BASE_PATH: 'http://localhost:3000',
   BASE_PATH: 'https://www.allbrightcollective.com',
 
+  UNIVERSAL_LINKING_PREFIXES: [
+    'https://www.allbrightcollective.com',
+    'https://allbrightcollective.com',
+  ],
+
   BUNDLE_ID: 'com.mightybell.allbright',
 
   CAT_BASE: 'https://api.revenuecat.com/v1/subscribers',
