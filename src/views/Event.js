@@ -84,8 +84,10 @@ export default function Event(props) {
   const [ users, setUsers ] = React.useState();
   React.useEffect(() => {
     const getEventData = async () => {
-      const eventData = await f.get('events', props.route.params.eventId);
-      setEvent(eventData);
+      if (props.route.params.eventId) {
+        const eventData = await f.get('events', props.route.params.eventId);
+        setEvent(eventData);
+      }
     };
     getEventData();
   }, [props.route.params.eventId]);
@@ -99,7 +101,7 @@ export default function Event(props) {
   const isCostAndNeedsPayment = +event.clubPlusAmount && (!isFreeForThisMember || isPhysical);
   const showGuestSelect = isPhysical && event.clubPlusGuests > 0 && !isCostAndNeedsPayment;
   const GUEST_OPTS = [ ...Array(+(event.clubPlusGuests ?? 0)).keys()];
-  const hasPaid = !!event.attendees.find(a => a.id === userState.id)?.paymentId;
+  const hasPaid = !!event.attendees?.find(a => a.id === userState.id)?.paymentId;
   const now = dayjs().unix();
   const isWithinTwoDays = (event.startTime - now) < (86400 * 2);
 

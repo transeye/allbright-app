@@ -7,6 +7,7 @@ import { NavigationContainer, CommonActions, getStateFromPath } from '@react-nav
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import codePush from 'react-native-code-push';
 import * as Notifications from 'expo-notifications';
+import { Settings, AppEventsLogger } from 'react-native-fbsdk-next';
 
 import config from '../config';
 import * as c from './constants';
@@ -33,7 +34,7 @@ export function SubAppCheckBelow() {
   const [isLoading, setIsLoading] = React.useState(true);
   const userState = Recoil.useRecoilValue(A.userState);
   const [initialRouteState, setInitialRouteState] = React.useState();
-
+  
   React.useEffect(() => {
     if (userState && initialRouteState) {
       initialRouteState.routes.unshift({ name: 'TabNavigator'});
@@ -64,6 +65,8 @@ export function SubAppCheckBelow() {
 
   async function onConnect() {
     if (!userState?.id)  return;
+    Settings.initializeSDK();
+    AppEventsLogger.logPurchase(15, "USD", { param: "value" });
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
     if (appState === 'inactive' && client._user)  return await client.disconnectUser();
