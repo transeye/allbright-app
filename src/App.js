@@ -110,7 +110,8 @@ export function SubAppCheckBelow() {
 
         if (url) {
           const parsedURL = new URL(url);
-          const path = parsedURL.pathname.replace(/^\/en-(au|gb|us)/, '');
+          const asPath = parsedURL.pathname + parsedURL.search;
+          const path = asPath.replace(/^\/en-(au|gb|us)/, '');
           console.debug('incoming path', path);
           const routeState = getStateFromPath(path, linkingConfig);
           console.debug(

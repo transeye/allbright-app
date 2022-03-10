@@ -12,17 +12,26 @@ import EventCard from '../components/Event.Card';
 
 
 
-export default function Events() {
+export default function Events(props) {
 
   const userState = Recoil.useRecoilValue(A.userState);
   const [ isRefresh, setIsRefresh ] = React.useState(false);
   const [ isLoading, setIsLoading ] = React.useState(false);
-  const [ searchText, onChangeText ] = React.useState();
+  const [ searchText, onChangeText ] = React.useState(props.route.params?.search);
   const [ events, setEvents ] = React.useState();
   const [ filteredEvents, setFilteredEvents ] = React.useState();
   const [ showAccessEvents, setShowAccessEvents ] = React.useState(false);
   React.useEffect(() => { onGetEvents(); }, []);
-  React.useEffect(onFilterChange, [searchText, showAccessEvents]);
+  React.useEffect(onFilterChange, [searchText, showAccessEvents, events]);
+  React.useEffect(() => {
+    const getEventData = async () => {
+      if (props.route.params?.search) {
+        onChangeText(props.route.params.search);
+        onFilterChange();
+      }
+    };
+    getEventData();
+  }, [props.route.params]);
 
   return (
     <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
@@ -88,7 +97,7 @@ export default function Events() {
   }
 
   function onFilterChange() {
-
+    if (!events) return;
     let unsearchedEvents = events;
     if (showAccessEvents) unsearchedEvents = unsearchedEvents.filter(isAvailableToMe);
     if (!searchText || searchText.length < 3) setFilteredEvents(unsearchedEvents);
