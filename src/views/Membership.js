@@ -1,11 +1,13 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import axios from 'axios';
 import { ActivityIndicator, Linking } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
 
-import getSubscription from '../utils/getSubscription';
+import config from '../../config';
+import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
@@ -17,11 +19,10 @@ import { BasicHeader } from '../components/Header';
 export default function Membership(props) {
 
   const nav = Navi.useNavigation();
-  const userState = Recoil.useRecoilValue(A.userState);
   const [ currPayInfo, setCurrPayInfo ] = React.useState();
   const [ isLoading, setIsLoading ] = React.useState(false);
   React.useEffect(() => { onInit(); }, []);
-  const isPaid = !!currPayInfo;
+  const isPaid = !!currPayInfo?.id;
   const isCancel = currPayInfo?.isCancelled;
 
   return (
@@ -78,27 +79,27 @@ export default function Membership(props) {
     const onAppleManage = () => Linking.openURL('itms-apps://apps.apple.com/account/subscriptions');
     const onCancel = () => nav.navigate('Membership.Cancel');
 
-    if (isCancel)
-      return null;
+    if (isCancel) return null;
 
+    if (!currPayInfo) {
 
-    if (!currPayInfo)
       return (
         <S.TouchSection onPress={onSubscribe}>
           <T.C>Join AllBright Plus</T.C>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );
+    }
 
+    if (currPayInfo.provider === 'ios') {
 
-    if (currPayInfo.provider === 'ios')
       return (
         <S.TouchSection onPress={onAppleManage}>
           <T.C>Manage subscription</T.C>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );
-
+    }
 
     if (currPayInfo.provider === 'stripe')
       return (
@@ -114,9 +115,12 @@ export default function Membership(props) {
   async function onInit() {
     setIsLoading(true);
     try {
-      setCurrPayInfo( await getSubscription(userState) );
+      const headers = { authorization: `Bearer ${await f.getAccessToken()}`};
+      const {data: membership} = await axios.get(`${config.BASE_PATH}/api/user.get-membership`, {headers});
+      setCurrPayInfo(membership);
       setIsLoading(false);
     } catch (err) {
+      setCurrPayInfo({id: null, isClub: false});
       Sentry.captureException(err);
     }
   }

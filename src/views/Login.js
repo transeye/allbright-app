@@ -1,17 +1,17 @@
 import React from 'react';
+import RN, { StatusBar, Platform, Keyboard, StyleSheet, Alert } from 'react-native';
+import dayjs from 'dayjs';
+import axios from 'axios';
+import * as R from 'ramda';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { StatusBar, Platform, Keyboard, StyleSheet, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
-import dayjs from 'dayjs';
-import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as firebase from '../utils/firebase';
-import getSubscription from '../utils/getSubscription';
 import * as c from '../constants';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -104,15 +104,6 @@ export default function Login(props) {
   }
 
 
-  function onPreSet() {
-
-    RN.unstable_batchedUpdates(() => {
-      setEmail('digital@allbright.co');
-      setPassword('AllBright101!');
-    });
-  }
-
-
   function onForgotPass() {
     props.navigation.push('Reset');
   }
@@ -135,11 +126,13 @@ export default function Login(props) {
     await AsyncStorage.setItem(c.CAN_TRACK, 'true');
 
     const currOwnInfo = await firebase.get('users', authRes.localId);
-    const subscription = await getSubscription(currOwnInfo);
-    currOwnInfo.isPaid = !!subscription?.id;
-    const payload = { lastActiveAt: dayjs().unix(), isPaid: currOwnInfo.isPaid, version: APP_NUM };
+    const headers = { authorization: `Bearer ${await firebase.getAccessToken()}`};
+    const {data: membership} = await axios.get(`${config.BASE_PATH}/api/user.get-membership`, {headers});
+    const isPaid = !!membership?.id;
+    const isClub = !!membership?.isClub;
+    const payload = { lastActiveAt: dayjs().unix(), isPaid, isClub, version: APP_NUM };
     await firebase.patch('users', authRes.localId, payload);
-    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
+    await AsyncStorage.setItem(c.USER_INFO, JSON.stringify({...currOwnInfo, ...payload}));
 
 
     const PATH_URL = `${config.BASE_PATH}/api/user.tokens`;
