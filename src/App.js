@@ -34,7 +34,7 @@ export function SubAppCheckBelow() {
   const [isLoading, setIsLoading] = React.useState(true);
   const userState = Recoil.useRecoilValue(A.userState);
   const [initialRouteState, setInitialRouteState] = React.useState();
-  
+
   React.useEffect(() => {
     if (userState && initialRouteState) {
       initialRouteState.routes.unshift({ name: 'TabNavigator'});
@@ -64,19 +64,19 @@ export function SubAppCheckBelow() {
 
 
   async function onConnect() {
-    if (!userState?.id)  return;
+    if (!userState?.id)  {return;}
     Settings.initializeSDK();
-    AppEventsLogger.logPurchase(15, "USD", { param: "value" });
+    AppEventsLogger.logPurchase(15, 'USD', { param: 'value' });
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
-    if (appState === 'inactive' && client._user)  return await client.disconnectUser();
-    if (appState === 'active' && !client._user)  return await client.connectUser({id: userState.id}, token);
+    if (appState === 'inactive' && client._user)  {return await client.disconnectUser();}
+    if (appState === 'active' && !client._user)  {return await client.connectUser({id: userState.id}, token);}
 
   }
 
 
   async function checkDeviceToken() {
-    if (!userState?.id)  return;
+    if (!userState?.id)  {return;}
     try {
       const settings = await Notifications.getPermissionsAsync();
       if (
@@ -101,20 +101,23 @@ export function SubAppCheckBelow() {
     const linking = {
       prefixes: config.UNIVERSAL_LINKING_PREFIXES,
       config: linkingConfig,
+      getStateFromPath: (path) => {
+        return getStateFromPath(path.replace(/^\/en-(au|gb|us)/, ''), linkingConfig);
+      },
       async getInitialURL() {
         const url = await Linking.getInitialURL();
         console.debug('URL', url);
 
         if (url) {
           const parsedURL = new URL(url);
-          const path = parsedURL.pathname;
+          const path = parsedURL.pathname.replace(/^\/en-(au|gb|us)/, '');
           console.debug('incoming path', path);
           const routeState = getStateFromPath(path, linkingConfig);
           console.debug(
             'route state from path: ',
             JSON.stringify(routeState, null, 4),
           );
-          if (routeState) setInitialRouteState(routeState);
+          if (routeState) {setInitialRouteState(routeState);}
         }
 
         return url;
