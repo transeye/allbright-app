@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "ios": "react-native run-ios",
-    "start": "react-native start",
+    "start": "APP_ENV=dev react-native start",
+    "dev": "APP_ENV=dev react-native start",
+    "prod": "APP_ENV=prod react-native start",
     "test": "jest",
     "lint": "eslint ."
   },
@@ -66,6 +68,7 @@
     "eslint": "^6.5.1",
     "jest": "^25.1.0",
     "metro-react-native-babel-preset": "^0.59.0",
+    "react-native-dotenv": "^3.3.1",
     "react-test-renderer": "16.13.1"
   },
   "jest": {

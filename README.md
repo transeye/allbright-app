@@ -9,8 +9,10 @@ Android is not supported any more.
 ```sh
 $ yarn install
 $ npx pod-install
-$ npx react-native start
-$ npx react-native run-ios
+$ yarn dev (for dev backend) or yarn prod (for prod backend)
+$ yarn ios
+
+
 
 
 # utils command

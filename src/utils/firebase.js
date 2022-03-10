@@ -16,24 +16,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import dayjs from 'dayjs';
 import * as utils from './index';
 import * as c from '../constants';
-
-
-
-const config = {
-  apiKey: 'AIzaSyA5knxokt6MN24qqLpdsUJd4lGf_YX7I2s',
-  authDomain: 'allbright-496e8.firebaseapp.com',
-  projectId: 'allbright-496e8',
-  storageBucket: 'allbright-496e8.appspot.com',
-  messagingSenderId: '812776786652',
-  appId: '1:812776786652:web:3157ebdd6527bbd09e8219',
-};
+import config from '../../config';
 
 
 
 export const baseAuth = 'https://identitytoolkit.googleapis.com';
 export const baseStorage = 'https://firebasestorage.googleapis.com';
 export const baseFirestore = 'https://firestore.googleapis.com';
-export const baseImage = `${baseStorage}/v0/b/${config.storageBucket}/o`;
+export const baseImage = `${baseStorage}/v0/b/${config.FIREBASE.storageBucket}/o`;
 
 
 /**
@@ -56,7 +46,7 @@ export const login = async (email, password) => {
 
   const PATH_URL = [
     `${baseAuth}/v1/accounts`,
-    `signInWithPassword?key=${config.apiKey}`,
+    `signInWithPassword?key=${config.FIREBASE.apiKey}`,
   ].join(':');
 
   const payload = {
@@ -80,7 +70,7 @@ export const reset = async email => {
 
   const PATH_URL = [
     `${baseAuth}/v1/accounts`,
-    `sendOobCode?key=${config.apiKey}`,
+    `sendOobCode?key=${config.FIREBASE.apiKey}`,
   ].join(':');
 
   const payload = {
@@ -116,7 +106,7 @@ export const signup = async (email, password, extras) => {
 
   const PATH_URL = [
     `${baseAuth}/v1/accounts`,
-    `signUp?key=${config.apiKey}`,
+    `signUp?key=${config.FIREBASE.apiKey}`,
   ].join(':');
 
   const payload = {
@@ -161,7 +151,7 @@ export const getAccessToken = async () => {
   const isExpire = (currTime - expireTime) > 3600;
   if (!isExpire) return accessToken;
 
-  const PATH_URL = `https://securetoken.googleapis.com/v1/token?key=${config.apiKey}`;
+  const PATH_URL = `https://securetoken.googleapis.com/v1/token?key=${config.FIREBASE.apiKey}`;
   const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
   const payload = {grant_type: 'refresh_token', refresh_token: refreshToken};
   const body = utils.mapToArr(payload, (key, value) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`).join('&');
@@ -181,7 +171,7 @@ export const getAccessToken = async () => {
 
 export const authUpdate = async data => {
 
-  const PATH_URL = `https://identitytoolkit.googleapis.com/v1/accounts:update?key=${config.apiKey}`;
+  const PATH_URL = `https://identitytoolkit.googleapis.com/v1/accounts:update?key=${config.FIREBASE.apiKey}`;
   const accessToken = await getAccessToken();
 
   const opts = {
@@ -202,7 +192,7 @@ export const authUpdate = async data => {
  */
 export const get = async (collection, doc) => {
 
-  const name = `projects/${config.projectId}/databases/(default)/documents/${collection}/${doc}`;
+  const name = `projects/${config.FIREBASE.projectId}/databases/(default)/documents/${collection}/${doc}`;
   const PATH_URL = `${baseFirestore}/v1beta1/${name}`;
   const accessToken = await getAccessToken();
 
@@ -229,7 +219,7 @@ export const get = async (collection, doc) => {
  */
 export const getOutAuth = async (collection, doc) => {
 
-  const name = `projects/${config.projectId}/databases/(default)/documents/${collection}/${doc}`;
+  const name = `projects/${config.FIREBASE.projectId}/databases/(default)/documents/${collection}/${doc}`;
   const PATH_URL = `${baseFirestore}/v1beta1/${name}`;
   const headers = {'Content-Type': 'application/json', 'Accept': 'application/json'};
 
@@ -261,7 +251,7 @@ export const getOutAuth = async (collection, doc) => {
  */
 export const query = async (collection, queryOpts) => {
 
-  const name = `projects/${config.projectId}/databases/(default)/documents`;
+  const name = `projects/${config.FIREBASE.projectId}/databases/(default)/documents`;
   const PATH_URL = `${baseFirestore}/v1/${name}:runQuery`;
   const accessToken = await getAccessToken();
   const structuredQuery = { ...queryOpts, from: [{collectionId: collection}] };
@@ -291,7 +281,7 @@ export const query = async (collection, queryOpts) => {
  */
 export const list = async collection => {
 
-  const name = `projects/${config.projectId}/databases/(default)/documents/${collection}`;
+  const name = `projects/${config.FIREBASE.projectId}/databases/(default)/documents/${collection}`;
   const PATH_URL = `${baseFirestore}/v1beta1/${name}?pageSize=400`;
   const accessToken = await getAccessToken();
 
@@ -318,7 +308,7 @@ export const list = async collection => {
  */
 export const create = async (collection, doc, data) => {
 
-  const name = `projects/${config.projectId}/databases/(default)/documents/${collection}`;
+  const name = `projects/${config.FIREBASE.projectId}/databases/(default)/documents/${collection}`;
   const PATH_URL = `${baseFirestore}/v1beta1/${name}?documentId=${doc}`;
   const fields = utils.mapObj(data, toStoreFields);
   const accessToken = await getAccessToken();
@@ -342,7 +332,7 @@ export const create = async (collection, doc, data) => {
 
 export const patch = async (collection, doc, data) => {
 
-  const name = `projects/${config.projectId}/databases/(default)/documents/${collection}/${doc}`;
+  const name = `projects/${config.FIREBASE.projectId}/databases/(default)/documents/${collection}/${doc}`;
   const paths = Object.keys(data).map(key => `updateMask.fieldPaths=${key}`).join('&');
   const query = 'currentDocument.exists=true&' + paths;
   const PATH_URL = `${baseFirestore}/v1beta1/${name}?${query}`;
@@ -368,7 +358,7 @@ export const patch = async (collection, doc, data) => {
 
 export const commit = async writes => {
 
-  const PATH_URL = `${baseFirestore}/v1/projects/${config.projectId}/databases/(default)/documents:commit`;
+  const PATH_URL = `${baseFirestore}/v1/projects/${config.FIREBASE.projectId}/databases/(default)/documents:commit`;
   const accessToken = await getAccessToken();
 
   const opts = {
@@ -412,7 +402,7 @@ export const upload = async file => {
   };
 
   const QUERY = '?uploadType=multipart&name=' + utils.uuid();
-  const BASE_PATH = `${baseStorage}/v0/b/${config.storageBucket}/o`;
+  const BASE_PATH = `${baseStorage}/v0/b/${config.FIREBASE.storageBucket}/o`;
   const PATH_URL = BASE_PATH + QUERY;
   return await (await fetch(PATH_URL, opts)).json();
 };
