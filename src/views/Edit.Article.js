@@ -179,8 +179,8 @@ export default function EditArticle(props) {
     function getImageSingle() {
 
       return (
-        <SA.Block key={content.image.url}>
-          <FastImage style={SS.img} source={{uri: content.image.url}} />
+        <SA.Block key={content?.image?.url}>
+          <FastImage style={SS.img} source={{uri: content?.image?.url}} />
           <T.CS>{content.caption}</T.CS>
         </SA.Block>
       );
