@@ -34,10 +34,11 @@ const OPTS_PICKER = {
 export default function ChatPaneInfo(props) {
 
   const userState = Recoil.useRecoilValue(Atoms.userState);
-  const isOwner = props.route.params.isOwner;
   const others = props.route.params.members.filter(e => e.id !== userState.id);
   const userIds = props.route.params.members.map(member => member.id);
+  const isOwner = props.route.params.isOwner;
   const isAB = userState.id === config.ALLBRIGHT;
+  const canEdit = isOwner && isAB;
   const { channel } = H.useWatchChannel(props.route.params);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ imageUrl, setImageUrl ] = React.useState(channel?.data?.image);
@@ -50,12 +51,12 @@ export default function ChatPaneInfo(props) {
   return (
     <S.BlurWrapper>
     <BasicHeader name={'Group Information'}/>
-      {!isOwner &&
+      {!isOwner && isAB &&
       <S.InfoContainer>
-      <T.CL>You can only edit the name &amp; image for Group messages which you created.</T.CL>
+        <T.CL>You can only edit Group information for Group messages which you created.</T.CL>
       </S.InfoContainer>
-    }
-      {isOwner && <GroupInformation/>}
+      }
+      <GroupInformation/>
     </S.BlurWrapper>
   );
 
@@ -90,16 +91,16 @@ export default function ChatPaneInfo(props) {
             </S.NameButtons>
           </> }
           <T.H2 onPress={() => setIsEditingName(true)}>{channel?.data?.name || others.reduce(getOthersName, []).join(', ')}</T.H2>
-          { isAB &&
+          { canEdit &&
             <S.IconWrapper onPress={() => setIsEditingName(true)}>
               <I.Pen color={'#414143'} onPress={() => setIsEditingName(true)}/>
             </S.IconWrapper>
           }
         </S.ChannelName>
         <U.Space height={10} />
-        { isAB && <TinyButton isRound onPress={() => removeGroupData()}>Remove image &amp; name</TinyButton>}
+        { canEdit && <TinyButton isRound onPress={() => removeGroupData()}>Remove image &amp; name</TinyButton>}
         <S.MembersHeader>
-          <S.MembersTitle>Member List</S.MembersTitle>
+          <S.MembersTitle>Members</S.MembersTitle>
         </S.MembersHeader>
         <S.Users>
           <S.FlatList
@@ -168,7 +169,7 @@ export default function ChatPaneInfo(props) {
             <T.H4>{user.name}</T.H4>
             {!!desc && <T.CS>{u.trimStr(desc, 25)}</T.CS>}
           </S.UserInfoContainer>
-          { isAB && (
+          { canEdit && (
             <S.RemoveWrapper onPress={() => removeUser(user)}>
               <I.ProfileMinus color={'#414143'}/>
             </S.RemoveWrapper>
