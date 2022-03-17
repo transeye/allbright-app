@@ -4,7 +4,6 @@ import * as Recoil from 'recoil';
 import RN, { Easing } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import { createStackNavigator } from '@react-navigation/stack';
-import { useNavigation } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 
@@ -33,6 +32,7 @@ import EditArticle from './Edit.Article';
 import Messages from './Messages';
 import NewMessage from './NewMessage';
 import ChatPane from './ChatPane';
+import ChatPaneInfo from './ChatPane.Info';
 import Notifications from './Notifications';
 import Settings from './Settings';
 import Support from './Support';
@@ -59,9 +59,6 @@ import SisterMatching from './SisterMatching';
 
 
 /**
- *
- *
- *
  *  Resources:
  *  - https://reactnavigation.org/docs/nesting-navigators
  */
@@ -73,7 +70,7 @@ const NOTCH = DeviceInfo.hasNotch();
 
 
 
-export default function AppNavigator(props) {
+export default function AppNavigator() {
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const isBoarding = Recoil.useRecoilValue(Atoms.isBoarding);
 
@@ -150,6 +147,7 @@ export function PostAuthStack(props) {
       <Stack.Screen name="Messages"           component={Messages}          options={{headerShown: false}} />
       <Stack.Screen name="NewMessage"         component={NewMessage}        options={{headerShown: false}} />
       <Stack.Screen name="ChatPane"           component={ChatPane}          options={{headerShown: false}} />
+      <Stack.Screen name="ChatPane.Info"      component={ChatPaneInfo}      options={{headerShown: false}} />
       <Stack.Screen name="Notifications"      component={Notifications}     options={{headerShown: false}} />
       <Stack.Screen name="Settings"           component={Settings}          options={{headerShown: false}} />
       <Stack.Screen name="Support"            component={Support}           options={{headerShown: false}} />
@@ -181,7 +179,7 @@ export function PostAuthStack(props) {
    *  - https://javascript.plainenglish.io/personalised-navigation-transition-effects-with-react-native-fc1493a4b7a9
    *  - https://reactnavigation.org/docs/stack-navigator/#animations
    */
-  function getSubProps(props) {
+  function getSubProps() {
     return {
       initialRouteName: 'TabNavigator',
       headerMode: 'screen',
@@ -259,12 +257,12 @@ export function TabNavigator() {
       },
       screenOptions: opts => ({
         tabBarIcon: subOpts => {
-          const subProps = {width: size, height: size, color: 'rgb(158, 158, 158)'};
-          if (subOpts.focused) {subProps.color = isDark ? theme.colours.teal : theme.colours.cta;}
-          if (opts.route.name === 'Home') { subProps.width = (size + 2); subProps.height = (size + 2); }
-          if (opts.route.name === 'Connect') { subProps.width = (size + 5); subProps.height = (size + 5); }
+          const subProp = {width: size, height: size, color: 'rgb(158, 158, 158)'};
+          if (subOpts.focused) {subProp.color = isDark ? theme.colours.teal : theme.colours.cta;}
+          if (opts.route.name === 'Home') { subProp.width = (size + 2); subProp.height = (size + 2); }
+          if (opts.route.name === 'Connect') { subProp.width = (size + 5); subProp.height = (size + 5); }
           const CurrIcon = I[opts.route.name];
-          return <CurrIcon {...subProps} />;
+          return <CurrIcon {...subProp} />;
         },
       }),
     };

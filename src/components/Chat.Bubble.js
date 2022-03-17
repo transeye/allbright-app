@@ -9,8 +9,15 @@ import * as T from './Typography';
 
 export default function Bubble(props) {
 
+  const uidToHue = convertToHue(props.user.id);
+  function convertToHue(string) {
+    return string.split('').map(col => col.charCodeAt(0)).join('') % 255;
+  }
   return (
     <S.Container {...props}>
+      <S.TouchContainer onPress={() => props.onClick(props.user)}>
+            <T.XS color={`hsl(${ uidToHue }, 80%, 40%)`}>{ props.isMe ? '' : props.user.name }</T.XS>
+      </S.TouchContainer>
       <T.CM color={props.isMe ? 'white' : p => p.theme.colours.pebbleBlack}>
         {props.message || props.text}
       </T.CM>
@@ -45,4 +52,12 @@ S.Container = styled.View`
     flex-direction: column;
     padding-top: 5px;
   `}
+`;
+
+S.TouchContainer = styled.TouchableOpacity`
+display: flex;
+alignSelf: flex-start;
+flex: 1;
+width: 100%;
+border-radius: 200px;
 `;

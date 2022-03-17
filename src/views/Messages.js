@@ -1,75 +1,20 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { ActivityIndicator, Platform, FlatList } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import calendar from 'dayjs/plugin/calendar';
 import { StreamChat } from 'stream-chat';
-import dayjs from 'dayjs';
 import * as R from 'ramda';
 
 import config from '../../config';
 import * as c from '../constants';
-import * as u from '../utils/index.js';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
-import Button from '../components/Button';
 import ChatList from '../components/Chat.List';
-import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
 
 
-/**
- *
- *
-  {
-    cid: 'messaging:!members-w8lRgB4btL3VmD8OQsnlowffzijBKYThmwh2u6FAYWU',
-    isTyping: false,
-    initialized: true,
-    data: {
-      created_by: @User,
-      last_message_at: '2021-04-13T23:55:42.263287Z',
-      updated_at: '2021-04-13T23:55:42.108002Z',
-      member_count: 2,
-    },
-    state: {
-      last_message_at: '2021-04-13T23:55:42.263287Z',
-      members: {
-        1ffd9a5f2424947c629b018dd9445dc0: @Member,
-        bf8c380d4739006b5d6dd6e39d6ff48f: @Member,
-      },
-      read: {
-        1ffd9a5f2424947c629b018dd9445dc0: { last_read: '2021-04-13T23:55:42.263287Z', unread_messages: 0, user: @User },
-        bf8c380d4739006b5d6dd6e39d6ff48f: { last_read: '2021-04-13T23:55:42.263287Z', unread_messages: 1, user: @User },
-      },
-      messages: @Array<{
-        created_at: '2021-04-13T23:55:42.263287Z',
-        _created_at: '2021-04-02T08:13:24.972Z',
-        id: '8dd86d6c-e41b-49b4-ac1f-ad5d3d7b13a0',
-        text: 'Hi Allison, it would be good to connect',
-        status: 'received'
-      }>
-    }
-  }
-
-  @Member: {
-    role: 'owner' | 'member',
-    updated_at: '2021-04-13T23:55:42.11155Z',
-    user_id: '1ffd9a5f2424947c629b018dd9445dc0',
-    user: @User,
-  }
-
-  @User: {
-    id: '1ffd9a5f2424947c629b018dd9445dc0',
-    name: 'Luciana Hermida',
-    profileImageUrl: 'https://digital-production-uploads-bucket.s3.amazonaws.com/3419b964-7036-491d-928d-974a6f5a1d87',
-    online: false
-  }
- *
- *
- */
 export default function Messages(props) {
 
   const userState = Recoil.useRecoilValue(A.userState);
@@ -95,11 +40,10 @@ export default function Messages(props) {
 
   function getInnerContent() {
 
-    if (isLoading)
-      return <S.ActivityIndicator />;
+    if (isLoading) { return <S.ActivityIndicator />; }
 
 
-    if (R.isEmpty(channels))
+    if (R.isEmpty(channels)) {
       return (
         <S.InnerContainer>
           <U.Space height={20} />
@@ -107,6 +51,7 @@ export default function Messages(props) {
           <T.CM>Why you don't start a new one?</T.CM>
         </S.InnerContainer>
       );
+    }
 
 
     return (
@@ -137,10 +82,10 @@ export default function Messages(props) {
 
   async function onGetChannels() {
 
-    if (!userState?.id)  return;
+    if (!userState?.id) { return; }
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
-    if (!client._user) await client.connectUser({id: userState.id}, token);
+    if (!client._user) { await client.connectUser({id: userState.id}, token); }
     const hasOneMessage = { last_message_at: { '$gt': '1970-01-01T00:00:00Z' }};
     const hasMe = { type: 'messaging', members: { '$in': [userState.id] }};
     const filter = { '$and': [ hasOneMessage, hasMe ]};

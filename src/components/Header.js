@@ -31,7 +31,7 @@ export default function Header(props) {
         <S.MenuContainer>
           <Badge.Messages>
             <S.IconWrapper onPress={() => navigation.push('Messages')}>
-              <I.Inbox width={25} height={25} />
+              <I.Plane width={18} height={18} color={'rgb(0, 0, 0)'}/>
             </S.IconWrapper>
           </Badge.Messages>
           <Badge.Notifications>
@@ -53,10 +53,10 @@ export default function Header(props) {
 
   function getCurrentName() {
 
-    if (myTabName === 'Connect') return <T.H2>Connect</T.H2>;
-    if (myTabName === 'Academy') return <T.H2>Academy</T.H2>;
-    if (myTabName === 'Events') return <T.H2>Events</T.H2>;
-    if (myTabName === 'Edit') return <I.EditLogo />;
+    if (myTabName === 'Connect') { return <T.H2>Connect</T.H2>; }
+    if (myTabName === 'Academy') { return <T.H2>Academy</T.H2>; }
+    if (myTabName === 'Events') { return <T.H2>Events</T.H2>; }
+    if (myTabName === 'Edit') { return <I.EditLogo />; }
     return <I.Logo width={136} />;
   }
 }
@@ -110,7 +110,7 @@ export function getHeader(opts) {
 const S = {};
 
 S.Container = styled.View`
-  padding-top: ${p => DeviceInfo.hasNotch() ? 55 : 25}px;
+  padding-top: ${() => DeviceInfo.hasNotch() ? 55 : 25}px;
   padding-bottom: 10px;
   width: 100%;
   z-index: 1;

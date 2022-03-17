@@ -96,7 +96,7 @@ export function useGetInfoUsers(ids) {
 
   function onSearch(name) {
 
-    if (!name) return setSubUsers(undefined);
+    if (!name || typeof name !== 'string') return setSubUsers(undefined);
     const data = searcher.search(name, {returnMatchData: true});
     setTimeout(() => setSubUsers(data.map(elm => elm.item)), 10);
   }
@@ -159,12 +159,16 @@ export function useWatchChannel(opts) {
     channel.on('typing.start', onTypingStart);
     channel.on('typing.stop', onTypingStop);
     channel.on('message.new', onNewMessage);
+    channel.on('member.removed', onUpdateChannel);
+    channel.on('channel.updated', onUpdateChannel);
 
     return () => {
       client.off('user.presence.changed', onPresence);
       channel.off('typing.start', onTypingStart);
       channel.off('typing.stop', onTypingStop);
       channel.off('message.new', onNewMessage);
+      channel.off('member.removed', onUpdateChannel);
+      channel.off('channel.updated', onUpdateChannel);
     };
 
 
@@ -182,6 +186,16 @@ export function useWatchChannel(opts) {
     if (user.last_active) return setOnlineStatus(dayjs(user.last_active).calendar(null, TIME_ONLINE));
     if (user.updated_at) return setOnlineStatus(dayjs(user.updated_at).calendar(null, TIME_ONLINE));
     setOnlineStatus(dayjs(user.created_at).calendar(null, TIME_ONLINE));
+  }
+
+  async function onUpdateChannel(evt) {
+
+    const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+    const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
+    if (!client._user) await client.connectUser({id: userState.id}, token);
+    const currIds = R.uniq(R.pluck('id', [...opts.members, userState]));
+    const currChannel = client.channel('messaging', {members: currIds});
+    return setChannel(currChannel);
   }
 
 

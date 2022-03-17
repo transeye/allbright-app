@@ -1,31 +1,23 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { StyleSheet, Platform, FlatList } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { FlatList } from 'react-native';
 import FastImage from 'react-native-fast-image';
+import * as Nav from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import { BlurView } from 'expo-blur';
 import calendar from 'dayjs/plugin/calendar';
 import dayjs from 'dayjs';
-import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
 
-import config from '../../config';
-import * as c from '../constants';
-import * as u from '../utils';
 import * as H from '../utils/hooks';
-import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import * as Atoms from '../atoms';
-import Button from '../components/Button';
 import ImageInitials from '../components/ImageInitials';
-import ImageWhite from '../assets/images/chat-pane.bright.png';
-import ImageDark from '../assets/images/chat-pane.dark.png';
-import * as Theme from '../components/Theme';
 import Bubble from '../components/Chat.Bubble';
+import config from '../../config';
 
 
 
@@ -48,11 +40,17 @@ const NOTCH = DeviceInfo.hasNotch();
 
 
 export default function ChatPane(props) {
+  const nav = Nav.useNavigation();
 
+  const chosenProps = props.route.params;
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const { channel, messages, isTyping, onlineStatus } = H.useWatchChannel(props.route.params);
-  const others = props.route.params.members.filter(e => e.id !== userState.id);
+  const others = chosenProps.members.filter(e => e.id !== userState.id);
   const withDivider = React.useMemo(insertTimeDivider, [messages]);
+  const [ channelInfo, setChannelInfo ] = React.useState(channel);
+  const isAB = userState.id !== config.ALLBRIGHT;
+  const isOwner = channelInfo?.state?.membership?.role === 'owner';
+  React.useEffect(() => setChannelInfo(channel), [channel]);
 
   return (
     <S.BlurWrapper>
@@ -63,12 +61,9 @@ export default function ChatPane(props) {
         <S.ImageWrapper>
           {maybeImageGroup()}
         </S.ImageWrapper>
-        <S.InfoContainer onPress={onPressProfile}>
-          <T.B4>{others?.reduce(getOthersName, []).join(', ')}</T.B4>
-          <T.CS opacity={0.7}>
-            {isTyping ? 'typing...' : onlineStatus}
-          </T.CS>
-        </S.InfoContainer>
+        <S.InfoContainerTouchable onPress={onPressProfile}>
+          <ChannelInfo/>
+        </S.InfoContainerTouchable>
       </S.HeaderContainer>
       <S.AvoidingContainer>
         <FlatList
@@ -78,44 +73,55 @@ export default function ChatPane(props) {
           contentContainerStyle={{paddingHorizontal: 15}}
           inverted={true}
         />
-        <ChatInput channel={channel} />
+        <ChatInput channel={channelInfo} />
       </S.AvoidingContainer>
     </S.BlurWrapper>
   );
 
+  function ChannelInfo() {
 
-  function onPressProfile() {
-
-    const { members } = props.route.params;
-    if (others.length > 1) return;
-    props.navigation.navigate('Profile', others[0]);
+    return (
+    <>
+      <T.B4>{channelInfo?.data?.name || chosenProps.name || others?.reduce(getOthersName, []).join(', ')}</T.B4>
+      <T.CS opacity={0.7}>
+        {isTyping ? 'typing...' : onlineStatus}
+      </T.CS>
+    </>
+    );
   }
 
 
-  function getMessageItem(currElm, idx) {
+  function onPressProfile() {
+    const owner = {isOwner: isOwner};
+
+    if (others.length <= 1) props.navigation.navigate('Profile', others[0]);
+    else props.navigation.navigate('ChatPane.Info', {...owner, ...props.route.params});
+  }
+
+
+  function getMessageItem(currElm) {
 
     const elm = currElm.item;
-    if (elm._type === 'divider')
+    if (elm._type === 'divider'){
       return (
         <S.TimeDividerContainer>
           <T.XS>{elm.time.toUpperCase()}</T.XS>
         </S.TimeDividerContainer>
       );
+    }
 
-
-    return <Bubble {...elm} />;
+      return <Bubble isGroup={others?.length > 1} onClick={(e)=> nav.navigate('Profile', e)} {...elm} />;
   }
 
 
   function insertTimeDivider() {
 
-    if (!messages) return;
+    if (!messages) { return; }
     return [...messages].reverse().reduce(byTimeDivider, []);
 
 
     function byTimeDivider(acc, elm, idx, self) {
 
-      const isOnlyOneMessage = (self.length === 1);
       const isFirstFromBottom = (idx === 0);
       const isLastFromBottom = (idx === (self.length - 1));
       const prevElm = acc[acc.length - 1];
@@ -153,16 +159,17 @@ export default function ChatPane(props) {
 
   function getOthersName(acc, elm, idx, self) {
 
-    if (self.length === 1) return [elm.name ?? 'undefined'];
+    if (self.length === 1) { return [elm.name ?? 'undefined']; }
     return acc.concat(elm.firstName);
   }
 
 
   function maybeImageGroup() {
-
-    if (others?.length > 1) return <I.Group width={40} height={40} />;
+    if (channelInfo?.data?.image) { return <S.FastImage source={{uri: channelInfo?.data?.image}} />; }
+    if (chosenProps.image) { return <S.FastImage source={{uri: chosenProps.image}} />; }
+    if (others?.length > 1) { return <I.Group width={40} height={40} />; }
     const [ other = {} ] = others ?? [];
-    const subProps = { onPress: onPressProfile, size: 'mid', ...other };
+    const subProps = { size: 'mid', ...other };
     return <ImageInitials {...subProps} />;
   }
 }
@@ -211,21 +218,6 @@ function ChatInput(props) {
   }
 }
 
-
-
-const SS = StyleSheet.create({
-  background: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    opacity: 0.4,
-  },
-});
-
-
-
 const S = {};
 
 S.BlurWrapper = styled(BlurView).attrs(p => ({
@@ -235,15 +227,22 @@ S.BlurWrapper = styled(BlurView).attrs(p => ({
   flex: 1;
 `;
 
-S.AvoidingContainer = styled.KeyboardAvoidingView.attrs(props => ({
+S.AvoidingContainer = styled.KeyboardAvoidingView.attrs(() => ({
   keyboardVerticalOffset: NOTCH ? -25 : 0,
-  // behavior: Platform.OS === 'ios' ? 'padding' : 'height',
   contentContainerStyle: [{ flex: 1 }],
   behavior: 'position',
 }))`
   flex: 1;
   position: relative;
   background: ${p => p.theme.bg.zero};
+`;
+
+S.FastImage = styled(FastImage).attrs(() => ({
+  resizeMode: 'cover',
+}))`
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
 `;
 
 S.HeaderContainer = styled.View`
@@ -265,6 +264,7 @@ S.BackWrapper = styled.TouchableOpacity`
   justify-content: flex-start;
   align-items: center;
   padding-left: 5px;
+  padding-vertical: 6px;
 `;
 
 S.ImageWrapper = styled.View`
@@ -277,11 +277,15 @@ S.ImageWrapper = styled.View`
   align-items: center;
 `;
 
-S.InfoContainer = styled.TouchableOpacity`
+S.InfoContainerTouchable = styled.TouchableOpacity`
   margin-left: 10px;
 `;
 
-S.MessagesContainer = styled.ScrollView.attrs(p => ({
+S.InfoContainer = styled.View`
+  margin-left: 10px;
+`;
+
+S.MessagesContainer = styled.ScrollView.attrs(() => ({
   contentContainerStyle: [{
     flexDirection: 'column-reverse',
     justifyContent: 'flex-start',
