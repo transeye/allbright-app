@@ -94,7 +94,11 @@ export default function Event(props) {
   React.useEffect(() => { getUsers(); }, [event]);
   React.useEffect(() => { getVideoRaw(); }, []);
 
-  if (!event) {return null;}
+  const isExclusive = !!event?.exclusiveGroups?.length;
+  const userHasAccess = event?.exclusiveGroups?.some(groupId => userState?.groups?.includes(groupId));
+  const isIncluded = !isExclusive || userHasAccess;
+
+  if (!event || !isIncluded) {return null;}
 
   const isPhysical = event.isDigitalOrPhysical === 'PHYSICAL EVENT';
   const isFreeForThisMember = event.isFreeForMember && userState.isPaid;

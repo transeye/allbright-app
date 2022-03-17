@@ -131,6 +131,10 @@ export default function Events(props) {
 
   function getEvent(props, index) {
 
+    const isExclusive = !!props.exclusiveGroups?.length;
+    const userHasAccess = props.exclusiveGroups?.some(group => userState.groups?.includes(group));
+    if (isExclusive && !userHasAccess) return null;
+
     const showLock = !isAvailableToMe(props);
 
     const subProps = {
@@ -148,8 +152,8 @@ export default function Events(props) {
 
     switch (props.memberAccess) {
       case 'REGISTERED': return true;
-      case 'CLUB': return !!userState.isClub;
-      default: return !!userState.isPaid;
+      case 'CLUB': return userState.isClub;
+      default: return userState.isPaid;
     }
   }
 }
