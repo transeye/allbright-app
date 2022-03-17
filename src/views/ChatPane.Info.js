@@ -90,8 +90,8 @@ export default function ChatPaneInfo(props) {
               </S.Button>
             </S.NameButtons>
           </> }
-          <T.H2 onPress={() => setIsEditingName(true)}>{channel?.data?.name || others.reduce(getOthersName, []).join(', ')}</T.H2>
-          { canEdit &&
+          { !isEditingName && <T.H2 onPress={() => setIsEditingName(true)}>{channel?.data?.name || others.reduce(getOthersName, []).join(', ')}</T.H2> }
+          { canEdit && !isEditingName &&
             <S.IconWrapper onPress={() => setIsEditingName(true)}>
               <I.Pen color={'#414143'} onPress={() => setIsEditingName(true)}/>
             </S.IconWrapper>
@@ -248,7 +248,8 @@ S.BlurWrapper = styled(BlurView).attrs(p => ({
 `;
 
 S.FlatList = styled.FlatList.attrs(() => ({
-  showsVerticalScrollIndicator: false,
+  showsVerticalScrollIndicator: true,
+  scrollEnabled: true,
   contentContainerStyle: [{
     paddingTop: 10,
     paddingBottom: 20,
@@ -348,6 +349,7 @@ S.UserInfoContainer = styled.View`
 S.ChannelName = styled.View`
   display: flex;
   flex-direction: row;
+  max-width: 80%;
 `;
 
 S.ChatNameInput = styled.TextInput`
