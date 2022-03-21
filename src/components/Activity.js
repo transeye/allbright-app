@@ -5,8 +5,8 @@ import { StyleSheet, Dimensions } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
+import YoutubePlayer from "react-native-youtube-iframe";
 
-import * as h from '../utils/hooks';
 import * as s from '../utils/stream';
 import * as A from '../atoms';
 import * as U from './Utils';
@@ -16,6 +16,7 @@ import Image from './Image';
 import ActivityHeader from './ActivityHeader';
 import ActivityComment from './ActivityComment';
 import RichText from './RichText';
+import { Vimeo } from 'react-native-vimeo-iframe';
 
 
 const {width: WIDTH} = Dimensions.get('window');
@@ -43,6 +44,7 @@ export default function Activity(props) {
         <RichText {...activity} />
         <U.Space height={10} />
         {urls && getImages()}
+        {props.video && getVideoContent(props.video)}    
         <U.Space height={10} />
         <S.ActionContainer isShort={props.isShort}>
           <S.IconWrapper onPress={onPressLike}>
@@ -92,6 +94,29 @@ export default function Activity(props) {
         </React.Fragment>
       );
 
+
+    return null;
+  }
+
+
+  function getVideoContent(video) {
+
+    if (video.platform === 'youtube') return (
+      <S.VideoPreviewContainer>
+        <YoutubePlayer
+          height={300}
+          videoId={video.id}
+        />
+      </S.VideoPreviewContainer>
+    );
+
+    if (video.platform === 'vimeo') return (
+      <S.VideoPreviewContainer>
+        <Vimeo
+          videoId={video.id}
+        />
+      </S.VideoPreviewContainer>
+    )
 
     return null;
   }
@@ -206,6 +231,11 @@ S.View = styled.View`
   display: flex;
   flex-direction: row;
   align-items: center;
+`;
+
+S.VideoPreviewContainer = styled.View`
+  height: 240px;
+  width: 101%;
 `;
 
 S.ActionContainer = styled.View`
