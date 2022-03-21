@@ -9,6 +9,7 @@ import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import * as firebase from '../utils/firebase';
 import EventCard from '../components/Event.Card';
+import PromoBanner from '../components/PromoBanner';
 
 
 
@@ -35,6 +36,7 @@ export default function Events(props) {
 
   return (
     <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
+      <PromoBanner/>
       <S.SearchContainer>
         <S.SearchInput onChangeText={onChangeText} value={searchText} />
         {!!searchText && (

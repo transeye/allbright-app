@@ -9,7 +9,7 @@ import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
 import * as Atoms from '../atoms';
-
+import PromoBanner from '../components/PromoBanner';
 
 /**
  *
@@ -33,6 +33,7 @@ export default function Groups(props) {
 
   return (
     <S.Container>
+      <PromoBanner/>
       {hasGroups && (
         <React.Fragment>
           <U.Space height={15} />

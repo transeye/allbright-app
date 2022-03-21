@@ -15,7 +15,7 @@ import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
 import Button, { TinyButton } from '../components/Button';
 import CourseCard from '../components/Course.Card';
-
+import PromoBanner from '../components/PromoBanner';
 
 const NOTCH = DeviceInfo.hasNotch();
 
@@ -61,6 +61,7 @@ export default function Courses(props) {
   return (
     <S.Container>
       <S.ScrollView>
+      <PromoBanner/>
         {getInnerContent()}
       </S.ScrollView>
       <S.Button onPress={() => setIsOpen(true)}>

@@ -18,6 +18,7 @@ import * as T from '../components/Typography';
 import {BasicHeader} from '../components/Header';
 import Button from '../components/Button';
 import * as theme from '../components/Theme';
+import PromoBanner from '../components/PromoBanner';
 
 const MONEY_CATEGORIES = [
   'Investing',
@@ -45,6 +46,7 @@ export default function EditArticle(props) {
     <S.Container>
       <BasicHeader {...props} name={u.trimStr(params.title, 25)} />
       <S.Article ref={pageRef}>
+      <PromoBanner/>
         <S.Info>
           <SA.Row>
             <T.C>{topic}</T.C>

@@ -20,8 +20,7 @@ import ConnectButton from '../components/ConnectButton';
 import ImageInitials from '../components/ImageInitials';
 import SisterBanner from '../components/SisterBanner';
 import * as Cards from '../components/Cards';
-
-
+import PromoBanner from '../components/PromoBanner';
 
 export default function Connect(props) {
 
@@ -39,6 +38,7 @@ export default function Connect(props) {
         onRefresh={onRefresh}
       />
     }>
+      <PromoBanner/>
       <S.SearchContainer>
         <S.SearchInput onChangeText={onChangeText} value={searchText} />
         {!!searchText && (

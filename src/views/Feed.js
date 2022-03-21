@@ -10,6 +10,7 @@ import PrivacyModal from '../components/PrivacyModal';
 import { Placeholders } from '../components/ActivityLoading';
 import Activity from '../components/Activity';
 import ToDoCheckList from '../components/ToDoCheckList';
+import PromoBanner from '../components/PromoBanner';
 
 
 
@@ -50,6 +51,7 @@ export default function Feed() {
       <S.Header>
         <ToDoCheckList />
         <U.Space height={5} />
+        <PromoBanner/>
         <WhatsYourMind toFeed={'public:base'} />
         <U.Space height={5} />
       </S.Header>

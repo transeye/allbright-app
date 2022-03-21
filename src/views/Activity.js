@@ -14,6 +14,7 @@ import { TinyButton } from '../components/Button';
 import { BasicHeader } from '../components/Header';
 import Activity from '../components/Activity';
 import ActivityLoading from '../components/ActivityLoading';
+import PromoBanner from '../components/PromoBanner';
 
 
 
@@ -33,6 +34,7 @@ export default function ActivityPage(props) {
   return (
     <S.SuperContainer>
       <BasicHeader name={'Post'} />
+      <PromoBanner />
       <S.ScrollView>
         {getInnerContent()}
       </S.ScrollView>
