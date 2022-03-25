@@ -28,11 +28,16 @@ export default function ConnectList(props) {
   const [ offset, setOffset ] = React.useState(0);
   const { ids, total } = React.useMemo(getPage, [connIds, offset]);
   React.useEffect(() => { getIdsData(); }, [ids]);
-  const name = `${params.type === 'PENDING' ? 'Pending' : 'My'} Connections (${total})`;
+  let name = 'My connections';
+  if (params.type === 'PENDING_TO_ME') {
+    name = 'Received connections';
+  } else if (params.type === 'PENDING_FROM_ME') {
+    name = 'Sent connections';
+  }
 
   return (
     <S.Container>
-      <BasicHeader name={name} {...props} />
+      <BasicHeader name={`${name} (${total})`} {...props} />
       <FlatList
         renderItem={e => <Cards.List {...e.item} />}
         keyExtractor={e => e.id}
@@ -44,7 +49,15 @@ export default function ConnectList(props) {
 
   function getPage() {
 
-    const currIds = u.filterToArray(connIds, (key, elm) => elm.state === params.type);
+    const currIds = u.filterToArray(connIds, (key, elm) => {
+      if (params.type === 'PENDING_TO_ME') {
+        return elm.state === 'PENDING' && !elm.isMe;
+      } else if (params.type === 'PENDING_FROM_ME') {
+        return elm.state === 'PENDING' && elm.isMe;
+      } else {
+        return elm.state === params.type;
+      }
+    });
     const currIdsSort = currIds.sort(elm => elm.isMe === false ? -1 : 1);
     return { ids: currIdsSort.slice(offset, offset + 50), total: currIds.length };
   }

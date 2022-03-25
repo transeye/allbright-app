@@ -12,26 +12,32 @@ import * as f from '../utils/firebase';
 import * as A from '../atoms';
 import * as I from './Icons';
 import * as T from './Typography';
-import Button from './Button';
+import Button, { TinyButton } from '../components/Button';
 
 
 
 export default function ConnectButton(props) {
-
   const nav = Navi.useNavigation();
   const userState = Recoil.useRecoilValue(A.userState);
   const [ connIds = {}, setConnIds ] = Recoil.useRecoilState(A.connIds);
   const [ isLoading, setIsLoading ] = React.useState(false);
 
-  if (props.id === config.ALLBRIGHT) return onMessage();
-  if (!connIds[props.id]) return onNoConnection();
-  const { state, isMe } = connIds[props.id];
-  if (state === 'PENDING') return isMe ? onPending() : onAccept();
-  if (state === 'ACCEPTED') return onMessage();
+  if (props.id === config.ALLBRIGHT) {return renderMessage();}
+  if (!connIds[props.id]) {return renderConnect();}
+
+  const { state, substate, isMe } = connIds[props.id];
+
+  if (state === 'CANCELLED' || state === 'PENDING' && substate === 'IGNORED') {return renderConnect(); }
+  if (state === 'PENDING') {return isMe ? renderRequested() : renderPending();}
+  if (state === 'ACCEPTED') {return renderMessage();}
   return null;
 
 
-  function onNoConnection() {
+  function renderConnect() {
+
+    if (props.isOnList) {
+      return <TinyButton isLoading={isLoading} onPress={onAskConnect}><I.Profile /></TinyButton>;
+    }
 
     return (
       <S.Button isLoading={isLoading} onPress={onAskConnect} {...props}>
@@ -46,20 +52,32 @@ export default function ConnectButton(props) {
 
   async function onAskConnect() {
 
-    const payload = {
-      id: u.getRandomStr(28),
-      createdAt: dayjs().unix(),
-      receiverId: props.id,
-      requesterId: userState.id,
-      state: 'PENDING',
-    };
+
 
     setIsLoading(true); await u.pause(1000);
     try {
-      await f.create('connections', payload.id, payload);
-      const newConn = { isMe: true, state: 'PENDING', id: payload.id };
-      const nextConnsIds = { ...connIds, [props.id]: newConn };
-      setConnIds(nextConnsIds);
+
+      if (!connIds[props.id]) {
+        const payload = {
+          id: u.getRandomStr(28),
+          createdAt: dayjs().unix(),
+          receiverId: props.id,
+          requesterId: userState.id,
+          state: 'PENDING',
+        };
+
+        await f.create('connections', payload.id, payload);
+        const newConn = { isMe: true, state: 'PENDING', id: payload.id };
+        const nextConnsIds = { ...connIds, [props.id]: newConn };
+        setConnIds(nextConnsIds);
+
+      } else {
+        await f.patch('connections', connIds[props.id].id, {state: 'PENDING'});
+        const nextConnsIds = {...connIds};
+        nextConnsIds[props.id] = { id: connIds[props.id].id, state: 'PENDING', isMe: true  };
+        setConnIds(nextConnsIds);
+      }
+
 
       await analytics().logEvent('Connect', {
         action: 'Request to Connect',
@@ -72,23 +90,42 @@ export default function ConnectButton(props) {
   }
 
 
-  function onPending() {
+  function renderRequested() {
 
     return (
-      <S.Pending {...props}>
-        <T.C color={'white'}>Requested</T.C>
-      </S.Pending>
-    );
+      <S.Button isTertiary isLoading={isLoading} onPress={onRemoveRequest} style={props.style} >
+        Remove request
+      </S.Button>
+     );
   }
 
 
-  function onAccept() {
+  function renderPending() {
+
+    if (props.isShort || props.isOnList) {
+      return (
+        <S.Buttons>
+          <S.CircleButton isTertiary isLoading={isLoading} onPress={onRejectConnect} {...props}>
+            <I.Cross />
+          </S.CircleButton>
+          <S.CircleButton isLoading={isLoading} onPress={onAcceptConnect} {...props}>
+            <I.Tick color="white" />
+          </S.CircleButton>
+        </S.Buttons>
+      );
+    }
 
     return (
-      <S.Button isLoading={isLoading} onPress={onAcceptConnect} {...props}>
-        <T.C color={'white'}>Accept</T.C>
-      </S.Button>
-    );
+      <>
+        <S.Button isTertiary isLoading={isLoading} onPress={onRejectConnect}{...props}>
+          Reject
+        </S.Button>
+        <S.Button isLoading={isLoading} onPress={onAcceptConnect} {...props}>
+          Accept
+        </S.Button>
+     </>
+     );
+
   }
 
 
@@ -99,20 +136,55 @@ export default function ConnectButton(props) {
     try {
       await f.patch('connections', currConn.id, {state: 'ACCEPTED'});
       const nextConnsIds = { ...connIds, [props.id]: currConn };
+      setConnIds(nextConnsIds);
+      setIsLoading(false);
 
       await analytics().logEvent('Connect', {
         action: 'Accept Connection',
       });
+    } catch (err) {
+      Sentry.captureException(err);
+    }
+  }
 
+  async function onRejectConnect() {
+    setIsLoading(true); await u.pause(1000);
+    const currConn = {...connIds[props.id], state: 'REJECTED'};
+    try {
+      await f.patch('connections', currConn.id, {state: 'REJECTED'});
+      const nextConnsIds = { ...connIds, [props.id]: currConn };
       setConnIds(nextConnsIds);
       setIsLoading(false);
+
+      await analytics().logEvent('Connect', {
+        action: 'Reject Connection',
+      });
+
+    } catch (err) {
+      Sentry.captureException(err);
+    }
+  }
+
+  async function onRemoveRequest() {
+    setIsLoading(true); await u.pause(1000);
+    const currConn = {...connIds[props.id], state: 'CANCELLED'};
+    try {
+      await f.patch('connections', currConn.id, {state: 'CANCELLED'});
+      const nextConnsIds = { ...connIds, [props.id]: { ...connIds[props.id], substate: 'IGNORED' } };
+      setConnIds(nextConnsIds);
+      setIsLoading(false);
+
+      await analytics().logEvent('Connect', {
+        action: 'Remove Connection Request',
+      });
+
     } catch (err) {
       Sentry.captureException(err);
     }
   }
 
 
-  function onMessage() {
+  function renderMessage() {
 
     return (
       <S.Message isLoading={isLoading} onPress={onGoChatPane} {...props}>
@@ -150,6 +222,17 @@ const S = {};
 S.Button = styled(Button)`
   height: 35px;
   width: 130px;
+`;
+
+S.Buttons = styled.View`
+  display: flex;
+  flex-direction: row;
+`;
+
+S.CircleButton = styled(Button)`
+  height: 35px;
+  width: 35px;
+  margin: 0 10px;
 `;
 
 S.Pending = styled(S.Button)`

@@ -26,7 +26,7 @@ export default function Sister(props) {
         {getSomeJob()}
       </T.C>
       <U.Space height={25} />
-      <S.ConnectButton id={props.id} />
+      <S.ConnectButton id={props.id} isShort />
     </S.Container>
   );
 

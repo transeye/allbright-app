@@ -54,12 +54,13 @@ export default function Connect(props) {
 
   function getInnerContent() {
 
-    if (isLoading) return <S.ActivityIndicator />;
-    if (searchText) return searchRes?.map(getSearchRes);
+    if (isLoading) {return <S.ActivityIndicator />;}
+    if (searchText) {return searchRes?.map(getSearchRes);}
 
     return (
       <SC.ScrollView>
-        <SectionPending />
+        <SectionPending fromMe={false} />
+        <SectionPending fromMe={true} />
         <SisterBanner />
         <SectionRecommend />
         <SectionAccept />
@@ -78,7 +79,7 @@ export default function Connect(props) {
 
   function onSearchChange() {
 
-    if (!searchText || searchText.length < 3) return;
+    if (!searchText || searchText.length < 3) {return;}
     setIsLoading(true);
     const id = setTimeout(async () => {
       const data = await (await fetch(`${config.BASE_PATH}/api/search/users`, {
@@ -112,20 +113,22 @@ export default function Connect(props) {
 
 
 
-export function SectionPending() {
+export function SectionPending(props) {
+
+  const fromMe = props.fromMe;
 
   const nav = Navi.useNavigation();
   const connIds = Recoil.useRecoilValue(A.connIds);
   const { ids, total } = React.useMemo(getBestOnes, [connIds]);
   const [ users, setUsers ] = React.useState([]);
   React.useEffect(() => { getIdsData(); }, [ids]);
-  const onSeeAll = () => nav.push('Connect.List', {type: 'PENDING'});
-  if (!total) return null;
+  const onSeeAll = () => nav.push('Connect.List', {type: `PENDING_${fromMe ? 'FROM_ME' : 'TO_ME'}`});
+  if (!total) {return null;}
 
   return (
     <React.Fragment>
       <SC.RowContainer>
-        <T.H4>Pending Connections ({total})</T.H4>
+        <T.H4>{ fromMe ? `Sent connections (${total})` : `Received connections (${total})`}</T.H4>
         <TinyButton onPress={onSeeAll}>
           See all
         </TinyButton>
@@ -139,22 +142,25 @@ export function SectionPending() {
 
   function getBestOnes() {
 
-    if (!connIds) return {};
-    const currIds = u.filterToArray(connIds, (key, elm) => elm.state === 'PENDING');
-    const currIdsSort = currIds.sort(elm => elm.isMe === false ? -1 : 1);
-    return { ids: currIdsSort.slice(0, 5), total: currIds.length };
+    if (!connIds) {return {};}
+
+    const currIds = u.filterToArray(connIds, (key, elm) =>  
+       fromMe ? elm.state === 'PENDING' && elm.isMe : elm.state === 'PENDING' && !elm.isMe 
+    );
+
+    return { ids: currIds.slice(0, 5), total: currIds.length };
   }
 
 
   function getSideScrollContent() {
-    if (users.length > 0) return users.map(getPendingCard);
+    if (users.length > 0) {return users.map(getPendingCard);}
     return Array(4).fill().map((e, i) => <Cards.Blur key={i} />);
   }
 
 
   async function getIdsData() {
 
-    if (!ids) return; // still loading
+    if (!ids) {return;} // still loading
     const currIds = R.pluck('key', ids);
     const usersIds = users.map(elm => elm.user.id);
     const hasAlreadySubset = R.all(id => usersIds.includes(id), currIds);
@@ -195,7 +201,7 @@ export function SectionRecommend() {
   return (
     <React.Fragment>
       <SC.RowContainer>
-        <T.H4>Recommended Connections</T.H4>
+        <T.H4>Recommended connections</T.H4>
         <TinyButton onPress={onClickSeeAllRecommended}>
           {userState.isPaid ? 'SEE ALL' : 'GET ACCESS'}
         </TinyButton>
@@ -209,14 +215,16 @@ export function SectionRecommend() {
 
   function getSideScrollContent() {
 
-    if (userState.isPaid)
-      return sisters?.filter(byNoConn).slice(0, 10).map(elm => (
-        <Cards.Sister key={elm.id} {...elm} />
-      ));
-     else
-      return Array(4).fill().map((_, idx) => (
-        <Cards.Blur key={idx} idx={idx} />
-      ));
+    if (userState.isPaid) {
+      return sisters
+        ?.filter(byNoConn)
+        .slice(0, 10)
+        .map((elm) => <Cards.Sister key={elm.id} {...elm} />);
+    } else {
+      return Array(4)
+        .fill()
+        .map((_, idx) => <Cards.Blur key={idx} idx={idx} />);
+    }
 
   }
 
@@ -227,17 +235,17 @@ export function SectionRecommend() {
 
 
   function onClickSeeAllRecommended() {
-    if (userState.isPaid) return nav.navigate('SisterMatching');
+    if (userState.isPaid) {return nav.navigate('SisterMatching');}
     nav.navigate('Subscribe');
   }
 
 
   async function getRecommended() {
 
-    if (!userState.isPaid) return null;
+    if (!userState.isPaid) {return null;}
     try {
       const maybeSisters = await AsyncStorage.getItem(c.CACHE_SISTER);
-      if (maybeSisters) return setSisters(JSON.parse(maybeSisters).filter(byAlreadyInConns));
+      if (maybeSisters) {return setSisters(JSON.parse(maybeSisters).filter(byAlreadyInConns));}
       const data = await (await fetch(`${config.BASE_PATH}/api/users.get-recommended`, { headers: { authorization: `Bearer ${await f.getAccessToken()}` } })).json();
       setSisters(data.filter(byAlreadyInConns));
       await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
@@ -261,12 +269,12 @@ export function SectionAccept(props) {
   const { ids, total } = React.useMemo(getPagination, [connIds]);
   React.useEffect(() => { getIdsData(); }, [ids]);
   const onSeeAll = () => nav.push('Connect.List', {type: 'ACCEPTED'});
-  if (!total) return null;
+  if (!total) {return null;}
 
   return (
     <React.Fragment>
       <SC.RowContainer>
-        <T.H4>My Connections ({total})</T.H4>
+        <T.H4>My connections ({total})</T.H4>
         <TinyButton onPress={onSeeAll}>
           See all
         </TinyButton>
@@ -280,7 +288,7 @@ export function SectionAccept(props) {
 
   function getPagination() {
 
-    if (!connIds) return {};
+    if (!connIds) {return {};}
     const currIds = u.filterToArray(connIds, (key, elm) => elm?.state === 'ACCEPTED');
     return { ids: currIds?.slice(0, 20), total: currIds?.length };
   }
@@ -288,7 +296,7 @@ export function SectionAccept(props) {
 
   async function getIdsData() {
 
-    if (!ids) return; // still loading
+    if (!ids) {return;} // still loading
     const currIds = R.pluck('key', ids);
     const opts = {
       method: 'POST',
