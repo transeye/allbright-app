@@ -735,8 +735,9 @@
 				ENABLE_BITCODE = NO;
 				HEADER_SEARCH_PATHS = "$(inherited)";
 				INFOPLIST_FILE = TestyTest/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.1;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 11.1.7;
+				MARKETING_VERSION = 11.1.8;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -763,8 +764,9 @@
 				DEVELOPMENT_TEAM = 942W94A2GU;
 				HEADER_SEARCH_PATHS = "$(inherited)";
 				INFOPLIST_FILE = TestyTest/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.1;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 11.1.7;
+				MARKETING_VERSION = 11.1.8;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
