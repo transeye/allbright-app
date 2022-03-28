@@ -13,6 +13,8 @@ target 'TestyTest' do
 
   pod 'CodePush', :path => '../node_modules/react-native-code-push'
 
+  pod 'react-native-webview', :path => '../node_modules/react-native-webview'
+
   target 'TestyTestTests' do
     inherit! :complete
     # Pods for testing
