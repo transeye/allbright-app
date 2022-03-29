@@ -11,8 +11,8 @@ import MoreText from './MoreText';
 
 export default function RichText(props) {
 
-  const navigation = useNavigation();
-  if (!props.editorContent) return getVersionPrev();
+  const nav = useNavigation();
+  if (!props.editorContent) {return getVersionPrev();}
 
   return (
     <MoreText numberOfLines={5}>
@@ -34,7 +34,7 @@ export default function RichText(props) {
   function getBlock(block) {
 
     const hasEntity = !R.isEmpty(block.entityRanges);
-    if (hasEntity) return getMaybeEntities(block);
+    if (hasEntity) {return getMaybeEntities(block);}
 
     return (
       <T.CMX key={block.key}>
@@ -89,12 +89,12 @@ export default function RichText(props) {
     function toEntity(elm, idx) {
 
       const myKey = props.id + '_' + currKey + '_' + idx;
-      if (elm.type === 'plain') return <T.CMX key={myKey} color={p => p.theme.txt.primo}>{elm.text}</T.CMX>;
-      if (elm.type === 'mention') return <T.CMX key={myKey} onPress={onPress} style={{color: 'rgb(46, 137, 255)'}}>{elm.text}</T.CMX>;
+      if (elm.type === 'plain') {return <T.CMX key={myKey} color={p => p.theme.txt.primo}>{elm.text}</T.CMX>;}
+      if (elm.type === 'mention') {return <T.CMX key={myKey} onPress={onMentionPress} style={{color: 'rgb(46, 137, 255)'}}>{elm.text}</T.CMX>;}
 
 
-      function onPress() {
-        RN.Linking.openURL(elm.data.url);
+      function onMentionPress() {
+        nav.navigate('Profile', elm.data);
       }
     }
   }
