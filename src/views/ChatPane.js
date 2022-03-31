@@ -8,6 +8,7 @@ import DeviceInfo from 'react-native-device-info';
 import { BlurView } from 'expo-blur';
 import calendar from 'dayjs/plugin/calendar';
 import dayjs from 'dayjs';
+import axios from 'axios';
 import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
 
@@ -73,7 +74,7 @@ export default function ChatPane(props) {
           contentContainerStyle={{paddingHorizontal: 15}}
           inverted={true}
         />
-        <ChatInput channel={channelInfo} />
+        <ChatInput channel={channelInfo} others={others} userState={userState} />
       </S.AvoidingContainer>
     </S.BlurWrapper>
   );
@@ -206,6 +207,7 @@ function ChatInput(props) {
     setText('');
     try {
       await props.channel.sendMessage({text});
+      await sendMessageNotification();
 
       await analytics().logEvent('Connect', {
         action: 'Click Submit',
@@ -215,6 +217,15 @@ function ChatInput(props) {
     } catch (err) {
       Sentry.captureException(err);
     }
+  }
+
+  async function sendMessageNotification() {
+
+    const members = (Object.values(props.channel.state.members)).map(member => {return member.user;});
+    const offlineRecipients = members.filter(member => !member?.online && (member.id !== props.userState.id));
+    const URL_PATH = `${config.BASE_PATH}/api/push-notification.messages`;
+    const body = {message: text, recipients: offlineRecipients, channel: props.channel.data, sender: props.userState};
+    await axios.post(URL_PATH, body);
   }
 }
 
