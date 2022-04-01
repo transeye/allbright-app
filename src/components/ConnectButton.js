@@ -27,7 +27,7 @@ export default function ConnectButton(props) {
 
   const { state, substate, isMe } = connIds[props.id];
 
-  if (state === 'CANCELLED' || state === 'PENDING' && substate === 'IGNORED') {return renderConnect(); }
+  if (state === 'CANCELLED' || state === 'PENDING' && substate === 'IGNORED' || state === 'REMOVED') {return renderConnect(); }
   if (state === 'PENDING') {return isMe ? renderRequested() : renderPending();}
   if (state === 'ACCEPTED') {return renderMessage();}
   return null;
@@ -41,7 +41,7 @@ export default function ConnectButton(props) {
 
     return (
       <S.Button isLoading={isLoading} onPress={onAskConnect} {...props}>
-        <T.C color={'rgb(255, 255, 255)'}>Connect</T.C>
+        <T.C color={'rgb(255, 255, 255)'}>{state === 'REMOVED' ? 'Reconnect' : 'Connect'}</T.C>
         <S.IconWrapper>
           <I.Profile fill={'rgb(255, 255, 255)'} />
         </S.IconWrapper>

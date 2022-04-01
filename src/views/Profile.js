@@ -1,9 +1,11 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
+import * as Sentry from '@sentry/react-native';
 import { StyleSheet, ActionSheetIOS } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
+import analytics from '@react-native-firebase/analytics';
 
 import * as f from '../utils/firebase';
 import * as u from '../utils';
@@ -41,12 +43,14 @@ export default function Profile(props) {
 
   const nav = Navi.useNavigation();
   const params = props.route.params;
-  const [ { contents: connIds }, setConnsIds ] = Recoil.useRecoilStateLoadable(Atoms.connIds);
+  const [ connIds = {}, setConnIds ] = Recoil.useRecoilState(Atoms.connIds);
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const [ currInfo, setCurrInfo ] = React.useState(params || {});
   const [ isLoading, setIsLoading ] = React.useState(false);
   React.useEffect(() => { onInit(); }, [userState]);
   const isMe = (currInfo.id === userState.id);
+  const connectionToThisUser = connIds[currInfo.id];
+  const isAcceptedConnection = connectionToThisUser?.state === 'ACCEPTED';
 
   return (
     <S.Container>
@@ -85,29 +89,26 @@ export default function Profile(props) {
 
   function getSection(acc, elm, idx) {
 
-    if (!currInfo[elm?.key]) return acc;
+    if (!currInfo[elm?.key]) {return acc;}
 
-    if (elm.key === 'goals')
+    if (elm.key === 'goals') {
       acc.push(
         <S.Section key={elm.key}>
           <T.XS>{elm.txt}</T.XS>
-          <SO.Container>
-            {currInfo[elm.key].map(getOption)}
-          </SO.Container>
-        </S.Section>
+          <SO.Container>{currInfo[elm.key].map(getOption)}</SO.Container>
+        </S.Section>,
       );
-     else {
-
+    } else {
       const subProps = {opacity: 1};
-      if (elm.onPress) subProps.onPress = () => elm.onPress(currInfo[elm.key]);
+      if (elm.onPress) {
+        subProps.onPress = () => elm.onPress(currInfo[elm.key]);
+      }
 
       acc.push(
         <S.Section key={elm.key}>
           <T.XS>{elm.txt}</T.XS>
-          <T.CL {...subProps}>
-            {currInfo[elm.key].trim()}
-          </T.CL>
-        </S.Section>
+          <T.CL {...subProps}>{currInfo[elm.key].trim()}</T.CL>
+        </S.Section>,
       );
     }
 
@@ -141,16 +142,35 @@ export default function Profile(props) {
 
   function onOptions() {
 
-    const otps = {
-      options: [ 'Cancel', 'Report' ],
+    const options = {
+      options: [ 'Cancel', 'Report', isAcceptedConnection && 'Remove connection'].filter(Boolean),
       cancelButtonIndex: 0,
       destructiveButtonIndex: 1,
     };
 
-    ActionSheetIOS.showActionSheetWithOptions(otps, idx => {
-      if (idx === 0) return;
-      nav.navigate('Report', { type: 'profile', profile: currInfo });
+    ActionSheetIOS.showActionSheetWithOptions(options, idx => {
+      if (idx === 0) {return;}
+      if (idx === 1) {nav.navigate('Report', { type: 'profile', profile: currInfo });}
+      if (idx === 2) {onRemoveConnection();}
+
     });
+  }
+
+
+  async function onRemoveConnection() {
+
+    try {
+      await f.patch('connections', connectionToThisUser.id, {state: 'REMOVED'});
+      const nextConnsIds = { ...connIds, [currInfo.id]: { ...connIds[currInfo.id], state: 'REMOVED' } };
+      setConnIds(nextConnsIds);
+
+      await analytics().logEvent('Connect', {
+        action: 'Remove Connection',
+      });
+
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 }
 
