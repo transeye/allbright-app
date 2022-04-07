@@ -10,6 +10,7 @@ import * as Sentry from '@sentry/react-native';
 
 import * as c from '../constants';
 import * as f from '../utils/firebase';
+import * as s from '../utils/stream';
 import * as A from '../atoms';
 import * as H from '../utils/hooks';
 import * as I from '../components/Icons';
@@ -49,7 +50,7 @@ export default function Group(props) {
           postingTo={`Posting to ${group?.name}`}
           toFeed={'public:' + group?.id}
         />
-        {!isLoading ? store?.results?.reduce(getSingleFeed, []) : <Placeholders />}
+        {!isLoading && isMember ? store?.results?.reduce(getSingleFeed, []) : <Placeholders />}
       </S.ScrollView>
     </S.Container>
   );
@@ -161,6 +162,10 @@ export default function Group(props) {
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
     setUserState(currUserState);
 
+    const client = await s.connect();
+    const userNotificationFeed = client?.feed('notification', userState.id);
+    await userNotificationFeed.follow('public', group?.id, {limit: 0});
+
     await analytics().logEvent('Connect', {
       action: 'New Group member',
       label: 'New Member in ' + group.name,
@@ -201,6 +206,10 @@ export default function Group(props) {
     const currUserState = await f.get('users', userState.id);
     await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUserState));
     setUserState(currUserState);
+
+    const client = await s.connect();
+    const userNotificationFeed = client?.feed('notification', userState.id);
+    await userNotificationFeed.unfollow('public', group?.id);
 
     await analytics().logEvent('Connect', {
       action: 'Group member Leave',

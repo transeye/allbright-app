@@ -81,11 +81,12 @@ export function Notification(props) {
   const [ isRead, setIsRead ] = React.useState(props.is_read);
   const ago = dayjs(props.updated_at).fromNow();
   const actor = R.head(props.activities)?.actor.data;
-  const currId = React.useMemo(getActivity, []);
+  const [ currId, feedId ] = React.useMemo(getActivity, []);
   const isLike = (props.verb === 'like');
   const isComm = (props.verb === 'comm');
   const isRepl = (props.verb === 'reply');
   const isMent = (props.verb === 'mention');
+  const isPost = (props.verb === 'post');
 
   return (
     <S.InnerContainer key={props.id} onPress={onPress}>
@@ -113,13 +114,18 @@ export function Notification(props) {
     if (isLike) return <I.HeartActive size={14} />;
     if (isComm) return <I.Comm size={16} />;
     if (isRepl) return <I.Comm size={16} />;
+    if (isPost) return <I.Comm size={16} />;
     return null;
   }
 
 
   async function onPress() {
     try {
-      nav.push('Activity', {id: currId});
+      if (isPost){
+        nav.push('Group', {groupId: feedId});
+      } else {
+        nav.push('Activity', {id: currId});
+      }
       const client = await s.connect();
       const ref = client.feed('notification', userState.id);
       const res = await ref.get({mark_read: [props.id]});
@@ -132,8 +138,9 @@ export function Notification(props) {
 
   function getActivity() {
 
-    const ids = props.activities.map(elm => elm?.object?.id);
-    return ids[0];
+    const ids = props.activities.map(elm => elm?.object?.id || elm?.id);
+    const feeds = props.activities.map(elm => elm?.object?.origin || elm?.origin);
+    return [ ids[0], feeds[0]?.replace('public:', '') ];
   }
 
 
@@ -141,11 +148,12 @@ export function Notification(props) {
 
     const { activity_count, actor_count } = props;
     const { object } = R.head(props.activities);
-    const preview = object[object.verb].replace(/\n/g, ' ');
+    const preview = object[object.verb]?.replace(/\n/g, ' ') || props?.activities[0]?.post;
     const actors = props.activities.map(elm => elm.actor.data);
     const [ name, ...others ] = R.pluck('name', actors);
     const isOne = (activity_count === 1);
     const isTwo = (activity_count === 2);
+    const groupName = props.activities[0].feed_name || 'your group';
 
     if (isLike) {
       // verb "like" notifications
@@ -170,6 +178,10 @@ export function Notification(props) {
     if (isMent) {
       if (isOne) return <><TT.TB>{name}</TT.TB> mentioned you in their post: "{preview}"</>;
       if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> mentioned you: "{preview}"</>;
+    }
+
+    if(isPost) {
+      return <><TT.TB>{name}</TT.TB> posted in {groupName}: "{preview}"</>;
     }
 
     // return null;

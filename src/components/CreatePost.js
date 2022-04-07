@@ -146,6 +146,7 @@ export default function CreatePost(props) {
     const client = await s.connect();
     const currBase = client.feed(name, id);
     const opts = { verb: 'post', post: textValue || '', object: '{}' };
+    if (id !== 'base') opts.feed_name = (await f.get('groups', id)).name;
     if (currentPhotos) opts.assets = await getCurrImages();
     await currBase.addActivity(opts);
 
