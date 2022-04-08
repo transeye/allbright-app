@@ -41,6 +41,7 @@ const NOTCH = DeviceInfo.hasNotch();
 
 
 export default function ChatPane(props) {
+
   const nav = Nav.useNavigation();
 
   const chosenProps = props.route.params;
@@ -49,7 +50,6 @@ export default function ChatPane(props) {
   const others = chosenProps.members.filter(e => e.id !== userState.id);
   const withDivider = React.useMemo(insertTimeDivider, [messages]);
   const [ channelInfo, setChannelInfo ] = React.useState(channel);
-  const isAB = userState.id !== config.ALLBRIGHT;
   const isOwner = channelInfo?.state?.membership?.role === 'owner';
   React.useEffect(() => setChannelInfo(channel), [channel]);
 

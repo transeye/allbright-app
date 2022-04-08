@@ -16,7 +16,7 @@ export default function Bubble(props) {
   return (
     <S.Container {...props}>
       <S.TouchContainer onPress={() => props.onClick(props.user)}>
-          <T.XS color={`hsl(${ uidToHue }, 80%, 40%)`}>{ props.isMe ? '' : props.user.name }</T.XS>
+        <T.XS color={`hsl(${ uidToHue }, 80%, 40%)`}>{ props.user.name }</T.XS>
       </S.TouchContainer>
       <T.CM color={props.isMe ? 'white' : p => p.theme.colours.pebbleBlack}>
         {props.message || props.text}
@@ -56,8 +56,6 @@ S.Container = styled.View`
 
 S.TouchContainer = styled.TouchableOpacity`
   display: flex;
-  alignSelf: flex-start;
-  flex: 1;
   width: 100%;
   border-radius: 200px;
 `;
