@@ -491,14 +491,14 @@ function RsvpSubView(props) {
 
       const currPerm = await Notifications.getPermissionsAsync();
       if (currPerm.granted) {
-        await confirmDeviceToken(userState);
+        await confirmDeviceToken(userState, 'ev1');
         return currPerm;
       }
 
       const opts = { ios: { allowAlert: true, allowBadge: true, allowSound: true, allowAnnouncements: true } };
       const resAction = await Notifications.requestPermissionsAsync(opts);
       if (resAction.granted) {
-        await confirmDeviceToken(userState);
+        await confirmDeviceToken(userState, 'ev2');
         return resAction;
       }
       return resAction;

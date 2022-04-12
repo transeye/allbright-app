@@ -88,7 +88,7 @@ export function useGetInfoUsers(ids) {
 
   function getSearcher() {
 
-    if (!users) return;
+    if (!users) {return;}
     const maybeName = elm => elm.user.name ?? elm.user.displayName ?? elm.user.email ?? '';
     return new Searcher(users, {keySelector: maybeName, threshold: 0.5});
   }
@@ -96,7 +96,7 @@ export function useGetInfoUsers(ids) {
 
   function onSearch(name) {
 
-    if (!name || typeof name !== 'string') return setSubUsers(undefined);
+    if (!name || typeof name !== 'string') {return setSubUsers(undefined);}
     const data = searcher.search(name, {returnMatchData: true});
     setTimeout(() => setSubUsers(data.map(elm => elm.item)), 10);
   }
@@ -139,7 +139,7 @@ export function useWatchChannel(opts) {
     try {
       const client = StreamChat.getInstance(config.STREAM_PUBLIC);
       const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
-      if (!client._user) await client.connectUser({id: userState.id}, token);
+      if (!client._user) {await client.connectUser({id: userState.id}, token);}
       const currIds = R.uniq(R.pluck('id', [...opts.members, userState]));
       const currChannel = client.channel('messaging', {members: currIds});
       const state = await currChannel.watch({presence: true});
@@ -153,7 +153,7 @@ export function useWatchChannel(opts) {
 
   function onAttach() {
 
-    if (!channel) return; // wait to load
+    if (!channel) {return;} // wait to load
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     client.on('user.presence.changed', onPresence);
     channel.on('typing.start', onTypingStart);
@@ -182,9 +182,9 @@ export function useWatchChannel(opts) {
   function onParseState(currState) {
 
     const [ { user } ] = currState.members.filter(e => e.user.id !== userState.id);
-    if (user.online) return setOnlineStatus('online');
-    if (user.last_active) return setOnlineStatus(dayjs(user.last_active).calendar(null, TIME_ONLINE));
-    if (user.updated_at) return setOnlineStatus(dayjs(user.updated_at).calendar(null, TIME_ONLINE));
+    if (user.online) {return setOnlineStatus('online');}
+    if (user.last_active) {return setOnlineStatus(dayjs(user.last_active).calendar(null, TIME_ONLINE));}
+    if (user.updated_at) {return setOnlineStatus(dayjs(user.updated_at).calendar(null, TIME_ONLINE));}
     setOnlineStatus(dayjs(user.created_at).calendar(null, TIME_ONLINE));
   }
 
@@ -192,7 +192,7 @@ export function useWatchChannel(opts) {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
-    if (!client._user) await client.connectUser({id: userState.id}, token);
+    if (!client._user) {await client.connectUser({id: userState.id}, token);}
     const currIds = R.uniq(R.pluck('id', [...opts.members, userState]));
     const currChannel = client.channel('messaging', {members: currIds});
     return setChannel(currChannel);
@@ -225,7 +225,7 @@ export function useStreamFeed(name, id, topOpts = {}) {
 
   function onAttach() {
 
-    if (!client) return;
+    if (!client) {return;}
     const currBase = client.feed(name, id);
     currBase.subscribe(onGetInitData).then(onSuccess, onError);
     return () => currBase.unsubscribe();
@@ -307,7 +307,7 @@ export function usePinActivities() {
     try {
       const client = await s.connect();
       const pins = await f.get('settings', 'pinned-activities');
-      if (!pins?.data || R.isEmpty(pins?.data)) return setActivities([]);
+      if (!pins?.data || R.isEmpty(pins?.data)) {return setActivities([]);}
       const { results } = await client.getActivities({ids: pins?.data});
       const currRes = results.map(e => ({...e, createdAt: dayjs(e.time).unix()}));
 
@@ -367,7 +367,7 @@ export function useToggleEdit(collection, docId, docName) {
     const arrayFn = isAppended ? 'removeAllFromArray' : 'appendMissingElements';
 
     const updateToCollection = {
-      update: { name: `projects/allbright-496e8/databases/(default)/documents/${collection}/${docId}` },
+      update: { name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/${collection}/${docId}` },
       updateMask: { fieldPaths: [] },
       currentDocument: { exists: true },
       updateTransforms: [{
@@ -379,7 +379,7 @@ export function useToggleEdit(collection, docId, docName) {
     };
 
     const updateToUser = {
-      update: { name: `projects/allbright-496e8/databases/(default)/documents/users/${userState.id}` },
+      update: { name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/users/${userState.id}` },
       updateMask: { fieldPaths: [] },
       currentDocument: { exists: true },
       updateTransforms: [{

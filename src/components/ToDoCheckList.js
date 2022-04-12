@@ -11,6 +11,7 @@ import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
 import * as u from '../utils';
+import * as H from '../utils/hooks';
 import * as U from './Utils';
 import * as I from './Icons';
 import * as T from './Typography';
@@ -59,11 +60,16 @@ export default function ToDoCheckList() {
 
   const nav = Navi.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
+  const appState = H.useAppState();
   const connIds = Recoil.useRecoilValue(A.connIds);
   const [ isOpen, setIsOpen ] = React.useState(false);
-  const [ notificationStatus, setNotificationStatus ] = React.useState(getNotificationStatus());
+  const [ notificationStatus, setNotificationStatus ] = React.useState();
   const dones = React.useMemo(onCheckDone, [userState, connIds, notificationStatus]);
   const isNotComplete = (dones.length < 4);
+
+  React.useEffect(() => {
+    getNotificationStatus();
+  }, [appState]);
 
   return (
     <React.Fragment>
@@ -118,10 +124,10 @@ export default function ToDoCheckList() {
 
    function onCheckDone() {
     const currDones = [];
-    if (notificationStatus === 'AUTHORIZED') currDones.push('notifications');
-    if (!R.isEmpty(connIds)) currDones.push('connect');
-    if (Object.keys(userState).some(k => PROFILE_KEYS.includes(k))) currDones.push('profile');
-    if (userState?.todos?.watch) currDones.push('academy');
+    if (notificationStatus === 'AUTHORIZED') {currDones.push('notifications');}
+    if (!R.isEmpty(connIds)) {currDones.push('connect');}
+    if (Object.keys(userState).some(k => PROFILE_KEYS.includes(k))) {currDones.push('profile');}
+    if (userState?.todos?.watch) {currDones.push('academy');}
     return currDones;
   }
 
@@ -138,10 +144,10 @@ export default function ToDoCheckList() {
   function onPressType(currTick) {
 
     return () => {
-      if (currTick === 'notifications') return onNotifications();
-      if (currTick === 'connect') return onGoConnect();
-      if (currTick === 'profile') return onProfile();
-      if (currTick === 'academy') return onGoAcademy();
+      if (currTick === 'notifications') {return onNotifications();}
+      if (currTick === 'connect') {return onGoConnect();}
+      if (currTick === 'profile') {return onProfile();}
+      if (currTick === 'academy') {return onGoAcademy();}
     };
   }
 
@@ -179,7 +185,7 @@ export default function ToDoCheckList() {
           const nextUserState = await confirmDeviceToken(userState);
           setUserState(nextUserState);
         }
-      } else RN.Linking.openURL(`App-Prefs:NOTIFICATIONS_ID&path=${config.BUNDLE_ID}`);
+      } else {RN.Linking.openURL(`App-Prefs:NOTIFICATIONS_ID&path=${config.BUNDLE_ID}`);}
 
     } catch (err) {
       console.error(err);

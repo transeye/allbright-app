@@ -86,7 +86,7 @@ export function SubAppCheckBelow() {
         ].includes(settings.ios?.status) ||
         settings.granted
       ) {
-        confirmDeviceToken(userState);
+        await confirmDeviceToken(userState);
       }
     } catch (err) {
       console.log(err);

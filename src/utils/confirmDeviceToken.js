@@ -9,7 +9,7 @@ import * as f from './firebase';
 
 export default async function confirmDeviceToken(userState = {}) {
     const isEmulator = await DeviceInfo.isEmulator();
-    if (isEmulator) return userState;
+    if (isEmulator) {return userState;}
 
     try {
         const { data, type } = await Notifications.getDevicePushTokenAsync();
@@ -25,7 +25,7 @@ export default async function confirmDeviceToken(userState = {}) {
 
         if (!tokenExists) {
             const updateUser = {
-                update: { name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id },
+                update: { name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/users/${userState.id}` },
                 updateMask: { fieldPaths: [] },
                 currentDocument: { exists: true },
                 updateTransforms: [{
@@ -49,7 +49,7 @@ export default async function confirmDeviceToken(userState = {}) {
             const nextUserState = await f.get('users', userState.id);
             return nextUserState;
 
-        } else return userState;
+        } else {return userState;}
 
     } catch (err){
         console.log(err);

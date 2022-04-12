@@ -149,7 +149,7 @@ export const getAccessToken = async () => {
   const accessToken = await AsyncStorage.getItem(c.ACCESS_TOKEN);
   const refreshToken = await AsyncStorage.getItem(c.REFRESH_TOKEN);
   const isExpire = (currTime - expireTime) > 3600;
-  if (!isExpire) return accessToken;
+  if (!isExpire) {return accessToken;}
 
   const PATH_URL = `https://securetoken.googleapis.com/v1/token?key=${config.FIREBASE.apiKey}`;
   const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
@@ -157,8 +157,8 @@ export const getAccessToken = async () => {
   const body = utils.mapToArr(payload, (key, value) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`).join('&');
   const opts = { method: 'POST', headers, body };
   const authRes = await (await fetch(PATH_URL, opts)).json();
-  if (authRes?.error?.message === 'TOKEN_EXPIRED') return onTokenExpired();
-  if (authRes?.error?.message === 'INVALID_REFRESH_TOKEN') return onTokenExpired();
+  if (authRes?.error?.message === 'TOKEN_EXPIRED') {return onTokenExpired();}
+  if (authRes?.error?.message === 'INVALID_REFRESH_TOKEN') {return onTokenExpired();}
 
   await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refresh_token);
   await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
@@ -206,7 +206,7 @@ export const get = async (collection, doc) => {
   };
 
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw.error) console.log('get:raw.error', raw.error);
+  if (raw.error) {console.log('get:raw.error', raw.error);}
   return utils.mapObj(raw.fields, utils.fromRawFire);
 };
 
@@ -225,7 +225,7 @@ export const getOutAuth = async (collection, doc) => {
 
   const opts = { method: 'GET', headers };
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw.error) console.log('get:raw.error', raw.error);
+  if (raw.error) {console.log('get:raw.error', raw.error);}
   return utils.mapObj(raw.fields, utils.fromRawFire);
 };
 
@@ -267,8 +267,8 @@ export const query = async (collection, queryOpts) => {
   };
 
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw.error || raw[0]?.error) console.log('query:raw.error', raw.error || raw[0]?.error);
-  if (raw.length === 1 && !raw[0].documents && !raw[0].document) return [];
+  if (raw.error || raw[0]?.error) {console.log('query:raw.error', raw.error || raw[0]?.error);}
+  if (raw.length === 1 && !raw[0].documents && !raw[0].document) {return [];}
   return raw.map(elm => utils.mapObj(elm.document.fields, utils.fromRawFire));
 };
 
@@ -295,7 +295,7 @@ export const list = async collection => {
   };
 
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw.error) console.log('raw.error', raw.error);
+  if (raw.error) {console.log('raw.error', raw.error);}
   return raw.documents.map(doc => utils.mapObj(doc.fields, utils.fromRawFire));
 };
 
@@ -324,14 +324,13 @@ export const create = async (collection, doc, data) => {
   };
 
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw?.error) console.log('create:raw?.error', raw?.error);
+  if (raw?.error) {console.log('create:raw?.error', raw?.error);}
   return utils.mapObj(raw.fields, utils.fromRawFire);
 };
 
 
 
 export const patch = async (collection, doc, data) => {
-
   const name = `projects/${config.FIREBASE.projectId}/databases/(default)/documents/${collection}/${doc}`;
   const paths = Object.keys(data).map(key => `updateMask.fieldPaths=${key}`).join('&');
   const query = 'currentDocument.exists=true&' + paths;
@@ -350,7 +349,7 @@ export const patch = async (collection, doc, data) => {
   };
 
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw?.error) console.log('patch:raw?.error', raw?.error);
+  if (raw?.error) {console.log('patch:raw?.error', raw?.error);}
   return utils.mapObj(raw.fields, utils.fromRawFire);
 };
 
@@ -372,7 +371,7 @@ export const commit = async writes => {
   };
 
   const raw = await (await fetch(PATH_URL, opts)).json();
-  if (raw?.error) console.log('patch:raw?.error', raw?.error);
+  if (raw?.error) {console.log('patch:raw?.error', raw?.error);}
   return raw;
 };
 
@@ -413,7 +412,7 @@ export const getConnections = async () => {
 
   const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
   const currUserInfo = maybeUser && JSON.parse(maybeUser);
-  if (!currUserInfo) return {};
+  if (!currUserInfo) {return {};}
 
   const queries = [
     { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'requesterId' }, value: { stringValue: currUserInfo.id } } } },
@@ -462,7 +461,7 @@ export const joinEvent = async (evt, user, opts = {}) => {
   const fields = utils.mapObj({id: user.id, ...opts}, toStoreFields);
   const updateToEvents = {
     update: {
-      name: `projects/allbright-496e8/databases/(default)/documents/events/${evt.id}`,
+      name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/events/${evt.id}`,
     },
     updateMask: {fieldPaths: []},
     currentDocument: {exists: true},
@@ -484,7 +483,7 @@ export const joinEvent = async (evt, user, opts = {}) => {
 
   const updateToUser = {
     update: {
-      name: `projects/allbright-496e8/databases/(default)/documents/users/${user.id}`,
+      name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/users/${user.id}`,
     },
     updateMask: {fieldPaths: []},
     currentDocument: {exists: true},
@@ -517,7 +516,7 @@ export const leaveEvent = async (evt, user) => {
   const values = eventAttendee ? [{mapValue: {fields}}] : [{stringValue: user.id}];
   const updateToEvent = {
     update: {
-      name: `projects/allbright-496e8/databases/(default)/documents/events/${evt.id}`,
+      name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/events/${evt.id}`,
     },
     updateMask: {fieldPaths: []},
     currentDocument: {exists: true},
@@ -533,7 +532,7 @@ export const leaveEvent = async (evt, user) => {
 
   const updateToUser = {
     update: {
-      name: `projects/allbright-496e8/databases/(default)/documents/users/${user.id}`,
+      name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/users/${user.id}`,
     },
     updateMask: {fieldPaths: []},
     currentDocument: {exists: true},
@@ -559,7 +558,7 @@ export const leaveEvent = async (evt, user) => {
 export const readArticle = async (article, user) => {
 
   const updateToArticles = {
-    update: { name: 'projects/allbright-496e8/databases/(default)/documents/articles/' + article.id },
+    update: { name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/articles/${article.id}` },
     updateMask: { fieldPaths: [] },
     currentDocument: { exists: true },
     updateTransforms: [{
@@ -579,7 +578,7 @@ export function toSimple(key, objValue) {
 
   const [ currKey ] = Object.keys(objValue);
   const [ value ] = Object.values(objValue);
-  if (currKey !== 'arrayValue') return value;
+  if (currKey !== 'arrayValue') {return value;}
   const values = objValue.arrayValue.values;
   return utils.mapToArr(values, toSimple);
 }
@@ -589,10 +588,10 @@ export function toSimple(key, objValue) {
 function toStoreFields(key, elm) {
 
   const currType = Object.prototype.toString.call(elm);
-  if (currType === '[object String]') return {stringValue: elm};
-  if (currType === '[object Array]') return {arrayValue: { values: elm.map(sub => toStoreFields(undefined, sub)) }};
-  if (currType === '[object Object]') return {mapValue: {fields: utils.mapObj(elm, toStoreFields)}};
-  if (currType === '[object Boolean]') return {booleanValue: elm};
-  if (currType === '[object Number]') return {integerValue: elm};
+  if (currType === '[object String]') {return {stringValue: elm};}
+  if (currType === '[object Array]') {return {arrayValue: { values: elm.map(sub => toStoreFields(undefined, sub)) }};}
+  if (currType === '[object Object]') {return {mapValue: {fields: utils.mapObj(elm, toStoreFields)}};}
+  if (currType === '[object Boolean]') {return {booleanValue: elm};}
+  if (currType === '[object Number]') {return {integerValue: elm};}
   return elm;
 }

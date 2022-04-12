@@ -8,6 +8,7 @@ import FastImage from 'react-native-fast-image';
 import analytics from '@react-native-firebase/analytics';
 import * as Sentry from '@sentry/react-native';
 
+import config from '../../config';
 import * as c from '../constants';
 import * as f from '../utils/firebase';
 import * as s from '../utils/stream';
@@ -56,7 +57,7 @@ export default function Group(props) {
   );
 
   async function onGetGroup() {
-    if (!params.groupId) return;
+    if (!params.groupId) {return;}
 
     const byCustom = (a, b) => Number(b.order ?? 0) - Number(a.order ?? 0);
     const byDelete = elm => !elm?.deleted;
@@ -91,7 +92,7 @@ export default function Group(props) {
 
   function getButtonAction() {
 
-    if (isMember)
+    if (isMember) {
       return (
         <S.ButtonContainer>
           <Button
@@ -109,6 +110,7 @@ export default function Group(props) {
           </Button>
         </S.ButtonContainer>
       );
+    }
 
 
     return (
@@ -133,7 +135,7 @@ export default function Group(props) {
   async function onJoin() {
 
     const updateToGroups = {
-      update: {name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + group.id},
+      update: {name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/groups/${group.id}`},
       updateMask: {fieldPaths: []},
       currentDocument: {exists: true},
       updateTransforms: [{
@@ -145,7 +147,7 @@ export default function Group(props) {
    };
 
     const updateToUser = {
-      update: {name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id},
+      update: {name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/users/${userState.id}`},
       updateMask: {fieldPaths: []},
       currentDocument: {exists: true},
       updateTransforms: [{
@@ -178,7 +180,7 @@ export default function Group(props) {
   async function onLeave() {
 
     const updateToGroups = {
-      update: {name: 'projects/allbright-496e8/databases/(default)/documents/groups/' + group.id},
+      update: {name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/groups/${group.id}`},
       updateMask: {fieldPaths: []},
       currentDocument: {exists: true},
       updateTransforms: [{
@@ -190,7 +192,7 @@ export default function Group(props) {
    };
 
     const updateToUser = {
-      update: {name: 'projects/allbright-496e8/databases/(default)/documents/users/' + userState.id},
+      update: {name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/users/${userState.id}`},
       updateMask: {fieldPaths: []},
       currentDocument: {exists: true},
       updateTransforms: [{
