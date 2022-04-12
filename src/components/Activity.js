@@ -44,7 +44,7 @@ export default function Activity(props) {
         <RichText {...activity} />
         <U.Space height={10} />
         {urls && getImages()}
-        {props.video && getVideoContent(props.video)}    
+        {props.video && getVideoContent(props.video)}
         <U.Space height={10} />
         <S.ActionContainer isShort={props.isShort}>
           <S.IconWrapper onPress={onPressLike}>
@@ -190,7 +190,7 @@ export default function Activity(props) {
     };
 
 
-    return await client.feed('public', 'base').get(opts);
+    return await client.feed('public', props.channelId || 'base').get(opts);
   }
 }
 
