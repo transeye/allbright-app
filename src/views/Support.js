@@ -20,19 +20,15 @@ import Button from '../components/Button';
 const LINK_FAQ = `${config.BASE_PATH}/FAQs`;
 
 const types = [
-  'Academy',
-  'Club Membership Enquiry',
-  'Corporate Enquiry',
-  'Cultural Programming',
-  'Digital Membership Enquiry',
-  'Diversity & Inclusion',
-  'Events',
-  'London Events & Private Hire',
-  'London Memberships',
-  'Mayfair Reservations',
-  'Partnerships',
+  'Academy, Learning & Development Programmes',
+  'Club Membership',
+  'Corporate Club Memberships',
+  'Digital Membership',
+  'AllBright Events',
+  'Private Hire Events',
+  'Mayfair Club Reception',
+  'Commercial Partnerships',
   'Press',
-  'Technical Support',
   'Other',
 ];
 
@@ -67,7 +63,7 @@ export default function Support(props) {
           </React.Fragment>
         </SubMode>
       )}
-      <BasicHeader {...props} name={'Support'} />
+      <BasicHeader {...props} name={'Contact Us'} />
         <S.AvoidingContainer>
           <S.ScrollView>
             <T.CM>

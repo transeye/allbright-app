@@ -75,7 +75,7 @@ export default function Settings(props) {
       { name: 'Account Details',    onPress: () => nav.push('AccountDetails')      },
       { name: 'Membership',         onPress: () => nav.push('Membership')          },
       { name: 'Invite Friends',     onPress: () => { onInviteFriends(); }          },
-      { name: 'Support',            onPress: () => nav.push('Support')             },
+      { name: 'Contact Us',         onPress: () => nav.push('Contact Us')             },
       { name: 'Privacy Policy',     onPress: () => RN.Linking.openURL(LINK_POLICY) },
       { name: 'Terms & Conditions', onPress: () => RN.Linking.openURL(LINK_TERMS)  },
       { name: 'Log Out',            onPress: () => { onLogout(); }                 },

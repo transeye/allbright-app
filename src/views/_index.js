@@ -150,7 +150,7 @@ export function PostAuthStack(props) {
       <Stack.Screen name="ChatPane.Info"      component={ChatPaneInfo}      options={{headerShown: false}} />
       <Stack.Screen name="Notifications"      component={Notifications}     options={{headerShown: false}} />
       <Stack.Screen name="Settings"           component={Settings}          options={{headerShown: false}} />
-      <Stack.Screen name="Support"            component={Support}           options={{headerShown: false}} />
+      <Stack.Screen name="Contact Us"         component={Support}           options={{headerShown: false}} />
       <Stack.Screen name="Membership"         component={Membership}        options={{headerShown: false}} />
       <Stack.Screen name="Membership.Cancel"  component={MembershipCancel}  options={{headerShown: false}} />
       <Stack.Screen name="AccountDetails"     component={AccountDetails}    options={{headerShown: false}} />
