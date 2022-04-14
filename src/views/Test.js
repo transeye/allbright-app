@@ -39,6 +39,14 @@ export default function Test(props) {
   const [ colorScheme, setColorScheme ] = React.useState();
   const [ storageData, setStorageData ] = React.useState();
   const [ resFireStore, setResFireStore ] = React.useState();
+  const [ pushNotificationResponse, setPushNotificationResponse ] = React.useState();
+
+  React.useEffect(() => {
+    const notificationResponseReceivedSubscription = Notifications.addNotificationResponseReceivedListener(response => {
+      setPushNotificationResponse(response);
+    });
+    return () => notificationResponseReceivedSubscription.remove();
+  }, []);
 
   return (
     <S.Container>
@@ -63,6 +71,10 @@ export default function Test(props) {
         <U.Box isOpen={!!deviceToken} onClose={() => setDeviceToken()}>
           {deviceToken && <S.TextArea value={JSON.stringify(deviceToken, null, 2)} />}
           <Button name={'Get Device Token'} onPress={onGetDevicePushTokenAsync} />
+        </U.Box>
+        <U.Box isOpen={!!pushNotificationResponse}>
+          {pushNotificationResponse && <S.TextArea value={JSON.stringify(pushNotificationResponse, null, 2)} />}
+          <S.Text>Push Notification Response</S.Text>
         </U.Box>
         <U.Box isOpen={!!expoToken} onClose={() => setExpoToken()}>
           {expoToken && <S.TextArea value={JSON.stringify(expoToken, null, 2)} />}
@@ -198,3 +210,6 @@ S.TextArea = styled.TextInput.attrs(() => ({
   font-size: 10px;
   color: rgb(100, 100, 100);
 `;
+
+
+S.Text = styled.Text``;
