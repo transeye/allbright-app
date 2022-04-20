@@ -89,7 +89,7 @@ const S = {};
 
 S.BannerContainer = styled.View`
   position: relative;
-  background-color: #F3E9E2;
+  background: ${p => p.theme.bg.zero};
   display: flex;
   flex-direction: column;
   margin: 10px 0 5px 0;
