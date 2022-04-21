@@ -1,11 +1,12 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { useNavigation } from '@react-navigation/native';
 import * as R from 'ramda';
 import RN from 'react-native';
+import { useNavigation, getStateFromPath } from '@react-navigation/native';
 
 import * as T from './Typography';
 import MoreText from './MoreText';
+import { linkingConfig } from '../views/_index';
 
 
 
@@ -57,13 +58,11 @@ export default function RichText(props) {
         const { offset, length, key } = R.head(acc.stack);
         const currEnd = offset + length;
         const arrIdx = acc.arr.length - 1;
-        const currType = acc.arr[arrIdx]?.type;
         const isEmpty = (arrIdx === -1);
-        const isNotEmpty = !isEmpty;
 
         if (idx < offset && isEmpty) { acc.arr.push({type: 'plain', text: char}); return acc; }
         if (idx < offset) { acc.arr[arrIdx].text += char; return acc; }
-        if (idx === offset) { acc.arr.push({type: 'mention', text: char, data: props.editorContent.entityMap[key].data }); return acc; }
+        if (idx === offset) { acc.arr.push({type: 'link', text: char, data: props.editorContent.entityMap[key].data }); return acc; }
         if ((acc.arr[acc.arr.length - 1].text.codePointAt(0) > 127 && char.codePointAt(0) > 127) || idx > offset && idx < currEnd) {
           acc.arr[arrIdx].text += char; return acc;
         }
@@ -90,12 +89,25 @@ export default function RichText(props) {
 
       const myKey = props.id + '_' + currKey + '_' + idx;
       if (elm.type === 'plain') {return <T.CMX key={myKey} color={p => p.theme.txt.primo}>{elm.text}</T.CMX>;}
-      if (elm.type === 'mention') {return <T.CMX key={myKey} onPress={onMentionPress} style={{color: 'rgb(46, 137, 255)'}}>{elm.text}</T.CMX>;}
+      if (elm.type === 'link') {return <T.CMX key={myKey} onPress={onPress} style={{color: 'rgb(46, 137, 255)'}}>{elm.text}</T.CMX>;}
 
-
-      function onMentionPress() {
-        nav.navigate('Profile', elm.data);
+      function onPress() {
+        if (elm.data.url.includes('www.allbrightcollective.com')) {
+          const path = elm.data.url.split('allbrightcollective.com');
+          const routeState = getStateFromPath(path[1].replace(/^\/en-(au|gb|us)/, ''), linkingConfig);
+          if (routeState) {
+            const route = routeState.routes[0];
+            return nav.navigate(route.name, route.params);
+          }
+        }
+        return RN.Linking.openURL(elm.data.url);
       }
+
+      // For use when implementing tagging of users in posts.
+      // Need to differentiate between mentions and actual links, as behaviour is different
+      // function onMentionPress() {
+      //   nav.navigate('Profile', elm.data);
+      // }
     }
   }
 }
