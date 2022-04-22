@@ -272,13 +272,38 @@ export function Edit(props) {
 
 export function Connect(props) {
 
+  const size = props.size || 24;
+
   return (
-    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
       <S.Path
         fillRule="evenodd"
         clipRule="evenodd"
         fill={props.color}
         d="M12.5 8.5C12.5 10.43 10.93 12 9 12C7.07 12 5.5 10.43 5.5 8.5C5.5 6.57 7.07 5 9 5C10.93 5 12.5 6.57 12.5 8.5ZM2 17.25C2 14.92 6.66 13.75 9 13.75C11.34 13.75 16 14.92 16 17.25V19H2V17.25ZM16.04 13.81C17.2 14.65 18 15.77 18 17.25V19H22V17.25C22 15.23 18.5 14.08 16.04 13.81ZM18.5 8.5C18.5 10.43 16.93 12 15 12C14.46 12 13.96 11.87 13.5 11.65C14.13 10.76 14.5 9.67 14.5 8.5C14.5 7.33 14.13 6.24 13.5 5.35C13.96 5.13 14.46 5 15 5C16.93 5 18.5 6.57 18.5 8.5Z"
+      />
+    </Svg>
+  );
+}
+
+export function NewConnection(props) {
+
+  const size = props.size || 18;
+
+  return (
+    <Svg
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      color="#414143"
+      width={size}
+      height={size}
+      {...props}
+    >
+      <S.Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v1a1 1 0 001 1h14a1 1 0 001-1v-1c0-2.66-5.33-4-8-4zm-9 0a1 1 0 11-2 0v-2H2a1 1 0 110-2h2V8a1 1 0 012 0v2h2a1 1 0 110 2H6v2z"
+        fill="currentColor"
       />
     </Svg>
   );
@@ -526,6 +551,7 @@ export function ProfileMinus(props) {
     </Svg>
   );
 }
+
 
 export function ShortArrow(props) {
 

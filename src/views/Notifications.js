@@ -1,17 +1,16 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ActivityIndicator } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Nav from '@react-navigation/native';
-import * as stream from 'getstream';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 
 import config from '../../config';
-import * as c from '../constants';
+import * as f from '../utils/firebase';
 import * as s from '../utils/stream';
 import * as A from '../atoms';
 import * as H from '../utils/hooks';
@@ -20,6 +19,7 @@ import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import { BasicHeader } from '../components/Header';
 import ImageInitials from '../components/ImageInitials';
+
 
 
 
@@ -57,15 +57,16 @@ export default function Notifications(props) {
 
   function getInnerContent() {
 
-    if (isLoading) return (<S.ActivityIndicator />);
+    if (isLoading) {return (<S.ActivityIndicator />);}
 
-    if (R.isEmpty(store?.results))
+    if (R.isEmpty(store?.results)) {
       return (
         <S.EmptyContainer>
           <U.Space height={20} />
           <T.CM>No notifications.</T.CM>
         </S.EmptyContainer>
       );
+    }
 
 
     return store?.results?.map(elm => <Notification key={elm.id} {...elm} />);
@@ -79,20 +80,23 @@ export function Notification(props) {
   const nav = Nav.useNavigation();
   const userState = Recoil.useRecoilValue(A.userState);
   const [ isRead, setIsRead ] = React.useState(props.is_read);
+  const [ isLoading, setIsLoading ] = React.useState();
   const ago = dayjs(props.updated_at).fromNow();
   const actor = R.head(props.activities)?.actor.data;
   const [ currId, feedId ] = React.useMemo(getActivity, []);
   const isLike = (props.verb === 'like');
-  const isComm = (props.verb === 'comm');
-  const isRepl = (props.verb === 'reply');
-  const isMent = (props.verb === 'mention');
+  const isComment = (props.verb === 'comm');
+  const isReply = (props.verb === 'reply');
+  const isMention = (props.verb === 'mention');
   const isPost = (props.verb === 'post');
+  const isConnectionRequested = (props.verb === 'connectionRequest');
+  const isConnectionAccepted = (props.verb === 'connectionAccept');
 
   return (
     <S.InnerContainer key={props.id} onPress={onPress}>
       <S.ImageContainer>
         <ImageInitials size={'xl'} {...actor} />
-        <S.Cirlce>{getActionIcon()}</S.Cirlce>
+        <S.Circle>{getActionIcon()}</S.Circle>
       </S.ImageContainer>
       <S.InfoContainer>
         <TT.T numberOfLines={3}>
@@ -102,30 +106,35 @@ export function Notification(props) {
           {ago}
         </TT.Time>
       </S.InfoContainer>
-      <S.UnreadContainer>
-        {!isRead && <S.Unread />}
-      </S.UnreadContainer>
+      {isLoading && <ActivityIndicator /> }
+      {!isLoading &&
+        (<S.UnreadContainer>
+          {!isRead && <S.Unread />}
+        </S.UnreadContainer>)
+      }
     </S.InnerContainer>
   );
 
 
   function getActionIcon() {
 
-    if (isLike) return <I.HeartActive size={14} />;
-    if (isComm) return <I.Comm size={16} />;
-    if (isRepl) return <I.Comm size={16} />;
-    if (isPost) return <I.Comm size={16} />;
-    return null;
+    if (isLike) {return <I.HeartActive size={14} />;}
+    if (isComment) {return <I.Comm size={16} />;}
+    if (isReply) {return <I.Comm size={16} />;}
+    if (isPost) {return <I.Comm size={16} />;}
+    if (isConnectionRequested) {return <I.NewConnection />;}
+    if (isConnectionAccepted) {return <I.NewConnection />;}
+    return <I.Bell size={16} />;
   }
 
 
   async function onPress() {
     try {
-      if (isPost){
-        nav.push('Group', {groupId: feedId});
-      } else {
-        nav.push('Activity', {id: currId});
-      }
+      if (isLike || isComment || isReply) {nav.push('Activity', {id: currId});}
+      if (isPost) {nav.push('Group', {groupId: feedId});}
+      if (isConnectionRequested) {nav.push('Profile', {id: actor.id});}
+      if (isConnectionAccepted) {handleConnectionAccepted();}
+
       const client = await s.connect();
       const ref = client.feed('notification', userState.id);
       const res = await ref.get({mark_read: [props.id]});
@@ -133,6 +142,27 @@ export function Notification(props) {
     } catch (err) {
       Sentry.captureException(err);
     }
+  }
+
+
+  async function handleConnectionAccepted() {
+    setIsLoading(true);
+    try {
+      const response = await (
+        await fetch(`${config.BASE_PATH}/api/users`, {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${await f.getAccessToken()}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify([actor.id]),
+        })
+      ).json();
+      nav.push('ChatPane', {members: response});
+    } catch (err) {
+      Sentry.captureException(err);
+    }
+    setIsLoading(false);
   }
 
 
@@ -157,36 +187,44 @@ export function Notification(props) {
 
     if (isLike) {
       // verb "like" notifications
-      if (isOne) return <><TT.TB>{name}</TT.TB> likes your post: "{preview}"</>;
-      if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> liked your post: "{preview}"</>;
+      if (isOne) {return <><TT.TB>{name}</TT.TB> likes your post: "{preview}"</>;}
+      if (isTwo) {return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> liked your post: "{preview}"</>;}
       return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} liked your post: "{preview}"</>;
     }
 
-    if (isComm) {
+    if (isComment) {
       // verb "comment" notifications
-      if (isOne) return <><TT.TB>{name}</TT.TB> commented on your post: "{preview}"</>;
-      if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> commented on your post: "{preview}"</>;
+      if (isOne) {return <><TT.TB>{name}</TT.TB> commented on your post: "{preview}"</>;}
+      if (isTwo) {return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> commented on your post: "{preview}"</>;}
       return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} commented your post: "{preview}"</>;
     }
 
-    if (isRepl) {
-      if (isOne) return <><TT.TB>{name}</TT.TB> replied to your comment: "{preview}"</>;
-      if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> replied to your comment: "{preview}"</>;
+    if (isReply) {
+      if (isOne) {return <><TT.TB>{name}</TT.TB> replied to your comment: "{preview}"</>;}
+      if (isTwo) {return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> replied to your comment: "{preview}"</>;}
       return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} commented your post: "{preview}"</>;
     }
 
-    if (isMent) {
-      if (isOne) return <><TT.TB>{name}</TT.TB> mentioned you in their post: "{preview}"</>;
-      if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> mentioned you: "{preview}"</>;
+    if (isMention) {
+      if (isOne) {return <><TT.TB>{name}</TT.TB> mentioned you in their post: "{preview}"</>;}
+      if (isTwo) {return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> mentioned you: "{preview}"</>;}
     }
 
-    if(isPost) {
+    if (isPost) {
       return <><TT.TB>{name}</TT.TB> posted in {groupName}: "{preview}"</>;
     }
 
+    if (isConnectionRequested) {
+      return <><S.View><TT.TB>You've got a connection request from {name}</TT.TB></S.View><S.View><TT.T>See their profile</TT.T></S.View></>;
+    }
+
+    if (isConnectionAccepted) {
+      return <><S.View><TT.TB>{name} accepted your request</TT.TB></S.View><S.View><TT.T>Start a conversation</TT.T></S.View></>;
+    }
+
     // return null;
-    if (isOne) return <><TT.TB>{name}</TT.TB> did {props.verb}.</>;
-    if (isTwo) return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> did {props.verb}.</>;
+    if (isOne) {return <><TT.TB>{name}</TT.TB> did {props.verb}.</>;}
+    if (isTwo) {return <><TT.TB>{name}</TT.TB> and <TT.TB>{others[0]}</TT.TB> did {props.verb}.</>;}
     return <><TT.TB>{name}</TT.TB> and other {activity_count - 1} {props.verb}.</>;
   }
 }
@@ -228,7 +266,7 @@ S.ImageContainer = styled.View`
   margin-right: 10px;
 `;
 
-S.Cirlce = styled.View`
+S.Circle = styled.View`
   position: absolute;
   top: 30px;
   right: -5px;
@@ -270,6 +308,8 @@ S.Unread = styled.View`
 S.B = styled.Text`
   color: black;
 `;
+
+S.View = styled.View``;
 
 
 const TT = {};
