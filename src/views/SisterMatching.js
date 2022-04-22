@@ -17,6 +17,7 @@ import * as I from '../components/Icons';
 import * as Imgs from '../assets/example/_index.js';
 import * as Atoms from '../atoms';
 import Button from '../components/Button';
+import SisterBanner from '../components/SisterBanner';
 import ImageInitials from '../components/ImageInitials';
 import * as Cards from '../components/Cards';
 
@@ -32,14 +33,14 @@ export default function SisterMatching(props) {
   const nav = Navi.useNavigation();
   const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
   const [ sisters, setSisters ] = React.useState();
+  const userState = Recoil.useRecoilValue(Atoms.userState);
   React.useEffect(() => { getRecommended(); }, [connIds]);
+
+  if (!userState.isPaid) return <SisterBanner/>
 
   return (
     <S.ScrollView>
       <S.HeaderContainer>
-        <S.BackWrapper onPress={() => nav.goBack()}>
-          <I.ShortArrow stroke={'white'} />
-        </S.BackWrapper>
         <FastImage style={SS.img} source={Imgs.EH} />
       </S.HeaderContainer>
       <S.InnerContainer>
@@ -134,15 +135,6 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
 
 S.HeaderContainer = styled.View`
   position: relative;
-`;
-
-S.BackWrapper = styled.TouchableOpacity`
-  z-index: 1;
-  position: absolute;
-  top: ${NOTCH ? 45 : 20}px;
-  left: 15px;
-  width: 50px;
-  height: 50px;
 `;
 
 S.Button = styled(Button).attrs(p => ({

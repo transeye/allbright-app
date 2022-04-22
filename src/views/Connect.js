@@ -18,11 +18,10 @@ import * as I from '../components/Icons';
 import { TinyButton } from '../components/Button';
 import ConnectButton from '../components/ConnectButton';
 import ImageInitials from '../components/ImageInitials';
-import SisterBanner from '../components/SisterBanner';
 import * as Cards from '../components/Cards';
 import PromoBanner from '../components/PromoBanner';
 
-export default function Connect(props) {
+export default function ConnectInner(props) {
 
   const [, setConnsIds ] = Recoil.useRecoilState(A.connIds);
   const [ isLoading, setIsLoading ] = React.useState(false);
@@ -61,8 +60,6 @@ export default function Connect(props) {
       <SC.ScrollView>
         <SectionPending fromMe={false} />
         <SectionPending fromMe={true} />
-        <SisterBanner />
-        <SectionRecommend />
         <SectionAccept />
       </SC.ScrollView>
     );
@@ -187,78 +184,6 @@ export function SectionPending(props) {
     return (<Cards.Sister {...subProps} />);
   }
 }
-
-
-
-export function SectionRecommend() {
-
-  const nav = Navi.useNavigation();
-  const connIds = Recoil.useRecoilValue(A.connIds);
-  const userState = Recoil.useRecoilValue(A.userState);
-  const [ sisters, setSisters ] = React.useState();
-  React.useEffect(() => { getRecommended(); }, [userState.isPaid]);
-
-  return (
-    <React.Fragment>
-      <SC.RowContainer>
-        <T.H4>Recommended connections</T.H4>
-        <TinyButton onPress={onClickSeeAllRecommended}>
-          {userState.isPaid ? 'SEE ALL' : 'GET ACCESS'}
-        </TinyButton>
-      </SC.RowContainer>
-      <SC.SideScroll>
-        {getSideScrollContent()}
-      </SC.SideScroll>
-    </React.Fragment>
-  );
-
-
-  function getSideScrollContent() {
-
-    if (userState.isPaid) {
-      return sisters
-        ?.filter(byNoConn)
-        .slice(0, 10)
-        .map((elm) => <Cards.Sister key={elm.id} {...elm} />);
-    } else {
-      return Array(4)
-        .fill()
-        .map((_, idx) => <Cards.Blur key={idx} idx={idx} />);
-    }
-
-  }
-
-
-  function byNoConn(elm) {
-    return !connIds[elm.id];
-  }
-
-
-  function onClickSeeAllRecommended() {
-    if (userState.isPaid) {return nav.navigate('SisterMatching');}
-    nav.navigate('Subscribe');
-  }
-
-
-  async function getRecommended() {
-
-    if (!userState.isPaid) {return null;}
-    try {
-      const maybeSisters = await AsyncStorage.getItem(c.CACHE_SISTER);
-      if (maybeSisters) {return setSisters(JSON.parse(maybeSisters).filter(byAlreadyInConns));}
-      const data = await (await fetch(`${config.BASE_PATH}/api/users.get-recommended`, { headers: { authorization: `Bearer ${await f.getAccessToken()}` } })).json();
-      setSisters(data.filter(byAlreadyInConns));
-      await AsyncStorage.setItem(c.CACHE_SISTER, JSON.stringify(data));
-    } catch (err) {
-      console.error(err);
-      Sentry.captureException(err);
-    }
-  }
-
-
-  function byAlreadyInConns(elm) { return !connIds[elm.id]; }
-}
-
 
 
 export function SectionAccept(props) {

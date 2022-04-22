@@ -43,7 +43,7 @@ import Feed from './Feed';
 import Groups from './Groups';
 import Group from './Group';
 import GroupMembers from './Group.Members';
-import Connect from './Connect';
+import ConnectInner from './Connect';
 import ConnectList from './Connect.List';
 import Profile from './Profile';
 import ProfileEdit from './Profile.Edit';
@@ -299,6 +299,30 @@ export function Home() {
   }
 }
 
+export function Connect() {
+
+  return (
+    <Top.Navigator {...getSubProps()}>
+      <Top.Screen name="Connections" component={ConnectInner} />
+      <Top.Screen name="Sisterhood Matching" component={SisterMatching} />
+      {/* <Top.Screen name="Mentoring" component={Collections} /> */}
+    </Top.Navigator>
+  );
+
+  function getSubProps() {
+
+    const TABS = [
+      'Connections',
+      'Sisterhood Matching',
+      // 'Mentoring',
+    ];
+
+    return {
+      initialRouteName: 'Connections',
+      tabBar: subProps => (<TabsHeader {...subProps} tabs={TABS} />),
+    };
+  }
+}
 
 
 export function Academy() {
