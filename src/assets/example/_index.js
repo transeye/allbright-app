@@ -66,3 +66,7 @@ export const GD = require('./63.png');
 export const GE = require('./64.png');
 export const GF = require('./65.png');
 export const GG = require('./66.png');
+export const NFT1 = require('./NFT_example_1.png');
+export const NFT2 = require('./NFT_example_2.png');
+export const NFT3 = require('./NFT_example_3.png');
+export const NFT4 = require('./NFT_example_4.png');

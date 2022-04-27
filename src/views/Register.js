@@ -267,11 +267,11 @@ export default function Register() {
       setUserState(currOwnInfo);
 
       if (signUpType === 'DIGITAL_PLUS') {
-setTimeout(() => {
+      setTimeout(() => {
           nav.push('Membership');
           nav.push('Subscribe');
         }, 0);
-} else {
+      } else {
         setIsBoarding(true);
         setIsLoading(false);
       }

@@ -19,6 +19,7 @@ import { BasicHeader } from '../components/Header';
 export default function Membership(props) {
 
   const nav = Navi.useNavigation();
+  const userState = Recoil.useRecoilValue(A.userState);
   const [ currPayInfo, setCurrPayInfo ] = React.useState();
   const [ isLoading, setIsLoading ] = React.useState(false);
   React.useEffect(() => { onInit(); }, []);
@@ -38,6 +39,8 @@ export default function Membership(props) {
   );
 
   function MembershipInfo() {
+    const onNFT = () => nav.navigate('NFT', {claimMembership: true});
+
     return <><S.Section>
               <T.XS>Membership status</T.XS>
             <U.Row>
@@ -70,7 +73,12 @@ export default function Membership(props) {
               </React.Fragment>
             )}
             </S.Section>
-            {getInnerContent()}</>;
+            {getInnerContent()}
+            {!userState?.isNFT && <S.TouchSection onPress={onNFT}>
+              <T.C>I own an AllBright NFT!</T.C>
+              <I.ShortArrow transform={[{ rotate: '180deg' }]} />
+            </S.TouchSection>}
+            </>;
   }
 
   function getInnerContent() {
@@ -81,7 +89,7 @@ export default function Membership(props) {
 
     if (isCancel) return null;
 
-    if (!currPayInfo) {
+    if (!currPayInfo?.id) {
 
       return (
         <S.TouchSection onPress={onSubscribe}>

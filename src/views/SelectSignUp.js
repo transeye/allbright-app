@@ -1,6 +1,5 @@
 import React, {useEffect} from 'react';
 import styled from 'styled-components/native';
-import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
 
@@ -90,5 +89,5 @@ S.LoginLink = styled.View`
   flex-direction: row;
   justify-content: space-between;
   width: 210px;
-  margin-top: 26px;
+  margin: 26px auto 0px;
 `;
