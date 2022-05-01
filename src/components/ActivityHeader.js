@@ -30,10 +30,20 @@ export default function ActivityHeader(props) {
       <S.TouchableOpacity onPress={onPressProfile}>
         <ImageInitials size={'mid'} {...maybeActor} />
         <S.InfoContainer>
-          <T.H4>
-            {maybeActor?.name}
-          </T.H4>
-          <T.CS>{time}</T.CS>
+          <S.SubInfoContainer>
+            <T.H4>{maybeActor?.name}</T.H4>
+            {maybeActor?.isAmbassador && (
+              <S.IconContainer>
+                <Icons.Ambassador />
+              </S.IconContainer>
+            )}
+          </S.SubInfoContainer>
+          <S.SubInfoContainer>
+            {maybeActor?.isAmbassador && (
+              <T.CS weight={600}>{' AllBright Ambassador | '}</T.CS>
+            )}
+            <T.CS>{time}</T.CS>
+          </S.SubInfoContainer>
         </S.InfoContainer>
       </S.TouchableOpacity>
       {isPageActivity || (
@@ -50,7 +60,7 @@ export default function ActivityHeader(props) {
     const currOpts = [ 'Cancel', 'Report' ];
     const isAdmin = config.ALLBRIGHT === userState.id;
     const isMine = props.actor.id === userState.id;
-    if (isAdmin || isMine) currOpts.push('Delete');
+    if (isAdmin || isMine) {currOpts.push('Delete');}
 
     const otps = {
       options: currOpts,
@@ -59,9 +69,9 @@ export default function ActivityHeader(props) {
     };
 
     ActionSheetIOS.showActionSheetWithOptions(otps, idx => {
-      if (idx === 0) return;
-      if (idx === 1) return nav.navigate('Report', { type: 'feed', feed: props });
-      if (idx === 2) return onDelete();
+      if (idx === 0) {return;}
+      if (idx === 1) {return nav.navigate('Report', { type: 'feed', feed: props });}
+      if (idx === 2) {return onDelete();}
     });
   }
 
@@ -69,13 +79,13 @@ export default function ActivityHeader(props) {
   async function onDelete() {
 
     const payload = { id: props.id, type: 'public', name: 'base' };
-    if (route.name === 'Group') payload.name = route.params.id;
+    if (route.name === 'Group') {payload.name = route.params.id;}
     const authToken = await f.getAccessToken();
     const headers = { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json'  };
     const opts = { method: 'DELETE', headers, body: JSON.stringify(payload) };
     const PATH_URL = `${config.BASE_PATH}/api/stream/activity`;
     const [ _, error ] = await u.fetchy(PATH_URL, opts);
-    if (error) Sentry.captureException(error);
+    if (error) {Sentry.captureException(error);}
   }
 
 
@@ -104,7 +114,15 @@ S.TouchableOpacity = styled.TouchableOpacity`
 
 S.InfoContainer = styled.View`
   margin-left: 10px;
+`;
 
+S.SubInfoContainer = styled.View`
+  display: flex;
+  flex-direction: row;
+`;
+
+S.IconContainer = styled.View`
+  margin: 0 5px;
 `;
 
 S.IconWrapper = styled.TouchableOpacity`

@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import Svg, { Circle, G, Polygon, Path, Polyline, Rect } from 'react-native-svg';
+import FastImage from 'react-native-fast-image';
+import AmbassadorImage from '../assets/images/ambassador.png';
 import * as theme from './Theme';
 
 
@@ -25,6 +27,12 @@ S.Polygon = styled(Polygon).attrs(p => ({
   fill: p.theme.txt.primo,
 }))`
 `;
+
+
+export function Ambassador(props) {
+  const size = props.size || 21;
+  return <FastImage source={AmbassadorImage} style={{ width: size, height: size }} />;
+}
 
 
 export function ArrowLeft(props) {
