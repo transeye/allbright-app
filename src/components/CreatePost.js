@@ -6,6 +6,10 @@ import DeviceInfo from 'react-native-device-info';
 import * as MediaLibrary from 'expo-media-library';
 import ImagePicker from 'react-native-image-crop-picker';
 import analytics from '@react-native-firebase/analytics';
+import getVideoId from 'get-video-id';
+import YoutubePlayer from "react-native-youtube-iframe";
+import { Vimeo } from 'react-native-vimeo-iframe';
+
 
 import * as u from '../utils';
 import * as s from '../utils/stream';
@@ -20,7 +24,6 @@ import ImageInitials from './ImageInitials';
 
 
 const NOTCH = DeviceInfo.hasNotch();
-const { width: WIDTH } = Dimensions.get('window');
 
 
 
@@ -50,6 +53,10 @@ export default function CreatePost(props) {
   const [ hasPermission, setHasPermission ] = React.useState();
   const [ previewPhotos, setPreviewPhotos ] = React.useState();
   const [ currentPhotos, setCurrentPhotos ] = React.useState();
+  const [ showCameraOpts, setShowCameraOpts ] = React.useState(false);
+  const [ showVidInput , setShowVidInput ] = React.useState(false);
+  const [ vidURL, setVidURL ] = React.useState();
+  const [ vidPreview, setVidPreview ] = React.useState({});
   React.useEffect(() => { onCameraAssets(); }, []);
 
   return (
@@ -76,14 +83,44 @@ export default function CreatePost(props) {
           </S.PreviewTop>
           <S.TextArea onChangeText={setText} value={textValue} />
           {currentPhotos?.map(getCurrentPhoto)}
-          <S.CameraContainer>
-            <U.SpaceBetween>
-              <T.H3>Choose photos</T.H3>
-              <T.H4 onPress={onSee}>See All</T.H4>
-            </U.SpaceBetween>
-            <U.Space height={10} />
-            {getMaybePreview()}
-          </S.CameraContainer>
+          {vidPreview.src && (
+            <S.VidContainer>
+              {getVideoContent()}
+            </S.VidContainer>
+          )}
+          <S.IconsContainer>
+            <S.Icon onPress={() => {
+              setShowCameraOpts(true);
+              setShowVidInput(false);
+              setVidPreview({});
+            }}>
+              <I.Camera width={28} height={28}/>
+            </S.Icon>
+            <S.Icon onPress={() => {
+              setShowVidInput(true);
+              setShowCameraOpts(false);
+            }}>
+              <I.Play size={31}/>
+            </S.Icon>
+          </S.IconsContainer>
+          {showCameraOpts && (
+            <S.CameraContainer>
+              <U.SpaceBetween>
+                <T.H3>Choose photos</T.H3>
+                <T.H4 onPress={onSee}>See All</T.H4>
+              </U.SpaceBetween>
+              <U.Space height={10} />
+              {getMaybePreview()}
+            </S.CameraContainer>
+          )}
+          {showVidInput && (
+            <S.Input
+              placeholder="Paste video URL here"
+              value={vidURL}
+              onChangeText={validateVidUrl}
+              autocorrect={false}
+            />
+          )}
         </S.ScrollView>
       </S.Container>
     </Modal>
@@ -139,6 +176,37 @@ export default function CreatePost(props) {
   }
 
 
+  function validateVidUrl(url) {
+    setVidPreview({});
+    setVidURL(url);
+    const id = getVideoId(url);
+    if (id?.service === 'youtube') {
+      setVidPreview({ platform: 'youtube', src: `https://www.youtube.com/embed/${id.id}?rel=0`, id: id.id });
+    }
+    if (id?.service === 'vimeo') {
+      setVidPreview({ platform: 'vimeo', src: `https://player.vimeo.com/video/${id.id}?rel=0`, id: id.id });
+    }
+  }
+
+  function getVideoContent() {
+
+    if (vidPreview.platform === 'youtube') return (
+        <YoutubePlayer
+          height={300}
+          videoId={vidPreview.id}
+        />
+    );
+
+    if (vidPreview.platform === 'vimeo') return (
+        <Vimeo
+          videoId={vidPreview.id}
+        />
+    );
+
+    return <></>;
+  }
+
+
   async function onPost() {
 
     setIsLoading(true);
@@ -148,6 +216,7 @@ export default function CreatePost(props) {
     const opts = { verb: 'post', post: textValue || '', object: '{}' };
     if (id !== 'base') opts.feed_name = (await f.get('groups', id)).name;
     if (currentPhotos) opts.assets = await getCurrImages();
+    if (vidPreview?.src) opts.video = vidPreview;
     await currBase.addActivity(opts);
 
     await analytics().logEvent('Engagement', {
@@ -338,6 +407,35 @@ S.MediaContainer = styled.View`
   flex-direction: row;
   align-items: flex-start;
   height: 40px;
+`;
+
+S.IconsContainer = styled.View`
+  display: flex;
+  flex-direction: row;
+`;
+
+S.Icon = styled.TouchableOpacity`
+  display: flex;
+  margin: 3px;
+`;
+
+S.Input = styled.TextInput`
+  height: 50px;
+  font-family: 'HK Grotesk';
+  margin-top: 10px;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 16px;
+  color: ${p => p.theme.txt.primo};
+  background: ${p => p.theme.bg.primo};
+  border: 0.5px solid ${p => p.theme.bg.due};
+  border-radius: 4px;
+  padding-left: 15px;
+`;
+
+S.VidContainer = styled.View`
+  height: 240px;
+  width: 101%;
 `;
 
 S.CameraContainer = styled.View`

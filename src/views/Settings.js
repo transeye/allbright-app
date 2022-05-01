@@ -81,7 +81,7 @@ export default function Settings(props) {
       { name: 'Log Out',            onPress: () => { onLogout(); }                 },
     ];
 
-    if (__DEV__ || currUser.dev) curr.unshift({name: 'TEST', onPress: () => nav.push('Test')});
+    if (__DEV__ || currUser.dev) {curr.unshift({name: 'TEST', onPress: () => nav.push('Test')});}
     return curr;
   }
 
@@ -89,9 +89,7 @@ export default function Settings(props) {
   async function onLogout() {
 
   let membership;
-  if (currUser?.isClub)  membership = 'Club';
-  else if (currUser?.isPaid)  membership = 'Digital+';
-  else membership = 'Registered';
+  if (currUser?.isClub)  {membership = 'Club';} else if (currUser?.isPaid)  {membership = 'Digital+';} else {membership = 'Registered';}
 
   await analytics().logEvent('User', {
     action: 'Log out',
@@ -107,7 +105,7 @@ export default function Settings(props) {
     });
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
-    if (client._user) client.disconnect();
+    if (client._user) {client.disconnect();}
   }
 
   /**
@@ -123,8 +121,8 @@ export default function Settings(props) {
     ].join('\n\n');
 
     const result = await Share.share({message: MESSAGE});
-    if (result.action === Share.dismissedAction) return console.log('DISMISSED');
-    if (!result.activityType) return console.log('SHARED UNKNOWN');
+    if (result.action === Share.dismissedAction) {return console.log('DISMISSED');}
+    if (!result.activityType) {return console.log('SHARED UNKNOWN');}
     return console.log('SHARED:', result.activityType);
   }
 }

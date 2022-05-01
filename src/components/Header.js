@@ -31,7 +31,7 @@ export default function Header(props) {
         <S.MenuContainer>
           <Badge.Messages>
             <S.IconWrapper onPress={() => navigation.push('Messages')}>
-              <I.Plane width={18} height={18} color={'rgb(0, 0, 0)'}/>
+              <I.Plane width={18} height={18} />
             </S.IconWrapper>
           </Badge.Messages>
           <Badge.Notifications>

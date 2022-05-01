@@ -6,6 +6,7 @@ import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
 import YoutubePlayer from "react-native-youtube-iframe";
+import { Vimeo } from 'react-native-vimeo-iframe';
 
 import * as s from '../utils/stream';
 import * as A from '../atoms';
@@ -16,7 +17,6 @@ import Image from './Image';
 import ActivityHeader from './ActivityHeader';
 import ActivityComment from './ActivityComment';
 import RichText from './RichText';
-import { Vimeo } from 'react-native-vimeo-iframe';
 
 
 const {width: WIDTH} = Dimensions.get('window');

@@ -29,6 +29,23 @@ S.Polygon = styled(Polygon).attrs(p => ({
 `;
 
 
+
+export function Academy(props) {
+
+  return (
+    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M6 2H18C19.1 2 20 2.9 20 4V20C20 21.1 19.1 22 18 22H6C4.9 22 4 21.1 4 20V4C4 2.9 4.9 2 6 2ZM6 20H18V4H13V13L10 10.75L7 13V4H6V20Z"
+        fill="currentColor"
+      />
+    </Svg>
+  );
+}
+
+
+
 export function Ambassador(props) {
   const size = props.size || 21;
   return <FastImage source={AmbassadorImage} style={{ width: size, height: size }} />;
@@ -62,6 +79,19 @@ export function Bookmark(props) {
 }
 
 
+export function Camera(props) {
+
+  return (
+    <Svg viewBox="0 0 36 32" color={theme.colours.pebbleBlack} width="20" height="20" {...props}>
+      <S.Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12.75.25h10.5l3.203 3.5H32a3.51 3.51 0 013.5 3.5v21a3.51 3.51 0 01-3.5 3.5H4a3.51 3.51 0 01-3.5-3.5v-21A3.51 3.51 0 014 3.75h5.547L12.75.25zm12.163 7l-3.203-3.5h-7.42l-3.202 3.5H4v21h28v-21h-7.087zM18 12.5c2.887 0 5.25 2.363 5.25 5.25S20.887 23 18 23s-5.25-2.363-5.25-5.25S15.113 12.5 18 12.5zm-8.75 5.25C9.25 12.92 13.17 9 18 9s8.75 3.92 8.75 8.75S22.83 26.5 18 26.5s-8.75-3.92-8.75-8.75z"
+      />
+    </Svg>
+  );
+}
+
 
 export function Cross(props) {
 
@@ -87,6 +117,34 @@ export function Download(props) {
         clipRule="evenodd"
         d="M19.35 10.04C18.67 6.59 15.64 4 12 4C9.11 4 6.6 5.64 5.35 8.04C2.34 8.36 0 10.91 0 14C0 17.31 2.69 20 6 20H19C21.76 20 24 17.76 24 15C24 12.36 21.95 10.22 19.35 10.04ZM19 18H6C3.79 18 2 16.21 2 14C2 11.95 3.53 10.24 5.56 10.03L6.63 9.92L7.13 8.97C8.08 7.14 9.94 6 12 6C14.62 6 16.88 7.86 17.39 10.43L17.69 11.93L19.22 12.04C20.78 12.14 22 13.45 22 15C22 16.65 20.65 18 19 18ZM10.55 10H13.45V13H16L12 17L8 13H10.55V10Z"
         />
+    </Svg>
+  );
+}
+
+
+
+export function Edit(props) {
+
+  return (
+    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
+      <Path
+        d="M20 22H4C3.73478 22 3.48043 21.8946 3.29289 21.7071C3.10536 21.5196 3 21.2652 3 21V3C3 2.73478 3.10536 2.48043 3.29289 2.29289C3.48043 2.10536 3.73478 2 4 2H20C20.2652 2 20.5196 2.10536 20.7071 2.29289C20.8946 2.48043 21 2.73478 21 3V21C21 21.2652 20.8946 21.5196 20.7071 21.7071C20.5196 21.8946 20.2652 22 20 22ZM19 20V4H5V20H19ZM7 6H11V10H7V6ZM7 12H17V14H7V12ZM7 16H17V18H7V16ZM13 7H17V9H13V7Z"
+        fill="currentColor"
+      />
+    </Svg>
+  );
+}
+
+
+
+export function Events(props) {
+
+  return (
+    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
+      <Path
+        d="M9 11H7V13H9V11ZM13 11H11V13H13V11ZM17 11H15V13H17V11ZM19 4H18V2H16V4H8V2H6V4H5C3.89 4 3.01 4.9 3.01 6L3 20C3 21.1 3.89 22 5 22H19C20.1 22 21 21.1 21 20V6C21 4.9 20.1 4 19 4ZM19 20H5V9H19V20Z"
+        fill="currentColor"
+      />
     </Svg>
   );
 }
@@ -158,14 +216,11 @@ export function Plane(props) {
     <Svg
       width="20"
       height="20"
-      color="rgb(0, 0, 0)"
       viewBox="0 0 20 20"
-      xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <Path
+      <S.Path
         d="M13.9768 7.5656C14.0474 7.47464 14.0821 7.36038 14.0742 7.24499C14.0662 7.1296 14.0162 7.02131 13.9338 6.94114C13.8514 6.86097 13.7425 6.81463 13.6282 6.81112C13.514 6.80762 13.4025 6.84719 13.3154 6.92216L5.50439 13.6459C5.22372 13.8875 4.83249 13.9542 4.48761 13.8193L0.682438 12.3303C0.492523 12.2567 0.327466 12.1296 0.206881 11.9639C0.0862958 11.7982 0.0152526 11.601 0.00219295 11.3957C-0.0108667 11.1904 0.0346061 10.9856 0.133209 10.8057C0.231811 10.6257 0.379398 10.4782 0.55843 10.3806L18.6828 0.108129C18.8252 0.0304941 18.9858 -0.00655031 19.1474 0.00094939C19.3091 0.00844909 19.4656 0.0602115 19.6005 0.150712C19.7353 0.241212 19.8433 0.367054 19.9129 0.514806C19.9826 0.662558 20.0113 0.826675 19.996 0.989642L18.4061 17.7577C18.3902 17.9297 18.3348 18.0955 18.2444 18.242C18.154 18.3885 18.031 18.5117 17.8853 18.6017C17.7396 18.6916 17.5751 18.7459 17.405 18.7603C17.2348 18.7746 17.0637 18.7486 16.9053 18.6842L12.1837 16.8345C11.8226 16.693 11.4123 16.7731 11.1309 17.0399L8.2565 19.7652C8.1334 19.8816 7.97928 19.9589 7.81321 19.9876C7.64714 20.0163 7.47641 19.995 7.32212 19.9266C7.16784 19.8581 7.03677 19.7454 6.94514 19.6024C6.85351 19.4593 6.80533 19.2922 6.80656 19.1218V16.9856C6.80656 16.7605 6.88246 16.5421 7.022 16.3655L13.9768 7.5656Z"
-        fill="currentColor"
       />
     </Svg>
   );
@@ -235,49 +290,6 @@ export function Tick(props) {
 
 
 
-export function Camera(props) {
-
-  return (
-    <Svg viewBox="0 0 36 32" color={theme.colours.pebbleBlack} width="20" height="20" {...props}>
-      <S.Path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M12.75.25h10.5l3.203 3.5H32a3.51 3.51 0 013.5 3.5v21a3.51 3.51 0 01-3.5 3.5H4a3.51 3.51 0 01-3.5-3.5v-21A3.51 3.51 0 014 3.75h5.547L12.75.25zm12.163 7l-3.203-3.5h-7.42l-3.202 3.5H4v21h28v-21h-7.087zM18 12.5c2.887 0 5.25 2.363 5.25 5.25S20.887 23 18 23s-5.25-2.363-5.25-5.25S15.113 12.5 18 12.5zm-8.75 5.25C9.25 12.92 13.17 9 18 9s8.75 3.92 8.75 8.75S22.83 26.5 18 26.5s-8.75-3.92-8.75-8.75z"
-      />
-    </Svg>
-  );
-}
-
-
-
-export function Events(props) {
-
-  return (
-    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
-      <Path
-        d="M9 11H7V13H9V11ZM13 11H11V13H13V11ZM17 11H15V13H17V11ZM19 4H18V2H16V4H8V2H6V4H5C3.89 4 3.01 4.9 3.01 6L3 20C3 21.1 3.89 22 5 22H19C20.1 22 21 21.1 21 20V6C21 4.9 20.1 4 19 4ZM19 20H5V9H19V20Z"
-        fill="currentColor"
-      />
-    </Svg>
-  );
-}
-
-
-
-export function Edit(props) {
-
-  return (
-    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
-      <Path
-        d="M20 22H4C3.73478 22 3.48043 21.8946 3.29289 21.7071C3.10536 21.5196 3 21.2652 3 21V3C3 2.73478 3.10536 2.48043 3.29289 2.29289C3.48043 2.10536 3.73478 2 4 2H20C20.2652 2 20.5196 2.10536 20.7071 2.29289C20.8946 2.48043 21 2.73478 21 3V21C21 21.2652 20.8946 21.5196 20.7071 21.7071C20.5196 21.8946 20.2652 22 20 22ZM19 20V4H5V20H19ZM7 6H11V10H7V6ZM7 12H17V14H7V12ZM7 16H17V18H7V16ZM13 7H17V9H13V7Z"
-        fill="currentColor"
-      />
-    </Svg>
-  );
-}
-
-
-
 export function Connect(props) {
 
   const size = props.size || 24;
@@ -311,22 +323,6 @@ export function NewConnection(props) {
         fillRule="evenodd"
         clipRule="evenodd"
         d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v1a1 1 0 001 1h14a1 1 0 001-1v-1c0-2.66-5.33-4-8-4zm-9 0a1 1 0 11-2 0v-2H2a1 1 0 110-2h2V8a1 1 0 012 0v2h2a1 1 0 110 2H6v2z"
-        fill="currentColor"
-      />
-    </Svg>
-  );
-}
-
-
-
-export function Academy(props) {
-
-  return (
-    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
-      <Path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M6 2H18C19.1 2 20 2.9 20 4V20C20 21.1 19.1 22 18 22H6C4.9 22 4 21.1 4 20V4C4 2.9 4.9 2 6 2ZM6 20H18V4H13V13L10 10.75L7 13V4H6V20Z"
         fill="currentColor"
       />
     </Svg>
@@ -481,22 +477,6 @@ export function Heart(props) {
 
 
 
-export function Write(props) {
-
-  return (
-    <Svg width="22" height="22" viewBox="0 0 24 24" fill="none" {...props}>
-      <S.Path
-        opacity="0.5"
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M4 2h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H6l-4 4V4c0-1.1.9-2 2-2zm2 14h14V4H4v14l2-2z"
-      />
-    </Svg>
-  );
-}
-
-
-
 export function Comm(props) {
 
   const currSize = props.size || 18;
@@ -602,6 +582,22 @@ export function Video(props) {
         clipRule="evenodd"
         d="M2.5 2.668h12c.733 0 1.333.533 1.333 1.185v8.296c0 .652-.6 1.186-1.333 1.186h-12c-.733 0-1.333-.534-1.333-1.186V3.853c0-.652.6-1.185 1.333-1.185zm4 7.19V6.145a.5.5 0 01.724-.448l3.715 1.858a.5.5 0 010 .895l-3.715 1.857A.5.5 0 016.5 9.86z"
         fill={props.fill}
+      />
+    </Svg>
+  );
+}
+
+
+
+export function Write(props) {
+
+  return (
+    <Svg width="22" height="22" viewBox="0 0 24 24" fill="none" {...props}>
+      <S.Path
+        opacity="0.5"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M4 2h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H6l-4 4V4c0-1.1.9-2 2-2zm2 14h14V4H4v14l2-2z"
       />
     </Svg>
   );
