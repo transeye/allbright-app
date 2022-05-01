@@ -7,9 +7,13 @@ import DeviceInfo from 'react-native-device-info';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StreamChat } from 'stream-chat';
 import analytics from '@react-native-firebase/analytics';
+import * as Notifications from 'expo-notifications';
+import * as Sentry from '@sentry/react-native';
+import * as R from 'ramda';
 
 import config from '../../config';
 import * as A from '../atoms';
+import * as f from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
@@ -74,6 +78,7 @@ export default function Settings(props) {
       { name: 'View Profile',       onPress: () => nav.push('Profile', currUser)   },
       { name: 'Account Details',    onPress: () => nav.push('AccountDetails')      },
       { name: 'Membership',         onPress: () => nav.push('Membership')          },
+      { name: 'Settings',           onPress: () => nav.push('AppSettings')         },
       { name: 'Invite Friends',     onPress: () => { onInviteFriends(); }          },
       { name: 'Contact Us',         onPress: () => nav.push('Contact Us')             },
       { name: 'Privacy Policy',     onPress: () => RN.Linking.openURL(LINK_POLICY) },
@@ -106,6 +111,16 @@ export default function Settings(props) {
 
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
     if (client._user) {client.disconnect();}
+  }
+
+
+  async function getCurrentDeviceToken() {
+    const isEmulator = await DeviceInfo.isEmulator();
+    if (isEmulator) {
+      return 'testToken';
+    }
+    const {data} = await Notifications.getDevicePushTokenAsync();
+    return data;
   }
 
   /**
