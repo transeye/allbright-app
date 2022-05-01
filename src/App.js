@@ -34,6 +34,7 @@ export function SubAppCheckBelow() {
   const [isLoading, setIsLoading] = React.useState(true);
   const userState = Recoil.useRecoilValue(A.userState);
   const [initialRouteState, setInitialRouteState] = React.useState();
+  const [initialUrlFromPushNotification, setInitialUrlFromPushNotification] = React.useState();
 
   React.useEffect(() => {
     if (userState && initialRouteState) {
@@ -42,6 +43,15 @@ export function SubAppCheckBelow() {
       setInitialRouteState(undefined);
     }
   }, [userState, initialRouteState]);
+
+  React.useEffect(() => {
+    const notificationResponseReceivedSubscription = Notifications.addNotificationResponseReceivedListener(response => {
+      const url = response?.notification?.trigger?.payload?.aps?.alert?.url;
+      setInitialUrlFromPushNotification(url);
+    });
+    return () => notificationResponseReceivedSubscription.remove();
+  }, []);
+
   React.useEffect(() => {onConnect();}, [userState, appState]);
   React.useEffect(() => {checkDeviceToken();}, [userState, appState]);
 
@@ -95,9 +105,6 @@ export function SubAppCheckBelow() {
 
 
   function getNavProps() {
-
-
-
     const linking = {
       prefixes: config.UNIVERSAL_LINKING_PREFIXES,
       config: linkingConfig,
@@ -105,8 +112,12 @@ export function SubAppCheckBelow() {
         return getStateFromPath(path.replace(/^\/en-(au|gb|us)/, ''), linkingConfig);
       },
       async getInitialURL() {
-        const url = await Linking.getInitialURL();
+        let url = await Linking.getInitialURL();
         console.debug('URL', url);
+
+        if (!url && initialUrlFromPushNotification) {
+          url = initialUrlFromPushNotification;
+        }
 
         if (url) {
           const parsedURL = new URL(url);
@@ -122,6 +133,25 @@ export function SubAppCheckBelow() {
         }
 
         return url;
+      },
+      subscribe(listener) {
+        const onReceiveURL = ({url}) => {
+          console.debug('Linking URL Event Listener: ', url);
+          listener(url);
+        };
+
+         Linking.addEventListener('url', onReceiveURL);
+
+        const notficationReceivedSubscription = Notifications.addNotificationResponseReceivedListener(response => {
+          console.debug('Notification Response Received Listener: ', response);
+          const url = response?.notification?.trigger?.payload?.aps?.alert?.url;
+          listener(url);
+        });
+
+        return () => {
+          Linking.removeEventListener('url', onReceiveURL);
+          notficationReceivedSubscription.remove();
+        };
       },
     };
 
