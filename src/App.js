@@ -46,7 +46,7 @@ export function SubAppCheckBelow() {
 
   React.useEffect(() => {
     const notificationResponseReceivedSubscription = Notifications.addNotificationResponseReceivedListener(response => {
-      const url = response?.notification?.trigger?.payload?.aps?.alert?.url;
+      const url = response?.notification?.trigger?.payload?.aps?.alert?.url || '';
       setInitialUrlFromPushNotification(url);
     });
     return () => notificationResponseReceivedSubscription.remove();
@@ -144,7 +144,7 @@ export function SubAppCheckBelow() {
 
         const notficationReceivedSubscription = Notifications.addNotificationResponseReceivedListener(response => {
           console.debug('Notification Response Received Listener: ', response);
-          const url = response?.notification?.trigger?.payload?.aps?.alert?.url;
+          const url = response?.notification?.trigger?.payload?.aps?.alert?.url || '';
           listener(url);
         });
 
