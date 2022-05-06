@@ -96,6 +96,22 @@ export default function Settings(props) {
   let membership;
   if (currUser?.isClub)  {membership = 'Club';} else if (currUser?.isPaid)  {membership = 'Digital+';} else {membership = 'Registered';}
 
+  const currentDeviceToken = await getCurrentDeviceToken();
+
+  const pushTokens = R.clone(currUser.pushTokens);
+  const pushTokenInfo = pushTokens.find((token) => token.data === currentDeviceToken);
+
+  if (!!pushTokenInfo) {
+    const index = pushTokens.indexOf(pushTokenInfo);
+    pushTokens.splice(index,1);
+    try {
+      await f.patch('users', currUser.id, {pushTokens});
+    } catch (err) {
+      Sentry.captureException(err);
+    }
+  }
+
+
   await analytics().logEvent('User', {
     action: 'Log out',
     label: 'Membership: ' + membership,

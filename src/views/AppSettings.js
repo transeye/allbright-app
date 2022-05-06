@@ -24,6 +24,7 @@ export default function AppSettings(props) {
   const [state, setState] = useState();
   const [isLoading, setIsLoading] = useState(true);
   const [ currentPermissions, setCurrentPermissions ] = React.useState();
+  const [ error, setError ] = React.useState('');
   const appState = H.useAppState();
 
   React.useEffect(() => {
@@ -89,6 +90,9 @@ export default function AppSettings(props) {
               />
             </S.Section>
           )}
+          <S.ErrorSection>
+            <T.CM color='red'>{error}</T.CM>
+          </S.ErrorSection>
         </>
       )}
     </S.Container>
@@ -125,6 +129,7 @@ export default function AppSettings(props) {
       await confirmDeviceToken();
       // shouldn't really happen because we confirmDeviceToken a lot in the app
       Sentry.captureMessage('pushToken not found', userState);
+      setError('There was an issue retrieving your Push Notification Settings. Please reopen the app and try again.')
       return;
     }
 
@@ -222,6 +227,7 @@ export default function AppSettings(props) {
         const nextUserState = await f.patch('users', userState.id, {pushTokens});
         setUserState(nextUserState);
       } catch (err) {
+        setError('There was an error updating your notifications. Please try again later.')
         Sentry.captureException(err);
       }
     }
@@ -271,6 +277,10 @@ S.Section = styled.View`
   background: ${p => p.theme.bg.primo};
   padding: 10px 15px;
   margin-top: 20px;
+`;
+
+S.ErrorSection = styled.View`
+  padding: 10px 15px;
 `;
 
 
