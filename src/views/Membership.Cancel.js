@@ -1,10 +1,10 @@
 import React from 'react';
-import * as Recoil from 'recoil';
+import * as Sentry from '@sentry/react-native';
 import styled from 'styled-components/native';
 import { Keyboard } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
-import * as R from 'ramda';
+import axios from 'axios';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
@@ -24,12 +24,10 @@ const NOTCH = DeviceInfo.hasNotch();
 export default function MembershipCancel(props) {
 
   const nav = Navi.useNavigation();
-  const [ isLoading, setIsLoading ] = React.useState(false);
-  const [ currPayInfo, setCurrPayInfo ] = React.useState();
-  const [ reasonText, setReasonText ] = React.useState();
-  React.useEffect(() => { onInit(); }, []);
-  const subProps = { setReasonText, reasonText };
-  if (A.userState.isClub) return onClubCancel();
+  const [ isSubmitting, setIsSubmitting ] = React.useState(false);
+  const [ reasonText, setReasonText ] = React.useState('');
+
+  if (props.route?.params?.membership?.isClub) return onClubCancel();
 
   return (
     <S.Container>
@@ -48,12 +46,12 @@ export default function MembershipCancel(props) {
           membership when you sign in again.
         </T.CM>
         <U.Space height={10} />
-        <S.TextArea {...subProps} />
+        <S.TextArea value={reasonText} onChangeText={setReasonText} />
       </S.InnerContainer>
       <S.SubContainer>
         <S.Button
-          disabled={isLoading}
-          isLoading={isLoading}
+          disabled={isSubmitting}
+          isLoading={isSubmitting}
           name={'Cancel my membership'}
           onPress={onCancel}
         />
@@ -82,34 +80,28 @@ export default function MembershipCancel(props) {
   }
 
 
-  async function onInit() {
-
-    const stripeId = A.userState?.stripeCustomerId;
-    const URL_PATH = `${config.BASE_PATH}/api/stripe/subscription?stripe_id=${stripeId}&status=all`;
-    const { data:currentSubs } = await (await fetch(URL_PATH)).json();
-    currentSubs.filter((s) => s.status === 'active' || s.status === 'trialing');
-    return setCurrPayInfo(currentSubs);
-  }
-
-
   async function onCancel() {
-    const subscriptions = currPayInfo.map(elm => elm.id);
-    if (R.isEmpty(subscriptions)) return;
+    setIsSubmitting(true);
 
-    setIsLoading(true);
-    const payload = { reason: reasonText };
-    const URL_PATH = `${config.BASE_PATH}/api/user.cancel-membership`;
-    const authToken = await f.getAccessToken();
-    const headers = { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json'  };
-    await fetch(URL_PATH, {method: 'POST', headers, body: JSON.stringify(payload)});
+    try {
+      const payload = { source: 'ios', details: reasonText, reason: reasonText, subscription: props.route?.params?.membership?.id};
+      const URL_PATH = `${config.BASE_PATH}/api/user.cancel-membership`;
+      const authToken = await f.getAccessToken();
+      const headers = {Authorization: `Bearer ${authToken}`, 'Content-Type': 'application/json'};
+      await fetch(URL_PATH, {method: 'POST', headers, body: JSON.stringify(payload)});
 
-    await analytics().logEvent('User', {
-      action: 'Click Submit',
-      label: 'Cancel subscription: ' + subscriptions,
-    });
+      await analytics().logEvent('User', {
+        action: 'Click Submit',
+        label: `Cancel subscription:  ${props.route?.params?.membership?.id}`,
+      });
 
-    setIsLoading(false);
-    return nav.goBack();
+    } catch (err) {
+      console.error(err);
+      Sentry.captureException(err);
+    }
+    nav.navigate('Membership', { refresh: true });
+    setIsSubmitting(false);
+
   }
 }
 
