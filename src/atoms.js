@@ -42,6 +42,12 @@ export const connIds = Recoil.atom({
 
 
 
+export const notifications = Recoil.atom({
+  key: 'notifications',
+  default: {},
+});
+
+
 export const bookmarks = Recoil.atom({
   key: 'bookmarks',
   default: [],

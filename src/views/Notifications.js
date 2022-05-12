@@ -43,6 +43,7 @@ export default function Notifications(props) {
 
   const opts = { mark_seen: true };
   const userState = Recoil.useRecoilValue(A.userState);
+  const [ notifications, setNotifications ] = Recoil.useRecoilState(A.notifications);
   const { isLoading, store } = H.useStreamFeed('notification', userState.id, opts);
 
   return (
@@ -59,7 +60,7 @@ export default function Notifications(props) {
 
     if (isLoading) {return (<S.ActivityIndicator />);}
 
-    if (R.isEmpty(store?.results)) {
+    if (R.isEmpty(notifications?.results)) {
       return (
         <S.EmptyContainer>
           <U.Space height={20} />
@@ -69,7 +70,7 @@ export default function Notifications(props) {
     }
 
 
-    return store?.results?.map(elm => <Notification key={elm.id} {...elm} />);
+    return notifications?.results?.map(elm => <Notification key={elm.id} {...elm} />);
   }
 }
 
@@ -77,6 +78,7 @@ export default function Notifications(props) {
 
 export function Notification(props) {
 
+  const [ notifications, setNotifications ] = Recoil.useRecoilState(A.notifications);
   const nav = Nav.useNavigation();
   const userState = Recoil.useRecoilValue(A.userState);
   const [ isRead, setIsRead ] = React.useState(props.is_read);
@@ -138,6 +140,8 @@ export function Notification(props) {
       const client = await s.connect();
       const ref = client.feed('notification', userState.id);
       const res = await ref.get({mark_read: [props.id]});
+      const store = await ref.get();
+      if (store) setNotifications(store);
       setIsRead(true);
     } catch (err) {
       Sentry.captureException(err);

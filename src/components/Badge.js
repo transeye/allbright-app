@@ -1,9 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StreamChat } from 'stream-chat';
-import * as stream from 'getstream';
 
 import config from '../../config';
 import * as H from '../utils/hooks';
@@ -14,14 +12,16 @@ import * as A from '../atoms';
 export function Notifications(props) {
 
   const userState = Recoil.useRecoilValue(A.userState);
+  const [ notifications, setNotifications ] = Recoil.useRecoilState(A.notifications);
   const { store } = H.useStreamFeed('notification', userState.id);
+  React.useEffect(() => {setNotifications(store)}, [store])
 
   return (
     <S.Container>
       {props.children}
-      {!!store?.unseen && (
+      {!!notifications?.unread && (
         <S.SubContainer>
-          <S.T>{store?.unseen}</S.T>
+          <S.T>{notifications?.unread}</S.T>
         </S.SubContainer>
       )}
     </S.Container>
@@ -32,7 +32,6 @@ export function Notifications(props) {
 
 export function Messages(props) {
 
-  const userState = Recoil.useRecoilValue(A.userState);
   const [ count, setCount ] = React.useState();
   React.useEffect(onAttach, []);
 
