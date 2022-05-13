@@ -7,6 +7,7 @@ import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import { BasicHeader } from '../components/Header';
+import Button, { TinyButton } from '../components/Button';
 import * as Atoms from '../atoms';
 
 
@@ -18,34 +19,27 @@ export default function AccountDetails(props) {
 
   return (
     <S.Container>
-      <BasicHeader {...props} name={'Account Details'} />
+      <BasicHeader {...props} name={'Account Details'}>
+        <S.ButtonContainer>
+        <S.TinyButton onPress={() => nav.push('AccountDetails.Edit')} name={'Edit'} />
+        </S.ButtonContainer>
+      </BasicHeader>
       <S.Section>
+      <T.XS>Email address</T.XS>
+        <T.CL opacity={1}>{userState.email}</T.CL>
+        <U.Space height={20} />
         <T.XS>First Name</T.XS>
         <T.CL opacity={1}>{userState.firstName}</T.CL>
         <U.Space height={20} />
         <T.XS>Last Name</T.XS>
         <T.CL opacity={1}>{userState.lastName}</T.CL>
         <U.Space height={20} />
-        <T.XS>Email address</T.XS>
-        <T.CL opacity={1}>{userState.email}</T.CL>
-        <U.Space height={20} />
         <T.XS>Phone number</T.XS>
         <T.CL opacity={1}>{userState.phoneNumber ?? '-'}</T.CL>
         <U.Space height={20} />
-        <T.XS>City</T.XS>
-        <T.CL opacity={1}>{userState.city ? userState.city : '-'}</T.CL>
-        <U.Space height={20} />
-        <T.XS>Country</T.XS>
-        <T.CL opacity={1}>{userState.country ? userState.country : '-'}</T.CL>
       </S.Section>
     </S.Container>
   );
-
-
-  function onPressAction() {
-
-    if (!userState.isPaid) return nav.navigate('Subscribe');
-  }
 }
 
 
@@ -60,4 +54,13 @@ S.Section = styled.View`
   background: ${p => p.theme.bg.primo};
   padding: 10px 15px;
   margin-top: 20px;
+`;
+
+
+S.ButtonContainer = styled.View`
+    position: absolute;
+    right: 15px;
+`;
+
+S.TinyButton = styled(TinyButton)`
 `;

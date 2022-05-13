@@ -30,6 +30,8 @@ const SECTIONS = [
   { key: 'jobLevel',      txt: 'Job Level'                      },
   { key: 'jobCompany',    txt: 'Company'                        },
   { key: 'jobIndustry',   txt: 'Industry'                       },
+  { key: 'city',          txt: 'City'                           },
+  { key: 'country',       txt: 'Country'                        },
   { key: 'talkToMeAbout', txt: 'Talk to me about'               },
   { key: 'goals',         txt: 'My Goals'                       },
   { key: 'instagram',     txt: 'Instagram', onPress: u.openLink },

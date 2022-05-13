@@ -34,7 +34,7 @@ export default function Select(props) {
       <TouchableWithoutFeedback>
         <S.Container onPress={() => setIsOpen(true)} style={props.style}>
           <TT.CXL opacity={props.isMulti ? 0.3 : props.value ? 1 : 0.3}>
-            {props.isMulti ? props.placeholder : props.value ?? props.placeholder}
+            {props.isMulti ? props.placeholder : (props.value || props.placeholder)}
           </TT.CXL>
           <I.ShortArrow size={20} transform={[{rotate: '-90deg'}]} />
         </S.Container>
@@ -62,10 +62,7 @@ export default function Select(props) {
 
 
     function onPressMulti() {
-      if (isActive)
-        props.onSelect(props.values.filter(e => e !== elm));
-       else
-        props.onSelect(props.values.concat(elm));
+      if (isActive) {props.onSelect(props.values.filter(e => e !== elm));} else {props.onSelect(props.values.concat(elm));}
 
     }
 
