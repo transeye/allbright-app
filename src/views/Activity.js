@@ -155,13 +155,12 @@ export default function ActivityPage(props) {
 
     const opts = {
       enrich: true,
-      id_gte: params.id,
-      id_lte: params.id,
+      ids: [params.id],
       reactions,
     };
 
     const client = await s.connect();
-    return await client.feed('public', 'base').get(opts);
+    return await client.getActivities(opts);
   }
 }
 
