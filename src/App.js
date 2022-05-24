@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Sentry from '@sentry/react-native';
 import * as Recoil from 'recoil';
 import RN, { StatusBar, Linking } from 'react-native';
 import { ThemeProvider } from 'styled-components/native';
@@ -44,13 +45,15 @@ export function SubAppCheckBelow() {
     }
   }, [userState, initialRouteState]);
 
+
+
   React.useEffect(() => {
     const notificationResponseReceivedSubscription = Notifications.addNotificationResponseReceivedListener(response => {
       const url = response?.notification?.trigger?.payload?.aps?.alert?.url || '';
       setInitialUrlFromPushNotification(url);
     });
     return () => notificationResponseReceivedSubscription.remove();
-  }, []);
+  }, [userState]);
 
   React.useEffect(() => {onConnect();}, [userState, appState]);
   React.useEffect(() => {checkDeviceToken();}, [userState, appState]);
@@ -115,10 +118,6 @@ export function SubAppCheckBelow() {
         let url = await Linking.getInitialURL();
         console.debug('URL', url);
 
-        if (!url && initialUrlFromPushNotification) {
-          url = initialUrlFromPushNotification;
-        }
-
         if (url) {
           const parsedURL = new URL(url);
           const asPath = parsedURL.pathname + parsedURL.search;
@@ -135,15 +134,23 @@ export function SubAppCheckBelow() {
         return url;
       },
       subscribe(listener) {
+        if (initialUrlFromPushNotification) {
+          console.info('Initial URL from Push Notification: ', initialUrlFromPushNotification);
+          Sentry.captureMessage('Initial URL from Push Notification', initialUrlFromPushNotification);
+          setInitialUrlFromPushNotification(null);
+          listener(initialUrlFromPushNotification);
+        }
+
         const onReceiveURL = ({url}) => {
-          console.debug('Linking URL Event Listener: ', url);
+          console.info('Linking URL Event Listener: ', url);
           listener(url);
         };
 
          Linking.addEventListener('url', onReceiveURL);
 
         const notficationReceivedSubscription = Notifications.addNotificationResponseReceivedListener(response => {
-          console.debug('Notification Response Received Listener: ', response);
+          console.info('Notification Response Received Listener: ', response);
+          Sentry.captureMessage('Notification Response Received Listener', response);
           const url = response?.notification?.trigger?.payload?.aps?.alert?.url || '';
           listener(url);
         });
