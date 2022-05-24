@@ -194,7 +194,7 @@ S.AmbassadorRing = styled.View`
   height: 100%;
 
   border: solid #06BDB6;
-  border-radius: 100;
+  border-radius: 100px;
 
   ${(props) => {
     switch (props.size) {

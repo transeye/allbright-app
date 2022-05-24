@@ -1,0 +1,205 @@
+import React from 'react';
+import * as Recoil from 'recoil';
+import * as Sentry from '@sentry/react-native';
+import styled from 'styled-components/native';
+import {Keyboard, Modal} from 'react-native';
+import * as Navi from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import DeviceInfo from 'react-native-device-info';
+import axios from 'axios';
+import analytics from '@react-native-firebase/analytics';
+
+import config from '../../config';
+import * as A from '../atoms';
+import * as f from '../utils/firebase';
+import * as I from '../components/Icons';
+import * as U from '../components/Utils';
+import * as T from '../components/Typography';
+import Button from '../components/Button';
+import {BasicHeader} from '../components/Header';
+
+const NOTCH = DeviceInfo.hasNotch();
+
+export default function DeleteAccount(props) {
+  const nav = Navi.useNavigation();
+  const [currUser, setCurrUser] = Recoil.useRecoilState(A.userState);
+
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [details, setDetails] = React.useState('');
+  const [confirmed, setConfirmed] = React.useState(false);
+  const [error, setError] = React.useState('');
+  const [showSuccess, setShowSuccess] = React.useState(false);
+
+  return (
+    <S.Container>
+      <BasicHeader name={'Delete Account'} />
+      <S.InnerContainer onPress={Keyboard.dismiss} activeOpacity={1}>
+        <T.CM>Are you sure you want to say goodbye to the Sisterhood? It won't be the same without you!</T.CM>
+        <U.Space height={10} />
+        <T.CM>
+          We'd really appreciate you letting us know why you're leaving our ready-made community of like-minded women
+          and curated content for your career goals ...
+        </T.CM>
+        <U.Space height={10} />
+        <S.TextArea value={details} onChangeText={setDetails} />
+        <S.TickContainer onPress={() => setConfirmed(!confirmed)}>
+          <S.TickWrapper>{confirmed && <I.Tick />}</S.TickWrapper>
+          <T.CS>
+            I confirm that by deleting my AllBright account I will permanently lose access to my profile and contacts
+            and that this can't be undone
+          </T.CS>
+        </S.TickContainer>
+      </S.InnerContainer>
+      <S.SubContainer>
+        <S.Button
+          disabled={!confirmed || isSubmitting}
+          isLoading={isSubmitting}
+          name={'Delete account'}
+          onPress={onSubmit}
+        />
+      </S.SubContainer>
+
+      {error ? <Dialog content={error} onConfirmClick={() => nav.navigate('AccountDetails')} /> : null}
+      {showSuccess ? (
+        <Dialog title="Your account has been deleted and you will now be logged out." onConfirmClick={onLogout} confirmButton="Bye for now!" />
+      ) : null}
+    </S.Container>
+  );
+
+  async function onSubmit() {
+    setIsSubmitting(true);
+
+    try {
+      const headers = {authorization: `Bearer ${await f.getAccessToken()}`};
+      const body = {details};
+      await axios.post(`${config.BASE_PATH}/api/user.delete-account`, body, {headers});
+
+      await analytics().logEvent('User', {
+        action: 'Click Submit',
+        label: `Delete account`,
+      });
+
+      setShowSuccess(true);
+    } catch (err) {
+      console.error(err);
+      setError('There was a problem deleting your account, please contact us.');
+      Sentry.captureException(err);
+    }
+
+    setIsSubmitting(false);
+  }
+
+  async function onLogout() {
+    await AsyncStorage.clear();
+    setCurrUser(undefined);
+  }
+}
+
+function Dialog(props) {
+  return (
+    <Modal transparent animationType="fade">
+      <S.ModalOverlay>
+        <S.ModalContentContainer>
+          {props.title ? (
+            <S.ModalContent>
+              <T.H3>{props.title}</T.H3>
+            </S.ModalContent>
+          ) : null}
+
+          <S.ModalContent>
+            <T.CXL>{props.content}</T.CXL>
+          </S.ModalContent>
+
+          <S.ModalButtonContainer>
+            <Button onPress={props.onConfirmClick}>{props.confirmButton || 'OK'}</Button>
+          </S.ModalButtonContainer>
+        </S.ModalContentContainer>
+      </S.ModalOverlay>
+    </Modal>
+  );
+}
+
+const S = {};
+
+S.Container = styled.View`
+  flex: 1;
+`;
+
+S.InnerContainer = styled.TouchableOpacity`
+  flex: 1;
+  padding: 15px 15px;
+`;
+
+S.TextArea = styled.TextInput.attrs((p) => ({
+  multiline: true,
+}))`
+  margin-top: 10px;
+  min-height: 130px;
+  border-width: 0.5px;
+  color: ${(p) => p.theme.txt.primo};
+  background: ${(p) => p.theme.bg.primo};
+  border-color: ${(p) => p.theme.bg.primo};
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-size: 16px;
+`;
+
+S.SubContainer = styled.View`
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: auto;
+  width: 100%;
+  height: ${NOTCH ? 100 : 80}px;
+  padding: 10px 15px;
+  border-top-width: 1px;
+  background: ${(p) => p.theme.bg.primo};
+  border-color: ${(p) => p.theme.bg.due};
+`;
+
+S.Button = styled(Button)`
+  background: rgb(235, 87, 87);
+`;
+
+S.TickContainer = styled.TouchableOpacity`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 10px 0px;
+`;
+
+S.TickWrapper = styled.View`
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  background: ${(p) => p.theme.bg.primo};
+  border: 0.5px solid ${(p) => p.theme.bg.due};
+  margin-right: 10px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+`;
+
+S.ModalOverlay = styled.View`
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+S.ModalContentContainer = styled.View`
+  background: ${(p) => p.theme.bg.primo};
+  padding: 40px;
+`;
+
+S.ModalContent = styled.View`
+  margin: 10px 0;
+`;
+
+S.ModalButtonContainer = styled.View`
+  margin-top: 30px;
+`;

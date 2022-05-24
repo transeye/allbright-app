@@ -59,6 +59,7 @@ import Test from './Test';
 import Report from './Report';
 import SisterMatching from './SisterMatching';
 import AppSettings from './AppSettings';
+import DeleteAccount from './DeleteAccount';
 
 
 /**
@@ -175,6 +176,7 @@ export function PostAuthStack(props) {
       <Stack.Screen name="SisterMatching"     component={SisterMatching}    options={{headerShown: false}} />
       <Stack.Screen name="Edit.Article"       component={EditArticle}       options={{headerShown: false}} />
       <Stack.Screen name="AppSettings"        component={AppSettings}       options={{headerShown: false}} />
+      <Stack.Screen name="DeleteAccount"  component={DeleteAccount}  options={{headerShown: false}} />
     </Stack.Navigator>
   );
 

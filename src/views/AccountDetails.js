@@ -38,8 +38,18 @@ export default function AccountDetails(props) {
         <T.CL opacity={1}>{userState.phoneNumber ?? '-'}</T.CL>
         <U.Space height={20} />
       </S.Section>
+
+      {!userState.isClub && !userState.isPaid ? (
+        <S.Section>
+          <Button isTertiary onPress={() => nav.navigate('DeleteAccount')}>
+            Delete account ...
+          </Button>
+        </S.Section>
+      ) : null}
     </S.Container>
   );
+
+
 }
 
 

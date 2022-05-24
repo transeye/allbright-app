@@ -33,11 +33,16 @@ export default function AccountDetailsEdit() {
       </BasicHeader>
       <S.KeyboardAvoidingView>
         <S.ScrollView>
-
-          <T.CS>Your email address and phone number will not be visible on your profile.</T.CS>
+          <T.CS>
+            The safety of our Sisterhood is important to us. So, your email address and phone number won’t be visible on
+            your profile.
+          </T.CS>
           <U.Space height={10} />
 
-          <T.CS>If you wish to change your email address, please contact us directly at <T.CSB>digital@allbright.co</T.CSB> using your current email address.</T.CS>
+          <T.CS>
+            Need to change your email address? Please contact us directly at <T.CSB>digital@allbright.co</T.CSB> from
+            the email address you have listed below.
+          </T.CS>
 
           <U.Space height={30} />
 
@@ -46,27 +51,15 @@ export default function AccountDetailsEdit() {
           <U.Space height={20} />
 
           <T.XS>First name</T.XS>
-          <S.Input
-            value={firstName}
-            onChangeText={setFirstName}
-            placeholder={'First name'}
-          />
+          <S.Input value={firstName} onChangeText={setFirstName} placeholder={'First name'} />
           <U.Space height={10} />
 
           <T.XS>Last name</T.XS>
-          <S.Input
-            value={lastName}
-            onChangeText={setLastName}
-            placeholder={'Last name'}
-          />
+          <S.Input value={lastName} onChangeText={setLastName} placeholder={'Last name'} />
           <U.Space height={10} />
 
           <T.XS>Phone number</T.XS>
-          <S.Input
-            value={phoneNumber}
-            onChangeText={setPhoneNumber}
-            placeholder={'Phone Number'}
-          />
+          <S.Input value={phoneNumber} onChangeText={setPhoneNumber} placeholder={'Phone Number'} />
         </S.ScrollView>
       </S.KeyboardAvoidingView>
     </S.Container>
