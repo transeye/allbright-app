@@ -312,7 +312,7 @@ export function Connect() {
   return (
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="Connections" component={ConnectInner} />
-      <Top.Screen name="Sisterhood Matching" component={SisterMatching} />
+      <Top.Screen name="Your Sisterhood" component={SisterMatching} />
       {/* <Top.Screen name="Mentoring" component={Collections} /> */}
     </Top.Navigator>
   );
@@ -321,7 +321,7 @@ export function Connect() {
 
     const TABS = [
       'Connections',
-      'Sisterhood Matching',
+      'Your Sisterhood',
       // 'Mentoring',
     ];
 

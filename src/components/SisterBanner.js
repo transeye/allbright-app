@@ -2,14 +2,12 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { Dimensions, StyleSheet } from 'react-native';
-import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
 import analytics from '@react-native-firebase/analytics';
 
 import * as U from './Utils';
 import * as T from './Typography';
 import * as I from './Icons';
-import * as Imgs from '../assets/example/_index.js';
 import * as Atoms from '../atoms';
 import Button from './Button';
 
@@ -22,7 +20,6 @@ export default function SisterBanner(props) {
 
   return (
     <S.Container>
-      <FastImage style={SS.img} source={Imgs.EH} />
       <S.PaddingContainer>
         <T.CL>
           Your new business partner, mentor

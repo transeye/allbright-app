@@ -3,7 +3,6 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { Dimensions, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
 import DeviceInfo from 'react-native-device-info';
@@ -14,11 +13,9 @@ import * as f from '../utils/firebase';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
-import * as Imgs from '../assets/example/_index.js';
 import * as Atoms from '../atoms';
 import Button from '../components/Button';
 import SisterBanner from '../components/SisterBanner';
-import ImageInitials from '../components/ImageInitials';
 import * as Cards from '../components/Cards';
 
 
@@ -40,9 +37,6 @@ export default function SisterMatching(props) {
 
   return (
     <S.ScrollView>
-      <S.HeaderContainer>
-        <FastImage style={SS.img} source={Imgs.EH} />
-      </S.HeaderContainer>
       <S.InnerContainer>
         <T.CL>
           Your new business partner, mentor or industry ally could be
