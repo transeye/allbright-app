@@ -379,7 +379,7 @@ export default function Event(props) {
 
     setIsRsvpLoading(true);
     const headers = { authorization: `Bearer ${await f.getAccessToken()}`};
-    const body = {eventId: event.id};
+    const body = {eventId: event.id, guestsCount};
     await axios.post(`${config.BASE_PATH}/api/event.join`, body, {headers});
     const nextUserState = await f.get('users', userState.id);
     const nextInfo = await f.get('events', event.id);
