@@ -127,7 +127,7 @@ export default function Courses(props) {
     setIsLoading(true);
 
     const clause = JSON.stringify(opts);
-    const query = `courses=true&clause=${clause}`;
+    const query = `courses=true&clause=${encodeURIComponent(clause)}`;
     const PATH_URL = config.BASE_PATH + '/api/content?' + query;
     try {
       const data = await (await fetch(PATH_URL)).json();
