@@ -115,7 +115,7 @@ export default function Profile() {
   const [website, setWebsite] = React.useState(userState.website);
   const [linkedin, setLinkedin] = React.useState(userState.linkedin);
   const [bio, setBio] = React.useState(userState.bio);
-  const subProps = {...userState, imageSrc: maybeFileImg?.path || userState.imageSrc || userState.profileImageUrl};
+  const subProps = {...userState, imageSrc: maybeFileImg?.path || userState.imageSrc};
 
   return (
     <S.Container>
@@ -245,12 +245,11 @@ export default function Profile() {
 
     setIsLoading(true);
     const maybeRes = maybeFileImg ? await f.upload(maybeFileImg) : undefined;
-    const profileImageUrl = maybeRes ? `${f.baseImage}/${maybeRes.name}_800x800?alt=media` : subProps.imageSrc;
+    const imageSrc = maybeRes ? `${f.baseImage}/${maybeRes.name}_800x800?alt=media` : subProps.imageSrc;
     const location = (city ? city + ', ' : '') + country;
 
     const payload = u.clean({
-      imageSrc: profileImageUrl,
-      profileImageUrl,
+      imageSrc,
       jobTitle,
       jobCompany,
       jobLevel,
@@ -268,7 +267,7 @@ export default function Profile() {
 
     await f.patch('users', userState.id, payload);
     const newUserState = await f.get('users', userState.id);
-    await f.authUpdate({ photoURL: profileImageUrl });
+    await f.authUpdate({ photoURL: imageSrc });
     const token = await f.getAccessToken();
     const opts = {headers: {authorization: `Bearer ${token}`}};
     await fetch(`${config.BASE_PATH}/api/user.firebase`, opts);

@@ -197,7 +197,7 @@ export function CustomTabBar(props) {
     if (!currImage) return;
     try {
       const currUser = await firebase.get('users', userState.id);
-      const newAuthUser = await firebase.authUpdate({ photoURL: currUser.profileImageUrl });
+      const newAuthUser = await firebase.authUpdate({ photoURL: currUser.imageSrc });
       await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(false));
       await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
       RN.unstable_batchedUpdates(() => {
@@ -390,10 +390,10 @@ export function Photo(props) {
   async function onInit() {
 
     const maybeUser = await firebase.get('users', userState.id);
-    if (maybeUser.profileImageUrl)
+    if (maybeUser.imageSrc)
       RN.unstable_batchedUpdates(() => {
-            setImageUrl(maybeUser.profileImageUrl);
-            setCurrImage(maybeUser.profileImageUrl);
+            setImageUrl(maybeUser.imageSrc);
+            setCurrImage(maybeUser.imageSrc);
           });
 
 
@@ -410,8 +410,8 @@ export function Photo(props) {
       const file = await ImagePicker.openPicker(OPTS_PICKER);
       const response = await firebase.upload(file);
       const IMAGE_URL = `${firebase.baseImage}/${response.name}_800x800?alt=media`;
-      await firebase.patch('users', userState.id, {profileImageUrl: IMAGE_URL});
-      await s.userUpdate(userState.id, {profileImageUrl: IMAGE_URL});
+      await firebase.patch('users', userState.id, {imageSrc: IMAGE_URL});
+      await s.userUpdate(userState.id, {imageSrc: IMAGE_URL});
       await utils.pause(4000);
 
       RN.unstable_batchedUpdates(() => {

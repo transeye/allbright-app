@@ -44,7 +44,6 @@ const USER_KEYS = [
   'name',
   'firstName',
   'lastName',
-  'profileImageUrl',
   'imageSrc',
   'email',
 ];
