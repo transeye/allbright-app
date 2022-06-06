@@ -2,7 +2,7 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import * as Sentry from '@sentry/react-native';
 import styled from 'styled-components/native';
-import {Keyboard, Modal} from 'react-native';
+import {Keyboard, Modal, Linking} from 'react-native';
 import * as Navi from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
@@ -16,7 +16,9 @@ import * as I from '../components/Icons';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
+import Select from '../components/Select';
 import {BasicHeader} from '../components/Header';
+import CANCELLATION_OPTIONS from '../utils/cancellationOptions';
 
 const NOTCH = DeviceInfo.hasNotch();
 
@@ -25,10 +27,14 @@ export default function DeleteAccount(props) {
   const [currUser, setCurrUser] = Recoil.useRecoilState(A.userState);
 
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [reason, setReason] = React.useState('');
   const [details, setDetails] = React.useState('');
   const [confirmed, setConfirmed] = React.useState(false);
   const [error, setError] = React.useState('');
   const [showSuccess, setShowSuccess] = React.useState(false);
+  const [membershipInfo, setMembershipInfo] = React.useState();
+
+  React.useEffect(() => { onInit(); }, []);
 
   return (
     <S.Container>
@@ -41,7 +47,34 @@ export default function DeleteAccount(props) {
           and curated content for your career goals ...
         </T.CM>
         <U.Space height={10} />
+        <Select value={reason} options={CANCELLATION_OPTIONS} onSelect={setReason} placeholder={'Reason for cancelling'} />
+        <U.Space height={10} />
         <S.TextArea value={details} onChangeText={setDetails} />
+
+        {membershipInfo?.provider === 'stripe' && (
+          <>
+            <U.Space height={10} />
+            <T.CMB>
+              Deleting your account will also cancel your current paid subscription. You will not be charged on your
+              next scheduled payment date.
+            </T.CMB>
+            <U.Space height={10} />
+          </>
+        )}
+
+        {membershipInfo?.provider === 'ios' && (
+          <>
+            <U.Space height={10} />
+            <T.CMB>Deleting your account will NOT cancel your current paid subscription through Apple.</T.CMB>
+            <U.Space height={10} />
+            <T.CMB>
+              For more information on how to cancel your subscription visit{' '}
+              <T.Link onPress={() => Linking.openURL('https://support.apple.com/en-gb/HT202039')}>this link</T.Link>
+            </T.CMB>
+            <U.Space height={10} />
+          </>
+        )}
+
         <S.TickContainer onPress={() => setConfirmed(!confirmed)}>
           <S.TickWrapper>{confirmed && <I.Tick />}</S.TickWrapper>
           <T.CS>
@@ -61,17 +94,35 @@ export default function DeleteAccount(props) {
 
       {error ? <Dialog content={error} onConfirmClick={() => nav.navigate('AccountDetails')} /> : null}
       {showSuccess ? (
-        <Dialog title="Your account has been deleted and you will now be logged out." onConfirmClick={onLogout} confirmButton="Bye for now!" />
+        <Dialog
+          title="Your account has been successfully deleted and you will now be signed out."
+          onConfirmClick={onLogout}
+          confirmButton="Sign out">
+          We hope to welcome you back soon!
+        </Dialog>
       ) : null}
     </S.Container>
   );
+
+
+  async function onInit() {
+    try {
+      const headers = { authorization: `Bearer ${await f.getAccessToken()}`};
+      const {data: membership} = await axios.get(`${config.BASE_PATH}/api/user.get-membership`, {headers});
+      setMembershipInfo(membership);
+    } catch (err) {
+      console.error(err);
+      setMembershipInfo({id: null, isClub: false});
+      Sentry.captureException(err);
+    }
+  }
 
   async function onSubmit() {
     setIsSubmitting(true);
 
     try {
       const headers = {authorization: `Bearer ${await f.getAccessToken()}`};
-      const body = {details};
+      const body = {reason, details};
       await axios.post(`${config.BASE_PATH}/api/user.delete-account`, body, {headers});
 
       await analytics().logEvent('User', {

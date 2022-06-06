@@ -39,7 +39,7 @@ export default function AccountDetails(props) {
         <U.Space height={20} />
       </S.Section>
 
-      {!userState.isClub && !userState.isPaid ? (
+      {!userState.isClub ? (
         <S.Section>
           <Button isTertiary onPress={() => nav.navigate('DeleteAccount')}>
             Delete account ...
