@@ -40,7 +40,15 @@ export const connIds = Recoil.atom({
   })],
 });
 
-
+export const mentorshipList = Recoil.atom({
+  key: 'mentorshipList',
+  default: {},
+  effects_UNSTABLE: [ args => args.onSet(async newValue => {
+    if (!newValue) return await AsyncStorage.removeItem(c.MENTORSHIP_LIST);
+    const txtValue = JSON.stringify(newValue);
+    await AsyncStorage.setItem(c.MENTORSHIP_LIST, txtValue);
+  })],
+});
 
 export const notifications = Recoil.atom({
   key: 'notifications',

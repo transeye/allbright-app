@@ -232,13 +232,13 @@ export default function Event(props) {
     const totalAttendees = event.attendees?.reduce(forTotal, 0);
     const isFull = totalAttendees >= event.ticketCapacity;
 
-    if (amAttendee && inProgress) {return <Button name="Event live: join now" isTertiary onPress={onLaunchEvent} />;}
+    if (amAttendee && inProgress) {return <Button name="Event live: join now" isSecondary onPress={onLaunchEvent} />;}
 
     if (amAttendee && !isStarted) {
 
       return (
         <React.Fragment>
-          <Button isLoading={isRsvpLoading} name={countdownStr} isTertiary style={SS.btn} />
+          <Button isLoading={isRsvpLoading} name={countdownStr} isSecondary style={SS.btn} />
           <Button onPress={onOptions} style={SS.sml}>
             <I.ThreeDots />
           </Button>
@@ -246,7 +246,7 @@ export default function Event(props) {
       );
     }
 
-    if (isFinished) {return <Button name="Event was live" isTertiary onPress={() => {}} />;}
+    if (isFinished) {return <Button name="Event was live" isSecondary onPress={() => {}} />;}
 
     if (!isAvailableToMe()) {
 
@@ -272,7 +272,7 @@ export default function Event(props) {
       }
     }
 
-    if (isFull) {return <Button name="Event full" isTertiary onPress={() => {}} />;}
+    if (isFull) {return <Button name="Event full" isSecondary onPress={() => {}} />;}
 
     if (isCostAndNeedsPayment) {
 

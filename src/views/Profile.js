@@ -78,7 +78,7 @@ export default function Profile(props) {
           <S.ActionContainer>
             <S.ConnectButton id={currInfo.id} />
             <U.Space width={10} />
-            <Button isTertiary={true} onPress={onOptions} style={SS.sml}>
+            <Button isSecondary={true} onPress={onOptions} style={SS.sml}>
               <I.ThreeDots />
             </Button>
           </S.ActionContainer>

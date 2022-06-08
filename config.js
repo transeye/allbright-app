@@ -10,7 +10,7 @@ export default {
   /* The AllBright Firebase auth user ID */
   ALLBRIGHT: 'f6effedad55debd98fbdc801cf03a407',
 
-   // BASE_PATH: 'http://localhost:3000',
+  // BASE_PATH: 'http://localhost:3000',
   BASE_PATH: isProd ? 'https://www.allbrightcollective.com' : 'https://allbright-web-dev.vercel.app',
 
   UNIVERSAL_LINKING_PREFIXES: [
@@ -68,4 +68,6 @@ export default {
     messagingSenderId: '627789850522',
     appId: '1:627789850522:web:b23153f835f77b70393c23',
   },
+  
+  MENTOR_ARTICLES: ['3CIyTTHnXYzEF5OV34gfGf', '3isa2jRvmWbt7eCS9iMpcT', '7xG3uXWFtrOEYgkCm4QWue']
 };

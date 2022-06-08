@@ -132,7 +132,7 @@ S.HeaderContainer = styled.View`
 `;
 
 S.Button = styled(Button).attrs(p => ({
-  isTertiary: true,
+  isSecondary: true,
 }))`
   width: 220px;
 `;

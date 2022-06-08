@@ -110,7 +110,7 @@ export default function AppStart(props) {
               <U.Space height={10} />
               <Button
                 background={'rgb(58, 59, 61)'}
-                isTertiary={true}
+                isSecondary={true}
                 onPress={() => nav.push('Login')}
               >
                 <T.C color={'rgb(228, 230, 235)'}>

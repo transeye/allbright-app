@@ -407,7 +407,6 @@ export const upload = async file => {
 };
 
 
-
 export const getConnections = async () => {
 
   const maybeUser = await AsyncStorage.getItem(c.USER_INFO);
@@ -420,6 +419,7 @@ export const getConnections = async () => {
   ];
 
   const queryResult = (await Promise.all(queries.map(q => query('connections', q)))).flat();
+  
   // console.log(`getConnections:${currUserInfo.firstName}:${currUserInfo.id}`, JSON.stringify(queryResult, null, 2));
   return queryResult.reduce(byOthersInfo, {});
 
@@ -434,6 +434,16 @@ export const getConnections = async () => {
   }
 };
 
+export const getMentors = async () => {
+
+  const queries = [
+      { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'isMentor' }, value: { booleanValue: true } } } },
+    ];
+  const queryResult = (await Promise.all(queries.map(q => query('users', q)))).flat();
+  const mentors = queryResult.map(mentor => { return {id: mentor.id, name: mentor.name}});
+
+  return mentors;
+}
 
 export const onFetchOnDemandEvents = async () => {
 

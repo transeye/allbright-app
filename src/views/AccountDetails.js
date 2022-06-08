@@ -41,8 +41,8 @@ export default function AccountDetails(props) {
 
       {!userState.isClub ? (
         <S.Section>
-          <Button isTertiary onPress={() => nav.navigate('DeleteAccount')}>
-            Delete account ...
+          <Button isSecondary onPress={() => nav.navigate('DeleteAccount')}>
+            Delete account
           </Button>
         </S.Section>
       ) : null}

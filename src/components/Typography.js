@@ -33,6 +33,7 @@ export const H1C = styled.Text`
   font-size: 30px;
   line-height: 38px;
   color: ${p => p.color ?? p.theme.txt.primo};
+  ${p => p.textAlign ? `text-align: ${p.textAlign}` : ''};
 `;
 
 
@@ -44,6 +45,7 @@ export const H2 = styled.Text`
   font-size: 24px;
   line-height: 30px;
   color: ${p => p.theme.txt.primo};
+  ${p => p.textAlign && `textAlign: ${p.textAlign}`}
 `;
 
 
@@ -51,7 +53,7 @@ export const H2 = styled.Text`
 export const H3 = styled.Text`
   font-family: 'HK Grotesk';
   font-style: normal;
-  font-weight: bold;
+  font-weight: ${p => p?.weight ?? 'bold'};
   font-size: 20px;
   line-height: 25px;
   color: ${p => p.color ?? p.theme.txt.primo};
@@ -115,13 +117,15 @@ export const CMX = styled.Text`
   font-weight: ${p => p?.weight ?? 'normal'};
   line-height: 21px;
   color: ${p => p.color || p.theme.txt.primo};
+  ${p => p.letterSpacing ? `letter-spacing: ${p.letterSpacing}px;` : ''}
+  ${p => p.textAlign && `textAlign: ${p.textAlign}`}
 `;
 
 
 
 export const CM = styled.Text`
   font-family: 'HK Grotesk';
-  font-style: normal;
+  font-style: ${p => p.fontStyle || 'normal'};
   font-weight: normal;
   font-size: 14px;
   line-height: 21px;
@@ -156,6 +160,7 @@ export const Link = styled(CS) `
 
 
 export const CSB = styled(CS)`
+  font-family: 'HK Grotesk';
   font-weight: bold;
 `;
 

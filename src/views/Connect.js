@@ -1,14 +1,12 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { Dimensions, StyleSheet, RefreshControl } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import RN, { ActivityIndicator, Dimensions, StyleSheet, RefreshControl } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
-import * as c from '../constants';
 import * as f from '../utils/firebase';
 import * as u from '../utils';
 import * as A from '../atoms';
@@ -60,6 +58,7 @@ export default function ConnectInner(props) {
       <SC.ScrollView>
         <SectionPending fromMe={false} />
         <SectionPending fromMe={true} />
+        <SectionRecommended />
         <SectionAccept />
       </SC.ScrollView>
     );
@@ -133,6 +132,7 @@ export function SectionPending(props) {
       <SC.SideScroll>
         {getSideScrollContent()}
       </SC.SideScroll>
+      <S.Line/>
     </React.Fragment>
   );
 
@@ -207,6 +207,7 @@ export function SectionAccept(props) {
       <SC.RowsWrapContainer>
         {users.map(getAcceptConn)}
       </SC.RowsWrapContainer>
+      <S.Line/>
     </React.Fragment>
   );
 
@@ -259,8 +260,73 @@ export function SectionAccept(props) {
         <SA.ConnectButton id={elm.user?.id} />
       </SA.Container>
     );
+  }  
+}
+
+export function SectionRecommended(props) {
+
+  const nav = Navi.useNavigation();
+  const [ users, setUsers ] = React.useState([]);
+  const [ recIds, setRecIds ] = React.useState([]);
+  React.useEffect(() => { getIdsData(); }, []);
+  const onSeeMore = () => nav.push('Connect.List', {type: 'RECOMMENDED', users: recIds});
+  if (users.length === 0) {return <S.ActivityIndicator />;}
+
+  return (
+    <React.Fragment>
+      <SC.RowContainer>
+          <T.H4>Recommended connections ({users.length})</T.H4>
+        <TinyButton onPress={onSeeMore}>
+            See More
+        </TinyButton>
+      </SC.RowContainer>
+      <SC.RowsWrapContainer>
+        {users.map(getRecommendConn)}
+      </SC.RowsWrapContainer>
+      <S.Line/>
+    </React.Fragment>
+  );
+
+  async function getIdsData() {
+
+    if (!recIds) {return;} // still loading
+    const opts = {
+      method: 'POST',
+      headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
+    };
+    try {
+      const response = await (await fetch(`${config.BASE_PATH}/api/users.get-recommended`, opts)).json();
+      const data = response.map((elm) => ({ user: elm }));
+      setRecIds(data);
+      const allData = await Promise.all(data.slice(0, 4).map(getConnectionData));
+      setUsers(allData);
+    } catch (err) {
+      Sentry.captureException(err);
+    }
   }
 
+  function getRecommendConn(elm) {
+
+    return (
+      <SA.Container key={elm.user?.id}>
+        <ImageInitials
+          onPress={() => nav.navigate('Profile', elm.user)}
+          size={'pxl'}
+          {...elm.user}
+        />
+        <U.Space height={10} />
+        <T.H4 style={SS.center}>
+          {elm.user?.displayName}
+        </T.H4>
+        <U.Space height={10} />
+        <T.C style={SS.center} opacity={0.7}>
+          {elm.user?.jobIndustry}
+        </T.C>
+        <U.Space height={15} />
+        <SA.ConnectButton id={elm.user?.id} />
+      </SA.Container>
+    );
+  }
 }
 
 async function getConnectionData(elm){
@@ -344,6 +410,11 @@ S.ActionContainer = styled.View`
   margin-left: auto;
 `;
 
+S.Line = styled.View`
+  height: 1px;
+  margin: 0 0 15px 0;
+  background: ${p => p.theme.bg.due};
+`;
 
 const SC = {};
 

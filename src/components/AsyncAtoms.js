@@ -25,6 +25,7 @@ export default function AsyncAtoms(props) {
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const setIsBoarding = Recoil.useSetRecoilState(A.isBoarding);
   const setConnIds = Recoil.useSetRecoilState(A.connIds);
+  const setMentorshipList = Recoil.useSetRecoilState(A.mentorshipList);
   React.useEffect(() => { onAppStateChange(); }, [appState]);
   React.useEffect(() => { onInit(); }, []);
   return null;
@@ -35,12 +36,14 @@ export default function AsyncAtoms(props) {
       const maybeUser = await u.getAsyncStorage(c.USER_INFO);
       const maybeIsBoarding = await AsyncStorage.getItem(c.IS_BOARDING);
       const maybeConnsIds = await AsyncStorage.getItem(c.CONNECTIONS_IDS);
+      const maybeMentorshipList = await AsyncStorage.getItem(c.MENTORSHIP_LIST);
       if (maybeUser?.id) var maybeFire = await f.get('users', maybeUser?.id);
 
       RN.unstable_batchedUpdates(() => {
         if (maybeFire) setUserState(maybeFire);
         if (maybeIsBoarding) setIsBoarding(JSON.parse(maybeIsBoarding));
         if (maybeConnsIds) setConnIds(JSON.parse(maybeConnsIds));
+        if (maybeMentorshipList) setMentorshipList(JSON.parse(maybeMentorshipList));
         props.setIsLoading(false);
       });
     } catch (err) {
@@ -62,8 +65,12 @@ export default function AsyncAtoms(props) {
 
       const connections = await f.getConnections();
       setConnIds({...connections});
+
+      const {data: mentorships} = await axios.get(`${config.BASE_PATH}/api/mentorship.list`, {headers});  
+      setMentorshipList({...mentorships});
+
     } catch (err) {
-      Sentry.captureException(err);
+      console.log(err);
     }
   }
 }

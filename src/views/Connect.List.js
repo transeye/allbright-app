@@ -1,29 +1,22 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { ActivityIndicator, Dimensions, FlatList, StyleSheet } from 'react-native';
+import { FlatList } from 'react-native';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 
 import config from '../../config';
-import * as c from '../constants';
 import * as f from '../utils/firebase';
 import * as u from '../utils';
-import * as U from '../components/Utils';
-import * as T from '../components/Typography';
 import * as Atoms from '../atoms';
 import { BasicHeader } from '../components/Header';
-import ImageInitials from '../components/ImageInitials';
-import Button, { TinyButton } from '../components/Button';
 import * as Cards from '../components/Cards';
-
 
 
 export default function ConnectList(props) {
 
   const params = props.route.params;
   const { contents: connIds } = Recoil.useRecoilValueLoadable(Atoms.connIds);
-  const [ isLoading, setIsLoading ] = React.useState(true);
   const [ users, setUsers ] = React.useState([]);
   const [ offset, setOffset ] = React.useState(0);
   const { ids, total } = React.useMemo(getPage, [connIds, offset]);
@@ -33,6 +26,8 @@ export default function ConnectList(props) {
     name = 'Received connections';
   } else if (params.type === 'PENDING_FROM_ME') {
     name = 'Sent connections';
+  } else if (params.type === 'RECOMMENDED') {
+    name = 'Recommended Connections';
   }
 
   return (
@@ -49,6 +44,10 @@ export default function ConnectList(props) {
 
   function getPage() {
 
+    if (params.type === 'RECOMMENDED') {
+      const ids = params.users.map(user => {return {key: user.user.id}});
+      return { ids, total: params.users.length }
+    }
     const currIds = u.filterToArray(connIds, (key, elm) => {
       if (params.type === 'PENDING_TO_ME') {
         return elm.state === 'PENDING' && !elm.isMe;

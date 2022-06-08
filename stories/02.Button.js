@@ -19,10 +19,6 @@ export default function CurrentStory() {
         <T.C>HELLO</T.C>
       </Button>
       <U.Space height={20} />
-      <Button isTertiary={true}>
-        <T.C>HELLO</T.C>
-      </Button>
-      <U.Space height={20} />
       <Button isWhite={true}>
         <T.C>HELLO</T.C>
       </Button>

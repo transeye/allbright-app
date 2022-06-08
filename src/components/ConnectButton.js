@@ -96,7 +96,7 @@ export default function ConnectButton(props) {
   function renderRequested() {
 
     return (
-      <S.Button isTertiary isLoading={isLoading} onPress={onRemoveRequest} style={props.style} >
+      <S.Button isSecondary isLoading={isLoading} onPress={onRemoveRequest} style={props.style} >
         Remove request
       </S.Button>
      );
@@ -108,7 +108,7 @@ export default function ConnectButton(props) {
     if (props.isShort || props.isOnList) {
       return (
         <S.Buttons>
-          <S.CircleButton isTertiary isLoading={isLoading} onPress={onRejectConnect} {...props}>
+          <S.CircleButton isSecondary isLoading={isLoading} onPress={onRejectConnect} {...props}>
             <I.Cross />
           </S.CircleButton>
           <S.CircleButton isLoading={isLoading} onPress={onAcceptConnect} {...props}>
@@ -120,7 +120,7 @@ export default function ConnectButton(props) {
 
     return (
       <>
-        <S.Button isTertiary isLoading={isLoading} onPress={onRejectConnect}{...props}>
+        <S.Button isSecondary isLoading={isLoading} onPress={onRejectConnect}{...props}>
           Reject
         </S.Button>
         <S.Button isLoading={isLoading} onPress={onAcceptConnect} {...props}>

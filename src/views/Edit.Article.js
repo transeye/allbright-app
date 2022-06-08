@@ -69,7 +69,7 @@ export default function EditArticle(props) {
                 <U.Space height={6} />
                 <T.C weight={500}>{article?.author?.jobTitle}</T.C>
               </SA.Author>
-              <SA.Button isTertiary={isFollowing} onPress={toggleFollow}>
+              <SA.Button isSecondary={isFollowing} onPress={toggleFollow}>
                 {isFollowing ? 'Following' : 'Follow'}
               </SA.Button>
            </SA.Row>

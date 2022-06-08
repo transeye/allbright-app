@@ -99,7 +99,7 @@ export default function Groups(props) {
           <T.CMB>{elm.name}</T.CMB>
           {/* <T.CS opacity={0.7}>{num} Members</T.CS> */}
           <T.CS numberOfLines={2} opacity={0.7}>{elm.description}</T.CS>
-          {elm.isPrivate && <S.PrivateBtn isTertiary={true} name={'PRIVATE'} />}
+          {elm.isPrivate && <S.PrivateBtn isSecondary={true} name={'PRIVATE'} />}
         </S.GroupInfo>
       </S.GroupContainer>
     );

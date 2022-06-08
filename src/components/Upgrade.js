@@ -45,7 +45,7 @@ export default function Upgrade() {
             make the most of AllBright experience.
           </T.H3>
           <S.Button
-            isTertiary={true}
+            isSecondary={true}
             name={'UPDATE'}
             onPress={onUpgrade}
           />

@@ -39,6 +39,13 @@ import Settings from './Settings';
 import Support from './Support';
 import Membership from './Membership';
 import MembershipCancel from './Membership.Cancel';
+import MentorMatching from './MentorMatching';
+import MentorMatchingOnboarding from './MentorMatching.Onboarding';
+import MentorMatchingFeedback from './MentorMatching.Feedback';
+import MentorMatchingProfile from './MentorMatching.Profile';
+import MentorProfile from './MentorMatching.MentorProfile';
+import MentorRequest from './MentorMatching.OutgoingRequest';
+import MenteeRequest from './MentorMatching.IncomingRequest';
 import AccountDetails from './AccountDetails';
 import AccountDetailsEdit from './AccountDetails.Edit';
 import Feed from './Feed';
@@ -57,7 +64,6 @@ import MyCourses from './MyCourses';
 import Collections from './Collections';
 import Test from './Test';
 import Report from './Report';
-import SisterMatching from './SisterMatching';
 import AppSettings from './AppSettings';
 import DeleteAccount from './DeleteAccount';
 
@@ -147,36 +153,42 @@ export function PostAuthStack(props) {
 
   return (
     <Stack.Navigator {...getSubProps(props)}>
-      <Stack.Screen name="TabNavigator"       component={TabNavigator}      options={getHeader} />
-      <Stack.Screen name="Messages"           component={Messages}          options={{headerShown: false}} />
-      <Stack.Screen name="NewMessage"         component={NewMessage}        options={{headerShown: false}} />
-      <Stack.Screen name="ChatPane"           component={ChatPane}          options={{headerShown: false}} />
-      <Stack.Screen name="ChatPane.Info"      component={ChatPaneInfo}      options={{headerShown: false}} />
-      <Stack.Screen name="Notifications"      component={Notifications}     options={{headerShown: false}} />
-      <Stack.Screen name="Settings"           component={Settings}          options={{headerShown: false}} />
-      <Stack.Screen name="Contact Us"         component={Support}           options={{headerShown: false}} />
-      <Stack.Screen name="Membership"         component={Membership}        options={{headerShown: false}} />
-      <Stack.Screen name="Membership.Cancel"  component={MembershipCancel}  options={{headerShown: false}} />
-      <Stack.Screen name="AccountDetails"     component={AccountDetails}    options={{headerShown: false}} />
-      <Stack.Screen name="AccountDetails.Edit" component={AccountDetailsEdit} options={{headerShown: false}} />
-      <Stack.Screen name="Activity"           component={Activity}          options={{headerShown: false}} />
-      <Stack.Screen name="Event"              component={Event}             options={{headerShown: false}} />
-      <Stack.Screen name="Courses.Collection" component={CoursesCollection} options={{headerShown: false}} />
-      <Stack.Screen name="Course"             component={Course}            options={{headerShown: false}} />
-      <Stack.Screen name="Group"              component={Group}             options={{headerShown: false}} />
-      <Stack.Screen name="Group.Members"      component={GroupMembers}      options={{headerShown: false}} />
-      <Stack.Screen name="Profile"            component={Profile}           options={{headerShown: false}} />
-      <Stack.Screen name="Profile.Edit"       component={ProfileEdit}       options={{headerShown: false}} />
-      <Stack.Screen name="Test"               component={Test}              options={{headerShown: false}} />
-      <Stack.Screen name="Connect.List"       component={ConnectList}       options={{headerShown: false}} />
-      <Stack.Screen name="Event.Attendees"    component={EventAttendees}    options={{headerShown: false}} />
-      <Stack.Screen name="Subscribe"          component={Subscribe}         options={{headerShown: false}} />
-      <Stack.Screen name="NFT"                component={NFT}               options={{headerShown: false}} />
-      <Stack.Screen name="Report"             component={Report}            options={{headerShown: false}} />
-      <Stack.Screen name="SisterMatching"     component={SisterMatching}    options={{headerShown: false}} />
-      <Stack.Screen name="Edit.Article"       component={EditArticle}       options={{headerShown: false}} />
-      <Stack.Screen name="AppSettings"        component={AppSettings}       options={{headerShown: false}} />
-      <Stack.Screen name="DeleteAccount"  component={DeleteAccount}  options={{headerShown: false}} />
+      <Stack.Screen name="TabNavigator"                  component={TabNavigator}                options={getHeader} />
+      <Stack.Screen name="Messages"                      component={Messages}                    options={{headerShown: false}} />
+      <Stack.Screen name="NewMessage"                    component={NewMessage}                  options={{headerShown: false}} />
+      <Stack.Screen name="ChatPane"                      component={ChatPane}                    options={{headerShown: false}} />
+      <Stack.Screen name="ChatPane.Info"                 component={ChatPaneInfo}                options={{headerShown: false}} />
+      <Stack.Screen name="Notifications"                 component={Notifications}               options={{headerShown: false}} />
+      <Stack.Screen name="Settings"                      component={Settings}                    options={{headerShown: false}} />
+      <Stack.Screen name="Contact Us"                    component={Support}                     options={{headerShown: false}} />
+      <Stack.Screen name="Membership"                    component={Membership}                  options={{headerShown: false}} />
+      <Stack.Screen name="Membership.Cancel"             component={MembershipCancel}            options={{headerShown: false}} />
+      <Stack.Screen name="AccountDetails"                component={AccountDetails}              options={{headerShown: false}} />
+      <Stack.Screen name="Activity"                      component={Activity}                    options={{headerShown: false}} />
+      <Stack.Screen name="Event"                         component={Event}                       options={{headerShown: false}} />
+      <Stack.Screen name="Courses.Collection"            component={CoursesCollection}           options={{headerShown: false}} />
+      <Stack.Screen name="Course"                        component={Course}                      options={{headerShown: false}} />
+      <Stack.Screen name="Group"                         component={Group}                       options={{headerShown: false}} />
+      <Stack.Screen name="Group.Members"                 component={GroupMembers}                options={{headerShown: false}} />
+      <Stack.Screen name="Profile"                       component={Profile}                     options={{headerShown: false}} />
+      <Stack.Screen name="Profile.Edit"                  component={ProfileEdit}                 options={{headerShown: false}} />
+      <Stack.Screen name="Test"                          component={Test}                        options={{headerShown: false}} />
+      <Stack.Screen name="Connect.List"                  component={ConnectList}                 options={{headerShown: false}} />
+      <Stack.Screen name="Event.Attendees"               component={EventAttendees}              options={{headerShown: false}} />
+      <Stack.Screen name="Subscribe"                     component={Subscribe}                   options={{headerShown: false}} />
+      <Stack.Screen name="NFT"                           component={NFT}                         options={{headerShown: false}} />
+      <Stack.Screen name="Report"                        component={Report}                      options={{headerShown: false}} />
+      {/* <Stack.Screen name="SisterMatching"                component={SisterMatching}              options={{headerShown: false}} /> */}
+      <Stack.Screen name="Edit.Article"                  component={EditArticle}                 options={{headerShown: false}} />
+      <Stack.Screen name="AppSettings"                   component={AppSettings}                 options={{headerShown: false}} />
+      <Stack.Screen name="MentorMatching"                component={MentorMatching}              options={{headerShown: false}} />
+      <Stack.Screen name="MentorMatching.Onboarding"     component={MentorMatchingOnboarding}    options={{headerShown: false}} />
+      <Stack.Screen name="MentorMatching.Feedback"       component={MentorMatchingFeedback}      options={{headerShown: false}} />
+      <Stack.Screen name="MentorMatchingProfile"         component={MentorMatchingProfile}       options={{headerShown: false}} />
+      <Stack.Screen name="MentorProfile"                 component={MentorProfile}               options={{headerShown: false}} />
+      <Stack.Screen name="MentorRequest"                 component={MentorRequest}               options={{headerShown: false}} />
+      <Stack.Screen name="MenteeRequest"                 component={MenteeRequest}               options={{headerShown: false}} />
+      <Stack.Screen name="DeleteAccount"                 component={DeleteAccount}               options={{headerShown: false}} />
     </Stack.Navigator>
   );
 
@@ -285,7 +297,6 @@ export function Home() {
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="Feed"    component={Feed}          />
       <Top.Screen name="Groups"  component={Groups}        />
-      {/* <Top.Screen name="Labs"    component={Labs}          /> */}
     </Top.Navigator>
   );
 
@@ -295,7 +306,6 @@ export function Home() {
     const TABS = [
       'Feed',
       'Groups',
-      // 'Labs'
     ];
 
     return {
@@ -312,8 +322,8 @@ export function Connect() {
   return (
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="Connections" component={ConnectInner} />
-      <Top.Screen name="Your Sisterhood" component={SisterMatching} />
-      {/* <Top.Screen name="Mentoring" component={Collections} /> */}
+      {/* <Top.Screen name="Your Sisterhood" component={SisterMatching} /> */}
+      <Top.Screen name="Mentor matching" component={MentorMatching} />
     </Top.Navigator>
   );
 
@@ -321,8 +331,8 @@ export function Connect() {
 
     const TABS = [
       'Connections',
-      'Your Sisterhood',
-      // 'Mentoring',
+      // 'Your Sisterhood',
+      'Mentor matching',
     ];
 
     return {
@@ -418,7 +428,6 @@ export function EditPart() {
     };
   }
 }
-
 
 export const linkingConfig = {
   screens: {
@@ -523,8 +532,28 @@ export const linkingConfig = {
       path: 'account',
     },
 
-    SisterMatching: {
-      path: 'connect/sisterhood',
+    // SisterMatching: {
+    //   path: 'connect/sisterhood',
+    // },
+
+    MentorMatching: {
+      path: 'connect/mentorship',
+    },
+
+    MentorProfile: {
+      path: 'mentor/:id',
+    },
+
+    MentorMatchingFeedback: {
+      path: 'mentorship/feedback/:id',
+    },
+
+    MentorMatchingOnboarding: {
+      path: 'mentorship/welcome',
+    },
+
+    MentorMatching: {
+      path: 'mentorship',
     },
 
     Support: {

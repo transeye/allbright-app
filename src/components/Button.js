@@ -29,7 +29,7 @@ export default function Button(props) {
       return props.children;
 
 
-    if (props.isWhite || props.isTertiary)
+    if (props.isWhite || props.isSecondary)
       return (
         <TT.C>{props.name || props.children}</TT.C>
       );
@@ -68,6 +68,12 @@ export function TinyButton(props) {
     if (React.isValidElement(props.children))
       return props.children;
 
+      if (props.isCta)
+      return (
+        <TT.C color={'white'}>
+          {props.name || props.children}
+        </TT.C>
+      );
 
     return (
       <TT.C>
@@ -91,8 +97,7 @@ S.Container = styled.TouchableOpacity`
   opacity: ${props => props.disabled ? 0.4 : 1};
   background: ${props => {
     if (props.background) return props.background;
-    if (props.isSecondary) return 'rgb(40, 83, 107)';
-    if (props.isTertiary) return props.theme.bg.due;
+    if (props.isSecondary) return props.theme.bg.due;
     if (props.isWhite) return props.theme.bg.primo;
     return props.theme.colours.cta;
   }};
@@ -119,7 +124,7 @@ const SS = {};
 
 SS.Container = styled.TouchableOpacity`
   border-radius: 24px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.isCta ? p.theme.colours.cta : p.theme.bg.due};
   align-items: center;
   justify-content: center;
   padding: 10px 15px;

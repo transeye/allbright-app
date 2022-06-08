@@ -75,15 +75,16 @@ export default function Settings(props) {
   function getOptions() {
 
     const curr = [
-      { name: 'View Profile',       onPress: () => nav.push('Profile', currUser)   },
-      { name: 'Account Details',    onPress: () => nav.push('AccountDetails')      },
-      { name: 'Membership',         onPress: () => nav.push('Membership')          },
-      { name: 'Settings',           onPress: () => nav.push('AppSettings')         },
-      { name: 'Invite Friends',     onPress: () => { onInviteFriends(); }          },
+      { name: 'View Profile',       onPress: () => nav.push('Profile', currUser)      },
+      { name: 'Account Details',    onPress: () => nav.push('AccountDetails')         },
+      { name: 'Membership',         onPress: () => nav.push('Membership')             },
+      { name: 'Mentorship',         onPress: () => nav.push('MentorMatchingProfile')  },
+      { name: 'Settings',           onPress: () => nav.push('AppSettings')            },
+      { name: 'Invite Friends',     onPress: () => { onInviteFriends(); }             },
       { name: 'Contact Us',         onPress: () => nav.push('Contact Us')             },
-      { name: 'Privacy Policy',     onPress: () => RN.Linking.openURL(LINK_POLICY) },
-      { name: 'Terms & Conditions', onPress: () => RN.Linking.openURL(LINK_TERMS)  },
-      { name: 'Log Out',            onPress: () => { onLogout(); }                 },
+      { name: 'Privacy Policy',     onPress: () => RN.Linking.openURL(LINK_POLICY)    },
+      { name: 'Terms & Conditions', onPress: () => RN.Linking.openURL(LINK_TERMS)     },
+      { name: 'Log Out',            onPress: () => { onLogout(); }                    },
     ];
 
     if (__DEV__ || currUser.dev) {curr.unshift({name: 'TEST', onPress: () => nav.push('Test')});}

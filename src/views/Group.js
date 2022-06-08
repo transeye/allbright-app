@@ -98,7 +98,7 @@ export default function Group(props) {
           <Button
             isLoading={isBtnLoading}
             style={{flex: 1}}
-            isTertiary={true}
+            isSecondary={true}
             onPress={onLeave}
             name={'Leave'}
           />
@@ -117,7 +117,7 @@ export default function Group(props) {
       <Button
         isLoading={isBtnLoading}
         style={{flex: 1}}
-        isTertiary={true}
+        isSecondary={true}
         onPress={onJoin}
         name={'JOIN'}
       />

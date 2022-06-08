@@ -5,6 +5,7 @@ export const USER_INFO = '@USER_INFO';
 export const IS_BOARDING = '@IS_BOARDING';
 export const HAS_WATCH = '@HAS_WATCH';
 export const CONNECTIONS_IDS = '@CONNECTIONS_IDS';
+export const MENTORSHIP_LIST = '@MENTORSHIP_LIST';
 export const BOOK_MARKS = '@BOOK_MARKS';
 export const REFRESH_TOKEN = '@REFRESH_TOKEN';
 export const REFRESH_TOKEN_TIME = '@REFRESH_TOKEN_TIME';

@@ -52,10 +52,10 @@ export function Ambassador(props) {
 }
 
 
-export function ArrowLeft(props) {
+export function ArrowRight(props) {
 
   return (
-    <Svg transform={[{rotate: '180deg'}]} width="25" height="25" viewBox="0 0 25 25" color="rgb(0, 0, 0)" {...props}>
+    <Svg width="25" height="25" viewBox="0 0 25 25" color={"rgb(0, 0, 0)"} {...props}>
       <S.Path
         d="M12.5 4.5L11.09 5.91L16.67 11.5H4.5V13.5H16.67L11.09 19.09L12.5 20.5L20.5 12.5L12.5 4.5Z"
         fill="currentColor"
@@ -64,6 +64,25 @@ export function ArrowLeft(props) {
   );
 }
 
+export function ArrowDown(props) {
+
+  return (
+    <Svg
+      viewBox="0 0 12 8"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      color="rgb(65, 65, 67)"
+      width={props.size || "12"}
+      height={props.size || "12"}
+      {...props}
+    >
+      <S.Path
+        d="M1.41.295L6 4.875l4.59-4.58L12 1.705l-6 6-6-6L1.41.295z"
+        fill="currentColor"
+      ></S.Path>
+    </Svg>
+  );
+}
 
 
 export function Bookmark(props) {
@@ -87,6 +106,23 @@ export function Camera(props) {
         fillRule="evenodd"
         clipRule="evenodd"
         d="M12.75.25h10.5l3.203 3.5H32a3.51 3.51 0 013.5 3.5v21a3.51 3.51 0 01-3.5 3.5H4a3.51 3.51 0 01-3.5-3.5v-21A3.51 3.51 0 014 3.75h5.547L12.75.25zm12.163 7l-3.203-3.5h-7.42l-3.202 3.5H4v21h28v-21h-7.087zM18 12.5c2.887 0 5.25 2.363 5.25 5.25S20.887 23 18 23s-5.25-2.363-5.25-5.25S15.113 12.5 18 12.5zm-8.75 5.25C9.25 12.92 13.17 9 18 9s8.75 3.92 8.75 8.75S22.83 26.5 18 26.5s-8.75-3.92-8.75-8.75z"
+      />
+    </Svg>
+  );
+}
+
+
+export function Connect(props) {
+
+  const size = props.size || 24;
+
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
+      <S.Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        fill={props.color}
+        d="M12.5 8.5C12.5 10.43 10.93 12 9 12C7.07 12 5.5 10.43 5.5 8.5C5.5 6.57 7.07 5 9 5C10.93 5 12.5 6.57 12.5 8.5ZM2 17.25C2 14.92 6.66 13.75 9 13.75C11.34 13.75 16 14.92 16 17.25V19H2V17.25ZM16.04 13.81C17.2 14.65 18 15.77 18 17.25V19H22V17.25C22 15.23 18.5 14.08 16.04 13.81ZM18.5 8.5C18.5 10.43 16.93 12 15 12C14.46 12 13.96 11.87 13.5 11.65C14.13 10.76 14.5 9.67 14.5 8.5C14.5 7.33 14.13 6.24 13.5 5.35C13.96 5.13 14.46 5 15 5C16.93 5 18.5 6.57 18.5 8.5Z"
       />
     </Svg>
   );
@@ -196,6 +232,29 @@ export function Lock(props) {
 }
 
 
+export function NewConnection(props) {
+
+  const size = props.size || 18;
+
+  return (
+    <Svg
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      color="#414143"
+      width={size}
+      height={size}
+      {...props}
+    >
+      <S.Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v1a1 1 0 001 1h14a1 1 0 001-1v-1c0-2.66-5.33-4-8-4zm-9 0a1 1 0 11-2 0v-2H2a1 1 0 110-2h2V8a1 1 0 012 0v2h2a1 1 0 110 2H6v2z"
+        fill="currentColor"
+      />
+    </Svg>
+  );
+}
+
 
 export function Pen(props) {
 
@@ -274,8 +333,6 @@ export function Profile(props) {
   );
 }
 
-
-
 export function Tick(props) {
 
   return (
@@ -288,43 +345,16 @@ export function Tick(props) {
   );
 }
 
+export function TickRound(props) {
 
-
-export function Connect(props) {
-
-  const size = props.size || 24;
-
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
-      <S.Path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        fill={props.color}
-        d="M12.5 8.5C12.5 10.43 10.93 12 9 12C7.07 12 5.5 10.43 5.5 8.5C5.5 6.57 7.07 5 9 5C10.93 5 12.5 6.57 12.5 8.5ZM2 17.25C2 14.92 6.66 13.75 9 13.75C11.34 13.75 16 14.92 16 17.25V19H2V17.25ZM16.04 13.81C17.2 14.65 18 15.77 18 17.25V19H22V17.25C22 15.23 18.5 14.08 16.04 13.81ZM18.5 8.5C18.5 10.43 16.93 12 15 12C14.46 12 13.96 11.87 13.5 11.65C14.13 10.76 14.5 9.67 14.5 8.5C14.5 7.33 14.13 6.24 13.5 5.35C13.96 5.13 14.46 5 15 5C16.93 5 18.5 6.57 18.5 8.5Z"
+  return (  
+    <Svg width={props.size || "26"} height={props.size || "26"} grow={props.grow} viewBox="0 0 107 105" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <Path
+        d="M0 52.5C0 23.5051 23.5051 0 52.5 0H54.5C83.4949 0 107 23.5051 107 52.5V52.5C107 81.4949 83.4949 105 54.5 105H52.5C23.5051 105 0 81.4949 0 52.5V52.5Z"
+        fill={props.color || '#00605C'}
       />
-    </Svg>
-  );
-}
-
-export function NewConnection(props) {
-
-  const size = props.size || 18;
-
-  return (
-    <Svg
-      viewBox="0 0 24 24"
-      xmlns="http://www.w3.org/2000/svg"
-      color="#414143"
-      width={size}
-      height={size}
-      {...props}
-    >
-      <S.Path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v1a1 1 0 001 1h14a1 1 0 001-1v-1c0-2.66-5.33-4-8-4zm-9 0a1 1 0 11-2 0v-2H2a1 1 0 110-2h2V8a1 1 0 012 0v2h2a1 1 0 110 2H6v2z"
-        fill="currentColor"
-      />
+      <Rect width="22.9661" height="4.99067" rx="2.49533" transform="matrix(0.714629 0.699503 -0.714629 0.699503 33.8994 48.1113)" fill="white"/>
+      <Rect width="38.3734" height="4.99067" rx="2.49533" transform="matrix(0.714629 -0.699504 0.714629 0.699503 43.6787 64.1758)" fill="white"/>
     </Svg>
   );
 }
@@ -348,7 +378,7 @@ export function Home(props) {
 export function Close(props) {
 
   return (
-    <Svg width="16" height="16" viewBox={'0 0 16 16'} {...props}>
+    <Svg width={props.size || "16"} height={props.size || "16"} viewBox={'0 0 16 16'} {...props}>
       <S.Polygon
         fill="currentColor"
         points="16 2.67 13.33 0 8 5.33 2.67 0 0 2.67 5.33 8 0 13.33 2.67 16 8 10.67 13.33 16 16 13.33 10.67 8 16 2.67"
