@@ -5,8 +5,11 @@ import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
 import dayjs from 'dayjs';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { StreamChat } from 'stream-chat';
 
 import config from '../../config';
+import * as c from '../constants';
 import * as u from '../utils';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
@@ -15,8 +18,8 @@ import * as T from './Typography';
 import Button, { TinyButton } from '../components/Button';
 
 
-
 export default function ConnectButton(props) {
+
   const nav = Navi.useNavigation();
   const userState = Recoil.useRecoilValue(A.userState);
   const [ connIds = {}, setConnIds ] = Recoil.useRecoilState(A.connIds);
@@ -197,7 +200,21 @@ export default function ConnectButton(props) {
   async function onGoChatPane() {
 
     setIsLoading(true);
+
     try {
+
+      if (!userState?.id) { return; };
+      const client = StreamChat.getInstance(config.STREAM_PUBLIC);
+      const token = await AsyncStorage.getItem(c.CHAT_TOKEN);
+      if (!client._user) { await client.connectUser({id: userState.id}, token); };
+      const hasOneMessage = { last_message_at: { '$gt': '1970-01-01T00:00:00Z' }};
+      const hasMe = { type: 'messaging', members: { '$in': [userState.id] }};
+      const filter = { '$and': [ hasOneMessage, hasMe ]};
+      const opts = { limit: 30, watch: true, presence: true, message_limit: 500 };
+      const sort = [{ last_message_at: -1 }];
+      const rawChannels = await client.queryChannels(filter, sort, opts);
+      const messages = sortChannels(rawChannels);
+
       const response = await (await fetch(`${config.BASE_PATH}/api/users`, {
         method: 'POST',
         headers: { authorization: `Bearer ${await f.getAccessToken()}`, 'Content-Type': 'application/json' },
@@ -207,10 +224,26 @@ export default function ConnectButton(props) {
         action: 'Click Message',
         label: 'New Chat Started',
       });
-      nav.push('ChatPane', { members: response });
+
+      messages ? nav.push('ChatPane', { members: [userState, ...response], messages }) : nav.push('ChatPane', { members: [userState, ...response] });
+
       return setIsLoading(false);
+
     } catch (err) {
       Sentry.captureException(err);
+    }
+
+    function sortChannels(channels) {
+
+      for (const channel of channels) {
+        const channelMembers = Object.entries(channel.state.members);
+        if (channelMembers.length === 2 && channelMembers.flat().includes(props.id)) {
+          
+          return channel.state.messages;
+        }
+      }
+
+      return null;
     }
   }
 }
