@@ -38,6 +38,7 @@ const COPY_TEXT = [
   'Bespoke matching with other members',
   'Access to curated groups',
   'Tailored learning resources',
+  'Mentor Matching'
 ];
 
 const IDS = [
