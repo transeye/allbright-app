@@ -321,7 +321,7 @@ export default function MentorMatchingFeedback(props) {
         </>
         : null}
 
-        {currentMentorship[0].mentor === userState.id ? 
+        {currentMentorship[0]?.mentor === userState.id ? 
         <>
         <S.Section>
           <S.CentreWrap>

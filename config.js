@@ -69,5 +69,5 @@ export default {
     appId: '1:627789850522:web:b23153f835f77b70393c23',
   },
   
-  MENTOR_ARTICLES: ['3CIyTTHnXYzEF5OV34gfGf', '3isa2jRvmWbt7eCS9iMpcT', '7xG3uXWFtrOEYgkCm4QWue']
+  MENTOR_ARTICLES: ['3CIyTTHnXYzEF5OV34gfGf', '7xG3uXWFtrOEYgkCm4QWue']
 };

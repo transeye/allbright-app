@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
 import { ActivityIndicator, View } from 'react-native';
+import axios from 'axios';
 
 import * as Atoms from '../atoms';
 import * as firebase from '../utils/firebase';
@@ -244,6 +245,11 @@ export default function MyMenteeProfile(props) {
       setUserState(newUserState);
       setButtonText('Changes saved!');
       setIsLoading(false);
+      if (isMentee && !userState.recommendedMentors) {
+        const PATH_URL = config.BASE_PATH + '/api/mentorship.recommendations';
+        const opts = {headers: {authorization: `Bearer ${await firebase.getAccessToken()}`}};
+        axios.post(`${PATH_URL}`, {menteeId: userState.id}, opts);
+      }
       await u.pause(2000);
       setButtonText('Save changes');
     } catch(err) {

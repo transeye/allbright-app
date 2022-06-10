@@ -28,7 +28,7 @@ export default function Profile(props) {
   const [userState] = Recoil.useRecoilState(Atoms.userState);
   const [ mentorshipList, setMentorshipList ] = Recoil.useRecoilState(Atoms.mentorshipList);
 
-  const isBoarded = userState.isMentee || userState.isMentor;
+  const isBoarded = (userState.isMentee || userState.isMentor) && userState.isPaid;
 
   React.useEffect(() => { onInit(); }, []);
   

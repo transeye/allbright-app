@@ -19,11 +19,11 @@ import Modal from '../components/Modal';
 
 export default function MentorMatching(props) {
 
-  const userState = Recoil.useRecoilValue(A.userState);
+  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);  
   const [ mentorships, setMentorships ] = Recoil.useRecoilState(A.mentorshipList);  
   const [ mentors, setMentors ] = React.useState([]);  
   const getMentors = React.useCallback(arrangeMentors, [mentors, mentorships, userState?.id]);
-  const { active, pending, recommended, others } = getMentors();
+  const { active, pending, recommended } = getMentors();
   const nav = Navi.useNavigation();
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ showModal, setShowModal ] = React.useState(false);
@@ -32,7 +32,7 @@ export default function MentorMatching(props) {
   const remainingCount = active?.length ? 0 : Math.max(3 - pending?.length, 0);
   const requests = remainingCount === 1 ? `request` : `requests`;
   
-  const isBoarded = userState.isMentor || userState.isMentee;
+  const isBoarded = (userState.isMentor || userState.isMentee) && userState.isPaid;
 
   React.useEffect(() => { getMentorData(); }, []);
 
@@ -44,10 +44,15 @@ export default function MentorMatching(props) {
 
   function arrangeMentors(mentorData) {
     const allMentors = mentorData ? mentorData : mentors;
-    const initialMentors = {active: [], pending: [], recommended: [], others: []};
+    const initialMentors = {active: [], pending: [], recommended: []};
     if (allMentors.length === 0) return initialMentors;
 
-    return allMentors.reduce(toSections, initialMentors);
+    const sortedMentors = allMentors.reduce(toSections, initialMentors);
+      
+    if (sortedMentors.recommended.length === 0){
+      refreshUser();
+    }
+    return sortedMentors;
 
     function toSections (mentors, mentor) {
 
@@ -60,10 +65,15 @@ export default function MentorMatching(props) {
       if (isMyPendingMentor) return {...mentors, pending: mentors.pending.concat(mentor)};
 
       const isMyRecommendedMentor = userState.recommendedMentors?.includes(mentor.id);
-      if (isMyRecommendedMentor) return {...mentors, recommended: mentors.recommended.concat(mentor)};
+      if (isMyRecommendedMentor && mentors.recommended.length<3 ) return {...mentors, recommended: mentors.recommended.concat(mentor)};
 
-      return {...mentors, others: mentors.others.concat(mentor)};
+      return {...mentors};
     }
+  }
+
+  async function refreshUser() {
+    const newUser = await f.get('users', userState.id);
+    if (newUser.recommendedMentors) setUserState(newUser);
   }
 
 
@@ -111,8 +121,15 @@ export default function MentorMatching(props) {
           )}
         </S.SearchContainer>
         <U.Space height={15} />
-        <RemainingRequests/>
-        <U.Space height={25} />
+        {userState.isMentee ? 
+          <RemainingRequests/>
+        :
+        <S.Section backgroundColour textAlign='center' onPress={() => nav.push('MentorMatchingProfile', {screen: 'Mentee'})}>
+          To request a mentor, please sign up as a mentee by clicking <T.CMB>here</T.CMB>
+          <S.Line/>
+        </S.Section>
+        }
+        <U.Space height={5} />
         {searchText?.length > 2 ? <FilteredMentors/> : <MentorSections/>}
       </S.Container>
     </S.ScrollView>
@@ -167,10 +184,10 @@ export default function MentorMatching(props) {
   function RemainingRequests() {
 
     return (
-      <S.RemainingRequests textAlign='center'onPress={() => setShowModal(true)}>
+      <S.Section backgroundColour textDecoration={'underline'} textAlign='center' onPress={() => setShowModal(true)}>
         You have <T.CMB>{remainingCount}</T.CMB> mentor {requests} remaining
         <S.Line/>
-      </S.RemainingRequests>
+      </S.Section>
     );
   }
 
@@ -179,7 +196,7 @@ export default function MentorMatching(props) {
 
     return (
       <>
-        {mentors?.filter(mentor => mentor.name.includes(searchText)).map(mentor => <MentorCard mentorId={mentor.id}/>)}
+        {mentors?.filter(mentor => mentor.name.includes(searchText)).map(mentor => <MentorCard mentorId={mentor.id} showButton={!userState.isMentee}/>)}
       </>
     );
   }
@@ -195,8 +212,19 @@ export default function MentorMatching(props) {
       <>
         {active.length > 0 && <MentorSection mentors={active} title='Active mentor'/>}
         {pending.length > 0 && <MentorSection mentors={pending} title='Requested mentors'/>}
-        {recommended.length > 0 && <MentorSection mentors={recommended} title='Recommended mentors'/>}
-        {others.length > 0 && <MentorSection mentors={others} title='All mentors'/>}
+        {userState.isMentee &&
+        <>
+          {recommended.length > 0 ? <MentorSection mentors={recommended} title='Recommended mentors'/>
+          :
+          <S.Section textAlign='center'>
+            <T.CM textAlign='center'>Sorry! You don't have any recommended Mentor Matches yet. </T.CM>
+            <T.CM textAlign='center'>If you've just registered, this is processing in the background. Please check back in a few minutes time, 
+            or <T.CMB onPress={() => nav.navigate('Contact Us')}> contact us</T.CMB> if nothing is showing.</T.CM>
+          </S.Section>
+          }
+        </>
+        }
+        {mentors.length > 0 && <MentorSection mentors={mentors} title='All mentors'/>}
       </>
       }
       </>
@@ -281,12 +309,13 @@ S.SearchClose = styled.TouchableOpacity`
   align-items: center;
 `;
 
-S.RemainingRequests = styled(T.CM)`
-  text-decoration: underline;
+S.Section = styled(T.CM)`  
+  ${p => p.textDecoration && `text-decoration: ${p.textDecoration};`}
   text-decoration-color: ${p => p.color || p.theme.txt.primo};
   border-radius: 15px;
-  background: ${p => p.theme.bg.due}; 
+  ${p => p.backgroundColour && `background: ${p.theme.bg.due};`}
   padding: 12px;
+  margin-bottom: 10px;
 `;
 
 S.TitleWrap = styled.TouchableOpacity`

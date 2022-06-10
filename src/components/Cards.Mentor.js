@@ -37,7 +37,7 @@ export default function MentorCard(props) {
       {!['completed','cancelled'].includes(props?.mentorship?.status) && 
         <>
           <S.Line/>
-          <MentorshipButton mentorship={props?.mentorship} mentorId={mentorState.id}/>
+          {props.showButton && <MentorshipButton mentorship={props?.mentorship} mentorId={mentorState.id}/>}
         </>
       }
     </S.Container>

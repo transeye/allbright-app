@@ -1,5 +1,5 @@
 module.exports = {
-  AccountingFinance: [
+  finance: [
     'Accounting',
     'Budgeting',
     'Cash Flow Management',

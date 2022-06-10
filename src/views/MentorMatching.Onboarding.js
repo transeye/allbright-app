@@ -118,6 +118,11 @@ export default function MentorMatchingOnboarding() {
         const opts = {headers: {authorization: `Bearer ${await firebase.getAccessToken()}`}};
         const res = await axios.post(`${PATH_URL}`, userData, opts);
         setUserState(res.data);      
+        if (isMentee && !userState.recommendedMentors) {
+          const PATH_URL = config.BASE_PATH + '/api/mentorship.recommendations';
+          const opts = {headers: {authorization: `Bearer ${await firebase.getAccessToken()}`}};
+          axios.post(`${PATH_URL}`, {menteeId: userState.id}, opts);
+        }
       } catch(err) {
         console.error(err)
         Sentry.captureException(err);
