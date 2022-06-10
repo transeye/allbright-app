@@ -100,11 +100,11 @@ export default function Settings(props) {
   const currentDeviceToken = await getCurrentDeviceToken();
 
   const pushTokens = R.clone(currUser.pushTokens);
-  const pushTokenInfo = pushTokens.find((token) => token.data === currentDeviceToken);
+  const pushTokenInfo = pushTokens?.find((token) => token.data === currentDeviceToken);
 
   if (!!pushTokenInfo) {
-    const index = pushTokens.indexOf(pushTokenInfo);
-    pushTokens.splice(index,1);
+    const index = pushTokens?.indexOf(pushTokenInfo);
+    pushTokens?.splice(index,1);
     try {
       await f.patch('users', currUser.id, {pushTokens});
     } catch (err) {
