@@ -545,7 +545,7 @@ export const linkingConfig = {
     },
 
     MentorMatchingFeedback: {
-      path: 'mentorship/feedback/:id',
+      path: 'mentorship/feedback',
     },
 
     MentorMatchingOnboarding: {

@@ -49,7 +49,12 @@ export default function MentorMatchingFeedback(props) {
     <Finished key='finished'/>,
   ];
 
-  React.useEffect(() => {setCurrentMentorship(mentorships.active?.filter(m => m.id === mentorshipId));}, []);
+  React.useEffect(() => {
+    let currMentorship;
+    currMentorship = mentorships.active?.filter(m => m.id === mentorshipId);
+    if (!currMentorship) currMentorship = mentorships[status]?.filter(m => m.id === mentorshipId);
+    setCurrentMentorship(currMentorship);
+  }, []);
 
   return (
     <S.Container>
