@@ -444,7 +444,15 @@ export const linkingConfig = {
           },
         },
         Connect: {
-          path: 'connect',
+          screens: {
+            Connect: {
+              path: 'connect',
+            },
+            'Mentor matching': {
+              path: 'connect/mentorship',
+              path: 'mentorship',
+            },
+          },
         },
         Edit: {
           screens: {
@@ -532,28 +540,16 @@ export const linkingConfig = {
       path: 'account',
     },
 
-    // SisterMatching: {
-    //   path: 'connect/sisterhood',
-    // },
-
-    MentorMatching: {
-      path: 'connect/mentorship',
-    },
-
     MentorProfile: {
       path: 'mentor/:id',
     },
 
-    MentorMatchingFeedback: {
+    'MentorMatching.Feedback': {
       path: 'mentorship/feedback',
     },
 
-    MentorMatchingOnboarding: {
+    'MentorMatching.Onboarding': {
       path: 'mentorship/welcome',
-    },
-
-    MentorMatching: {
-      path: 'mentorship',
     },
 
     Support: {

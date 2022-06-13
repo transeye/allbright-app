@@ -88,6 +88,20 @@ export default function MentorProfile(props) {
             <T.C onPress={() => RN.Linking.openURL(currInfo?.linkedin)}>{currInfo?.linkedin}</T.C>  
           </>
         }
+        {currInfo?.jobIndustry && 
+          <>
+            <U.Space height={30} />
+            <T.H2>Industry</T.H2>
+            <U.Space height={10} />
+            <T.C>{currInfo?.jobIndustry}</T.C>  
+          </>
+        }
+        <>
+          <U.Space height={30} />
+          <T.H2>Country</T.H2>
+          <U.Space height={10} />
+          <T.C>{currInfo?.country}</T.C>  
+        </>
         <U.Space height={40} />
         <MentorshipButton disabled={isLoading} isProfile mentorship={mentorship} mentorId={params.mentorId}/>
       </S.ScrollView>

@@ -53,6 +53,7 @@ export default function MentorMatching(props) {
     if (sortedMentors.recommended.length === 0) {
       refreshUser();
     }
+    
     return sortedMentors;
       
     function toSections (mentors, mentor) {
