@@ -43,27 +43,29 @@ export default function MentorMatching(props) {
   }
 
   function arrangeMentors(mentorData) {
+
     const allMentors = mentorData ? mentorData : mentors;
     const initialMentors = {active: [], pending: [], recommended: []};
-    if (allMentors.length === 0) return initialMentors;
-
+    if (allMentors.length === 0 || Object.keys(mentorships).length === 0) return initialMentors;
+    
     const sortedMentors = allMentors.reduce(toSections, initialMentors);
-      
-    if (sortedMentors.recommended.length === 0){
+    
+    if (sortedMentors.recommended.length === 0) {
       refreshUser();
     }
+    
     return sortedMentors;
-
+      
     function toSections (mentors, mentor) {
 
       if (mentor.id === userState.id) return mentors;
       
       const isMyActiveMentor = mentorships.active?.some(m => m.mentor === mentor.id);
       if (isMyActiveMentor) return {...mentors, active: mentors.active.concat(mentor)};
-
+      
       const isMyPendingMentor = [...mentorships.pending, ...mentorships.rejected]?.some(m => m.mentor === mentor.id);
       if (isMyPendingMentor) return {...mentors, pending: mentors.pending.concat(mentor)};
-
+      
       const isMyRecommendedMentor = userState.recommendedMentors?.includes(mentor.id);
       if (isMyRecommendedMentor && mentors.recommended.length<3 ) return {...mentors, recommended: mentors.recommended.concat(mentor)};
 
