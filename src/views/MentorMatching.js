@@ -53,7 +53,6 @@ export default function MentorMatching(props) {
     if (sortedMentors.recommended.length === 0) {
       refreshUser();
     }
-    
     return sortedMentors;
       
     function toSections (mentors, mentor) {
@@ -198,7 +197,7 @@ export default function MentorMatching(props) {
 
     return (
       <>
-        {mentors?.filter(mentor => mentor.name.includes(searchText)).map(mentor => <MentorCard mentorId={mentor.id} showButton={!userState.isMentee}/>)}
+        {mentors?.filter(mentor => mentor.name.includes(searchText)).map(mentor => <MentorCard mentorId={mentor.id} showButton={userState.isMentee} key={mentor.id}/>)}
       </>
     );
   }
@@ -248,7 +247,7 @@ export default function MentorMatching(props) {
           </S.DropdownArrow>
         </S.TitleWrap>
         <S.MentorCardsWrap isDroppedDown={isDroppedDown}>
-          {props.mentors.map(mentor => <MentorCard mentorId={mentor.id} key={mentor.id}/>)}
+          {props.mentors.map(mentor => <MentorCard mentorId={mentor.id} key={mentor.id} showButton={userState.isMentee}/>)}
         </S.MentorCardsWrap>
         <U.Space height={isDroppedDown ? '5' : '15'} />
         <S.Line/>

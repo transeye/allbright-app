@@ -13,6 +13,7 @@ export default function MentorCard(props) {
 
   const nav = Navi.useNavigation();
   const id = props.mentorId;
+  const showButton = props.showButton ?? true;
   
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ mentorState, setMentorState ] = React.useState();
@@ -37,7 +38,7 @@ export default function MentorCard(props) {
       {!['completed','cancelled'].includes(props?.mentorship?.status) && 
         <>
           <S.Line/>
-          {props.showButton && <MentorshipButton mentorship={props?.mentorship} mentorId={mentorState.id}/>}
+          {showButton && <MentorshipButton mentorship={props?.mentorship} mentorId={mentorState.id}/>}
         </>
       }
     </S.Container>

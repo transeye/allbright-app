@@ -19,14 +19,16 @@ export default function RadioInput(props) {
     
     return (
         <S.RadioOption
-            onPress={() => props.onSelect(elm.name)}
-            isSelected={props.selectedOption === elm.name}>
-            <S.Text centre={centreText}>
-              <T.H3 weight={'normal'}>{elm.title}</T.H3>
-            </S.Text>
-            {elm.subHeading ? 
-            <><Space height={20} />
-            <T.CM>{elm.subHeading}</T.CM></> : null }
+          key={elm.title}
+          onPress={() => props.onSelect(elm.name)}
+          isSelected={props.selectedOption === elm.name}
+        >
+          <S.Text centre={centreText}>
+            <T.H3 weight={'normal'}>{elm.title}</T.H3>
+          </S.Text>
+          {elm.subHeading ? 
+          <><Space height={20} />
+          <T.CM>{elm.subHeading}</T.CM></> : null }
         </S.RadioOption>
     );
   }

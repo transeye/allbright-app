@@ -4,10 +4,12 @@ import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
 import config from '../../config';
 import axios from 'axios';
+import styled from 'styled-components/native';
 
 import * as firebase from '../utils/firebase';
 import * as Atoms from '../atoms';
 import Button from './Button';
+import ConnectButton from './ConnectButton';
 
 
 export default function MentorshipButton(props) {
@@ -30,7 +32,7 @@ export default function MentorshipButton(props) {
   React.useEffect(() => { onInit(); }, []);
 
   if (isActive) return (
-      <Button disabled={isLoading} onPress={onGoChatPane}>Message</Button>
+    <S.ConnectButton id={mentorId}/>
   );
 
   if (isRequested || isRejected) return (
@@ -106,3 +108,10 @@ function onInit() {
 
   }
 }
+
+const S = {};
+
+S.ConnectButton = styled(ConnectButton)`
+  width: 100%;
+  height: 45px;
+`
