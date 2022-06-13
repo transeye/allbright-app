@@ -450,7 +450,6 @@ export const linkingConfig = {
             },
             'Mentor matching': {
               path: 'connect/mentorship',
-              path: 'mentorship',
             },
           },
         },
