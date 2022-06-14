@@ -29,6 +29,8 @@ const types = [
   'Mayfair Club Reception',
   'Commercial Partnerships',
   'Press',
+  'NFT',
+  'Mentorship',
   'Other',
 ];
 
