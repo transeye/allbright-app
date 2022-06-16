@@ -13,6 +13,7 @@ module.exports = {
     'Tax Filing, Planning, Reporting',
     'Risk Analysis & Management',
     'Valuations',
+    'Venture Capitalism',
   ],
   marketing: [
     'Content Writing',
@@ -38,6 +39,8 @@ module.exports = {
     'B2B Sales & Marketing',
     'B2C Sales & Marketing',
     'Campaign Management',
+    'Community Management',
+    'Community Building',
   ],
   business: [
     'Management and Operations',
@@ -50,6 +53,10 @@ module.exports = {
     'Leadership',
     'Negotiation',
     'Delegation',
+    'Retail',
+    'E-Commerce',
+    'Route to Market Strategy',
+    'Sustainability',
   ],
   technology: [
     'Front end Development',
@@ -63,6 +70,7 @@ module.exports = {
     'UX Design',
     'UX research',
     'Product Process',
+    'Web3',
   ],
   hospitality: [
     'Events Planning & Management',
@@ -71,6 +79,8 @@ module.exports = {
     'Work Life Balance',
     'Managing Stress',
     'Navigating Part- time Work',
+    'Motherhood & Career',
+    'Purpose & Focus',
   ],
   humanResources: [
     'Cover Letters/ CV',
@@ -78,6 +88,8 @@ module.exports = {
     'Hiring',
     'Diversity, Equity & Inclusion',
     'Line Management',
+    'Career Pivot',
+    'Career Direction',
   ],
   creative: [
     'Graphic Design',
@@ -88,5 +100,8 @@ module.exports = {
     'Sound Design',
     'Art & Creative Direction',
     'Creative Writing',
+    'Podcasting',
+    'Sound Design',
+    'Audio Engineering',
   ]
 };
