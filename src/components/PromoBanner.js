@@ -3,7 +3,6 @@ import styled from 'styled-components';
 import axios from "axios";
 import { Image, Linking } from 'react-native'
 import config from '../../config';
-import {useRoute} from '@react-navigation/native';
 
 import * as f from '../utils/firebase';
 import * as T from './Typography'
@@ -11,18 +10,9 @@ import * as U from './Utils';
 import * as I from './Icons'
 import Button from "./Button";
 
-const paths = {
-  'All Courses': 'academy',
-  'Edit.Article': 'article',
-  'Connect': 'connect',
-  'All Events': 'events',
-  'Feed': 'feed',
-  'Groups' : 'groups'
-}
-
 export default function PromoBanner(props) {
 
-  const route = useRoute();
+  const page = props.page;
   const [ isVisible, setIsVisible ] = React.useState(true);
 
   const [banner, setBanner] = React.useState();
@@ -79,7 +69,7 @@ export default function PromoBanner(props) {
 
     const token = await f.getAccessToken();
     const headers = { authorization: `Bearer ${token}`};
-    const body = {route: paths[route.name]};
+    const body = { route: page };
     const { data } = await axios.post(`${config.BASE_PATH}/api/contentful.get-banner-by-page`, body, { headers });
     setBanner(data);
   }

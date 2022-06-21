@@ -33,7 +33,7 @@ export default function Groups(props) {
 
   return (
     <S.Container>
-      <PromoBanner/>
+      <PromoBanner page="groups" />
       {hasGroups && (
         <React.Fragment>
           <U.Space height={15} />

@@ -35,7 +35,7 @@ export default function ConnectInner(props) {
         onRefresh={onRefresh}
       />
     }>
-      <PromoBanner/>
+      <PromoBanner page="connect" />
       <S.SearchContainer>
         <S.SearchInput onChangeText={onChangeText} value={searchText} />
         {!!searchText && (

@@ -51,7 +51,7 @@ export default function Feed() {
       <S.Header>
         <ToDoCheckList />
         <U.Space height={5} />
-        <PromoBanner/>
+        <PromoBanner page="feed" />
         <WhatsYourMind toFeed={'public:base'} />
         <U.Space height={5} />
       </S.Header>

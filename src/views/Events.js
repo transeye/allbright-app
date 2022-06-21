@@ -36,7 +36,7 @@ export default function Events(props) {
 
   return (
     <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
-      <PromoBanner/>
+      <PromoBanner page="events" />
       <S.SearchContainer>
         <S.SearchInput onChangeText={onChangeText} value={searchText} />
         {!!searchText && (

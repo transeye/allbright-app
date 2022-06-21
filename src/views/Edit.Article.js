@@ -46,7 +46,7 @@ export default function EditArticle(props) {
     <S.Container>
       <BasicHeader {...props} name={u.trimStr(params.title, 25)} />
       <S.Article ref={pageRef}>
-      <PromoBanner/>
+      <PromoBanner page="article" />
         <S.Info>
           <SA.Row>
             <T.C>{topic}</T.C>

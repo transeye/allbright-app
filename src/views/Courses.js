@@ -61,7 +61,7 @@ export default function Courses(props) {
   return (
     <S.Container>
       <S.ScrollView>
-      <PromoBanner/>
+      <PromoBanner page="academy" />
         {getInnerContent()}
       </S.ScrollView>
       <S.Button onPress={() => setIsOpen(true)}>

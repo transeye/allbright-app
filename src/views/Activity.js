@@ -34,7 +34,6 @@ export default function ActivityPage(props) {
   return (
     <S.SuperContainer>
       <BasicHeader name={'Post'} />
-      <PromoBanner />
       <S.ScrollView>
         {getInnerContent()}
       </S.ScrollView>
