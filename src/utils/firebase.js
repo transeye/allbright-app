@@ -579,7 +579,19 @@ export const readArticle = async (article, user) => {
     }],
   };
 
-  return await commit([updateToArticles]);
+  const updateToUser = {
+    update: { name: `projects/${config.FIREBASE.projectId}/databases/(default)/documents/users/${user.id}` },
+    updateMask: { fieldPaths: [] },
+    currentDocument: { exists: true },
+    updateTransforms: [{
+      fieldPath: 'articles',
+      appendMissingElements: {
+        values: [{stringValue: article.id }],
+      },
+    }],
+  };
+
+  return await commit([updateToArticles, updateToUser]);
 };
 
 
