@@ -9,11 +9,13 @@ import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
 import * as f from '../utils/firebase';
+import CANCELLATION_OPTIONS from '../utils/cancellationOptions';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
 import { BasicHeader } from '../components/Header';
+import Select from '../components/Select';
 
 
 
@@ -25,7 +27,8 @@ export default function MembershipCancel(props) {
 
   const nav = Navi.useNavigation();
   const [ isSubmitting, setIsSubmitting ] = React.useState(false);
-  const [ reasonText, setReasonText ] = React.useState('');
+  const [ reason, setReason ] = React.useState('');
+  const [ details, setDetails ] = React.useState('');
 
   if (props.route?.params?.membership?.isClub) return onClubCancel();
 
@@ -46,14 +49,17 @@ export default function MembershipCancel(props) {
           membership when you sign in again.
         </T.CM>
         <U.Space height={10} />
-        <S.TextArea value={reasonText} onChangeText={setReasonText} />
+        <Select value={reason} options={CANCELLATION_OPTIONS} onSelect={setReason} placeholder={'* Reason for cancelling (required)'} />
+        <U.Space height={10} />
+        <S.TextArea value={details} onChangeText={setDetails} />
       </S.InnerContainer>
       <S.SubContainer>
         <S.Button
-          disabled={isSubmitting}
+          disabled={!reason || isSubmitting}
           isLoading={isSubmitting}
           name={'Cancel my membership'}
           onPress={onCancel}
+          background="rgb(235, 87, 87)"
         />
       </S.SubContainer>
     </S.Container>
@@ -84,7 +90,7 @@ export default function MembershipCancel(props) {
     setIsSubmitting(true);
 
     try {
-      const payload = { source: 'ios', details: reasonText, reason: reasonText, subscription: props.route?.params?.membership?.id};
+      const payload = { source: 'ios', details, reason, subscription: props.route?.params?.membership?.id};
       const URL_PATH = `${config.BASE_PATH}/api/user.cancel-membership`;
       const authToken = await f.getAccessToken();
       const headers = {Authorization: `Bearer ${authToken}`, 'Content-Type': 'application/json'};
@@ -149,5 +155,4 @@ S.SubContainer = styled.View`
 `;
 
 S.Button = styled(Button)`
-  background: rgb(235, 87, 87);
 `;

@@ -47,7 +47,7 @@ export default function DeleteAccount(props) {
           and curated content for your career goals ...
         </T.CM>
         <U.Space height={10} />
-        <Select value={reason} options={CANCELLATION_OPTIONS} onSelect={setReason} placeholder={'Reason for cancelling'} />
+        <Select value={reason} options={CANCELLATION_OPTIONS} onSelect={setReason} placeholder={'* Reason for cancelling (required)'} />
         <U.Space height={10} />
         <S.TextArea value={details} onChangeText={setDetails} />
 
@@ -85,10 +85,11 @@ export default function DeleteAccount(props) {
       </S.InnerContainer>
       <S.SubContainer>
         <S.Button
-          disabled={!confirmed || isSubmitting}
+          disabled={!reason || !confirmed || isSubmitting}
           isLoading={isSubmitting}
           name={'Delete account'}
           onPress={onSubmit}
+          background="rgb(235, 87, 87)"
         />
       </S.SubContainer>
 
@@ -210,7 +211,6 @@ S.SubContainer = styled.View`
 `;
 
 S.Button = styled(Button)`
-  background: rgb(235, 87, 87);
 `;
 
 S.TickContainer = styled.TouchableOpacity`
