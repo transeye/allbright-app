@@ -11,6 +11,7 @@ import * as I from './Icons';
 import * as U from './Utils';
 import Button from './Button';
 import Modal from './Modal';
+import Loading from './Loading';
 
 const sessions = [
   { title: 'Introduction', description: 'Great job! Now you’ve introduced yourselves, it’s time to arrange Session 1 – this could be in person, over the phone or internet – it’s entirely up to the two of you. Mark it off here when complete.' },
@@ -30,6 +31,7 @@ export default function MentorshipSessions(props) {
   
   return (
     <>
+    {isLoading && <Loading/>}
     {showModal ? <Modal
       title='Ending your mentorship early'
       confirmLabel='End mentorship'
