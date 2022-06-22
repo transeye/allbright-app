@@ -33,18 +33,16 @@ export default function Profile(props) {
   React.useEffect(() => { onInit(); }, []);
   
   return (
-    <S.ScrollView>
-      <S.Container>
-        <BasicHeader {...props} name={'My Mentorship'} />
-        {!isBoarded ? <Redirect /> :
-            <Top.Navigator {...getSubProps()}>
-              <Top.Screen name="Mentor" component={MyMentorProfile} />
-              <Top.Screen name="Mentee" component={MyMenteeProfile} />
-              <Top.Screen name="Resources" component={MyResources} />
-            </Top.Navigator>
-      }
-      </S.Container>
-    </S.ScrollView>
+    <S.Container>
+      <BasicHeader {...props} name={'My Mentorship'} />
+      {!isBoarded ? <Redirect /> :
+          <Top.Navigator {...getSubProps()}>
+            <Top.Screen name="Mentor" component={MyMentorProfile} />
+            <Top.Screen name="Mentee" component={MyMenteeProfile} />
+            <Top.Screen name="Resources" component={MyResources} />
+          </Top.Navigator>
+    }
+    </S.Container>
   );
 
 
@@ -114,12 +112,6 @@ export default function Profile(props) {
 
 
 const S = {};
-
-S.ScrollView = styled.ScrollView.attrs(p => ({
-  showsVerticalScrollIndicator: false,
-}))`
-
-`;
 
 S.Container = styled.View`
   flex: 1;
