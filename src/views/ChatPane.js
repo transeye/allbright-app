@@ -48,7 +48,7 @@ export default function ChatPane(props) {
   const userState = Recoil.useRecoilValue(Atoms.userState);
   const { channel, messages, isTyping, onlineStatus } = H.useWatchChannel(props.route.params);
   const others = chosenProps.members.filter(e => e.id !== userState.id);
-  const withDivider = React.useMemo(insertTimeDivider, [messages]);
+  const withDivider = React.useMemo(decorateMessages, [messages]);
   const [ channelInfo, setChannelInfo ] = React.useState(channel);
   const isOwner = channelInfo?.state?.membership?.role === 'owner';
   React.useEffect(() => setChannelInfo(channel), [channel]);
@@ -115,11 +115,16 @@ export default function ChatPane(props) {
   }
 
 
-  function insertTimeDivider() {
+  function decorateMessages() {
 
     if (!messages) { return; }
-    return [...messages].reverse().reduce(byTimeDivider, []);
+    const reversedList = [...messages].reverse()
+    return reversedList.map(addFollowUp).reduce(byTimeDivider, []);
 
+
+    function addFollowUp(elm, index) {
+        return { ...elm, isFollowUp: reversedList[index + 1]?.user?.id === elm?.user?.id }
+    }
 
     function byTimeDivider(acc, elm, idx, self) {
 

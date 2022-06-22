@@ -9,20 +9,26 @@ import * as T from './Typography';
 
 export default function Bubble(props) {
 
-  const uidToHue = convertToHue(props.user.id);
-  function convertToHue(string) {
-    return string.split('').map(col => col.charCodeAt(0)).join('') % 255;
+
+  function calculateHSL(string) {
+    const hue = string.split('').map(col => col.charCodeAt(0)).join('') % 255;
+    if (hue > 32 && hue < 200) {return  `hsl(${hue}, 60%, 20%)`}
+    return `hsl(${hue}, 80%, 25%)`
   }
+
+
+  const isNamedMessage = !props.isMe && props.isGroup && (!props.isFollowUp || props.isAfterDivider);
+
   return (
     <S.Container {...props}>
-      <S.TouchContainer onPress={() => props.onClick(props.user)}>
-        <T.XS color={`hsl(${ uidToHue }, 80%, 40%)`}>{ props.user.name }</T.XS>
-      </S.TouchContainer>
-      <T.CM color={props.isMe ? 'white' : p => p.theme.colours.pebbleBlack}>
-        {props.message || props.text}
-      </T.CM>
+      {isNamedMessage && (
+        <S.TouchContainer onPress={() => props.onClick(props.user)}>
+          <T.XS color={calculateHSL(props.user.id)} opacity={1}>{props.user.name}</T.XS>
+        </S.TouchContainer>
+      )}
+      <T.CM color={props.isMe ? 'white' : (p) => p.theme.colours.pebbleBlack}>{props.message || props.text}</T.CM>
       <U.Space height={5} />
-      <T.XS color={props.isMe ? 'white' : p => p.theme.colours.pebbleBlack} opacity={0.5}>
+      <T.XS color={props.isMe ? 'white' : (p) => p.theme.colours.pebbleBlack} opacity={0.5}>
         {dayjs.unix(props.createdAt).format('HH:mm')}
       </T.XS>
     </S.Container>
