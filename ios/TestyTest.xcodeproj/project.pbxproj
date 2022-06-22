@@ -28,6 +28,7 @@
 		B0D5D51AF648EB419C208E33 /* libPods-TestyTest-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E5EACCA6FF29E6AD8A2C43CB /* libPods-TestyTest-tvOS.a */; };
 		C8D38928DE704FE785FF2F44 /* HK-Grotesk-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5D566088194C4A098C851D6E /* HK-Grotesk-Medium.ttf */; };
 		E9303473A8214599A0EB4456 /* Gotham-Book.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AD904759BE4F4809883A7DCA /* Gotham-Book.ttf */; };
+		F38B0ECBD9A74B97B0C16CB0 /* Roxborough-CF-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = BF1995DEF9F143E89D243DAF /* Roxborough-CF-Regular.otf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -85,6 +86,7 @@
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		ED2971642150620600B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS12.0.sdk/System/Library/Frameworks/JavaScriptCore.framework; sourceTree = DEVELOPER_DIR; };
 		FC5AF0620FC023AC9125B858 /* libPods-TestyTest-TestyTestTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-TestyTest-TestyTestTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BF1995DEF9F143E89D243DAF /* Roxborough-CF-Regular.otf */ = {isa = PBXFileReference; name = "Roxborough-CF-Regular.otf"; path = "../src/assets/fonts/Roxborough-CF-Regular.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -178,6 +180,7 @@
 				D531EEC65DC449568FB875E3 /* Gotham-Medium.ttf */,
 				D584CF16866D460B8C037903 /* HK-Grotesk-Bold.ttf */,
 				5D566088194C4A098C851D6E /* HK-Grotesk-Medium.ttf */,
+				BF1995DEF9F143E89D243DAF /* Roxborough-CF-Regular.otf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -386,6 +389,7 @@
 				22C10ADC276CC632002E1A44 /* AppCenter-Config.plist in Resources */,
 				C8D38928DE704FE785FF2F44 /* HK-Grotesk-Medium.ttf in Resources */,
 				67DDA2D4273D628E007557A4 /* GoogleService-Info.plist in Resources */,
+				F38B0ECBD9A74B97B0C16CB0 /* Roxborough-CF-Regular.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

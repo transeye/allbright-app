@@ -54,7 +54,7 @@ export default function PromoBanner(props) {
       <S.TextWrap>
         {banner.description && <><T.H4>{banner.description}</T.H4><U.Space height={5}/></>}
         <U.Space height={5} />
-        <T.H1C>{banner.title}</T.H1C>
+        <T.H1CSerif>{banner.title}</T.H1CSerif>
         <U.Space height={10} />
         <T.B4>{banner.copy}</T.B4>
         <U.Space height={20} />

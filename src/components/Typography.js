@@ -12,7 +12,9 @@ export const H1 = styled.Text`
   color: ${p => p.theme.txt.primo};
 `;
 
-
+export const H1Serif = styled(H1)`
+  font-family: 'Roxborough CF';
+`;
 
 export const H1B = styled.Text`
   font-family: 'HK Grotesk';
@@ -24,7 +26,9 @@ export const H1B = styled.Text`
   ${p => p.textAlign && `textAlign: ${p.textAlign};`}
 `;
 
-
+export const H1BSerif = styled(H1B)`
+  font-family: 'Roxborough CF';
+`;
 
 export const H1C = styled.Text`
   font-family: 'HK Grotesk';
@@ -36,7 +40,9 @@ export const H1C = styled.Text`
   ${p => p.textAlign ? `text-align: ${p.textAlign}` : ''};
 `;
 
-
+export const H1CSerif = styled(H1C)`
+  font-family: 'Roxborough CF';
+`;
 
 export const H2 = styled.Text`
   font-family: 'HK Grotesk';
