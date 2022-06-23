@@ -57,6 +57,8 @@ module.exports = {
     'E-Commerce',
     'Route to Market Strategy',
     'Sustainability',
+    'Communications Strategy',
+    'Non-Executive Opportunities',
   ],
   technology: [
     'Front end Development',
@@ -71,6 +73,8 @@ module.exports = {
     'UX research',
     'Product Process',
     'Web3',
+    'Technical Leadership',
+    'AI',
   ],
   hospitality: [
     'Events Planning & Management',
@@ -81,6 +85,12 @@ module.exports = {
     'Navigating Part- time Work',
     'Motherhood & Career',
     'Purpose & Focus',
+    'Fitness',
+    'Health & Wellness',
+    'Sport',
+    'Organising',
+    'Spirituality',
+    'Self-Leadership',
   ],
   humanResources: [
     'Cover Letters/ CV',
@@ -103,5 +113,6 @@ module.exports = {
     'Podcasting',
     'Sound Design',
     'Audio Engineering',
+    'Remodelling',
   ]
 };
