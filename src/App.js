@@ -46,10 +46,10 @@ export function SubAppCheckBelow() {
   }, [userState, initialRouteState]);
 
 
-
+  // This deals with the app being opened by a push notification tap - #1/3
   React.useEffect(() => {
     const notificationResponseReceivedSubscription = Notifications.addNotificationResponseReceivedListener(response => {
-      const url = response?.notification?.trigger?.payload?.aps?.alert?.url || '';
+      const url = response?.notification?.request?.trigger?.payload?.aps?.alert?.url || '';
       setInitialUrlFromPushNotification(url);
     });
     return () => notificationResponseReceivedSubscription.remove();
@@ -112,7 +112,15 @@ export function SubAppCheckBelow() {
       prefixes: config.UNIVERSAL_LINKING_PREFIXES,
       config: linkingConfig,
       getStateFromPath: (path) => {
-        return getStateFromPath(path.replace(/^\/en-(au|gb|us)/, ''), linkingConfig);
+        const routeState = getStateFromPath(path.replace(/^\/en-(au|gb|us)/, ''), linkingConfig);
+
+        // This deals with the app being opened by a push notification tap - #3/3
+        if (initialUrlFromPushNotification) {
+          setInitialUrlFromPushNotification(null);
+          setInitialRouteState(routeState);
+        }
+
+        return routeState;
       },
       async getInitialURL() {
         let url = await Linking.getInitialURL();
@@ -134,25 +142,29 @@ export function SubAppCheckBelow() {
         return url;
       },
       subscribe(listener) {
+
+        // This deals with the app being opened by a push notification tap - #2/3
         if (initialUrlFromPushNotification) {
           console.info('Initial URL from Push Notification: ', initialUrlFromPushNotification);
-          Sentry.captureMessage('Initial URL from Push Notification', initialUrlFromPushNotification);
-          setInitialUrlFromPushNotification(null);
+          Sentry.captureMessage('Initial URL from Push Notification');
           listener(initialUrlFromPushNotification);
         }
 
         const onReceiveURL = ({url}) => {
           console.info('Linking URL Event Listener: ', url);
+          Sentry.captureMessage('Universal Linking URL');
           listener(url);
         };
-
+         // This deals with the app being opened by a universal link (deeplinking) click
          Linking.addEventListener('url', onReceiveURL);
 
+         // This listens and deals with push notifications when the app is already opened
         const notficationReceivedSubscription = Notifications.addNotificationResponseReceivedListener(response => {
-          console.info('Notification Response Received Listener: ', response);
-          Sentry.captureMessage('Notification Response Received Listener', response);
-          const url = response?.notification?.trigger?.payload?.aps?.alert?.url || '';
-          listener(url);
+          console.info('Notification Response Received Listener: ', JSON.stringify(response, null, 4));
+          Sentry.captureMessage('Notification Response Received Listener');
+          const url = response?.notification?.request?.trigger?.payload?.aps?.alert?.url || '';
+          console.info('Notification Response Received Listener URL:', url)
+          listener(url)
         });
 
         return () => {
