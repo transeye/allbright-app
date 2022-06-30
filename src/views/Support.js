@@ -31,6 +31,7 @@ const types = [
   'Press',
   'NFT',
   'Mentorship',
+  'Report User',
   'Other',
 ];
 
