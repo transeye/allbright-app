@@ -139,7 +139,7 @@ export function CustomTabBar(props) {
       </SS.Progress>
       <SS.InnerContainer>
         <Button {...subProps()}>
-          {props.state.index === 2 ? 'FINISH' : 'NEXT'}
+          {props.state.index === 2 ? 'Finish' : 'Next'}
         </Button>
       </SS.InnerContainer>
     </SS.Container>
@@ -503,11 +503,9 @@ S.GoalOption = styled.TouchableOpacity`
   padding: 10px 10px;
   border-radius: 20px;
   margin: 10px 10px 0px 0px;
-  border: 0.5px solid rgba(85, 85, 87, 0.3);
-  ${p => p.isSelect && `
-    background: ${p => p.theme.colours.cta};
-    border: 0.5px solid rgba(6, 189, 182, 0.3);
-  `}
+  background: ${p =>  p.isSelect ? p.theme.colours.cta : 'transparent'};
+  border: 0.5px solid;
+  border-color:  ${p => p.isSelect ? `rgba(6, 189, 182, 0.3)` : 'rgba(85, 85, 87, 0.3)'};
 `;
 
 S.ImagePlace = styled.TouchableOpacity`

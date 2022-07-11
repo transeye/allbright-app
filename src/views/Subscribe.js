@@ -78,7 +78,7 @@ export default function Subscribe(props) {
         <S.RowOptions>
           <S.HighValue onPress={() => setCurrSel('HIGH')} isSel={currSel === 'HIGH'}>
             <S.HighValueTitle isSel={currSel === 'HIGH'}>
-              <T.C>Best Value</T.C>
+              <T.C color={currSel === 'HIGH' ? '#FFF' : '#414143'}>Best Value</T.C>
             </S.HighValueTitle>
             <S.HighValueInner>
               <T.C>12 months</T.C>

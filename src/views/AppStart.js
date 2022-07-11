@@ -114,7 +114,7 @@ export default function AppStart(props) {
                 onPress={() => nav.push('Login')}
               >
                 <T.C color={'rgb(228, 230, 235)'}>
-                  Login
+                  Log in
                 </T.C>
               </Button>
             </Animated.View>

@@ -49,7 +49,7 @@ export default function SelectSignUp() {
         </S.SignUpOption>
 
         <Space height={26} />
-        <Button onPress={() => { nav.push('Register'); }}>CONTINUE</Button>
+        <Button onPress={() => { nav.push('Register'); }}>Continue</Button>
 
         <S.LoginLink>
           <T.CM>Already have an account?</T.CM>
