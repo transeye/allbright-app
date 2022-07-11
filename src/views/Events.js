@@ -8,9 +8,10 @@ import * as A from '../atoms';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import * as firebase from '../utils/firebase';
+import CONTENT_TAGS from '../utils/content-tags';
 import EventCard from '../components/Event.Card';
+import Filter from '../components/Filter';
 import PromoBanner from '../components/PromoBanner';
-
 
 
 export default function Events(props) {
@@ -19,11 +20,13 @@ export default function Events(props) {
   const [ isRefresh, setIsRefresh ] = React.useState(false);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ searchText, onChangeText ] = React.useState(props.route.params?.search);
+  const [ selectedTags, setSelectedTags ] = React.useState([]);
   const [ events, setEvents ] = React.useState();
   const [ filteredEvents, setFilteredEvents ] = React.useState();
   const [ showAccessEvents, setShowAccessEvents ] = React.useState(false);
+
   React.useEffect(() => { onGetEvents(); }, []);
-  React.useEffect(onFilterChange, [searchText, showAccessEvents, events]);
+  React.useEffect(onFilterChange, [searchText, showAccessEvents, events, selectedTags]);
   React.useEffect(() => {
     const getEventData = async () => {
       if (props.route.params?.search) {
@@ -34,34 +37,52 @@ export default function Events(props) {
     getEventData();
   }, [props.route.params]);
 
+  const filterProps = {
+    list: CONTENT_TAGS,
+    value: selectedTags,
+    onSelect: setSelectedTags,
+  }
+
   return (
-    <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
-      <PromoBanner page="events" />
-      <S.SearchContainer>
-        <S.SearchInput onChangeText={onChangeText} value={searchText} />
-        {!!searchText && (
-          <S.SearchClose onPress={() => onChangeText()}>
-            <I.Cross />
-          </S.SearchClose>
-        )}
-      </S.SearchContainer>
-      {!userState.isClub &&
-        <S.TickBoxWrapper>
-          <S.TickBox
-            onPress={() => setShowAccessEvents(!showAccessEvents)}
-            showAccessEvents={showAccessEvents}
-          >
-          {showAccessEvents && <I.Tick color={'white'} height={'27px'} width={'27px'}/>}
-          </S.TickBox>
-          <T.CM>Only show events available with my membership</T.CM>
-        </S.TickBoxWrapper>
-      }
-      {isLoading && <S.ActivityIndicator />}
-      { filteredEvents?.slice(0, 100)?.map(getEvent) }
-    </S.ScrollView>
+    <>
+      <Filter {...filterProps}/>
+      <S.ScrollView refreshControl={<RefreshControl refreshing={isRefresh} onRefresh={onRefresh} />}>
+        <PromoBanner page="events" />
+        <S.SearchContainer>
+          <S.SearchInput onChangeText={onChangeText} value={searchText} />
+          {!!searchText && (
+            <S.SearchClose onPress={() => onChangeText()}>
+              <I.Cross />
+            </S.SearchClose>
+          )}
+        </S.SearchContainer>
+        {!userState.isClub &&
+          <S.TickBoxWrapper>
+            <S.TickBox
+              onPress={() => setShowAccessEvents(!showAccessEvents)}
+              showAccessEvents={showAccessEvents}
+            >
+            {showAccessEvents && <I.Tick color={'white'} height={'27px'} width={'27px'}/>}
+            </S.TickBox>
+            <T.CM>Only show events available with my membership</T.CM>
+          </S.TickBoxWrapper>
+        }
+        {isLoading && <S.ActivityIndicator />}
+        <ShowEvents/>
+      </S.ScrollView>
+    </>
   );
 
 
+  function ShowEvents() {
+
+    if (filteredEvents?.length === 0) return <S.NoMatches>Unfortunately, there are no events matching your search! Please update your search criteria and try again.</S.NoMatches>;
+    return (
+      <>
+        {filteredEvents?.slice(0, 100)?.map(getEvent)}
+      </>
+    )
+  }
 
   async function onRefresh() {
     setIsRefresh(true);
@@ -98,10 +119,12 @@ export default function Events(props) {
     setFilteredEvents(liveData);
   }
 
+
   function onFilterChange() {
     if (!events) return;
     let unsearchedEvents = events;
     if (showAccessEvents) unsearchedEvents = unsearchedEvents.filter(isAvailableToMe);
+    if (selectedTags.length > 0 ) unsearchedEvents = unsearchedEvents.filter(event => event.tags?.some(tag => selectedTags.includes(tag)));
     if (!searchText || searchText.length < 3) setFilteredEvents(unsearchedEvents);
     else {
       setIsLoading(true);
@@ -125,11 +148,13 @@ export default function Events(props) {
       return a.startTime - b.startTime;
     }
 
+
     function isSearchTerm(event) {
       const title = event.title.toLowerCase();
       return title.includes(searchText.toLowerCase());
     }
   }
+
 
   function getEvent(props, index) {
 
@@ -148,6 +173,7 @@ export default function Events(props) {
     return <EventCard showLock={showLock} {...subProps} />;
   }
 
+  
   function isAvailableToMe(props) {
 
     if (props.isFree) return true;
@@ -222,9 +248,12 @@ S.SearchClose = styled.TouchableOpacity`
   align-items: center;
 `;
 
-
 S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
 
 }))`
   margin-top: 20px;
 `;
+
+S.NoMatches = styled(T.CMB)`
+  padding: 10px 20px;
+`

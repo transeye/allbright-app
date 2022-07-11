@@ -5,7 +5,6 @@ import DeviceInfo from 'react-native-device-info';
 
 import * as I from './Icons'
 import * as T from './Typography'
-import * as theme from './Theme'
 import Button, { TinyButton } from './Button';
 
 const NOTCH = DeviceInfo.hasNotch();
