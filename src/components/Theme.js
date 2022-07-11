@@ -12,6 +12,7 @@ export const colours = {
   cta: '#00605C',
   pebbleBlack: '#414143',
   teal: '#06BDB6',
+  paleGreen: '#C8E8E5',
 };
 
 

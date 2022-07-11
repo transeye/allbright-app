@@ -111,7 +111,6 @@ module.exports = {
     'Art & Creative Direction',
     'Creative Writing',
     'Podcasting',
-    'Sound Design',
     'Audio Engineering',
     'Remodelling',
   ]

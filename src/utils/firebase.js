@@ -440,7 +440,7 @@ export const getMentors = async () => {
       { where: { fieldFilter: { op: 'EQUAL', field: { fieldPath: 'isMentor' }, value: { booleanValue: true } } } },
     ];
   const queryResult = (await Promise.all(queries.map(q => query('users', q)))).flat();
-  const mentors = queryResult.map(mentor => { return {id: mentor.id, name: mentor.name}});
+  const mentors = queryResult.map(mentor => { return {id: mentor.id, name: mentor.name, mentorSkills: mentor.mentorSkills}});
 
   return mentors;
 }

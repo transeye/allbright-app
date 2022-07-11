@@ -13,7 +13,9 @@ import * as I from '../components/Icons';
 import * as f from '../utils/firebase';
 import * as T from '../components/Typography';
 import * as U from '../components/Utils';
+import SKILLS from '../utils/skills'
 import Button, {TinyButton} from '../components/Button';
+import Filter from '../components/Filter';
 import MentorCard from '../components/Cards.Mentor';
 import Modal from '../components/Modal';
 
@@ -28,11 +30,18 @@ export default function MentorMatching(props) {
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ showModal, setShowModal ] = React.useState(false);
   const [ searchText, setSearchText ] = React.useState(props.route.params?.search);
+  const [ selectedSkills, setSelectedSkills ] = React.useState([]);
 
   const remainingCount = active?.length ? 0 : Math.max(3 - pending?.length, 0);
   const requests = remainingCount === 1 ? `request` : `requests`;
   
   const isBoarded = (userState.isMentor || userState.isMentee) && userState.isPaid;
+
+  const filterProps = {
+    list: SKILLS,
+    value: selectedSkills,
+    onSelect: setSelectedSkills,
+  }
 
   React.useEffect(() => { getMentorData(); }, []);
 
@@ -82,59 +91,62 @@ export default function MentorMatching(props) {
   if (!isBoarded) return <Redirect/>;
   
   return (
-    <S.ScrollView>
-    {showModal ? <Modal
-      title='What does this mean?'
-      cancelLabel='OK'
-      onCancelClick={() => setShowModal(false)}
-      > 
-        <S.InfoBlock>
-          <T.CM>To ensure everyone has the chance to find their perfect mentor, we have 
-          limited the number of Mentor requests you can make at any one time to <T.CMB>3</T.CMB>.</T.CM>
-        </S.InfoBlock>
-        
-        <S.InfoBlock>
-          <T.CM>Each request will last for 10 days. If your chosen Mentor doesn't reply in 
-            that timeframe (they may be too busy or have accepted another Mentee before yours 
-            came through), then your request will be 'reset' and you will be able to request another Mentor.</T.CM>
-        </S.InfoBlock>
-      </Modal> : null
-    }
-      <S.Container>
-        <U.Space height={30} />
-        <T.H2>Find the perfect mentor</T.H2>
-        <U.Space height={10} />
-        <T.CL>
-          You can request up to three mentors. The first person to accept 
-          your request will become your mentor, and you can begin your 
-          three-session programme.
-        </T.CL>
-        <U.Space height={25} />
-        <S.ButtonWrap>
-        <TinyButton isCta onPress={() => nav.navigate('MentorMatchingProfile')}>View your mentorship profile</TinyButton>
-        </S.ButtonWrap>
-        <U.Space height={20} />
-        <S.SearchContainer>
-          <S.SearchInput onChangeText={setSearchText} value={searchText} />
-          {!!searchText && (
-            <S.SearchClose onPress={() => setSearchText()}>
-              <I.Cross />
-            </S.SearchClose>
-          )}
-        </S.SearchContainer>
-        <U.Space height={15} />
-        {userState.isMentee ? 
-          <RemainingRequests/>
-        :
-        <S.Section backgroundColour textAlign='center' onPress={() => nav.push('MentorMatchingProfile', {screen: 'Mentee'})}>
-          To request a mentor, please sign up as a mentee by clicking <T.CMB>here</T.CMB>
-          <S.Line/>
-        </S.Section>
-        }
-        <U.Space height={5} />
-        {searchText?.length > 2 ? <FilteredMentors/> : <MentorSections/>}
-      </S.Container>
-    </S.ScrollView>
+    <>
+    <Filter {...filterProps}/>
+      <S.ScrollView>
+      {showModal ? <Modal
+        title='What does this mean?'
+        cancelLabel='OK'
+        onCancelClick={() => setShowModal(false)}
+        > 
+          <S.InfoBlock>
+            <T.CM>To ensure everyone has the chance to find their perfect mentor, we have 
+            limited the number of Mentor requests you can make at any one time to <T.CMB>3</T.CMB>.</T.CM>
+          </S.InfoBlock>
+          
+          <S.InfoBlock>
+            <T.CM>Each request will last for 10 days. If your chosen Mentor doesn't reply in 
+              that timeframe (they may be too busy or have accepted another Mentee before yours 
+              came through), then your request will be 'reset' and you will be able to request another Mentor.</T.CM>
+          </S.InfoBlock>
+        </Modal> : null
+      }
+        <S.Container>
+          <U.Space height={30} />
+          <T.H2>Find the perfect mentor</T.H2>
+          <U.Space height={10} />
+          <T.CL>
+            You can request up to three mentors. The first person to accept 
+            your request will become your mentor, and you can begin your 
+            three-session programme.
+          </T.CL>
+          <U.Space height={25} />
+          <S.ButtonWrap>
+          <TinyButton isCta onPress={() => nav.navigate('MentorMatchingProfile')}>View your mentorship profile</TinyButton>
+          </S.ButtonWrap>
+          <U.Space height={20} />
+          <S.SearchContainer>
+            <S.SearchInput onChangeText={setSearchText} value={searchText} />
+            {!!searchText && (
+              <S.SearchClose onPress={() => setSearchText()}>
+                <I.Cross />
+              </S.SearchClose>
+            )}
+          </S.SearchContainer>
+          <U.Space height={15} />
+          {userState.isMentee ? 
+            <RemainingRequests/>
+          :
+          <S.Section backgroundColour textAlign='center' onPress={() => nav.push('MentorMatchingProfile', {screen: 'Mentee'})}>
+            To request a mentor, please sign up as a mentee by clicking <T.CMB>here</T.CMB>
+            <S.Line/>
+          </S.Section>
+          }
+          <U.Space height={5} />
+          {searchText?.length > 2 || selectedSkills.length > 0 ? <FilteredMentors/> : <MentorSections/>}
+        </S.Container>
+      </S.ScrollView>
+    </>
   );
 
   function Redirect() {
@@ -196,9 +208,15 @@ export default function MentorMatching(props) {
 
   function FilteredMentors() {
 
+    let mentorsCopy = [...mentors];
+    if (searchText?.length > 2) mentorsCopy = mentorsCopy.filter(mentor => mentor.name.includes(searchText));
+    if (selectedSkills?.length > 0) mentorsCopy = mentorsCopy.filter(mentor => mentor.mentorSkills?.some(skill => selectedSkills.includes(skill)));
+
+    if (mentorsCopy.length === 0) return <T.CMB>Unfortunately there are no mentors available matching your filter criteria! Please select different skills and try again.</T.CMB>;
+
     return (
       <>
-        {mentors?.filter(mentor => mentor.name.includes(searchText)).map(mentor => <MentorCard mentorId={mentor.id} showButton={userState.isMentee} key={mentor.id}/>)}
+        {mentorsCopy.map(mentor => <MentorCard mentorId={mentor.id} showButton={userState.isMentee} key={mentor.id}/>)}
       </>
     );
   }
