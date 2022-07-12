@@ -7,6 +7,7 @@ import * as Navi from '@react-navigation/native';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
+import CONTENT_TAGS from '../utils/content-tags';
 import * as u from '../utils';
 import countries from '../utils/countries';
 import * as f from '../utils/firebase';
@@ -28,8 +29,6 @@ const OPTS_PICKER = {
   forceJpg: true,
 };
 
-
-
 const LEVEL = [
   'Analyst',
   'Associate',
@@ -37,31 +36,6 @@ const LEVEL = [
   'Senior Manager',
   'Executive',
 ];
-
-
-
-const GOALS = [
-  'Looking for a new role',
-  'Expand my network',
-  'Start my own business',
-  'Grow my business',
-  'Raising capital',
-  'Make new friends',
-  'Explore new industries',
-  'Learn new skills',
-  'Become more confident',
-  'Get a promotion',
-  'Navigate the work ecosystem',
-  'Connect with other parents',
-  'Raise my hand more',
-  'Find a mentee',
-  'Pay it forward to the sisterhood',
-  'Connect with other founders',
-  'Build a support system',
-  'Find a mentor',
-];
-
-
 
 const INDUSTRIES = [
   'Accounting and Finance',
@@ -110,7 +84,7 @@ export default function Profile() {
   const [jobIndustry, setJobIndustry] = React.useState(userState.jobIndustry);
   const [city, setCity] = React.useState(userState.city);
   const [country, setCountry] = React.useState(userState.country);
-  const [goals, setGoals] = React.useState(userState?.goals || '');
+  const [contentTags, setContentTags] = React.useState(userState?.contentTags || '');
   const [instagram, setInstagram] = React.useState(userState.instagram);
   const [website, setWebsite] = React.useState(userState.website);
   const [linkedin, setLinkedin] = React.useState(userState.linkedin);
@@ -177,21 +151,21 @@ export default function Profile() {
             onSelect={setJobIndustry}
             placeholder={'Industry'}
           />
-          <S.GoalsContainer>
-            {!!goals && (
-              <S.GoalOptionContainer>
-                {goals?.map(getGoal)}
-              </S.GoalOptionContainer>
+          <S.ContentTagsContainer>
+            {!!contentTags && (
+              <S.ContentTagOptionContainer>
+                {contentTags?.map(getContentTag)}
+              </S.ContentTagOptionContainer>
             )}
             <Select
-              values={goals || []}
-              options={GOALS}
-              onSelect={setGoals}
-              placeholder={'Add goal...'}
+              values={contentTags || []}
+              options={getContentTags(CONTENT_TAGS)}
+              onSelect={setContentTags}
+              placeholder={'Add interest...'}
               isMulti={true}
               style={{marginTop: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0}}
             />
-          </S.GoalsContainer>
+          </S.ContentTagsContainer>
           <S.Input
             value={instagram}
             onChangeText={setInstagram}
@@ -215,20 +189,30 @@ export default function Profile() {
     </S.Container>
   );
 
+  function getContentTags(contentTagsList) {
 
-  function getGoal(elm) {
+    const allContentTags = [];
+
+    for (const [category, items] of Object.entries(contentTagsList)) {
+      allContentTags.push(...items);
+    }
+
+    return allContentTags;
+  }
+
+  function getContentTag(elm) {
 
     const onRemoveCurr = () => {
       const noElm = e => e !== elm;
-      setGoals(goals.filter(noElm));
+      setContentTags(contentTags.filter(noElm));
     };
 
     return (
-      <S.GoalOption key={elm} onPress={onRemoveCurr}>
-        <T.CMX weight={'bold'} color={'white'}>
+      <S.ContentTagOption key={elm} onPress={onRemoveCurr}>
+        <T.CMX>
           {elm}
         </T.CMX>
-      </S.GoalOption>
+      </S.ContentTagOption>
     );
   }
 
@@ -257,7 +241,7 @@ export default function Profile() {
       city,
       country,
       location,
-      goals,
+      contentTags,
       bio,
       instagram,
       website,
@@ -352,11 +336,11 @@ S.TextArea = styled.TextInput.attrs(p => ({
   font-size: 16px;
 `;
 
-S.GoalsContainer = styled.View`
+S.ContentTagsContainer = styled.View`
   margin-top: 10px;
 `;
 
-S.GoalOptionContainer = styled.View`
+S.ContentTagOptionContainer = styled.View`
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
@@ -368,22 +352,22 @@ S.GoalOptionContainer = styled.View`
   border-bottom-width: 0px;
   border-bottom-left-radius: 0px;
   border-bottom-right-radius: 0px;
-  padding: 0px 0px 10px 10px;
+  padding: 10px 0 0 10px;
 `;
 
-S.GoalOption = styled.TouchableOpacity`
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
+S.ContentTagOption = styled.TouchableOpacity`
+  height: 35px;
   align-items: center;
-  padding: 10px 10px;
-  border-radius: 20px;
-  background: ${p => p.theme.colours.cta};
-  border: 0.5px solid rgba(6, 189, 182, 0.3);
-  margin: 10px 10px 0px 0px;
+  justify-content: center;
+  background: ${p => p.theme.colours.paleGreen};
+  border-radius: 50px;
+  display: flex;
+  margin: 0 5px 8px 0;
+  padding: 0 15px;
+  font-weight: 500;
 `;
 
-S.GoalAddOption = styled.TouchableOpacity`
+S.ContentTagAddOption = styled.TouchableOpacity`
   height: 50px;
   background: ${p => p.theme.bg.primo};
   border: 0.5px solid ${p => p.theme.bg.due};

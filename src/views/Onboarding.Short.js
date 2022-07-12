@@ -13,6 +13,7 @@ import ImagePicker from 'react-native-image-crop-picker';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 
+import CONTENT_TAGS from '../utils/content-tags';
 import * as firebase from '../utils/firebase';
 import * as utils from '../utils';
 import * as s from '../utils/stream';
@@ -25,59 +26,8 @@ import Button from '../components/Button';
 import * as Imgs from '../assets/example/_index.js';
 
 
-
 const Tab = createMaterialTopTabNavigator();
 const NOTCH = DeviceInfo.hasNotch();
-
-
-
-const GOALS = [
-  'Looking for a new role',
-  'Expand my network',
-  'Start my own business',
-  'Be inspired by other women',
-  'Explore opportunities to pivot',
-  'Grow my business',
-  'Raising capital',
-  'Make new friends',
-  'Explore new industries',
-  'Learn new skills',
-  'Become more confident',
-  'Get a promotion',
-  'Navigate the work ecosystem',
-  'Connect with other parents',
-  'Raise my hand more',
-  'Find a mentee',
-  'Become a better negotiator',
-  'Pay it forward to the sisterhood',
-  'Develop my business toolkit',
-  'Connect with other founders',
-  'Build a support system',
-  'Find a mentor',
-];
-
-
-
-const GOALS_B = [
-  'Expand my network',
-  'Explore opportunities to pivot',
-  'Work on my entrepreneurial mindset',
-  'Work on my work-life balance',
-  'Be inspired by other women',
-  'Become more confident',
-  'Explore my values and motivations',
-  'Develop my business toolkit',
-  'Work on my personal brand',
-  'Become a better negotiator',
-  'Grow my business',
-  'Connect with other founders',
-  'Start my own business',
-  'Become more resilient',
-  'Find a mentor',
-  'Pay it forward to the sisterhood',
-  'Find a mentee',
-];
-
 
 
 const OPTS_PICKER = {
@@ -89,10 +39,8 @@ const OPTS_PICKER = {
 };
 
 
-
 const currImageState = Recoil.atom({key: 'imageState', default: false});
-const currGoalsState = Recoil.atom({key: 'goalsState', default: []});
-
+const currContentTagsState = Recoil.atom({key: 'contentTagsState', default: []});
 
 
 export default function OnShort() {
@@ -100,7 +48,7 @@ export default function OnShort() {
   return (
     <Tab.Navigator {...subProps()}>
       <Tab.Screen name="Welcome" component={Welcome} />
-      <Tab.Screen name="Goals"   component={Goals}   />
+      <Tab.Screen name="ContentTags"   component={ContentTags}   />
       <Tab.Screen name="Photo"   component={Photo}   />
     </Tab.Navigator>
   );
@@ -126,10 +74,10 @@ export function CustomTabBar(props) {
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
   const setIsBoarding = Recoil.useSetRecoilState(A.isBoarding);
   const currImage = Recoil.useRecoilValue(currImageState);
-  const currGoals = Recoil.useRecoilValue(currGoalsState);
+  const currContentTags = Recoil.useRecoilValue(currContentTagsState);
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ isOk, setIsOk ] = React.useState(idx === 0);
-  React.useEffect(getIsOk, [idx, currGoals, currImage]);
+  React.useEffect(getIsOk, [idx, currContentTags, currImage]);
   const isImageOk = (idx === 2) && currImage;
 
   return (
@@ -161,7 +109,7 @@ export function CustomTabBar(props) {
 
     const timeIdx = setTimeout(() => {
       if (idx === 0) setIsOk(true);
-      if (idx === 1) setIsOk(currGoals.length > 0);
+      if (idx === 1) setIsOk(currContentTags.length > 0);
       if (idx === 2) setIsOk(currImage);
     }, 100);
 
@@ -171,18 +119,18 @@ export function CustomTabBar(props) {
 
   async function onPressNext() {
 
-    if (idx === 0) return props.navigation.navigate('Goals');
-    if (idx === 1) return await onConfirmGoals();
+    if (idx === 0) return props.navigation.navigate('ContentTags');
+    if (idx === 1) return await onConfirmContentTags();
     return await onConfirmPhoto();
   }
 
 
-  async function onConfirmGoals() {
+  async function onConfirmContentTags() {
 
-    if (R.isEmpty(currGoals)) return;
+    if (R.isEmpty(currContentTags)) return;
     setIsLoading(true);
     try {
-      const currUser = await firebase.patch('users', userState.id, {goals: currGoals});
+      const currUser = await firebase.patch('users', userState.id, {contentTags: currContentTags});
       await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currUser));
       props.navigation.navigate('Photo');
       setIsLoading(false);
@@ -281,13 +229,13 @@ export function Welcome(props) {
 
 
 
-export function Goals(props) {
+export function ContentTags(props) {
 
   const isFocused = Navi.useIsFocused();
   const userState = Recoil.useRecoilValue(A.userState);
-  const [ currGoals, setCurrGoals ] = React.useState([]);
-  const setRecoilGoals = Recoil.useSetRecoilState(currGoalsState);
-  React.useEffect(() => { setRecoilGoals(currGoals); }, [currGoals]);
+  const [ currContentTags, setCurrContentTags ] = React.useState([]);
+  const setRecoilContentTags = Recoil.useSetRecoilState(currContentTagsState);
+  React.useEffect(() => { setRecoilContentTags(currContentTags); }, [currContentTags]);
   React.useEffect(() => { getMaybeSaved(); }, [isFocused]);
   const onBack = () => props.navigation.navigate('Welcome');
 
@@ -299,15 +247,15 @@ export function Goals(props) {
         </S.IconTouch>
       </S.HeaderContainer>
       <S.BasicContainer>
-        <T.H1B>What are your goals?</T.H1B>
+        <T.H1B>What are your interests?</T.H1B>
         <U.Space height={10} />
         <T.CXL>
           Help us personalise your experience
-          based on your goals.
+          based on your interests.
         </T.CXL>
-        <S.GoalOptionContainer>
-          {GOALS.map(getOption)}
-        </S.GoalOptionContainer>
+        <S.ContentTagOptionContainer>
+          {getContentTags(CONTENT_TAGS)}
+        </S.ContentTagOptionContainer>
       </S.BasicContainer>
     </S.ScrollView>
   );
@@ -317,29 +265,39 @@ export function Goals(props) {
 
     if (!isFocused) return;
     const maybeUser = await firebase.get('users', userState.id);
-    if (maybeUser.goals) setCurrGoals(maybeUser.goals);
+    if (maybeUser.contentTags) setCurrContentTags(maybeUser.contentTags);
   }
 
+  function getContentTags(contentTagsList) {
+
+    const allContentTags = [];
+
+    for (const [category, items] of Object.entries(contentTagsList)) {
+      allContentTags.push(...items);
+    }
+
+    return allContentTags.map(getOption);
+  }
 
   function getOption(elm) {
 
     const onPress = () => {
-      setCurrGoals(prev => {
+      setCurrContentTags(prev => {
         if (!prev.includes(elm)) return prev.concat(elm);
         return prev.filter(sub => sub !== elm);
       });
     };
 
-    const isSelect = currGoals.includes(elm);
+    const isSelect = currContentTags.includes(elm);
     const subProps = { key: elm, onPress, isSelect };
     const color = isSelect ? 'rgb(255, 255, 255)' : '';
 
     return (
-      <S.GoalOption {...subProps}>
-        <T.CMX weight={'bold'} color={color}>
+      <S.ContentTagOption {...subProps}>
+        <T.CMX>
           {elm}
         </T.CMX>
-      </S.GoalOption>
+      </S.ContentTagOption>
     );
   }
 }
@@ -354,7 +312,7 @@ export function Photo(props) {
   const [ imageUrl, setImageUrl ] = React.useState();
   const setCurrImage = Recoil.useSetRecoilState(currImageState);
   React.useEffect(() => { onInit(); }, []);
-  const onBack = () => props.navigation.navigate('Goals');
+  const onBack = () => props.navigation.navigate('ContentTags');
 
   return (
     <S.SuperContainer>
@@ -486,26 +444,30 @@ S.BasicContainer = styled.View`
   padding: 10px 15px;
 `;
 
-S.GoalOptionContainer = styled.View`
+S.ContentTagOptionContainer = styled.View`
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
   align-items: flex-start;
   flex-wrap: wrap;
+  padding: 15px 0 0 0;
   margin-right: -10px;
 `;
 
-S.GoalOption = styled.TouchableOpacity`
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
+S.ContentTagOption = styled.TouchableOpacity`
+  height: 35px;
   align-items: center;
-  padding: 10px 10px;
-  border-radius: 20px;
-  margin: 10px 10px 0px 0px;
-  background: ${p =>  p.isSelect ? p.theme.colours.cta : 'transparent'};
-  border: 0.5px solid;
-  border-color:  ${p => p.isSelect ? `rgba(6, 189, 182, 0.3)` : 'rgba(85, 85, 87, 0.3)'};
+  justify-content: center;
+  background: ${p => p.theme.bg.due};
+  border-radius: 50px;
+  display: flex;
+  margin: 0 8px 10px 0;
+  padding: 0 15px;
+  ${p => p.isSelect && `
+    background: ${p.theme.colours.paleGreen};
+    font-weight: 500;
+    }
+  `}
 `;
 
 S.ImagePlace = styled.TouchableOpacity`

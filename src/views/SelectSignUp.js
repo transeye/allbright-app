@@ -11,7 +11,7 @@ import {Space} from '../components/Utils';
 
 export default function SelectSignUp() {
   const nav = Navi.useNavigation();
-  const [signUpType, setSignUpType] = React.useState();
+  const [signUpType, setSignUpType] = React.useState('');
 
   useEffect(() => {
     onLoad();
@@ -49,7 +49,7 @@ export default function SelectSignUp() {
         </S.SignUpOption>
 
         <Space height={26} />
-        <Button onPress={() => { nav.push('Register'); }}>Continue</Button>
+        <Button disabled={!signUpType} onPress={() => { nav.push('Register'); }}>Continue</Button>
 
         <S.LoginLink>
           <T.CM>Already have an account?</T.CM>

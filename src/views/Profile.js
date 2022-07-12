@@ -33,7 +33,7 @@ const SECTIONS = [
   { key: 'city',          txt: 'City'                           },
   { key: 'country',       txt: 'Country'                        },
   { key: 'talkToMeAbout', txt: 'Talk to me about'               },
-  { key: 'goals',         txt: 'My Goals'                       },
+  { key: 'contentTags',   txt: 'My Interests'                   },
   { key: 'instagram',     txt: 'Instagram', onPress: u.openLink },
   { key: 'website',       txt: 'Website',   onPress: u.openLink },
   { key: 'linkedin',      txt: 'Linkedin',  onPress: u.openLink },
@@ -93,7 +93,7 @@ export default function Profile(props) {
 
     if (!currInfo[elm?.key]) {return acc;}
 
-    if (elm.key === 'goals') {
+    if (elm.key === 'contentTags') {
       acc.push(
         <S.Section key={elm.key}>
           <T.XS>{elm.txt}</T.XS>
@@ -122,7 +122,7 @@ export default function Profile(props) {
 
     return (
       <SO.Option key={elm}>
-        <T.CMX color={'white'} weight={'bold'}>
+        <T.CMX>
           {elm}
         </T.CMX>
       </SO.Option>
@@ -274,16 +274,17 @@ SO.Container = styled.View`
   justify-content: flex-start;
   align-items: flex-start;
   flex-wrap: wrap;
+  margin: 10px 0 0 0;
 `;
 
 SO.Option = styled.View`
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
+  height: 35px;
   align-items: center;
-  padding: 10px 15px;
-  border-radius: 20px;
-  margin: 10px 10px 0px 0px;
-  border: 0.5px solid rgba(6, 189, 182, 0.3);
-  background: ${p => p.theme.colours.cta};
+  justify-content: center;
+  background: ${p => p.theme.colours.paleGreen};
+  border-radius: 50px;
+  display: flex;
+  margin: 0 5px 8px 0;
+  padding: 0 15px;
+  font-weight: 500;
 `;
