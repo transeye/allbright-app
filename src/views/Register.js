@@ -16,6 +16,7 @@ import * as Navi from '@react-navigation/native';
 import config from '../../config';
 import countries from '../utils/countries';
 import * as firebase from '../utils/firebase';
+import API from '../utils/API';
 import * as u from '../utils';
 import * as c from '../constants';
 import * as U from '../components/Utils';
@@ -28,13 +29,6 @@ import SubMode from '../components/SubMode';
 import Loading from '../components/Loading';
 const LINK_POLICY = `${config.BASE_PATH}/privacy`;
 
-
-/**
- *  Register
- *
- *
- *
- */
 export default function Register() {
 
   const nav = Navi.useNavigation();
@@ -52,6 +46,7 @@ export default function Register() {
   const [ password, setPassword ] = React.useState();
   const [ communityRuleAgree, setCommunityRuleAgree ] = React.useState(false);
   const [ registerMarketing, setRegisterMarketing ] = React.useState(false);
+  const [ emailWarning, setEmailWarning ] = React.useState('');
 
   return (
     <S.Container isLocOpen={isLocOpen}>
@@ -66,9 +61,7 @@ export default function Register() {
                 <I.Cross width={32} height={32} />
               </SM.TouchClose>
             </SM.InnerTop>
-            <SM.ScrollView>
-              {countries.map(getCountry)}
-            </SM.ScrollView>
+            <SM.ScrollView>{countries.map(getCountry)}</SM.ScrollView>
           </React.Fragment>
         </SubMode>
       )}
@@ -79,14 +72,11 @@ export default function Register() {
           <U.Space height={10} />
           <T.H3>Account set-up</T.H3>
           <U.Space height={10} />
-          <T.CM>
-            We just need a few details
-            to set up your account
-          </T.CM>
+          <T.CM>We just need a few details to set up your account</T.CM>
           <U.Space height={20} />
           <S.Input
             value={firstName}
-            onChangeText={txt => setFirstName(txt)}
+            onChangeText={(txt) => setFirstName(txt)}
             hasError={hasErrors.firstName}
             placeholder={'First name'}
             autoCapitalize={'words'}
@@ -94,7 +84,7 @@ export default function Register() {
           <U.Space height={10} />
           <S.Input
             value={lastName}
-            onChangeText={txt => setLastName(txt)}
+            onChangeText={(txt) => setLastName(txt)}
             hasError={hasErrors.lastName}
             placeholder={'Last name'}
             autoCapitalize={'words'}
@@ -102,36 +92,35 @@ export default function Register() {
           <U.Space height={10} />
           <S.Input
             value={email}
-            onChangeText={txt => setEmail(txt)}
-            hasError={hasErrors.email}
+            onChangeText={(txt) => {
+              setEmailWarning('');
+              setEmail(txt);
+            }}
+            onBlur={handleEmailBlur}
+            hasError={hasErrors.email || emailWarning}
             placeholder={'Email address'}
             keyboardType={'email-address'}
             autoCapitalize={'none'}
             autoCompleteType={'email'}
             autoCorrect={false}
           />
+          {emailWarning ? (
+            <>
+              <U.Space height={10} />
+              <T.CM>{emailWarning}</T.CM>
+            </>
+          ) : null}
           <U.Space height={10} />
-          <S.Input
-            value={city}
-            onChangeText={txt => setCity(txt)}
-            placeholder={'City'}
-            autoCapitalize={'words'}
-          />
+          <S.Input value={city} onChangeText={(txt) => setCity(txt)} placeholder={'City'} autoCapitalize={'words'} />
           <TouchableWithoutFeedback onPress={onOpenLocation}>
             <S.InnerView hasError={hasErrors.country}>
-              <TT.CXL opacity={country?.Name ? 1 : 0.3}>
-                {country?.Name || 'Country'}
-              </TT.CXL>
-              <I.ShortArrow
-                width={20}
-                height={20}
-                transform={[{rotate: '-90deg'}]}
-              />
+              <TT.CXL opacity={country?.Name ? 1 : 0.3}>{country?.Name || 'Country'}</TT.CXL>
+              <I.ShortArrow width={20} height={20} transform={[{rotate: '-90deg'}]} />
             </S.InnerView>
           </TouchableWithoutFeedback>
           <S.Input
             value={phone}
-            onChangeText={txt => setPhone(txt)}
+            onChangeText={(txt) => setPhone(txt)}
             hasError={hasErrors.phone}
             placeholder={'Phone number (optional)'}
             keyboardType={'phone-pad'}
@@ -140,134 +129,111 @@ export default function Register() {
           <S.Input
             value={password}
             hasError={hasErrors.password}
-            onChangeText={txt => setPassword(txt)}
+            onChangeText={(txt) => setPassword(txt)}
             placeholder={'Set password'}
             secureTextEntry={true}
           />
           <U.Space height={10} />
           <T.CS>
-            By creating an account with AllBright you agree to our Terms
-            of Use and acknowledge that you’ve read and agree to our <T.Link onPress={() => RN.Linking.openURL(LINK_POLICY)}>Privacy Policy</T.Link>.
+            By creating an account with AllBright you agree to our Terms of Use and acknowledge that you’ve read and
+            agree to our <T.Link onPress={() => RN.Linking.openURL(LINK_POLICY)}>Privacy Policy</T.Link>.
           </T.CS>
           <S.TickContainer onPress={() => setCommunityRuleAgree(!communityRuleAgree)}>
-            <S.TickWrapper hasError={hasErrors.communityRuleAgree}>
-              {communityRuleAgree && <I.Tick />}
-            </S.TickWrapper>
-            <T.CS>
-              I agree to the above and confirm that I identify
-              as female or non-binary
-            </T.CS>
+            <S.TickWrapper hasError={hasErrors.communityRuleAgree}>{communityRuleAgree && <I.Tick />}</S.TickWrapper>
+            <T.CS>I agree to the above and confirm that I identify as female or non-binary</T.CS>
           </S.TickContainer>
         </S.ScrollView>
       </S.KeyboardAvoidingView>
       <S.SubContainer>
-        <Button isLoading={isLoading} onPress={onRegister}>Sign up</Button>
+        <Button isLoading={isLoading} onPress={onRegister}>
+          Sign up
+        </Button>
       </S.SubContainer>
     </S.Container>
   );
 
 
+  async function handleEmailBlur(e) {
+    e.preventDefault();
+
+    // RFC2822 compliant regex
+    const emailRegex = new RegExp(
+      /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/,
+    );
+
+    if (!emailRegex.test(email)) {
+      setEmailWarning('Please enter a valid email');
+      return;
+    }
+
+    try {
+      const {data} = await API.post('email.validate', {email}, {noAuth: true});
+      if (!data.isValid) {setEmailWarning('Looks like there\'s a typo, please double check your email.');}
+    } catch (err) {
+      console.error(err);
+      Sentry.captureException(err);
+    }
+  }
+
+
   async function onRegister() {
-
-
     if (isLoading || checkHasErrors()) {return;}
     setIsLoading(true);
 
-
-    const displayName = `${firstName?.trim()} ${lastName?.trim()}`;
-    const extras = { displayName, phoneNumber: phone };
-    const [ authRes, authError ] = await firebase.signup(email, password, extras);
-    const maybeError = authRes.error || authError;
-    if (maybeError) {return onAuthError(authRes);}
-
-
-    const stripeBody = JSON.stringify({email, name: displayName});
-    const stripeOpts = { method: 'POST', body: stripeBody };
-    const PATH_STRIPE = `${config.BASE_PATH}/api/stripe/customer`;
-    const [ stripeRes, stripeError ] = await u.fetchy(PATH_STRIPE, stripeOpts);
-    if (stripeError) {Sentry.captureException(stripeError);}
-
-
-    await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refreshToken);
-    await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
-    await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.idToken);
-    await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
-    await AsyncStorage.setItem(c.CAN_TRACK, 'true');
-
-    const signUpType = await AsyncStorage.getItem(c.SIGNUP_TYPE);
-
-    const location = (city ? city + ', ' : '') + country?.Name;
-
-    const dot = {
-      registeredDate: dayjs().format('DD/MM/YYYY'),
-      listName: 'Digital Members Test',
-      membership: 'Digital Membership',
-      status: 'Registered',
-      source: 'Digital Application',
-      city: city,
-      country: country?.Name,
-      location: location,
-      book: 'digital_members',
-      email: email.trim(),
-      firstName: firstName.trim(),
-      lastName: lastName.trim(),
-      phoneNumber: phone.trim(),
-    };
-
-
-    const PATH_URL_DOT = `${config.BASE_PATH}/api/dot-digital/contact/create`;
-    const dotOpts = { method: 'POST', 'Content-Type': 'application/json', body: JSON.stringify(dot) };
-    const currDotId = await (await fetch(PATH_URL_DOT, dotOpts)).json();
     try {
-      await u.fetchy(`${config.BASE_PATH}/api/dot-digital/email/digital-registration?dotDigitalId=${currDotId}`);
-    } catch (err) {
-      Sentry.captureException(err);
-    }
+      const displayName = `${firstName?.trim()} ${lastName?.trim()}`;
+      const extras = {displayName, phoneNumber: phone};
+      const [authRes, authError] = await firebase.signup(email, password, extras);
+      if (authRes.error || authError) {
+        return onAuthError(authRes);
+      }
+      console.info('✔ firebase signup, auth user:', authRes.localId);
 
-    const newUser = {
-      city: city,
-      communityRulesAgreed: communityRuleAgree,
-      country: country?.Name,
-      createdAt: dayjs().unix(),
-      dotDigitalId: currDotId,
-      email: email.trim(),
-      firstName: firstName.trim(),
-      id: authRes.localId,
-      lastActiveAt: dayjs().unix(),
-      lastName: lastName.trim(),
-      location: location,
-      name: displayName,
-      phoneNumber: phone.trim(),
-      registerForMarketingEmails: registerMarketing,
-      registrationSource: 'ios',
-      registrationType: signUpType ?? 'FREE',
-      stripeCustomerId: stripeRes?.id,
-    };
+      await AsyncStorage.setItem(c.REFRESH_TOKEN, authRes.refreshToken);
+      await AsyncStorage.setItem(c.REFRESH_TOKEN_TIME, String(dayjs().unix()));
+      await AsyncStorage.setItem(c.ACCESS_TOKEN, authRes.idToken);
+      await AsyncStorage.setItem(c.ACCESS_TOKEN_TIME, String(dayjs().unix()));
+      await AsyncStorage.setItem(c.CAN_TRACK, 'true');
 
+      const signUpType = await AsyncStorage.getItem(c.SIGNUP_TYPE);
 
-    try {
-    const currOwnInfo = await firebase.create('users', authRes.localId, newUser);
-      await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(currOwnInfo));
+      const body = {
+        accessToken: authRes.idToken,
+        city: city,
+        communityRulesAgreed: communityRuleAgree,
+        country: country?.Name,
+        email: email.trim(),
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        name: displayName,
+        phoneNumber: phone.trim(),
+        registerForMarketingEmails: registerMarketing,
+        registrationSource: 'ios',
+        registrationType: signUpType ?? 'FREE',
+      };
+
+      const {data} = await API.post('user.register-for-digital', body);
+      console.info('✔ user.register-for-digital');
+
+      await AsyncStorage.setItem(c.USER_INFO, JSON.stringify(data.userInfo));
       await AsyncStorage.setItem(c.IS_BOARDING, JSON.stringify(true));
+      await AsyncStorage.setItem(c.FEED_TOKEN, data.tokens.feed);
+      await AsyncStorage.setItem(c.CHAT_TOKEN, data.tokens.chat);
 
-
-      const PATH_URL = `${config.BASE_PATH}/api/user.tokens`;
-      const body = JSON.stringify(currOwnInfo);
-      const headers = { authorization: `Bearer ${authRes.idToken}`, 'Content-Type': 'application/json' };
-      const opts = { method: 'POST', headers, body };
-      const [ tokensRes, tokensError ] = await u.fetchy(PATH_URL, opts);
-      if (tokensError) {Sentry.captureException(tokensError);}
-      await AsyncStorage.setItem(c.FEED_TOKEN, tokensRes?.feed);
-      await AsyncStorage.setItem(c.CHAT_TOKEN, tokensRes?.chat);
-
-      await Purchases.setup(config.CAT_PUBLIC_KEY, currOwnInfo?.id);
+      try {
+        await Purchases.setup(config.CAT_PUBLIC_KEY, data.userInfo.id);
+        console.info('✔ Apple Purchases');
+      } catch (error) {
+        console.error(error);
+        Sentry.captureException(error);
+      }
 
       await analytics().logSignUp({method: 'app'});
 
-      setUserState(currOwnInfo);
+      setUserState(data.userInfo);
 
       if (signUpType === 'DIGITAL_PLUS') {
-      setTimeout(() => {
+        setTimeout(() => {
           nav.push('Membership');
           nav.push('Subscribe');
         }, 0);
@@ -275,11 +241,14 @@ export default function Register() {
         setIsBoarding(true);
         setIsLoading(false);
       }
-
     } catch (err) {
+      console.error(err);
       Sentry.captureException(err);
+      setIsLoading(false);
+      Alert.alert('Error', 'There was a problem registering you at this time. Please contact us at digital@allbright.co for assistance.');
     }
   }
+
 
 
   function onOpenLocation() {
