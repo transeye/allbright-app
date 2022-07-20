@@ -76,6 +76,7 @@ export default function MyMenteeProfile(props) {
               {!hasLoaded ? <ActivityIndicator /> :
                 <>
                   {myMentor?.length > 0 && <MentorCardSection mentorships={myMentor} showSessions>My Mentor</MentorCardSection> }
+                  {myMentor?.length === 0 && <NotMatchedSection/>}
                   {myMentor?.length === 0 && pendingRequests.length > 0 && <MentorCardSection mentorships={pendingRequests}>Pending Requests ({pendingRequests.length})</MentorCardSection>}
                 </>
               }
@@ -204,13 +205,24 @@ export default function MyMenteeProfile(props) {
     );
   }
 
+  function NotMatchedSection() {
+
+    return (
+      <S.NotMatchedSection>
+        <T.H4>You haven't matched with a mentor yet!</T.H4>
+        <U.Space height={10} />
+        <Button onPress={() => nav.navigate('MentorMatching')}>Find your mentor</Button>
+      </S.NotMatchedSection>
+    )
+  }
+
   function Pills(props) {
 
     return (
       <S.PillWrap>
         {props.skills?.map(skill => <S.Pill key={skill} onPress={() => removeSkill(skill, props.type)}>
-                                      <T.CL opacity={1}>{skill} </T.CL><I.Close size="9"/>
-                                    </S.Pill>)}
+          <T.CL opacity={1}>{skill} </T.CL><I.Close size="9"/>
+        </S.Pill>)}
       </S.PillWrap>
     );
   }
@@ -305,6 +317,12 @@ S.InnerView = styled.View`
   justify-content: space-between;
   align-items: center;
 `;
+
+S.NotMatchedSection = styled.View`
+  display: flex;
+  align-items: center;
+  padding: 10px 10px 30px 10px;
+`
 
 S.TextArea = styled.TextInput.attrs(p => ({
   placeholderTextColor: p.theme.txt.placeholder,
