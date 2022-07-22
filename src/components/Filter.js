@@ -4,6 +4,7 @@ import styled from 'styled-components/native';
 import DeviceInfo from 'react-native-device-info';
 
 import * as I from './Icons'
+import * as theme from './Theme';
 import * as T from './Typography'
 import Button, { TinyButton } from './Button';
 
@@ -16,10 +17,10 @@ export default function Filter(props) {
 
   return (
     <>
-      <S.Button onPress={() => setIsOpen(true)} window={window}>
-        <T.C>FILTER</T.C>
+      <S.Button background={theme.colours.paleGreen} onPress={() => setIsOpen(true)} window={window}>
+        Filter
         <S.IconWrapper>
-          <I.Filter />
+          <I.Filter color={theme.colours.pebbleBlack}/>
         </S.IconWrapper>
       </S.Button>
       {isOpen && <FilterModal/>}
@@ -133,7 +134,7 @@ export default function Filter(props) {
       
       return (
         <S.Pill {...pillProps}>
-          <T.CMB>{option}</T.CMB>
+          <T.CMB color={isSelected ? theme.colours.pebbleBlack : ''}>{option}</T.CMB>
         </S.Pill>
       );
     }
@@ -151,7 +152,6 @@ S.Button = styled(Button)`
   height: 40px;
   padding: 3px 0 0 0;
   align-self: center;
-  background: ${p => p.theme.colours.paleGreen};
 `;
 
 S.IconWrapper = styled.View`

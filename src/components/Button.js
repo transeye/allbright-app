@@ -3,6 +3,7 @@ import styled from 'styled-components/native';
 import { ActivityIndicator, useColorScheme } from 'react-native';
 import * as R from 'ramda';
 import * as T from './Typography';
+import * as theme from './Theme';
 
 
 
@@ -23,23 +24,25 @@ export default function Button(props) {
     if (props.isLoading)
       return <S.ActivityIndicator />;
 
+  const arrayChildren = React.Children.toArray(props.children);
+  if (!R.isEmpty(arrayChildren) && R.all(React.isValidElement, arrayChildren)) return props.children;
 
-    const arrayChildren = React.Children.toArray(props.children);
-    if (!R.isEmpty(arrayChildren) && R.all(React.isValidElement, arrayChildren))
-      return props.children;
+  if (props.isWhite || props.isSecondary) return <TT.C>{props.name || props.children}</TT.C>
 
-
-    if (props.isWhite || props.isSecondary)
-      return (
-        <TT.C>{props.name || props.children}</TT.C>
-      );
-
-
+  if (props.background) {
+    const fontColour = getFontColour(props.background);
     return (
-      <TT.C color={'white'}>
-        {props.name || props.children}
+      <TT.C color={fontColour}>
+          {props.name || props.children}
       </TT.C>
-    );
+    )
+  }
+
+  return (
+    <TT.C color={'white'}>
+      {props.name || props.children}
+    </TT.C>
+  );
   }
 }
 
@@ -61,19 +64,9 @@ export function TinyButton(props) {
 
   function getChildren() {
 
-    if (props.isLoading)
-      return <S.ActivityIndicator />;
+    if (props.isLoading) return <S.ActivityIndicator />;
 
-
-    if (React.isValidElement(props.children))
-      return props.children;
-
-      if (props.isCta)
-      return (
-        <TT.C color={'white'}>
-          {props.name || props.children}
-        </TT.C>
-      );
+    if (React.isValidElement(props.children)) return props.children;
 
     return (
       <TT.C>
@@ -83,6 +76,14 @@ export function TinyButton(props) {
   }
 }
 
+function getFontColour(bgColour) {
+  const colour = (bgColour.charAt(0) === '#') ? bgColour.substring(1, 7) : bgColour;
+  const r = parseInt(colour.substring(0, 2), 16); // hexToR
+  const g = parseInt(colour.substring(2, 4), 16); // hexToG
+  const b = parseInt(colour.substring(4, 6), 16); // hexToB
+
+  return (((r * 0.299) + (g * 0.587) + (b * 0.114)) > 186) ? theme.colours.pebbleBlack : 'white';    
+}
 
 
 const S = {};

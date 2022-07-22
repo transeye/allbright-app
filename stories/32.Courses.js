@@ -2,7 +2,6 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { Academy } from '../src/views/_index';
 import Course from '../src/views/Course';
-import { ModeFilter } from '../src/views/Courses';
 
 
 
@@ -24,5 +23,5 @@ const Stack = createStackNavigator();
 
 export default function CurrentStory() {
 
-  return <ModeFilter />;
+  return;
 }
