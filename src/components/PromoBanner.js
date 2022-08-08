@@ -2,6 +2,7 @@ import React from "react";
 import styled from 'styled-components';
 import axios from "axios";
 import { Image, Linking } from 'react-native'
+import * as Nav from '@react-navigation/native';
 import config from '../../config';
 
 import * as f from '../utils/firebase';
@@ -12,6 +13,7 @@ import Button from "./Button";
 
 export default function PromoBanner(props) {
 
+  const nav = Nav.useNavigation();
   const page = props.page;
   const [ isVisible, setIsVisible ] = React.useState(true);
 
@@ -31,7 +33,7 @@ export default function PromoBanner(props) {
         {banner.image && <BannerImage/>}
         <S.ContentContainer>
           <TextContent />
-          <Button onPress={() => Linking.openURL(banner.buttonUrl)}>
+          <Button onPress={onPressNavigate}>
             {banner.buttonText}
           </Button>
         </S.ContentContainer>
@@ -60,6 +62,20 @@ export default function PromoBanner(props) {
         <U.Space height={20} />
       </S.TextWrap>
     );
+  }
+
+  function onPressNavigate() {
+
+    if (banner.iosLink?.length === 0 || !banner.iosLink) {
+
+      Linking.openURL(banner.buttonUrl);
+    } else {
+
+      const stackNav = banner?.iosLink[0];
+      const pageNav = banner?.iosLink[1];
+
+      nav.navigate(stackNav, { screen: pageNav });
+    }
   }
 
 
