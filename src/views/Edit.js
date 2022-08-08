@@ -8,41 +8,72 @@ import dayjs from 'dayjs';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
+import CONTENT_TAGS from '../utils/content-tags';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
 import * as Sentry from '@sentry/react';
+import Filter from '../components/Filter';
 
 
 export function All() {
 
   const [articles, setArticles] = React.useState({});
+  const [ selectedTags, setSelectedTags ] = React.useState([]);
+  const [ filteredArticles, setFilteredArticles ] = React.useState([]);
+
+  React.useEffect(filterArticles, [articles, selectedTags]);
   React.useEffect(() => {getData();}, []);
   const articleKeys = Object.keys(articles);
+
+  const filterProps = {
+    list: CONTENT_TAGS,
+    value: selectedTags,
+    onSelect: setSelectedTags,
+  }
 
   if (!articleKeys.length || articleKeys.some(key => !articles[key])) return <S.ActivityIndicator />;
 
   return (
-    <S.Container showsVerticalScrollIndicator={false}>
-      <EditVertical {...articles.feature} trending={articles.trending} img="feature" />
-      {articles.subFeatures.map(e => <EditHorizontal key={e.sys.id} {...e} trending={articles.trending} img="sub" />)}
-      <S.Carousel>
-        <T.H2 style={{marginLeft: 16}}>Trending</T.H2>
-        <SC.Container horizontal showsHorizontalScrollIndicator={false}>
-          {articles.trending.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="carousel" />)}
-        </SC.Container>
-      </S.Carousel>
-      {articles.sponsored.length > 0 && (
+    <>
+      <Filter {...filterProps}/>
+      <S.Container showsVerticalScrollIndicator={false}>
+        {selectedTags.length > 0 ? <FilteredResults/> : <AllContent/>}
+      </S.Container>
+    </>
+  );
+
+  function FilteredResults() {
+
+    if (filteredArticles?.length > 0) return filteredArticles?.map(e => <EditHorizontal key={e.sys.id} {...e} trending={articles.trending} img="sub" />);
+
+    return <T.H3>Unfortunately, there are no articles matching your search. Please update your search criteria and try again.</T.H3>;
+  }
+
+  function AllContent() {
+
+    return (
+      <>
+        <EditVertical {...articles.feature} trending={articles.trending} img="feature" />
+        {articles.subFeatures.map(e => <EditHorizontal key={e.sys.id} {...e} trending={articles.trending} img="sub" />)}
         <S.Carousel>
-          <T.H2 style={{marginLeft: 16}}>From our Partners</T.H2>
+          <T.H2 style={{marginLeft: 16}}>Trending</T.H2>
           <SC.Container horizontal showsHorizontalScrollIndicator={false}>
-            {articles.sponsored.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="carousel" />)}
+            {articles.trending.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="carousel" />)}
           </SC.Container>
         </S.Carousel>
-      )}
-      {articles.more.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="more" />)}
-    </S.Container>
-  );
+        {articles.sponsored.length > 0 && (
+          <S.Carousel>
+            <T.H2 style={{marginLeft: 16}}>From our Partners</T.H2>
+            <SC.Container horizontal showsHorizontalScrollIndicator={false}>
+              {articles.sponsored.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="carousel" />)}
+            </SC.Container>
+          </S.Carousel>
+        )}
+        {articles.more.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="more" />)}
+      </>
+    );
+  }
 
 
   async function getData() {
@@ -54,6 +85,26 @@ export function All() {
       setArticles(data);
     } catch (err) {
       Sentry.captureException(err);
+    }
+  }
+
+  function filterArticles() {
+
+    if (Object.keys(articles).length === 0) return;
+    const allArticles = [articles.feature, ...articles?.more, ...articles?.sponsored, ...articles?.subFeatures, ...articles?.trending];
+    
+    setFilteredArticles(getFilteredArticles());
+
+    function getFilteredArticles() {
+      const noFilters = selectedTags.length === 0;
+      if (noFilters) return articles;
+      return allArticles.filter(filterArticles);
+    }
+
+    function filterArticles(article) {     
+      const articleTags = article.contentfulMetadata.tags.map(tag => tag.name.split(': ')[1]);
+      const contentMatch = articleTags?.some(tag => selectedTags.includes(tag));
+      return contentMatch;
     }
   }
 }
