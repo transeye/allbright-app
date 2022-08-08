@@ -220,7 +220,7 @@ export function useStreamFeed(name, id, topOpts = {}) {
   const [ client, setClient ] = React.useState();
   React.useEffect(() => { onGetInitData(); }, []);
   React.useEffect(onAttach, [client]);
-  return { isLoading, store: data, onRefresh: onGetInitData, onNext };
+  return { isLoading, store: data, onRefresh: onGetInitData, onNext, markAllAsRead };
 
 
   function onAttach() {
@@ -274,6 +274,13 @@ export function useStreamFeed(name, id, topOpts = {}) {
     } catch (err) {
       Sentry.captureException(err);
     }
+  }
+
+  async function markAllAsRead() {
+    const client = await s.connect();
+    await client?.feed(name, id).get({ mark_read: true });
+    const response = await client?.feed(name, id).get();
+    setData(response);
   }
 }
 

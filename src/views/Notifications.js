@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, RefreshControl } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import * as Nav from '@react-navigation/native';
 import * as R from 'ramda';
@@ -44,12 +44,19 @@ export default function Notifications(props) {
   const opts = { mark_seen: true };
   const userState = Recoil.useRecoilValue(A.userState);
   const [ notifications, setNotifications ] = Recoil.useRecoilState(A.notifications);
-  const { isLoading, store } = H.useStreamFeed('notification', userState.id, opts);
+  const { isLoading, markAllAsRead, store } = H.useStreamFeed('notification', userState.id, opts);
+
+  useEffect(() => {
+    setNotifications(store);
+  }, [store]);
+
 
   return (
     <S.Container>
       <BasicHeader name={'Notifications'} />
-      <S.ScrollView showsVerticalScrollIndicator={false}>
+      <S.ScrollView
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={isLoading} onRefresh={markAllAsRead} />}>
         {getInnerContent()}
       </S.ScrollView>
     </S.Container>
@@ -81,11 +88,11 @@ export function Notification(props) {
   const [ notifications, setNotifications ] = Recoil.useRecoilState(A.notifications);
   const nav = Nav.useNavigation();
   const userState = Recoil.useRecoilValue(A.userState);
-  const [ isRead, setIsRead ] = React.useState(props.is_read);
   const [ isLoading, setIsLoading ] = React.useState();
   const ago = dayjs(props.updated_at).fromNow();
   const actor = R.head(props.activities)?.actor.data;
   const [ currId, feedId ] = React.useMemo(getActivity, []);
+  const isRead = props.is_read;
   const isLike = (props.verb === 'like');
   const isComment = (props.verb === 'comm');
   const isReply = (props.verb === 'reply');
