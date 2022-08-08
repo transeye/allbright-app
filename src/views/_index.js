@@ -168,6 +168,7 @@ export function PostAuthStack(props) {
       <Stack.Screen name="Event"                         component={Event}                       options={{headerShown: false}} />
       <Stack.Screen name="Courses.Collection"            component={CoursesCollection}           options={{headerShown: false}} />
       <Stack.Screen name="Course"                        component={Course}                      options={{headerShown: false}} />
+      <Stack.Screen name="Courses"                       component={Courses}                     options={{headerShown: false}} />
       <Stack.Screen name="Group"                         component={Group}                       options={{headerShown: false}} />
       <Stack.Screen name="Group.Members"                 component={GroupMembers}                options={{headerShown: false}} />
       <Stack.Screen name="Profile"                       component={Profile}                     options={{headerShown: false}} />

@@ -7,7 +7,7 @@ import DeviceInfo from 'react-native-device-info';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import Markdown from 'react-native-markdown-display';
 import duration from 'dayjs/plugin/duration';
-import { Video } from 'expo-av';
+import { Video, Audio } from 'expo-av';
 import * as R from 'ramda';
 import * as Sentry from '@sentry/react-native';
 import dayjs from 'dayjs';
@@ -54,6 +54,7 @@ export default function Course(props) {
   React.useEffect(() => { onGetCourse(); }, [params.courseSlug]);
   React.useEffect(() => { getGetInfo(); }, [course?.sys?.id]);
   React.useEffect(() => { getVideoRaw(); }, [currLesson]);
+  React.useEffect(() => { setAudio() }, []);
   const title = currLesson?.activityTitle ?? info?.activityTitle;
   const maxLetter = DeviceInfo.hasNotch() ? 30 : 25;
   const worksheet = rawData?.lesson?.courseWorksheet?.url;
@@ -97,6 +98,7 @@ export default function Course(props) {
       ref: videoRef,
       source: { uri: videoUrl },
       useNativeControls: true,
+      shouldPlay: true,
       resizeMode:'contain',
     };
 
@@ -133,7 +135,7 @@ export default function Course(props) {
         await fetch(`${config.BASE_PATH}/api/content?courses=true`)
       ).json();
 
-      const courseData = data?.lessonCollection.items?.find(
+      const courseData = data?.find(
         ({urlSlug}) => urlSlug === params.courseSlug,
       );
       setCourse(courseData);
@@ -210,6 +212,15 @@ export default function Course(props) {
 }
 
 
+const setAudio = async () => {
+  try {
+    await Audio.setAudioModeAsync({
+      playsInSilentModeIOS: true,
+    })
+  } catch (err) {
+    console.log(err)
+  }
+}
 
 const Top = createMaterialTopTabNavigator();
 
