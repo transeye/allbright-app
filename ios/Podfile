@@ -15,6 +15,8 @@ target 'TestyTest' do
 
   pod 'react-native-webview', :path => '../node_modules/react-native-webview'
 
+  pod 'react-native-netinfo', :path => '../node_modules/@react-native-community/netinfo'
+
   target 'TestyTestTests' do
     inherit! :complete
     # Pods for testing

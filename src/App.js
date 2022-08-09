@@ -2,6 +2,7 @@ import React from 'react';
 import * as Sentry from '@sentry/react-native';
 import * as Recoil from 'recoil';
 import RN, { StatusBar, Linking } from 'react-native';
+
 import { ThemeProvider } from 'styled-components/native';
 import { StreamChat } from 'stream-chat';
 import { NavigationContainer, CommonActions, getStateFromPath } from '@react-navigation/native';
@@ -21,6 +22,7 @@ import AsyncAtoms from './components/AsyncAtoms';
 import Notification from './components/Notification';
 import Upgrade from './components/Upgrade';
 import confirmDeviceToken from './utils/confirmDeviceToken';
+import OfflineMessage from './components/OfflineMessage';
 
 
 
@@ -64,6 +66,7 @@ export function SubAppCheckBelow() {
 
   return (
     <ThemeProvider theme={currTheme}>
+      <OfflineMessage />
       <Upgrade />
       <StatusBar barStyle={currBar} />
       <AsyncAtoms setIsLoading={setIsLoading} />

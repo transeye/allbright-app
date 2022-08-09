@@ -22,6 +22,7 @@ export const dark = {
     primo: 'rgb(36, 38, 39)',
     due: 'rgb(58, 59, 61)',
     msg: { me: colours.cta, em: 'rgb(183, 173, 166)'},
+    info: '#5A159E',
   },
   txt: {
     primo: 'rgb(218, 220, 225)',
@@ -39,6 +40,7 @@ export const light = {
     primo: 'rgb(255, 255, 255)',
     due: 'rgb(242, 231, 223)',
     msg: { me: colours.cta, em: 'rgb(243, 233, 226)'},
+    info: 'rgb(229, 215, 242)',
   },
   txt: {
     primo: 'rgb(45, 45, 47)',

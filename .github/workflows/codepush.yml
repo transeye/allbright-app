@@ -1,7 +1,7 @@
 name: Push to master branch
 
 env:
-  TARGET_VERSION: 11.2.1 # increase on PRs with non-JS updates, to match next Xcode build
+  TARGET_VERSION: 11.2.2 # increase on PRs with non-JS updates, to match next Xcode build
 
 
 

@@ -1,0 +1,41 @@
+import React from 'react';
+import NetInfo from "@react-native-community/netinfo";
+import DeviceInfo from 'react-native-device-info';
+import styled from 'styled-components/native';
+import * as T from './Typography';
+import * as I from './Icons';
+
+const NOTCH = DeviceInfo.hasNotch();
+
+export default function OfflineMessage(props) {
+  const [isOnline, setIsOnline] = React.useState(false);
+
+  NetInfo.addEventListener((state) => {
+    if (isOnline !== state.isInternetReachable) {
+      setIsOnline(!!state.isInternetReachable);
+    }
+  });
+
+  if (isOnline) return null;
+
+  return (
+    <S.Container>
+      <T.C>
+        <I.Info />
+        {'  '}Important notice
+      </T.C>
+      <T.CM>Your device is not connected to the internet. Any changes you make in the app will not be saved.</T.CM>
+    </S.Container>
+  );
+}
+
+
+const S = {};
+
+
+S.Container = styled.View`
+  background-color: ${(p) => p.theme.bg.info};
+  padding: 15px;
+  padding-top: ${NOTCH ? 60 : 15}px;
+  height: ${NOTCH ? 145 : 100}px;
+`;
