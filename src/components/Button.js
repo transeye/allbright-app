@@ -21,28 +21,17 @@ export default function Button(props) {
 
   function getChildren() {
 
-    if (props.isLoading)
-      return <S.ActivityIndicator />;
+    if (props.isLoading) return <S.ActivityIndicator />;
 
-  const arrayChildren = React.Children.toArray(props.children);
-  if (!R.isEmpty(arrayChildren) && R.all(React.isValidElement, arrayChildren)) return props.children;
+    const arrayChildren = React.Children.toArray(props.children);
+    if (!R.isEmpty(arrayChildren) && R.all(React.isValidElement, arrayChildren)) return props.children;
 
-  if (props.isWhite || props.isSecondary) return <TT.C>{props.name || props.children}</TT.C>
-
-  if (props.background) {
-    const fontColour = getFontColour(props.background);
+    const fontColour = props.isWhite || props.isSecondary ? '' : (props.background ? getFontColour(props.background) : 'white');
     return (
       <TT.C color={fontColour}>
-          {props.name || props.children}
+        {props.name || props.children}
       </TT.C>
-    )
-  }
-
-  return (
-    <TT.C color={'white'}>
-      {props.name || props.children}
-    </TT.C>
-  );
+    );
   }
 }
 
@@ -68,8 +57,9 @@ export function TinyButton(props) {
 
     if (React.isValidElement(props.children)) return props.children;
 
+    const fontColour = props.isWhite || props.isSecondary ? '' : (props.background ? getFontColour(props.background) : 'white');
     return (
-      <TT.C>
+      <TT.C color={fontColour}>
         {props.name || props.children}
       </TT.C>
     );
