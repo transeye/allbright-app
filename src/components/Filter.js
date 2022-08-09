@@ -20,6 +20,7 @@ export default function Filter(props) {
       <S.Button background={theme.colours.paleGreen} onPress={() => setIsOpen(true)} window={window}>
         Filter
         <S.IconWrapper>
+          {props.value?.length !== 0 && <S.Circle />}
           <I.Filter color={theme.colours.pebbleBlack}/>
         </S.IconWrapper>
       </S.Button>
@@ -163,8 +164,8 @@ S.IconWrapper = styled.View`
 S.Circle = styled.View`
   position: absolute;
   z-index: 2;
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
   border-radius: 10px;
   background: ${p => p.theme.colours.teal};
   top: 2px;

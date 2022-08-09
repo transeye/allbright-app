@@ -1,29 +1,42 @@
 import React from 'react';
-import * as Recoil from 'recoil';
+import RN, {StyleSheet, Dimensions, ActivityIndicator} from 'react-native';
 import styled from 'styled-components/native';
-import {StyleSheet, Dimensions, ActivityIndicator} from 'react-native';
+import analytics from '@react-native-firebase/analytics';
+import dayjs from 'dayjs';
 import FastImage from 'react-native-fast-image';
 import * as Navi from '@react-navigation/native';
-import dayjs from 'dayjs';
-import analytics from '@react-native-firebase/analytics';
+import * as Recoil from 'recoil';
+import * as Sentry from '@sentry/react';
 
 import config from '../../config';
 import CONTENT_TAGS from '../utils/content-tags';
 import * as A from '../atoms';
-import * as U from '../components/Utils';
+import * as I from '../components/Icons';
 import * as T from '../components/Typography';
-import * as Sentry from '@sentry/react';
+import * as U from '../components/Utils';
 import Filter from '../components/Filter';
 
 
-export function All() {
+export function All(props) {
 
-  const [articles, setArticles] = React.useState({});
+  const [ isLoading, setIsLoading ] = React.useState(false);
+  const [ articles, setArticles ] = React.useState({});
+  const [ searchText, onChangeText ] = React.useState(props.route.params?.search);
   const [ selectedTags, setSelectedTags ] = React.useState([]);
   const [ filteredArticles, setFilteredArticles ] = React.useState([]);
+  const searchTextExists = searchText?.length >= 3; 
 
-  React.useEffect(filterArticles, [articles, selectedTags]);
   React.useEffect(() => {getData();}, []);
+  React.useEffect(filterArticles, [searchText, articles, selectedTags]);
+  React.useEffect(() => {
+    const getArticleData = async () => {
+      if (props.route.params?.search) {
+        onChangeText(props.route.params.search);
+        filterArticles();
+      }
+    };
+    getArticleData();
+  }, [props.route.params]);
   const articleKeys = Object.keys(articles);
 
   const filterProps = {
@@ -38,7 +51,21 @@ export function All() {
     <>
       <Filter {...filterProps}/>
       <S.Container showsVerticalScrollIndicator={false}>
-        {selectedTags.length > 0 ? <FilteredResults/> : <AllContent/>}
+        <S.SearchContainer>
+          <S.SearchInput onChangeText={onChangeText} value={searchText} />
+          {!!searchText && (
+            <S.SearchClose onPress={() => onChangeText()}>
+              <I.Cross />
+            </S.SearchClose>
+          )}
+        </S.SearchContainer>
+        {isLoading ? <S.ActivityIndicator /> :
+          <>
+            {selectedTags.length > 0 || searchTextExists ? 
+              <FilteredResults/> : <AllContent/>
+            }
+          </>
+        }
       </S.Container>
     </>
   );
@@ -58,16 +85,16 @@ export function All() {
         {articles.subFeatures.map(e => <EditHorizontal key={e.sys.id} {...e} trending={articles.trending} img="sub" />)}
         <S.Carousel>
           <T.H2 style={{marginLeft: 16}}>Trending</T.H2>
-          <SC.Container horizontal showsHorizontalScrollIndicator={false}>
+          <S.SubContainer horizontal showsHorizontalScrollIndicator={false}>
             {articles.trending.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="carousel" />)}
-          </SC.Container>
+          </S.SubContainer>
         </S.Carousel>
         {articles.sponsored.length > 0 && (
           <S.Carousel>
             <T.H2 style={{marginLeft: 16}}>From our Partners</T.H2>
-            <SC.Container horizontal showsHorizontalScrollIndicator={false}>
+            <S.SubContainer horizontal showsHorizontalScrollIndicator={false}>
               {articles.sponsored.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="carousel" />)}
-            </SC.Container>
+            </S.SubContainer>
           </S.Carousel>
         )}
         {articles.more.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="more" />)}
@@ -90,15 +117,29 @@ export function All() {
 
   function filterArticles() {
 
-    if (Object.keys(articles).length === 0) return;
-    const allArticles = [articles.feature, ...articles?.more, ...articles?.sponsored, ...articles?.subFeatures, ...articles?.trending];
-    
-    setFilteredArticles(getFilteredArticles());
+    if (articleKeys.length === 0) return;
+    setIsLoading(true);
+    let unsearchedArticles = [articles.feature, ...articles?.more, ...articles?.sponsored, ...articles?.subFeatures, ...articles?.trending];
+    if (selectedTags.length > 0 ) unsearchedArticles = unsearchedArticles.filter(filterArticles);
+    if (!searchTextExists) setFilteredArticles(unsearchedArticles);
+    else {
+      const id = setTimeout(async () => {
+        let copy = [...unsearchedArticles];
+        copy = copy.filter(isSearchTerm);
+        setIsLoading(false);
 
-    function getFilteredArticles() {
-      const noFilters = selectedTags.length === 0;
-      if (noFilters) return articles;
-      return allArticles.filter(filterArticles);
+        RN.unstable_batchedUpdates(() => {
+          setFilteredArticles(copy);
+          setIsLoading(false);
+        });
+      }, 100);
+      return () => { clearTimeout(id); setIsLoading(false); };
+    }
+    setIsLoading(false);
+
+    function isSearchTerm(article) {
+      const title = article.title.toLowerCase();
+      return title.includes(searchText.toLowerCase());
     }
 
     function filterArticles(article) {     
@@ -163,13 +204,13 @@ function EditVertical(props) {
   const nav = Navi.useNavigation();
 
   return (
-    <SV.Card onPress={() => {
+    <S.VerticalCard onPress={() => {
       nav.navigate('Edit.Article', props);
       onPress();
       }} isCarousel={props.img === 'carousel'}>
       <FastImage style={SS[props.img]} source={{uri: props.heroImage.image.url}} />
       <ArticleInfo {...props} />
-    </SV.Card>
+    </S.VerticalCard>
   );
 }
 
@@ -179,13 +220,13 @@ function EditHorizontal(props) {
   const nav = Navi.useNavigation();
 
   return (
-    <SH.Card onPress={() => {
+    <S.HorizontalCard onPress={() => {
       nav.navigate('Edit.Article', props);
       onPress(props.title);
       }}>
       <FastImage style={SS[props.img]} source={{uri: props.heroImage.image.url}} />
       <ArticleInfo {...props} />
-    </SH.Card>
+    </S.HorizontalCard>
   );
 }
 
@@ -205,25 +246,25 @@ function ArticleInfo(props) {
   const datePublished = dayjs.unix(props.firstPublished).format('DD MMMM YYYY').toUpperCase();
 
   return (
-    <SA.Info>
-      <SA.Row>
-        <SA.Shorten>
+    <S.Info>
+      <S.Row>
+        <S.Shorten>
           <T.C numberOfLines={1}>{topic}</T.C>
-        </SA.Shorten>
+        </S.Shorten>
         <U.Space width={20} />
         <T.C weight={500}>{datePublished}</T.C>
-      </SA.Row>
+      </S.Row>
       <U.Space height={10} />
       <T.CXL numberOfLines={3}>{props.title}</T.CXL>
       <U.Space height={10} />
-      <SA.Row>
-        <SA.Shorten>
+      <S.Row>
+        <S.Shorten>
         <T.C weight={500} numberOfLines={1}>{byAuthor}</T.C>
-        </SA.Shorten>
+        </S.Shorten>
         <U.Space width={20} />
         <T.C weight={500}>{minsToRead}</T.C>
-      </SA.Row>
-    </SA.Info>
+      </S.Row>
+    </S.Info>
   );
 }
 
@@ -242,6 +283,44 @@ S.Container = styled.ScrollView`
   padding: 16px;
 `;
 
+S.SearchContainer = styled.View`
+  position: relative;
+  padding-bottom: 10px;
+`;
+
+S.SearchInput = styled.TextInput.attrs(p => ({
+  selectionColor: p.theme.txt.primo,
+  autoCorrect: false,
+  placeholder: 'Search Articles...',
+}))`
+  height: 40px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  margin-horizontal: 15px;
+  font-size: 16px;
+  border-radius: 5px;
+  padding-left: 10px;
+  color: ${p => p.theme.txt.primo};
+  background: ${p => p.theme.bg.primo};
+  border-color: ${p => p.theme.bg.due};
+  border-width: 1px;
+`;
+
+S.SearchClose = styled.TouchableOpacity`
+  z-index: 1;
+  right: 25px;
+  top: 17px;
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border-radius: 20px;
+  background: ${p => p.theme.bg.due};
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+`;
+
 S.ActivityIndicator = styled(ActivityIndicator)`
   margin: 100px 0;
 `;
@@ -251,17 +330,11 @@ S.Carousel = styled.View`
   margin: 0 -16px;
 `;
 
-
-const SC = {};
-
-SC.Container = styled.ScrollView`
+S.SubContainer = styled.ScrollView`
   padding: 16px;
 `;
 
-
-const SV = {};
-
-SV.Card = styled.TouchableOpacity`
+S.VerticalCard = styled.TouchableOpacity`
   ${p => p.isCarousel ? `
     margin-right: 32px;
     width: 300px;
@@ -270,27 +343,21 @@ SV.Card = styled.TouchableOpacity`
   `}
 `;
 
-
-const SH = {};
-
-SH.Card = styled.TouchableOpacity`
+S.HorizontalCard = styled.TouchableOpacity`
   align-items: center;
   flex-direction: row-reverse;
   height: 180px;
 `;
 
-
-const SA = {};
-
-SA.Info = styled.View`
+S.Info = styled.View`
   flex: 1;
   padding: 20px 0;
 `;
 
-SA.Row = styled.View`
+S.Row = styled.View`
   flex-direction: row;
 `;
 
-SA.Shorten = styled.View`
+S.Shorten = styled.View`
   max-width: 50%;
 `;
