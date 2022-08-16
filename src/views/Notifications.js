@@ -133,7 +133,7 @@ export function Notification(props) {
     if (isComment) {return <I.Comm size={16} />;}
     if (isReply) {return <I.Comm size={16} />;}
     if (isPost) {return <I.Comm size={16} />;}
-    if (isMentorRequest || isMentorAccept) return <I.Connect size={16} />;
+    if (isMentorRequest || isMentorAccept) {return <I.Connect size={16} />;}
     if (isConnectionRequested) {return <I.NewConnection />;}
     if (isConnectionAccepted) {return <I.NewConnection />;}
     return <I.Bell size={16} />;
@@ -153,8 +153,7 @@ export function Notification(props) {
       const ref = client.feed('notification', userState.id);
       const res = await ref.get({mark_read: [props.id]});
       const store = await ref.get();
-      if (store) setNotifications(store);
-      setIsRead(true);
+      if (store) {setNotifications(store);}
     } catch (err) {
       Sentry.captureException(err);
     }
@@ -230,9 +229,9 @@ export function Notification(props) {
       return <><TT.TB>{name}</TT.TB> posted in {groupName}: "{preview}"</>;
     }
 
-    if (isMentorRequest) return <><TT.TB>You've got a mentor request from {name}</TT.TB>: {object}</>;
+    if (isMentorRequest) {return <><TT.TB>You've got a mentor request from {name}</TT.TB>: {object}</>;}
 
-    if (isMentorAccept) return <><TT.TB>{name} accepted your mentor request. You are now connected and can send direct messages.</TT.TB></>;
+    if (isMentorAccept) {return <><TT.TB>{name} accepted your mentor request. You are now connected and can send direct messages.</TT.TB></>;}
 
     if (isConnectionRequested) {
       return <><S.View><TT.TB>You've got a connection request from {name}</TT.TB></S.View><S.View><TT.T>See their profile</TT.T></S.View></>;

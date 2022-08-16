@@ -23,8 +23,8 @@ export default function Mentorship(props) {
       <FastImage style={SS.img} source={Imgs.EH} />
       <S.PaddingContainer>
         <T.CL>
-          Mentor Matching is one of the most impactful ways to 
-          build critical leadership qualities. Take the next step in 
+          Mentor Matching is one of the most impactful ways to
+          build critical leadership qualities. Take the next step in
           your career and start shaping your future.
         </T.CL>
         {getButtonState()}
@@ -41,21 +41,7 @@ export default function Mentorship(props) {
 
 
   function getButtonState() {
-
-    // if (userState.isPaid) {
-    //   return <S.Button onPress={onPress}>Meet your matches</S.Button>;
-    // }
-
-
     return <S.Button onPress={onPress}>Mentor Matching</S.Button>;
-
-    return (
-      <S.Button onPress={onPress}>
-        Upgrade to unlock
-        <U.Space width={5} />
-        <II.Lock fill={'white'} />
-      </S.Button>
-    );
   }
 
 

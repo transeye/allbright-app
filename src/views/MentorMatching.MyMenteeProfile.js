@@ -196,7 +196,8 @@ export default function MyMenteeProfile(props) {
             <U.Space height={20} />
             {props.showSessions && <MentorshipSessions mentorship={myMentor[0]}/>}
           </View>
-          )})
+          )
+})
         }
         <U.Space height={10} />
         </>

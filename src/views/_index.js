@@ -1,4 +1,3 @@
-
 import React from 'react';
 import * as Recoil from 'recoil';
 import RN, { Easing } from 'react-native';
@@ -264,6 +263,7 @@ export function TabNavigator() {
   function subProps() {
 
     const size = NOTCH ? 30 : 28;
+    // eslint-disable-next-line react-hooks/rules-of-hooks
     const currScheme = RN.useColorScheme();
     const isDark = (currScheme === 'dark');
 

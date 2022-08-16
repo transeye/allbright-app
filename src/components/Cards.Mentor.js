@@ -1,5 +1,5 @@
-
 import React from 'react';
+import * as Sentry from '@sentry/react-native';
 import styled from 'styled-components';
 import * as Navi from '@react-navigation/native';
 
@@ -14,28 +14,28 @@ export default function MentorCard(props) {
   const nav = Navi.useNavigation();
   const id = props.mentorId;
   const showButton = props.showButton ?? true;
-  
+
   const [ isLoading, setIsLoading ] = React.useState(false);
   const [ mentorState, setMentorState ] = React.useState();
   const mentorship = props?.mentorship;
   const [ isMentor, setIsMentor ] = React.useState();
 
   React.useEffect(() => { getMentorState(); }, []);
-  
-  if (!mentorState) return null;
+
+  if (!mentorState) {return null;}
 
 
   return (
     <S.Container>
       <S.Content onPress={() => nav.push('MentorProfile', {mentorId: mentorState.id, mentorship})}>
-        <ImageInitials {...mentorState} size='big'/>
+        <ImageInitials {...mentorState} size="big"/>
         <S.TextWrap>
           <T.H2>{mentorState?.name}</T.H2>
           {mentorState.jobIndustry ? <T.CL>{mentorState?.jobIndustry}</T.CL> : null}
           <Pills/>
         </S.TextWrap>
       </S.Content>
-      {!['completed','cancelled'].includes(props?.mentorship?.status) && 
+      {!['completed','cancelled'].includes(props?.mentorship?.status) &&
         <>
           <S.Line/>
           {showButton && <MentorshipButton mentorship={props?.mentorship} mentorId={mentorState.id}/>}
@@ -62,7 +62,7 @@ export default function MentorCard(props) {
 
 
   function Pills() {
-  
+
     return (
       <S.PillWrap>
         {isMentor && mentorState.mentorSkills?.map(skill => <S.Pill key={skill}><T.CSB>{skill}</T.CSB></S.Pill>)}
