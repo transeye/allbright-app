@@ -19,16 +19,12 @@ import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import ImageInitials from '../components/ImageInitials';
 
-
-
 const NOTCH = DeviceInfo.hasNotch();
 const VERSION = DeviceInfo.getVersion();
 const BUILD = DeviceInfo.getBuildNumber();
 const APP_NUM = VERSION + '.' + BUILD;
 const LINK_POLICY = `${config.BASE_PATH}/privacy`;
 const LINK_TERMS = `${config.BASE_PATH}/terms-conditions`;
-
-
 
 export default function Settings(props) {
 
@@ -54,6 +50,14 @@ export default function Settings(props) {
         </S.ImageWrapper>
         {opts.map(getOption)}
         <S.InnerBottom>
+          <S.Row>
+            <T.Link onPress={() => RN.Linking.openURL(LINK_TERMS)}>{"Terms & Conditions"}</T.Link>
+            <U.Space width={5} />
+            <T.CS>{"·"}</T.CS>
+            <U.Space width={5} />
+            <T.Link onPress={() => RN.Linking.openURL(LINK_POLICY)}>{"Privacy Policy"}</T.Link>
+          </S.Row>
+          <U.Space height={5} />
           <T.XS>App version: [{APP_NUM}]</T.XS>
         </S.InnerBottom>
       </S.ScrollView>
@@ -80,10 +84,8 @@ export default function Settings(props) {
       { name: 'Membership',         onPress: () => nav.push('Membership')             },
       { name: 'Mentorship',         onPress: () => nav.push('MentorMatchingProfile')  },
       { name: 'Settings',           onPress: () => nav.push('AppSettings')            },
-      { name: 'Invite Friends',     onPress: () => { onInviteFriends(); }             },
       { name: 'Contact Us',         onPress: () => nav.push('Contact Us')             },
-      { name: 'Privacy Policy',     onPress: () => RN.Linking.openURL(LINK_POLICY)    },
-      { name: 'Terms & Conditions', onPress: () => RN.Linking.openURL(LINK_TERMS)     },
+      { name: 'Invite Friends',     onPress: () => { onInviteFriends(); }             },
       { name: 'Log Out',            onPress: () => { onLogout(); }                    },
     ];
 
@@ -222,10 +224,17 @@ S.Option = styled.TouchableOpacity`
 
 S.InnerBottom = styled.View`
   width: 100%;
-  margin-top: 60px;
+  margin-top: 40px;
   margin-bottom: ${NOTCH ? 0 : 100}px;
+  padding-bottom: 100px;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+`;
+
+S.Row = styled.View`
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 `;

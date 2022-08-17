@@ -57,7 +57,7 @@ export function TinyButton(props) {
 
     if (React.isValidElement(props.children)) return props.children;
 
-    const fontColour = props.isWhite || props.isSecondary ? '' : (props.background ? getFontColour(props.background) : 'white');
+    const fontColour = props.isCta ? 'white' : (props.background ? getFontColour(props.background) : '');
     return (
       <TT.C color={fontColour}>
         {props.name || props.children}

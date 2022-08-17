@@ -1,24 +1,26 @@
 import React from 'react';
-import * as Recoil from 'recoil';
-import styled from 'styled-components/native';
-import {  Platform } from 'react-native';
-import ImagePicker from 'react-native-image-crop-picker';
+import { Platform } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import analytics from '@react-native-firebase/analytics';
+import ImagePicker from 'react-native-image-crop-picker';
+import * as Recoil from 'recoil';
+import styled from 'styled-components/native';
 
 import config from '../../config';
-import CONTENT_TAGS from '../utils/content-tags';
-import * as u from '../utils';
-import countries from '../utils/countries';
-import * as f from '../utils/firebase';
 import * as A from '../atoms';
-import * as U from '../components/Utils';
+import * as f from '../utils/firebase';
+import * as theme from '../components/Theme';
 import * as T from '../components/Typography';
+import * as u from '../utils';
+import * as U from '../components/Utils';
 import { TinyButton } from '../components/Button';
-import Select from '../components/Select';
-import ImageInitials from '../components/ImageInitials';
 import { BasicHeader } from '../components/Header';
+import ImageInitials from '../components/ImageInitials';
 import Loading from '../components/Loading';
+import Select from '../components/Select';
+
+import CONTENT_TAGS from '../utils/content-tags';
+import countries from '../utils/countries';
 
 
 const OPTS_PICKER = {
@@ -96,7 +98,7 @@ export default function Profile() {
       {isLoading && <Loading />}
       <BasicHeader name={'Edit profile'}>
         <S.TinyButton
-          name={'DONE'}
+          name={'Save'}
           isLoading={isLoading}
           onPress={onDone}
         />
@@ -209,7 +211,7 @@ export default function Profile() {
 
     return (
       <S.ContentTagOption key={elm} onPress={onRemoveCurr}>
-        <T.CMX>
+        <T.CMX color={theme.colours.pebbleBlack}>
           {elm}
         </T.CMX>
       </S.ContentTagOption>

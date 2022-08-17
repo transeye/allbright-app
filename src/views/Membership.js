@@ -71,7 +71,7 @@ export default function Membership(props) {
         {getInnerContent()}
         {!userState?.isNFT && (
           <S.TouchSection onPress={onNFT}>
-            <T.C>I own an AllBright NFT!</T.C>
+            <T.C>I own an AllBright NFT</T.C>
             <I.ShortArrow transform={[{rotate: '180deg'}]} />
           </S.TouchSection>
         )}

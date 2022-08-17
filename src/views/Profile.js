@@ -10,6 +10,7 @@ import analytics from '@react-native-firebase/analytics';
 import * as f from '../utils/firebase';
 import * as u from '../utils';
 import * as U from '../components/Utils';
+import * as theme from '../components/Theme';
 import * as T from '../components/Typography';
 import * as I from '../components/Icons';
 import * as Atoms from '../atoms';
@@ -122,7 +123,7 @@ export default function Profile(props) {
 
     return (
       <SO.Option key={elm}>
-        <T.CMX>
+        <T.CMX color={theme.colours.pebbleBlack}>
           {elm}
         </T.CMX>
       </SO.Option>
