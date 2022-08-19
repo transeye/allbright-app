@@ -123,7 +123,7 @@ export default function Profile(props) {
 
     return (
       <SO.Option key={elm}>
-        <T.CMX color={theme.colours.pebbleBlack}>
+        <T.CMX color={theme.colours.charcoal}>
           {elm}
         </T.CMX>
       </SO.Option>
@@ -197,7 +197,7 @@ const S = {};
 S.Container = styled.View`
   margin-top: ${NOTCH ? 50 : 25}px;
   /* border-top-width: 0.5; */
-  /* border-color: ${p => p.theme.bg.due}; */
+  /* border-color: ${p => p.theme.bg.overlay}; */
 `;
 
 S.ScrollView = styled.ScrollView.attrs(p => ({
@@ -235,7 +235,7 @@ S.ImageWrapper = styled.View`
   width: 200px;
   height: 200px;
   border-radius: 100px;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;
 
 S.IconWrapper = styled.TouchableOpacity`
@@ -282,7 +282,7 @@ SO.Option = styled.View`
   height: 35px;
   align-items: center;
   justify-content: center;
-  background: ${p => p.theme.colours.paleGreen};
+  background: ${p => p.theme.colours.pillTeal};
   border-radius: 50px;
   display: flex;
   margin: 0 5px 8px 0;

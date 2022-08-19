@@ -1,11 +1,11 @@
 import React from 'react';
-import { Modal } from 'react-native';
+import { useColorScheme, Modal } from 'react-native';
 import styled from 'styled-components/native';
 import DeviceInfo from 'react-native-device-info';
 
-import * as I from './Icons'
+import * as I from './Icons';
 import * as theme from './Theme';
-import * as T from './Typography'
+import * as T from './Typography';
 import Button, { TinyButton } from './Button';
 
 const NOTCH = DeviceInfo.hasNotch();
@@ -13,24 +13,25 @@ const NOTCH = DeviceInfo.hasNotch();
 
 export default function Filter(props) {
 
+  const currTheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const [ isOpen, setIsOpen ] = React.useState(false);
 
   return (
     <>
-      <S.Button background={theme.colours.paleGreen} onPress={() => setIsOpen(true)} window={window}>
+      <S.Button background={theme[currTheme].colours.pillTeal} onPress={() => setIsOpen(true)} window={window}>
         Filter
         <S.IconWrapper>
           {props.value?.length !== 0 && <S.Circle />}
-          <I.Filter color={theme.colours.pebbleBlack}/>
+          <I.Filter color={theme.colours.charcoal}/>
         </S.IconWrapper>
       </S.Button>
       {isOpen && <FilterModal/>}
     </>
-  );  
+  );
 
 
   function FilterModal() {
-  
+
     const [ currentSelected, setCurrentSelected ] = React.useState(props.value);
     const [ searchText, setSearchText ] = React.useState('');
 
@@ -39,7 +40,7 @@ export default function Filter(props) {
         <S.Container>
           <S.InnerTop>
             <S.SearchInput onChangeText={(e) => setSearchText(e)} value={searchText}/>
-            <S.TinyButton name={'Clear'} onPress={() => {setCurrentSelected([]); setSearchText('')}} />
+            <S.TinyButton name={'Clear'} onPress={() => {setCurrentSelected([]); setSearchText('');}} />
             <S.TouchClose onPress={() => setIsOpen(false)}>
               <I.Cross size={32} />
             </S.TouchClose>
@@ -49,7 +50,7 @@ export default function Filter(props) {
           </S.ScrollView>
           <S.InnerBottom>
             <Button
-              onPress={() => {props.onSelect(currentSelected); setIsOpen(false)}}
+              onPress={() => {props.onSelect(currentSelected); setIsOpen(false);}}
               name={'Show results'}
             />
           </S.InnerBottom>
@@ -62,17 +63,17 @@ export default function Filter(props) {
 
       const term = searchText.toLowerCase();
       const options = {...props.list};
-  
+
       for (const [category, items] of Object.entries(options)) {
         options[category] = items.filter(byIncludedInSearch);
       }
-  
+
       const allResultsEmpty = Object.entries(options).filter(category => category[1].length > 0).length === 0;
-  
+
       if (allResultsEmpty) return noMatches();
-  
+
       return Object.entries(options).map(getCategory);
-  
+
       function byIncludedInSearch(elm) {
         const word = elm.toLowerCase();
         const isIncludedInSearch =  word.includes(term);
@@ -89,16 +90,16 @@ export default function Filter(props) {
         </S.CategorySection>
       );
     }
-  
+
 
     function getCategory(category) {
 
       const [categoryTitle, categoryOptions] = category;
-  
+
       const sentenceCaseTitle = categoryTitle.split(/(?=[A-Z])/).map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-  
+
       if (categoryOptions.length === 0) return;
-  
+
       return (
         <>
           <S.CategorySection key={categoryTitle}>
@@ -116,13 +117,13 @@ export default function Filter(props) {
     function getOption(option) {
 
       const isSelected = currentSelected.length > 0 && currentSelected.includes(option);
-  
+
       const onPress = () => {
-        if (isSelected) { 
+        if (isSelected) {
           setCurrentSelected(currentSelected.filter(e => e !== option));
         } else {
           setCurrentSelected([...new Set([...currentSelected, option])]);
-        };
+        }
         setSearchText('');
       };
 
@@ -132,10 +133,10 @@ export default function Filter(props) {
         onPress,
       };
 
-      
+
       return (
         <S.Pill {...pillProps}>
-          <T.CMB color={isSelected ? theme.colours.pebbleBlack : ''}>{option}</T.CMB>
+          <T.CMB color={isSelected ? theme.colours.charcoal : ''}>{option}</T.CMB>
         </S.Pill>
       );
     }
@@ -167,7 +168,7 @@ S.Circle = styled.View`
   width: 12px;
   height: 12px;
   border-radius: 10px;
-  background: ${p => p.theme.colours.teal};
+  background: ${p => p.theme.colours.turquoise};
   top: 2px;
   right: 0px;
 `;
@@ -175,7 +176,7 @@ S.Circle = styled.View`
 S.Container = styled.View`
   flex: 1;
   padding-top: ${NOTCH ? 40 : 20}px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 S.InnerTop = styled.View`
@@ -186,7 +187,7 @@ S.InnerTop = styled.View`
   height: 65px;
   padding: 0px 15px;
   border-bottom-width: 0.5px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 S.SearchInput = styled.TextInput.attrs(p => ({
@@ -199,7 +200,7 @@ S.SearchInput = styled.TextInput.attrs(p => ({
   margin-horizontal: 15px;
   font-size: 20px;
   color: ${p => p.theme.txt.primo};
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 S.TinyButton = styled(TinyButton)`
@@ -212,13 +213,13 @@ S.TouchClose = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   width: 35px;
   height: 35px;
   border-radius: 20px;
 `;
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
+S.ScrollView = styled.ScrollView.attrs(() => ({
   contentContainerStyle: [{
     paddingHorizontal: 15,
   }],
@@ -245,13 +246,13 @@ S.Pill = styled.TouchableOpacity`
   height: 35px;
   align-items: center;
   justify-content: center;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   border-radius: 50px;
   display: flex;
   margin: 0 5px 8px 0;
   padding: 0 15px;
   ${p => p.isSelected && `
-    background: ${p.theme.colours.paleGreen};
+    background: ${p.theme.colours.pillTeal};
     font-weight: 500;
     }
   `}
@@ -260,7 +261,7 @@ S.Pill = styled.TouchableOpacity`
 S.Line = styled.View`
   width: 100%;
   height: 1px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
 `;
 
 S.Hint = styled(S.CategoryTitle)`
@@ -278,6 +279,6 @@ S.InnerBottom = styled.View`
   align-items: flex-start;
   padding: 10px 15px;
   border-top-width: 0.5px;
-  border-color: ${p => p.theme.bg.due};
-  background: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
+  background: ${p => p.theme.bg.overlay};
 `;

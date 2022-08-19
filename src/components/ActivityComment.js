@@ -87,7 +87,7 @@ export function Comment(props) {
         <S.SubInnerInfo>
           <T.CS>{time}</T.CS>
           <TT.C onPress={onStartReply}>
-            REPLY
+            Reply
           </TT.C>
         </S.SubInnerInfo>
         {getMaybeMore()}
@@ -105,7 +105,7 @@ export function Comment(props) {
 
     return (
       <S.TinyButton {...subProps}>
-        VIEW REPLIES ({numReplies})
+        View replies ({numReplies})
       </S.TinyButton>
     );
   }

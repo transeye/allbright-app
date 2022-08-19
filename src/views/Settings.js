@@ -84,8 +84,8 @@ export default function Settings(props) {
       { name: 'Membership',         onPress: () => nav.push('Membership')             },
       { name: 'Mentorship',         onPress: () => nav.push('MentorMatchingProfile')  },
       { name: 'Settings',           onPress: () => nav.push('AppSettings')            },
-      { name: 'Contact Us',         onPress: () => nav.push('Contact Us')             },
       { name: 'Invite Friends',     onPress: () => { onInviteFriends(); }             },
+      { name: 'Contact Us',         onPress: () => nav.push('Contact Us')             },
       { name: 'Log Out',            onPress: () => { onLogout(); }                    },
     ];
 
@@ -218,8 +218,8 @@ S.Option = styled.TouchableOpacity`
   justify-content: space-between;
   align-items: center;
   border-bottom-width: 0.5px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 S.InnerBottom = styled.View`

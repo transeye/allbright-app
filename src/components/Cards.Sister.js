@@ -61,8 +61,8 @@ S.Container = styled.TouchableOpacity`
   margin-right: 10px;
   border-radius: 5px;
   border-width: 0.5px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 S.ConnectButton = styled(ConnectButton)`

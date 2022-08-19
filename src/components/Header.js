@@ -114,9 +114,9 @@ S.Container = styled.View`
   padding-bottom: 10px;
   width: 100%;
   z-index: 1;
-  background: ${p => p.bg ?? p.theme.bg.primo};
+  background: ${p => p.bg ?? p.theme.bg.card};
   ${props => props.noBorder || `
-    border-color: ${props.bg ?? props.theme.bg.due};
+    border-color: ${props.bg ?? props.theme.bg.overlay};
     border-bottom-width: 0.5px;
   `}
 `;
@@ -159,7 +159,7 @@ S.IconWrapper = styled.TouchableOpacity`
   justify-content: ${props => props.side ?? 'center'};
   align-items: center;
   margin-left: 10px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
 `;
 
 S.BackWrapper = styled.TouchableOpacity`

@@ -306,8 +306,8 @@ S.Section = styled.View`
 S.InnerView = styled.View`
   margin: 10px 0px;
   height: 50px;
-  background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: 0.5px solid ${p => p.theme.bg.overlay};
   padding: 0px 15px;
   border-radius: 4px;
   display: flex;
@@ -322,8 +322,8 @@ S.TextArea = styled.TextInput.attrs(p => ({
   margin-top: 10px;
   min-height: 110px;
   border-width: 0.5px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-radius: 4px;
   padding: 10px;
   margin-bottom: 10px;
@@ -342,7 +342,7 @@ S.PillWrap = styled.View`
 S.Pill = styled.TouchableOpacity`
   display: flex;
   flex-direction: row;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   align-items: center;
   border-radius: 50px;
   padding: 5px 5px 5px 15px;

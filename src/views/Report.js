@@ -176,7 +176,7 @@ S.OptionContainer = styled.View`
   align-items: flex-start;
   flex-wrap: wrap;
   border-bottom-width: 2px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
   padding-bottom: 20px;
 `;
 
@@ -189,9 +189,9 @@ S.Option = styled.TouchableOpacity`
   border-radius: 20px;
   margin: 10px 10px 0px 0px;
   border: 0.5px solid rgba(85, 85, 87, 0.3);
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   ${p => p.isSelect && `
-    background: ${p.theme.colours.cta};
+    background: ${p.theme.colours.teal};
     border: 0.5px solid rgba(6, 189, 182, 0.3);
   `}
 `;
@@ -202,8 +202,8 @@ S.TextArea = styled.TextInput.attrs(p => ({
   font-size: 16px;
   min-height: 150px;
   border-width: 1px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-radius: 4px;
   padding: 10px;
   margin-bottom: 10px;
@@ -216,7 +216,7 @@ S.SubContainer = styled.View`
   padding-top: 15px;
   padding-horizontal: 15px;
   padding-bottom: ${NOTCH ? 35 : 15}px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 S.AvoidingContainer = styled.KeyboardAvoidingView.attrs(props => ({

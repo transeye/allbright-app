@@ -26,9 +26,9 @@ export default function Bubble(props) {
           <T.XS color={calculateHSL(props.user.id)} opacity={1}>{props.user.name}</T.XS>
         </S.TouchContainer>
       )}
-      <T.CM color={props.isMe ? 'white' : (p) => p.theme.colours.pebbleBlack}>{props.message || props.text}</T.CM>
+      <T.CM color={props.isMe ? 'white' : (p) => p.theme.colours.charcoal}>{props.message || props.text}</T.CM>
       <U.Space height={5} />
-      <T.XS color={props.isMe ? 'white' : (p) => p.theme.colours.pebbleBlack} opacity={0.5}>
+      <T.XS color={props.isMe ? 'white' : (p) => p.theme.colours.charcoal} opacity={0.5}>
         {dayjs.unix(props.createdAt).format('HH:mm')}
       </T.XS>
     </S.Container>

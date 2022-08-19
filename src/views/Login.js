@@ -221,8 +221,8 @@ S.SubContainer = styled.View`
   height: ${NOTCH ? 100 : 80}px;
   padding: 10px 15px;
   border-top-width: 1px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 S.Input = styled.TextInput`
@@ -231,8 +231,8 @@ S.Input = styled.TextInput`
   font-weight: normal;
   font-size: 16px;
   color: ${p => p.theme.txt.primo};
-  background: ${p => p.theme.bg.primo};
-  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.overlay};
   border-radius: 4px;
   padding-left: 15px;
 `;

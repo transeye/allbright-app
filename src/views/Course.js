@@ -319,7 +319,7 @@ export function ReadingList(props) {
 
 const SS = StyleSheet.create({
   text: { fontFamily: 'HK Grotesk', fontSize: 16, lineHeight: 22 },
-  link: { color: theme.colours.cta },
+  link: { color: theme.colours.teal },
 });
 
 
@@ -340,7 +340,7 @@ S.InnerContainer = styled.View`
   flex: 1;
   display: flex;
   justify-content: flex-start;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   padding: 0px 15px;
 `;
 
@@ -366,8 +366,8 @@ S.InnerPadding = styled.View`
 S.Activities = styled.View`
   border-width: 1px;
   border-radius: 4px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   margin-top: 30px;
 `;
 
@@ -386,7 +386,7 @@ S.VideoContainer = styled.View`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 // S.Video = styled.View`
@@ -395,7 +395,7 @@ S.Video = styled(Video)`
   top: 0;
   height: 200px;
   width: 100%;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   background: transparent;
 `;
 

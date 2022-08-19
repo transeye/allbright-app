@@ -122,8 +122,8 @@ S.SubContainer = styled.View`
   height: ${NOTCH ? 100 : 80}px;
   padding: 10px 15px;
   border-top-width: 1px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 S.Input = styled.TextInput`
@@ -132,8 +132,8 @@ S.Input = styled.TextInput`
   font-weight: normal;
   font-size: 16px;
   color: ${p => p.theme.txt.primo};
-  background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: 0.5px solid ${p => p.theme.bg.overlay};
   border-radius: 4px;
   padding-left: 15px;
 `;

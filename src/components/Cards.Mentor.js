@@ -76,11 +76,11 @@ export default function MentorCard(props) {
 const S = {};
 
 S.Container = styled.View`
-  border: 1px solid ${p => p.theme.bg.due};
+  border: 1px solid ${p => p.theme.bg.overlay};
   border-radius: 5px;
   margin: 10px 0;
   padding: 20px 10px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 S.Content = styled.TouchableOpacity`
@@ -97,7 +97,7 @@ S.Line = styled.View`
   height: 1px;
   width: 100%;
   margin: 0 0 15px 0;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
 `;
 
 S.PillWrap = styled.View`
@@ -111,7 +111,7 @@ S.PillWrap = styled.View`
 S.Pill = styled.View`
   align-self: flex-start;
   height: 30px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   border-radius: 20px;
   margin: 0 5px 5px 0;
   padding: 0 10px;

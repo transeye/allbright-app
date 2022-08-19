@@ -239,7 +239,7 @@ export default function Event(props) {
       return (
         <React.Fragment>
           <Button isLoading={isRsvpLoading} name={countdownStr} isSecondary style={SS.btn} />
-          <Button onPress={onOptions} style={SS.sml}>
+          <Button isSecondary onPress={onOptions} style={SS.sml}>
             <I.ThreeDots />
           </Button>
         </React.Fragment>
@@ -513,7 +513,7 @@ const SS = StyleSheet.create({
   shadow: { shadowOffset: { width: 0, height: 10 }, shadowOpacity: 1, shadowRadius: 10 },
   center: { textAlign: 'center' },
   btn: { flex: 1 },
-  sml: { width: 60, marginLeft: 15, backgroundColor: 'rgba(250, 125, 0, 0.5)' },
+  sml: { width: 60, marginLeft: 15 },
 });
 
 
@@ -541,7 +541,7 @@ S.VideoContainer = styled.View`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 // S.Video = styled.View`
@@ -550,7 +550,7 @@ S.Video = styled(Video)`
   top: 0;
   height: 200px;
   width: 100%;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   background: transparent;
 `;
 
@@ -584,7 +584,7 @@ S.SubContainer = styled.View`
   width: 100%;
   padding: 10px 15px;
   height: ${NOTCH ? 100 : 65}px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   shadow-color: ${p => p.theme.isDark ? 'rgb(242, 231, 223)' : 'rgba(82, 61, 43, 0.5)'};
 `;
 
@@ -630,7 +630,7 @@ S.SubModeClose = styled.TouchableOpacity`
   width: 35px;
   height: 35px;
   border-radius: 20px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -653,10 +653,10 @@ SU.Container = styled.TouchableOpacity`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   margin-right: 10px;
   padding: 20px 0px;
   border-radius: 5px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
   border-width: 0.5px;
 `;

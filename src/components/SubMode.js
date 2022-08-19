@@ -41,7 +41,7 @@ S.CloseArea = styled.TouchableOpacity`
 S.InnerContainer = styled.View`
   position: relative;
   flex: ${p => p.flex ?? 30};
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   border-top-right-radius: 15px;
   border-top-left-radius: 15px;
 `;
@@ -50,6 +50,6 @@ S.Line = styled.View`
   width: 60px;
   height: 6px;
   border-radius: 10px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   margin-bottom: 8px;
 `;

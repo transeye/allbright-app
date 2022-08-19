@@ -88,7 +88,7 @@ export default function MentorshipProgress(props) {
 const S = {};
 
 S.Container = styled.View`
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   border-radius: 5px;
   padding: 5px 18px;
   overflow: hidden;
@@ -120,7 +120,7 @@ S.ArrowDown = styled(I.ArrowDown)`
 
 S.ProgressStep = styled.TouchableOpacity`
   min-height: 70px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -130,11 +130,11 @@ S.ProgressStep = styled.TouchableOpacity`
 S.Line = styled.View`
   height: 2px;
   width: 100%;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;
 
 S.Checkbox = styled.View`
-  border: 2px solid ${p => p.theme.colours.cta};
+  border: 2px solid ${p => p.theme.colours.teal};
   border-radius: 100px;
   height: 34px;
   width: 34px;
@@ -148,7 +148,7 @@ S.TickRound = styled(I.TickRound)`
 `;
 
 S.Arrow = styled(I.ArrowRight)`
-  color: ${p => p.theme.isDark ? p.theme.colours.teal : p.theme.colours.cta};
+  color: ${p => p.theme.isDark ? p.theme.colours.turquoise : p.theme.colours.teal};
   margin: auto;
 `;
 

@@ -143,13 +143,13 @@ S.Container = styled.View`
 `;
 
 S.Section = styled.View`
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   padding: 10px 15px;
   margin-top: 20px;
 `;
 
 S.TouchSection = styled.TouchableOpacity`
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   padding: 15px 15px;
   margin-top: 20px;
   display: flex;
@@ -162,5 +162,5 @@ S.Color = styled.View`
   width: 8px;
   height: 8px;
   border-radius: 8px;
-  background: ${p => p.isCancel ? 'rgb(250, 125, 0)' : (p.isPaid ? p.theme.colours.teal : 'rgb(235, 87, 87)')};
+  background: ${p => p.isCancel ? 'rgb(250, 125, 0)' : (p.isPaid ? p.theme.colours.turquoise : 'rgb(235, 87, 87)')};
 `;

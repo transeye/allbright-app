@@ -47,7 +47,7 @@ S.Container = styled.View`
   flex-direction: row;
   align-items: center;
   padding: 10px 15px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 S.InnerContainer = styled.TouchableOpacity`
@@ -76,5 +76,5 @@ S.Line = styled.View`
   bottom: -2px;
   width: 100%;
   height: 2px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;

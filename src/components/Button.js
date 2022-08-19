@@ -1,6 +1,5 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import { ActivityIndicator, useColorScheme } from 'react-native';
 import * as R from 'ramda';
 import * as T from './Typography';
 import * as theme from './Theme';
@@ -8,9 +7,6 @@ import * as theme from './Theme';
 
 
 export default function Button(props) {
-
-  const currScheme = useColorScheme();
-  const isDark = (currScheme === 'dark');
 
   return (
     <S.Container {...props}>
@@ -72,7 +68,7 @@ function getFontColour(bgColour) {
   const g = parseInt(colour.substring(2, 4), 16); // hexToG
   const b = parseInt(colour.substring(4, 6), 16); // hexToB
 
-  return (((r * 0.299) + (g * 0.587) + (b * 0.114)) > 186) ? theme.colours.pebbleBlack : 'white';    
+  return (((r * 0.299) + (g * 0.587) + (b * 0.114)) > 186) ? theme.colours.charcoal : 'white';
 }
 
 
@@ -88,15 +84,15 @@ S.Container = styled.TouchableOpacity`
   opacity: ${props => props.disabled ? 0.4 : 1};
   background: ${props => {
     if (props.background) return props.background;
-    if (props.isSecondary) return props.theme.bg.due;
-    if (props.isWhite) return props.theme.bg.primo;
-    return props.theme.colours.cta;
+    if (props.isSecondary) return props.theme.bg.overlay;
+    if (props.isWhite) return props.theme.bg.card;
+    return props.theme.colours.teal;
   }};
 `;
 
 S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
   size: 'small',
-  color: p.theme.bg.primo,
+  color: p.theme.bg.card,
 }))`
 
 `;
@@ -115,7 +111,7 @@ const SS = {};
 
 SS.Container = styled.TouchableOpacity`
   border-radius: 24px;
-  background: ${p => p.isCta ? p.theme.colours.cta : p.theme.bg.due};
+  background: ${p => p.isCta ? p.theme.colours.teal : p.theme.bg.overlay};
   align-items: center;
   justify-content: center;
   padding: 10px 15px;

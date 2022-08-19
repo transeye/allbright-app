@@ -293,8 +293,8 @@ S.Circle = styled.View`
   height: 30px;
   border-radius: 20px;
   z-index: 1;
-  background: ${p => p.theme.bg.primo};
-  border: 1px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: 1px solid ${p => p.theme.bg.overlay};
   display: flex;
   flex-direction: row;
   justify-content: center;

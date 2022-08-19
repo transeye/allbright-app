@@ -55,11 +55,11 @@ S.Container = styled.TouchableOpacity`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   margin-right: 10px;
   padding: 20px 10px;
   border-radius: 5px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
   border-width: 0.5px;
 `;
 

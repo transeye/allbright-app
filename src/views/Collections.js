@@ -102,7 +102,7 @@ S.ActivityIndicator = styled.ActivityIndicator`
 
 S.Separator = styled.View`
   border-bottom-width: 3px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
   margin: 15px auto;
   width: 60%;
 `;
@@ -113,8 +113,8 @@ S.SectionContainer = styled.View`
 `;
 
 S.Collection = styled.TouchableOpacity`
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-radius: 4px;
   border-width: 1px;
   margin: 0px 15px;

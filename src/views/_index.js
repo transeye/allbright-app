@@ -271,7 +271,7 @@ export function TabNavigator() {
       initialRouteName: 'Home',
       tabBarOptions: {
         showLabel: true,
-        activeTintColor: isDark ? theme.colours.teal : theme.colours.cta,
+        activeTintColor: isDark ? theme.colours.turquoise : theme.colours.teal,
         inactiveTintColor: 'rgb(158, 158, 158)',
         labelStyle: { marginBottom: NOTCH ? 0 : 5 },
         style: { height: NOTCH ? 80 : 55 },
@@ -279,7 +279,7 @@ export function TabNavigator() {
       screenOptions: opts => ({
         tabBarIcon: subOpts => {
           const subProp = {width: size, height: size, color: 'rgb(158, 158, 158)'};
-          if (subOpts.focused) {subProp.color = isDark ? theme.colours.teal : theme.colours.cta;}
+          if (subOpts.focused) {subProp.color = isDark ? theme.colours.turquoise : theme.colours.teal;}
           if (opts.route.name === 'Home') { subProp.width = (size + 2); subProp.height = (size + 2); }
           if (opts.route.name === 'Connect') { subProp.width = (size + 5); subProp.height = (size + 5); }
           const CurrIcon = I[opts.route.name];

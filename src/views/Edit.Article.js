@@ -53,7 +53,7 @@ export default function EditArticle(props) {
             <U.Space width={20} />
             <T.C weight={500}>{datePublished}</T.C>
             <SA.Save onPress={toggleSave}>
-              <I.Bookmark fill={isSaved ? theme.colours.cta : 'rgb(242, 231, 223)'} />
+              <I.Bookmark fill={isSaved ? theme.colours.teal : 'rgb(242, 231, 223)'} />
               <U.Space width={5} />
               <T.C weight={500}>{isSaved ? 'Saved' : 'Save'}</T.C>
             </SA.Save>

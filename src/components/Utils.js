@@ -13,7 +13,7 @@ export const Space = styled.View`
 
 export const Line = styled.View`
   height: ${p => p.height ?? 10}px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   width: ${p => p.width ?? '100%'};
   border-radius: 3px;
 `;

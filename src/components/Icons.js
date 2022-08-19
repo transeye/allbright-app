@@ -101,7 +101,7 @@ export function Bookmark(props) {
 export function Camera(props) {
 
   return (
-    <Svg viewBox="0 0 36 32" color={theme.colours.pebbleBlack} width="20" height="20" {...props}>
+    <Svg viewBox="0 0 36 32" color={theme.colours.charcoal} width="20" height="20" {...props}>
       <S.Path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -465,7 +465,7 @@ export function Group(props) {
 export function ThreeDots(props) {
 
   return (
-    <Svg viewBox="0 0 24 24" color={theme.colours.pebbleBlack} width="24" height="24" {...props}>
+    <Svg viewBox="0 0 24 24" color={theme.colours.charcoal} width="24" height="24" {...props}>
       <S.Path
         d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
       />

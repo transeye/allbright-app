@@ -39,14 +39,14 @@ export default function RadioInput(props) {
 const S = {};
 
 S.Container = styled.View`
-  background: ${(p) => p.theme.bg.zero};
+  background: ${(p) => p.theme.bg.base};
 `;
 
 S.RadioOption = styled.TouchableOpacity`
-  border: 2px solid ${(p) => p.theme.bg.due};
+  border: 2px solid ${(p) => p.theme.bg.overlay};
   margin: 13px 0;
   padding: 25px;
-  background: ${(p) => (p.isSelected ? p.theme.bg.primo : p.theme.bg.due)};
+  background: ${(p) => (p.isSelected ? p.theme.bg.card : p.theme.bg.overlay)};
   text-align: center;
 `;
 

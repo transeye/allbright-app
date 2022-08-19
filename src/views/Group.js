@@ -117,9 +117,9 @@ export default function Group(props) {
       <Button
         isLoading={isBtnLoading}
         style={{flex: 1}}
-        isSecondary={true}
+        isCta
         onPress={onJoin}
-        name={'JOIN'}
+        name={'Join'}
       />
     );
   }
@@ -245,7 +245,7 @@ S.InnerInfo = styled.View`
   align-items: center;
   padding: 0px 15px;
   padding-bottom: 20px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 S.ButtonContainer = styled.View`

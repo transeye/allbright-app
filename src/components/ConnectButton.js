@@ -273,7 +273,7 @@ S.Pending = styled(S.Button)`
 `;
 
 S.Message = styled(S.Button)`
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
 `;
 
 S.IconWrapper = styled.View`

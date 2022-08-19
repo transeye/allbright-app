@@ -103,7 +103,7 @@ S.Container = styled.View`
 `;
 
 S.ImageContainer = styled.View`
-  background: ${p => p.theme.colours.cta};
+  background: ${p => p.theme.colours.teal};
   position: relative;
   flex: 1;
 `;

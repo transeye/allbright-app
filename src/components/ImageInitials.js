@@ -112,7 +112,7 @@ S.Container = styled.View`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   width: 32px;
   height: 32px;
   border-radius: 200px;
@@ -136,7 +136,7 @@ S.TouchContainer = styled.TouchableOpacity.attrs(p => ({
   display: flex;
   align-items: center;
   justify-content: center;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   width: 32px;
   height: 32px;
   border-radius: 200px;
@@ -158,7 +158,7 @@ S.Image = styled(FastImage)`
   width: 32px;
   height: 32px;
   border-radius: 200px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   ${props => {
     if (!props.size) {return '';}
     if (props.size === 'sml') {return 'width: 25px; height: 25px';}

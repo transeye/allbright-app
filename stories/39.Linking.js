@@ -63,7 +63,7 @@ S.Container = styled.View`
   justify-content: center;
   align-items: center;
   padding: 0px 20px;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;
 
 S.TextArea = styled.TextInput.attrs(() => ({
@@ -73,7 +73,7 @@ S.TextArea = styled.TextInput.attrs(() => ({
   min-height: 150px;
   width: 100%;
   border-radius: 10px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   margin-bottom: 20px;
   padding: 10px;
   font-size: 10px;

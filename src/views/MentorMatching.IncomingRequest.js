@@ -287,7 +287,7 @@ S.ImageWrapper = styled.View`
   width: 200px;
   height: 200px;
   border-radius: 100px;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;
 
 S.IconWrapper = styled.TouchableOpacity`
@@ -313,7 +313,7 @@ S.PillWrap = styled.View`
 S.Pill = styled.View`
   align-self: flex-start;
   height: 30px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   border-radius: 20px;
   margin: 10px 5px 0 0;
   padding: 0 10px;

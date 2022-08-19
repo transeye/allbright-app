@@ -39,11 +39,11 @@ S.Container = styled.View`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   margin-right: 10px;
   padding: 20px 0px;
   border-radius: 5px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
   border-width: 0.5px;
 `;
 
@@ -54,12 +54,12 @@ S.Image = styled.Image.attrs(p => ({
   width: 135px;
   height: 135px;
   border-radius: 80px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
 `;
 
 S.Line = styled.View`
   height: ${p => p.height ?? 10}px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   width: ${p => p.width ?? '100%'};
   border-radius: 3px;
   margin-bottom: 15px;

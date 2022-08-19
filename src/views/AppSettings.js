@@ -274,7 +274,7 @@ S.Container = styled.View`
 `;
 
 S.Section = styled.View`
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   padding: 10px 15px;
   margin-top: 20px;
 `;

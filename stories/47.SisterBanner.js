@@ -43,5 +43,5 @@ S.Container = styled.View`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;

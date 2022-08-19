@@ -369,8 +369,8 @@ S.SubContainer = styled.View`
   padding: 0px 15px;
   padding-top: 10px;
   border-top-width: 1px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 S.Input = styled.TextInput`
@@ -380,8 +380,8 @@ S.Input = styled.TextInput`
   font-weight: normal;
   font-size: 16px;
   color: ${p => p.theme.txt.primo};
-  background: ${p => p.theme.bg.primo};
-  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.overlay};
   border-radius: 4px;
   padding-left: 15px;
 `;
@@ -389,8 +389,8 @@ S.Input = styled.TextInput`
 S.InnerView = styled.View`
   margin: 10px 0px;
   height: 50px;
-  background: ${p => p.theme.bg.primo};
-  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.overlay};
   padding: 0px 15px;
   border-radius: 4px;
   display: flex;
@@ -410,8 +410,8 @@ S.TickWrapper = styled.View`
   width: 20px;
   height: 20px;
   border-radius: 2px;
-  background: ${p => p.theme.bg.primo};
-  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.overlay};
   margin-right: 10px;
   display: flex;
   flex-direction: row;
@@ -448,7 +448,7 @@ SM.InnerTop = styled.View`
   height: 65px;
   padding: 0px 15px;
   border-bottom-width: 0.5px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 SM.ScrollView = styled.ScrollView`
@@ -468,7 +468,7 @@ SM.TouchClose = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  /* background: ${p => p.theme.bg.due}; */
+  /* background: ${p => p.theme.bg.overlay}; */
   width: 35px;
   height: 35px;
   border-radius: 20px;

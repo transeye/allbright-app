@@ -189,8 +189,8 @@ S.TextArea = styled.TextInput.attrs((p) => ({
   min-height: 130px;
   border-width: 0.5px;
   color: ${(p) => p.theme.txt.primo};
-  background: ${(p) => p.theme.bg.primo};
-  border-color: ${(p) => p.theme.bg.primo};
+  background: ${(p) => p.theme.bg.card};
+  border-color: ${(p) => p.theme.bg.card};
   border-radius: 4px;
   padding: 10px;
   margin-bottom: 10px;
@@ -206,8 +206,8 @@ S.SubContainer = styled.View`
   height: ${NOTCH ? 100 : 80}px;
   padding: 10px 15px;
   border-top-width: 1px;
-  background: ${(p) => p.theme.bg.primo};
-  border-color: ${(p) => p.theme.bg.due};
+  background: ${(p) => p.theme.bg.card};
+  border-color: ${(p) => p.theme.bg.overlay};
 `;
 
 S.Button = styled(Button)`
@@ -224,8 +224,8 @@ S.TickWrapper = styled.View`
   width: 20px;
   height: 20px;
   border-radius: 2px;
-  background: ${(p) => p.theme.bg.primo};
-  border: 0.5px solid ${(p) => p.theme.bg.due};
+  background: ${(p) => p.theme.bg.card};
+  border: 0.5px solid ${(p) => p.theme.bg.overlay};
   margin-right: 10px;
   display: flex;
   flex-direction: row;
@@ -243,7 +243,7 @@ S.ModalOverlay = styled.View`
 `;
 
 S.ModalContentContainer = styled.View`
-  background: ${(p) => p.theme.bg.primo};
+  background: ${(p) => p.theme.bg.card};
   padding: 40px;
 `;
 

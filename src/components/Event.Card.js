@@ -38,7 +38,7 @@ export default function EventCard(elm) {
         <FastImage style={SS.img} source={{uri: elm.cardImage}} />
       </S.ImageContainer>
       <S.InfoContainer>
-        <T.C color={p => p.theme.isDark ? p.theme.colours.teal : p.theme.colours.cta}>
+        <T.C color={p => p.theme.isDark ? p.theme.colours.turquoise : p.theme.colours.teal}>
           {dayjs.unix(+elm.startTime).format('ddd D MMM | h:mmA z')}
         </T.C>
         <U.Space height={5} />
@@ -103,8 +103,8 @@ S.Container = styled.TouchableOpacity`
   margin: 0px 15px;
   margin-bottom: 10px;
   border-radius: 4px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 S.ImageContainer = styled.View`

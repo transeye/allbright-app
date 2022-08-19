@@ -270,8 +270,8 @@ S.HeaderContainer = styled.View`
   padding-top: ${NOTCH ? 50 : 30}px;
   padding-bottom: 5px;
   width: 100%;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-bottom-width: 0.5px;
   display: flex;
   flex-direction: row;
@@ -310,7 +310,7 @@ S.Name = styled.View`
 
 S.RemoveWrapper = styled.TouchableOpacity`
   align-items: center;
-  background-color: ${p => p.theme.bg.due};
+  background-color: ${p => p.theme.bg.overlay};
   border-radius: 20px;
   display: flex;
   flex-direction: row;
@@ -359,8 +359,8 @@ S.ChatNameInput = styled.TextInput`
   font-weight: normal;
   font-size: 16px;
   color: ${p => p.theme.txt.primo};
-  background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: 0.5px solid ${p => p.theme.bg.overlay};
   border-radius: 4px;
   padding-left: 15px;
   width: 150px;
@@ -379,7 +379,7 @@ S.Button = styled.TouchableOpacity`
 
 S.TickWrapper = styled.View`
   align-items: center;
-  background-color: ${p => p.theme.bg.due};
+  background-color: ${p => p.theme.bg.overlay};
   border-radius: 10px;
   display: flex;
   height: 30px;
@@ -390,7 +390,7 @@ S.TickWrapper = styled.View`
 
 S.IconWrapper = styled.View`
   align-items: center;
-  background-color: ${p => p.theme.bg.due};
+  background-color: ${p => p.theme.bg.overlay};
   border-radius: 15px;
   display: flex;
   height: 30px;
@@ -404,7 +404,7 @@ S.MembersTitle = styled(T.H3)`
 
 S.ProfileWrapper = styled.TouchableOpacity`
   align-items: center;
-  background-color: ${p => p.theme.bg.due};
+  background-color: ${p => p.theme.bg.overlay};
   border-radius: 20px;
   display: flex;
   height: 40px;
@@ -424,7 +424,7 @@ S.MembersHeader = styled.View`
 `;
 
 S.AddButton = styled(TinyButton)`
-  background-color: ${p => p.theme.bg.due};
+  background-color: ${p => p.theme.bg.overlay};
 `;
 
 S.Content = styled.View`

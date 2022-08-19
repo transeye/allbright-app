@@ -102,5 +102,5 @@ S.Separator = styled.View`
   width: 60%;
   margin: 15px auto;
   border-bottom-width: 3px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
 `;

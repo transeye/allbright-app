@@ -1,53 +1,58 @@
-/**
- *
- *
- *  Resources:
- *  - https://styled-components.com/docs/api#themeprovider
- */'use strict';
-
+'use strict';
 
 import { DefaultTheme } from '@react-navigation/native';
 
 export const colours = {
-  cta: '#00605C',
-  pebbleBlack: '#414143',
-  teal: '#06BDB6',
-  paleGreen: '#C8E8E5',
+  teal: '#00605C', // All primary buttons and CTAs
+  charcoal: '#414143', // All text (light mode)
+  plusLime: '#E3E989', // Anything relating to Paid Digital
+  errorRed: '#EB5757', // Text on error messages or icons
+  white: '#FFFFFF',
+  black: '#000000',
+  turquoise: '#06BDB6', // Accents that don't have text over the top
 };
 
 
 export const dark = {
   bg: {
-    zero: 'rgb(24, 26, 27)',
-    primo: 'rgb(36, 38, 39)',
-    due: 'rgb(58, 59, 61)',
-    msg: { me: colours.cta, em: 'rgb(183, 173, 166)'},
+    base: '#181A1B', // musselBase
+    card: '#242627', // musselCard
+    overlay: '#3A3B3D', // musselOverlay
+    msg: { me: colours.teal, em: '#B7ADA6'},
     info: '#5A159E',
   },
   txt: {
-    primo: 'rgb(218, 220, 225)',
-    placeholder: 'rgba(185, 185, 187, 0.5)',
+    primo: '#DADCE1',
+    placeholder: '#DADCE180',
+  },
+  colours: {
+    pillTeal: '#8DE2E2', // Selected state for pills
+    freeBanana: '#F8C528', // Anything promoting the Free platform
+    ...colours,
   },
   isDark: true,
-  colours: colours,
 };
 
 
 
 export const light = {
   bg: {
-    zero: 'rgb(249, 244, 241)',
-    primo: 'rgb(255, 255, 255)',
-    due: 'rgb(242, 231, 223)',
-    msg: { me: colours.cta, em: 'rgb(243, 233, 226)'},
-    info: 'rgb(229, 215, 242)',
+    base: '#F9F4F0', // shellBase
+    card: '#FFFFFF', // shellCard
+    overlay: '#F2E7DF', // shellOverlay
+    msg: { me: colours.teal, em: '#F3E9E2'},
+    info: '#E5D7F2',
   },
   txt: {
-    primo: 'rgb(45, 45, 47)',
-    placeholder: 'rgba(65, 65, 67, 0.5)',
+    primo: colours.charcoal,
+    placeholder: colours.charcoal + '80',
+  },
+  colours: {
+    pillTeal: '#C8E8E5', // Selected state for pills
+    freeBanana: '#F9DC81', // Anything promoting the Free platform
+    ...colours,
   },
   isDark: false,
-  colours: colours,
 };
 
 
@@ -56,9 +61,9 @@ export const NavLight = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    background: 'rgb(249, 244, 241)',
-    card: 'rgb(255, 255, 255)',
-    border: 'rgb(242, 231, 223)',
+    background: light.bg.base,
+    card: light.bg.card,
+    border: light.bg.overlay,
   },
 };
 
@@ -68,8 +73,8 @@ export const NavDark = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    background: 'rgb(24, 26, 27)',
-    card: 'rgb(36, 38, 39)',
-    border: 'rgb(58, 59, 61)',
+    background: dark.bg.base,
+    card: dark.bg.card,
+    border: dark.bg.overlay,
   },
 };

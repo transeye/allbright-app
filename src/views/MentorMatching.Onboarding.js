@@ -366,7 +366,7 @@ S.PillsContainer = styled.View`
 S.Pill = styled.TouchableOpacity`
   display: flex;
   flex-direction: row;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   align-items: center;
   border-radius: 50px;
   padding: 5px 5px 5px 15px;
@@ -386,7 +386,7 @@ S.ProgressBlock = styled.View`
   flex-direction: row;
   width: 315px;
   border-radius: 8px;
-  background: ${p => p.theme.bg.due}; 
+  background: ${p => p.theme.bg.overlay}; 
   padding: 15px;
   margin-bottom: 15px;
 `;
@@ -395,7 +395,7 @@ S.CheckedIconWrap = styled.View`
   width: 26px;
   height: 26px;
   ${(p) => p.isChecked ? '' :
-    `border: 2px solid ${p.theme.colours.cta};
+    `border: 2px solid ${p.theme.colours.teal};
     border-radius: 100px;`
   }
 `;

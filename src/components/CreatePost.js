@@ -322,7 +322,7 @@ S.SuperContainer = styled.Modal`
 
 S.Container = styled.KeyboardAvoidingView`
   flex: 1;
-  background-color: ${p => p.theme.bg.primo};
+  background-color: ${p => p.theme.bg.card};
   padding-top: ${NOTCH ? 50 : 20}px;
 `;
 
@@ -333,7 +333,7 @@ S.HeaderContainer = styled.View`
   align-items: flex-end;
   padding: 5px 10px;
   border-bottom-width: 0.5px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 S.SubOneContainer = styled.View`
@@ -369,7 +369,7 @@ S.RemoveWrapper = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   border-radius: 20px;
 `;
 
@@ -394,8 +394,8 @@ S.TextArea = styled.TextInput.attrs(p => ({
   min-height: 130px;
   border-width: 0.5px;
   color: ${p => p.theme.txt.primo};
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.card};
   border-radius: 4px;
   padding: 10px;
   margin-bottom: 10px;
@@ -427,8 +427,8 @@ S.Input = styled.TextInput`
   font-weight: normal;
   font-size: 16px;
   color: ${p => p.theme.txt.primo};
-  background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: 0.5px solid ${p => p.theme.bg.overlay};
   border-radius: 4px;
   padding-left: 15px;
 `;
@@ -487,7 +487,7 @@ SS.Permission = styled.View`
   display: flex;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   height: 150px;
   border-radius: 4px;
   width: 100%;

@@ -76,7 +76,7 @@ S.Article = styled.TouchableOpacity`
   flex: 1;
   margin: 20px 20px 0;
   flex-direction: row;
-  background: ${p => p.theme.bg.due}; 
+  background: ${p => p.theme.bg.overlay}; 
 `;
 
 S.ArticleTitle = styled.View`

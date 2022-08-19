@@ -15,7 +15,6 @@ import config from '../config';
 import * as c from './constants';
 import * as H from './utils/hooks';
 import * as A from './atoms';
-import * as f from './utils/firebase';
 import * as Theme from './components/Theme';
 import StackNavigator, { linkingConfig } from './views/_index';
 import AsyncAtoms from './components/AsyncAtoms';
@@ -80,7 +79,7 @@ export function SubAppCheckBelow() {
 
 
   async function onConnect() {
-    if (!userState?.id)  {return;}
+    if (!userState?.id)  return;
     Settings.initializeSDK();
     AppEventsLogger.logPurchase(15, 'USD', { param: 'value' });
     const client = StreamChat.getInstance(config.STREAM_PUBLIC);
@@ -166,8 +165,8 @@ export function SubAppCheckBelow() {
           console.info('Notification Response Received Listener: ', JSON.stringify(response, null, 4));
           Sentry.captureMessage('Notification Response Received Listener');
           const url = response?.notification?.request?.trigger?.payload?.aps?.alert?.url || '';
-          console.info('Notification Response Received Listener URL:', url)
-          listener(url)
+          console.info('Notification Response Received Listener URL:', url);
+          listener(url);
         });
 
         return () => {

@@ -176,8 +176,8 @@ S.AvoidingContainer = styled.KeyboardAvoidingView.attrs(() => ({
 S.InnerView = styled.View`
   margin: 10px 0px;
   height: 50px;
-  background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: 0.5px solid ${p => p.theme.bg.overlay};
   padding: 0px 15px;
   border-radius: 4px;
   display: flex;
@@ -192,8 +192,8 @@ S.TextArea = styled.TextInput.attrs(p => ({
   margin-top: 10px;
   min-height: 110px;
   border-width: 0.5px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-radius: 4px;
   padding: 10px;
   margin-bottom: 10px;
@@ -206,7 +206,7 @@ S.BottomContainer = styled.View`
   margin-top: auto;
   padding: 10px 15px;
   height: ${NOTCH ? 100 : 70}px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 
@@ -230,7 +230,7 @@ SM.InnerTop = styled.View`
   height: 65px;
   padding: 0px 15px;
   border-bottom-width: 0.5px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 S.KeyboardAvoidingView = styled.KeyboardAvoidingView.attrs(() => ({
@@ -257,7 +257,7 @@ SM.TouchClose = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  /* background: ${p => p.theme.bg.due}; */
+  /* background: ${p => p.theme.bg.overlay}; */
   width: 35px;
   height: 35px;
   border-radius: 20px;

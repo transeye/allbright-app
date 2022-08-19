@@ -42,7 +42,7 @@ export default function CourseCard(props) {
           </S.LockContainer>
         )}
         <S.BookmarkContainer onPress={onBookMark} bgColour={isMarked ? 'white' : 'black'}>
-          <I.Bookmark size={13} fill={isMarked ? theme.colours.cta : 'white'} />
+          <I.Bookmark size={13} fill={isMarked ? theme.colours.teal : 'white'} />
         </S.BookmarkContainer>
       </S.AbsoluteTopLeft>
       <FastImage style={SS.img} source={{uri: props.coverImage?.url}} />
@@ -92,8 +92,8 @@ const SS = StyleSheet.create({
 const S = {};
 
 S.Container = styled.TouchableOpacity`
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-radius: 4px;
   border-width: 1px;
   margin: 0px 15px;

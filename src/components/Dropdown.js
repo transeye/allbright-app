@@ -83,8 +83,8 @@ S.TouchableWithoutFeedback = styled(TouchableWithoutFeedback)`
 S.InnerView = styled.View`
   margin: 10px 0px;
   height: 50px;
-  background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: 0.5px solid ${p => p.theme.bg.overlay};
   padding: 0px 15px;
   border-radius: 4px;
   display: flex;
@@ -97,9 +97,9 @@ S.InnerView = styled.View`
 //Select
 S.InnerTop = styled.View`
   align-items: center;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   border-bottom-width: 0.5px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
   border-top-left-radius: 15px;
   border-top-right-radius: 15px;
   display: flex;
@@ -119,7 +119,7 @@ S.TouchOption = styled.TouchableOpacity`
 
 S.TouchClose = styled.TouchableOpacity`
   align-items: center;
-  /* background: ${p => p.theme.bg.due}; */
+  /* background: ${p => p.theme.bg.overlay}; */
   border-radius: 20px;
   display: flex;
   flex-direction: row;
@@ -142,7 +142,7 @@ S.Close = styled(I.Close)`
 `;
 
 S.InnerContainer = styled.ScrollView`
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   flex: 1;
   position: relative;
 `;
@@ -161,7 +161,7 @@ S.CloseArea = styled.TouchableOpacity`
 `;
 
 S.Line = styled.View`
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   border-radius: 10px;
   height: 6px;
   margin-bottom: 8px;

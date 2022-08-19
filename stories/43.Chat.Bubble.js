@@ -35,6 +35,6 @@ S.Container = styled.View`
   flex-direction: column-reverse;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
   padding: 0px 15px;
 `;

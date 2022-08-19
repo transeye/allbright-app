@@ -14,7 +14,6 @@ import { TinyButton } from '../components/Button';
 import { BasicHeader } from '../components/Header';
 import Activity from '../components/Activity';
 import ActivityLoading from '../components/ActivityLoading';
-import PromoBanner from '../components/PromoBanner';
 
 
 
@@ -45,7 +44,7 @@ export default function ActivityPage(props) {
         />
         <S.PostWrapper>
           <TinyButton
-            name={currReply ? 'REPLY' : 'POST'}
+            name={currReply ? 'Reply' : 'Post'}
             isLoading={isLoading}
             onPress={currReply ? onReply : onPost}
             width={55}
@@ -123,7 +122,7 @@ export default function ActivityPage(props) {
     const targetFeeds = ['notification:' + currReply.user_id];
     const args = ['reply', currReply.id, {text: textValue}, {targetFeeds}];
     try {
-      const reply = await client.reactions.addChild(...args);
+      await client.reactions.addChild(...args);
       const data = await getActivity();
 
       await analytics().logEvent('Engagement', {
@@ -167,7 +166,7 @@ export default function ActivityPage(props) {
 
 const S = {};
 
-S.SuperContainer = styled.KeyboardAvoidingView.attrs(props => ({
+S.SuperContainer = styled.KeyboardAvoidingView.attrs(() => ({
   keyboardVerticalOffset: NOTCH ? -30 : 0,
   behavior: Platform.OS === 'ios' ? 'padding' : 'height',
 }))`
@@ -178,7 +177,7 @@ S.InnerContainer = styled.TouchableOpacity`
   flex: 1;
 `;
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
+S.ScrollView = styled.ScrollView.attrs(() => ({
   showsVerticalScrollIndicator: false,
 }))`
 `;
@@ -186,8 +185,8 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
 S.ReplyPreview = styled.View`
   height: 50px;
   width: 100%;
-  background: ${p => p.theme.bg.primo};
-  box-shadow: 0px -2px 5px ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
+  box-shadow: 0px -2px 5px ${p => p.theme.bg.card};
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -199,8 +198,8 @@ S.TextAreaContainer = styled.View`
   margin-top: auto;
   display: flex;
   flex-direction: row;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-top-width: 0.5px;
 `;
 

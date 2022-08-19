@@ -95,7 +95,7 @@ const S = {};
 
 S.BannerContainer = styled.View`
   position: relative;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
   display: flex;
   flex-direction: column;
   margin: 10px 0 5px 0;
@@ -119,6 +119,6 @@ S.CloseButton = styled(Button)`
   height: 45px;
   right: 10px;
   top: 10px;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
   opacity: 0.6;
 `

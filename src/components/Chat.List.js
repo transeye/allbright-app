@@ -158,7 +158,7 @@ S.InnerContainer = styled.View`
   height: 100%;
   margin-left: 10px;
   padding: 15px 0px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
   border-bottom-width: 0.5px;
 `;
 

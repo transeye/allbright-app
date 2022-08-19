@@ -211,7 +211,7 @@ export default function Profile() {
 
     return (
       <S.ContentTagOption key={elm} onPress={onRemoveCurr}>
-        <T.CMX color={theme.colours.pebbleBlack}>
+        <T.CMX color={theme.colours.charcoal}>
           {elm}
         </T.CMX>
       </S.ContentTagOption>
@@ -317,8 +317,8 @@ S.Input = styled.TextInput`
   font-weight: normal;
   font-size: 16px;
   color: ${p => p.theme.txt.primo};
-  background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: 0.5px solid ${p => p.theme.bg.overlay};
   border-radius: 4px;
   padding-left: 15px;
 `;
@@ -331,8 +331,8 @@ S.TextArea = styled.TextInput.attrs(p => ({
   min-height: 130px;
   border-width: 0.5px;
   color: ${p => p.theme.txt.primo};
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-radius: 4px;
   padding: 10px 15px;
   font-size: 16px;
@@ -348,8 +348,8 @@ S.ContentTagOptionContainer = styled.View`
   justify-content: flex-start;
   align-items: flex-start;
   flex-wrap: wrap;
-  background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: 0.5px solid ${p => p.theme.bg.overlay};
   border-radius: 4px;
   border-bottom-width: 0px;
   border-bottom-left-radius: 0px;
@@ -361,7 +361,7 @@ S.ContentTagOption = styled.TouchableOpacity`
   height: 35px;
   align-items: center;
   justify-content: center;
-  background: ${p => p.theme.colours.paleGreen};
+  background: ${p => p.theme.colours.pillTeal};
   border-radius: 50px;
   display: flex;
   margin: 0 5px 8px 0;
@@ -371,8 +371,8 @@ S.ContentTagOption = styled.TouchableOpacity`
 
 S.ContentTagAddOption = styled.TouchableOpacity`
   height: 50px;
-  background: ${p => p.theme.bg.primo};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: 0.5px solid ${p => p.theme.bg.overlay};
   padding: 0px 15px;
   border-radius: 4px;
   border-top-left-radius: 0px;

@@ -324,7 +324,7 @@ S.Container = styled.View`
 S.BasicHeader = styled(BasicHeader).attrs(p => ({
   noBorder: true,
 }))`
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;
 
 S.InnerContainer = styled.View`
@@ -358,8 +358,8 @@ S.RowOptions = styled.View`
 S.HighValue = styled.TouchableOpacity`
   flex: 1;
   border-radius: 4px;
-  border: 2px solid ${p => p.isSel ? p.theme.colours.cta : p.theme.bg.due};
-  background: ${p => p.theme.bg.primo};
+  border: 2px solid ${p => p.isSel ? p.theme.colours.teal : p.theme.bg.overlay};
+  background: ${p => p.theme.bg.card};
 `;
 
 S.HighValueTitle = styled.View`
@@ -368,7 +368,7 @@ S.HighValueTitle = styled.View`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  background: ${p => p.isSel ? p.theme.colours.cta : p.theme.bg.due};
+  background: ${p => p.isSel ? p.theme.colours.teal : p.theme.bg.overlay};
 `;
 
 S.HighValueInner = styled.View`
@@ -386,8 +386,8 @@ S.LowValue = styled.TouchableOpacity`
   justify-content: center;
   align-items: center;
   padding: 10px 0px;
-  border: 2px solid ${p => p.isSel ? p.theme.colours.cta : p.theme.bg.due};
-  background: ${p => p.theme.bg.primo};
+  border: 2px solid ${p => p.isSel ? p.theme.colours.teal : p.theme.bg.overlay};
+  background: ${p => p.theme.bg.card};
   border-radius: 4px;
 `;
 

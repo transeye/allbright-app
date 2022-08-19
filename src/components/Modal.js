@@ -62,7 +62,7 @@ S.Close = styled(I.Close)`
 
 S.HeaderContainer = styled.View`
 margin-top: ${NOTCH ? 80 : 50}px;
-background: ${p => p.theme.bg.primo};
+background: ${p => p.theme.bg.card};
 border-top-left-radius: 10px;
 border-top-right-radius: 10px;
 padding-top: 40px;
@@ -71,7 +71,7 @@ padding-top: 40px;
 S.InnerContainer = styled.ScrollView`
 flex: 1;
 position: relative;
-background: ${p => p.theme.bg.primo};
+background: ${p => p.theme.bg.card};
 border-top-left-radius: 10px;
 border-top-right-radius: 10px;
 padding: 0px 15px;

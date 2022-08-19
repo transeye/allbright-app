@@ -31,7 +31,7 @@ S.ToggleHolder = styled.TouchableOpacity`
   height: 20px;
   width: 50px;
   border-radius: 50px;
-  background-color: ${p => p.isTrue ? p.theme.colours.cta : p.theme.bg.due};
+  background-color: ${p => p.isTrue ? p.theme.colours.teal : p.theme.bg.overlay};
   display: flex;
   justify-content: center;
   align-items: ${p => p.isTrue ? 'flex-end' : 'flex-start'};

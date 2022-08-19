@@ -56,7 +56,7 @@ S.Container = styled.ScrollView.attrs(() => ({
 }))`
   flex: 1;
   margin-top: 50px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 S.SquareContainer = styled.View`

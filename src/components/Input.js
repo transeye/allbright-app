@@ -80,7 +80,7 @@ S.Container = styled.TouchableOpacity`
   width: 100%;
   height: 50px;
   padding-left: 16px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   /* border: 1px solid rgb(242, 231, 223); */
   border-radius: 4px;
 `;
@@ -107,8 +107,8 @@ ST.TickWrapper = styled.View`
   width: 22px;
   height: 22px;
   border-radius: 2px;
-  background: ${p => p.theme.bg.zero};
-  border: 0.5px solid ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.base};
+  border: 0.5px solid ${p => p.theme.bg.overlay};
   margin-right: 10px;
   display: flex;
   flex-direction: row;

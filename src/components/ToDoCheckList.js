@@ -78,7 +78,7 @@ export default function ToDoCheckList() {
           <S.SuperContainer>
             <S.InnerContainer>
               <S.CloseWrapper onPress={() => setIsOpen(false)}>
-                <I.Cross fill={theme.colours.pebbleBlack} />
+                <I.Cross fill={theme.colours.charcoal} />
               </S.CloseWrapper>
               <U.Space height={NOTCH ? 60 : 30} />
               <T.H1B color={'white'}>
@@ -115,7 +115,7 @@ export default function ToDoCheckList() {
           {elm.sub && <T.CL color={'white'} opacity={0.9}>{elm.sub}</T.CL>}
         </U.Column>
         <S.TickWrapper isDone={isDone}>
-          {isDone && <I.Tick color={theme.colours.teal} />}
+          {isDone && <I.Tick color={theme.colours.turquoise} />}
         </S.TickWrapper>
       </S.SectionContainer>
     );
@@ -202,7 +202,7 @@ S.Container = styled.TouchableOpacity`
   flex: 1;
   flex-grow: 0;
   padding: 10px 10px;
-  background: ${p => p.theme.colours.cta};
+  background: ${p => p.theme.colours.teal};
   border-radius: 8px;
   margin: 0px 15px;
   margin-top: 15px;
@@ -220,7 +220,7 @@ S.InnerContainer = styled.View`
   margin-top: ${NOTCH ? 80 : 50}px;
   flex: 1;
   position: relative;
-  background: ${p => p.theme.colours.cta};
+  background: ${p => p.theme.colours.teal};
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
   padding: 0px 15px;

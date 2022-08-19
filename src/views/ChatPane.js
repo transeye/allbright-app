@@ -250,7 +250,7 @@ S.AvoidingContainer = styled.KeyboardAvoidingView.attrs(() => ({
 }))`
   flex: 1;
   position: relative;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;
 
 S.FastImage = styled(FastImage).attrs(() => ({
@@ -265,8 +265,8 @@ S.HeaderContainer = styled.View`
   padding-top: ${NOTCH ? 50 : 30}px;
   padding-bottom: 5px;
   width: 100%;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-bottom-width: 0.5px;
   display: flex;
   flex-direction: row;
@@ -316,7 +316,7 @@ S.TimeDividerContainer = styled.View`
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   border-radius: 8px;
   display: flex;
   height: 32px;
@@ -328,7 +328,7 @@ S.InputContainer = styled.View`
   position: relative;
   width: 100%;
   padding-bottom: ${NOTCH ? 30 : 0}px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   display: flex;
   flex-direction: row;
   align-items: flex-end;
@@ -345,7 +345,7 @@ S.Input = styled.TextInput.attrs(p => ({
   font-size: 16px;
   padding: 10px;
   padding-left: 10px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   color: ${p => p.theme.txt.primo};
   text-align-vertical: top;
 `;

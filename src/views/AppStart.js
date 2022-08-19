@@ -180,7 +180,7 @@ const S = {};
 
 S.Container = styled.SafeAreaView`
   flex: 1;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;
 
 S.SubContainer = styled.View`

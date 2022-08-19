@@ -205,7 +205,7 @@ const SS = StyleSheet.create({
 const S = {};
 
 S.Container = styled.TouchableOpacity`
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   margin-bottom: 10px;
 `;
 
@@ -243,7 +243,7 @@ S.ActionContainer = styled.View`
   flex-direction: row;
   align-items: center;
   border-top-width: 0.5px;
-  border-color: ${(p) => p.theme.bg.due};
+  border-color: ${(p) => p.theme.bg.overlay};
   ${(props) => props.isShort || 'border-bottom-width: 0.5px;'}
 `;
 

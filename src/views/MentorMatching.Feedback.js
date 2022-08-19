@@ -424,8 +424,8 @@ S.TextArea = styled.TextInput.attrs(p => ({
   margin-top: 10px;
   min-height: 110px;
   border-width: 0.5px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-radius: 4px;
   padding: 10px;
   margin-bottom: 10px;
@@ -465,7 +465,7 @@ S.PillsContainer = styled.View`
 S.Pill = styled.TouchableOpacity`
   display: flex;
   flex-direction: row;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   align-items: center;
   border-radius: 50px;
   padding: 5px 5px 5px 15px;
@@ -494,7 +494,7 @@ S.CheckedIconWrap = styled.View`
   width: 26px;
   height: 26px;
   ${(p) => p.isChecked ? '' :
-    `border: 2px solid ${p.theme.colours.cta};
+    `border: 2px solid ${p.theme.colours.teal};
     border-radius: 100px;`
   }
 `;
@@ -510,7 +510,7 @@ S.Skip = styled(T.CM)`
 `;
 
 S.Section = styled.View`
-  background-color: ${p => p.theme.bg.due};
+  background-color: ${p => p.theme.bg.overlay};
   margin: 0 20px 0;
   padding: 40px 35px 60px;
 `;

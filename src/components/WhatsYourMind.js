@@ -28,7 +28,7 @@ export default function WhatsYourMind(props) {
       <U.Space width={10} />
       <T.CL>What's on your mind?</T.CL>
       <S.IconWrapper>
-        <I.Plus color={theme.colours.teal}/>
+        <I.Plus color={theme.colours.turquoise}/>
       </S.IconWrapper>
     </S.Container>
   );
@@ -56,8 +56,8 @@ S.Container = styled.TouchableOpacity`
   height: 60px;
   width: 100%;
   padding: 10px 10px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   margin: 10px 0px;
   border-top-width: 0.5px;
   border-bottom-width: 0.5px;

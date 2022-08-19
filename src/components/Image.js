@@ -114,7 +114,7 @@ S.CloseWrapper = styled.TouchableOpacity`
   top: ${NOTCH ? 50 : 15}px;
   border-radius: 20px;
   position: absolute;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   width: ${NOTCH ? 35 : 30}px;
   height: ${NOTCH ? 35 : 30}px;
   display: flex;

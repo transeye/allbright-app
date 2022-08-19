@@ -92,6 +92,6 @@ S.SubContainer = styled.View`
   height: ${NOTCH ? 100 : 80}px;
   padding: 10px 15px;
   border-top-width: 1px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
 `;

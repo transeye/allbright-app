@@ -429,7 +429,7 @@ S.Container = styled.View`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
   margin-top: ${NOTCH ? -50 : -10}px;
   padding: 0px 15px;
 `;
@@ -440,7 +440,7 @@ S.BasicContainer = styled.View`
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
   padding: 10px 15px;
 `;
 
@@ -458,13 +458,13 @@ S.ContentTagOption = styled.TouchableOpacity`
   height: 35px;
   align-items: center;
   justify-content: center;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   border-radius: 50px;
   display: flex;
   margin: 0 8px 10px 0;
   padding: 0 15px;
   ${p => p.isSelect && `
-    background: ${p.theme.colours.paleGreen};
+    background: ${p.theme.colours.pillTeal};
     font-weight: 500;
     }
   `}
@@ -480,7 +480,7 @@ S.ImagePlace = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  ${p => p.isLoading && `background: ${p.theme.bg.due}`}
+  ${p => p.isLoading && `background: ${p.theme.bg.overlay}`}
 `;
 
 S.FastImage = styled(FastImage).attrs(() => ({
@@ -497,7 +497,7 @@ const SS = {};
 SS.Container = styled.View`
   position: relative;
   height: ${NOTCH ? 125 : 100}px;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;
 
 SS.InnerContainer = styled.View`
@@ -506,7 +506,7 @@ SS.InnerContainer = styled.View`
   width: 100%;
   height: ${NOTCH ? 100 : 80}px;
   padding: 10px 15px 0px 15px;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
 `;
 
 SS.Progress = styled.View`
@@ -520,6 +520,6 @@ SS.Dot = styled.View`
   width: ${p => p.isSelect ? 30 : 12}px;
   height: 12px;
   border-radius: 10px;
-  background: ${p => p.isSelect ? p.theme.colours.cta : p.theme.bg.due};
+  background: ${p => p.isSelect ? p.theme.colours.teal : p.theme.bg.overlay};
   margin: 0px 5px;
 `;

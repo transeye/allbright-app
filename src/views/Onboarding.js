@@ -283,7 +283,7 @@ const S = {};
 
 S.SuperContainer = styled.View`
   position: relative;
-  background: ${p => p.theme.colours.cta}
+  background: ${p => p.theme.colours.teal}
   flex: 1;
 `;
 

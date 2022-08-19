@@ -182,7 +182,7 @@ S.ImageWrapper = styled.View`
   width: 200px;
   height: 200px;
   border-radius: 100px;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;
 
 S.TextArea = styled.TextInput.attrs(p => ({
@@ -191,8 +191,8 @@ S.TextArea = styled.TextInput.attrs(p => ({
   margin-top: 10px;
   min-height: 110px;
   border-width: 0.5px;
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-radius: 4px;
   padding: 10px;
   margin-bottom: 10px;

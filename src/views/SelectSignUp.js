@@ -71,7 +71,7 @@ export default function SelectSignUp() {
 const S = {};
 
 S.Container = styled.View`
-  background: ${(p) => p.theme.bg.zero};
+  background: ${(p) => p.theme.bg.base};
 `;
 
 S.ScrollView = styled.ScrollView`
@@ -79,10 +79,10 @@ S.ScrollView = styled.ScrollView`
 `;
 
 S.SignUpOption = styled.TouchableOpacity`
-  border: 2px solid ${(p) => p.theme.bg.due};
+  border: 2px solid ${(p) => p.theme.bg.overlay};
   margin: 13px 0;
   padding: 25px;
-  background: ${(p) => (p.isSelected ? p.theme.bg.primo : p.theme.bg.zero)};
+  background: ${(p) => (p.isSelected ? p.theme.bg.card : p.theme.bg.base)};
 `;
 
 S.LoginLink = styled.View`

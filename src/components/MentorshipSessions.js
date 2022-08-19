@@ -136,7 +136,7 @@ S.SessionContainer = styled.View`
   height: 150px;
   width: 45%;
   margin: 5px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
 `;
 
 S.CheckboxTouch = styled.TouchableOpacity`

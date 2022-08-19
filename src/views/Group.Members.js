@@ -60,8 +60,8 @@ S.SearchInput = styled.TextInput.attrs(p => ({
   border-radius: 5px;
   padding-left: 10px;
   color: ${p => p.theme.txt.primo};
-  background: ${p => p.theme.bg.primo};
-  border-color: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border-color: ${p => p.theme.bg.overlay};
   border-width: 1px;
 `;
 

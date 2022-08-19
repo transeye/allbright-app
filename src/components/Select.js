@@ -82,8 +82,8 @@ const S = {};
 S.Container = styled.TouchableOpacity`
   margin-top: 10px;
   height: 50px;
-  background: ${p => p.theme.bg.primo};
-  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.due};
+  background: ${p => p.theme.bg.card};
+  border: ${p => p.hasError ? 1 : 0.5}px solid ${p => p.hasError ? 'rgb(235, 87, 87)' : p.theme.bg.overlay};
   padding: 0px 15px;
   border-radius: 4px;
   display: flex;
@@ -100,7 +100,7 @@ S.InnerTop = styled.View`
   height: 65px;
   padding: 0px 15px;
   border-bottom-width: 0.5px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
 `;
 
 S.ScrollView = styled.ScrollView`
@@ -113,7 +113,7 @@ S.TouchOption = styled.TouchableOpacity`
   align-items: center;
   height: 50px;
   padding: 0px 15px;
-  ${p => p.isActive && `background: ${p.theme.bg.due};`}
+  ${p => p.isActive && `background: ${p.theme.bg.overlay};`}
 `;
 
 S.TouchClose = styled.TouchableOpacity`
@@ -121,7 +121,7 @@ S.TouchClose = styled.TouchableOpacity`
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  /* background: ${p => p.theme.bg.due}; */
+  /* background: ${p => p.theme.bg.overlay}; */
   width: 35px;
   height: 35px;
   border-radius: 20px;

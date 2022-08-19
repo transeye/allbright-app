@@ -148,7 +148,7 @@ S.SubHeaderContainer = styled.View`
 
 S.Line = styled.View`
   height: ${p => p.height ?? 10}px;
-  background: ${p => p.theme.bg.due};
+  background: ${p => p.theme.bg.overlay};
   width: ${p => p.width ?? '100%'};
   border-radius: 3px;
 `;
@@ -196,10 +196,10 @@ SM.Container = styled.TouchableOpacity`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: ${p => p.theme.bg.primo};
+  background: ${p => p.theme.bg.card};
   margin-right: 10px;
   border-radius: 5px;
-  border-color: ${p => p.theme.bg.due};
+  border-color: ${p => p.theme.bg.overlay};
   border-width: 0.5px;
 `;
 

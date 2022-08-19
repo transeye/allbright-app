@@ -20,5 +20,5 @@ const S = {};
 S.Container = styled.View`
   flex: 1;
   padding-top: 50px;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
 `;

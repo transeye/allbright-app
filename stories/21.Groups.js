@@ -19,6 +19,6 @@ const S = {};
 
 S.Container = styled.ScrollView`
   flex: 1;
-  background: ${p => p.theme.bg.zero};
+  background: ${p => p.theme.bg.base};
   padding-top: 100px;
 `;
