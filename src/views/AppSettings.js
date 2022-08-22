@@ -133,7 +133,7 @@ export default function AppSettings(props) {
       return;
     }
 
-    const settings = pushTokenInfo.settings;
+    const settings = userState.notificationsPush;
 
     const connectRequests = 
     typeof settings?.connectRequests === 'boolean' ? settings?.connectRequests : true;
@@ -213,14 +213,14 @@ export default function AppSettings(props) {
       return;
     }
 
-    if (!pushTokenInfo.settings) {
-      pushTokenInfo.settings = {};
+    if (!userState.notificationsPush) {
+      userState.notificationsPush = {};
     }
 
-    pushTokenInfo.settings.connectRequests = state.connectRequests;
-    pushTokenInfo.settings.acceptedConnectRequests = state.acceptedConnectRequests;
-    pushTokenInfo.settings.directMessages = state.directMessages;
-    pushTokenInfo.settings.groupDirectMessages = state.groupDirectMessages;
+    userState.notificationsPush.connectRequests = state.connectRequests;
+    userState.notificationsPush.acceptedConnectRequests = state.acceptedConnectRequests;
+    userState.notificationsPush.directMessages = state.directMessages;
+    userState.notificationsPush.groupDirectMessages = state.groupDirectMessages;
 
     if (!R.equals(pushTokens, userState.pushTokens)) {
       try {
