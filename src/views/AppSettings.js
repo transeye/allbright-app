@@ -121,33 +121,12 @@ export default function AppSettings(props) {
   }
 
   async function initialiseSettings() {
-    const currentDeviceToken = await getCurrentDeviceToken();
-    if (!userState.pushTokens) await confirmDeviceToken();
-    let pushTokenInfo = userState.pushTokens.find((token) => token.data === currentDeviceToken);
-
-    if (!pushTokenInfo) {
-      await confirmDeviceToken();
-      // shouldn't really happen because we confirmDeviceToken a lot in the app
-      Sentry.captureMessage('pushToken not found', userState);
-      setError('There was an issue retrieving your Push Notification Settings. Please reopen the app and try again.')
-      return;
-    }
-
-    const settings = userState.notificationsPush;
-
-    const connectRequests = 
-    typeof settings?.connectRequests === 'boolean' ? settings?.connectRequests : true;
-
-    const acceptedConnectRequests =
-    typeof settings?.acceptedConnectRequests === 'boolean' ? settings?.acceptedConnectRequests : true;
-
-    const directMessages = 
-    typeof settings?.directMessages === 'boolean' ? settings?.directMessages : true;
-
-    const groupDirectMessages =
-    typeof settings?.groupDirectMessages === 'boolean' ? settings?.groupDirectMessages : true;
-
+    const connectRequests = userState.notificationsPush?.connectRequests ?? true;
+    const acceptedConnectRequests = userState.notificationsPush?.acceptedConnectRequests ?? true;
+    const directMessages = userState.notificationsPush?.directMessages ?? true;
+    const groupDirectMessages = userState.notificationsPush?.groupDirectMessages ?? true;
     const receiveAll = connectRequests && acceptedConnectRequests && directMessages && groupDirectMessages;
+
     setState({
       receiveAll,
       connectRequests,
@@ -204,21 +183,9 @@ export default function AppSettings(props) {
   async function saveState() {
     if (!state || Object.keys(state).length === 0) {return;}
 
-    const notificationsPush = R.clone(userState.notificationsPush);
-
-
-    if (!userState.notificationsPush) {
-      userState.notificationsPush = {};
-    }
-
-    userState.notificationsPush.connectRequests = state.connectRequests;
-    userState.notificationsPush.acceptedConnectRequests = state.acceptedConnectRequests;
-    userState.notificationsPush.directMessages = state.directMessages;
-    userState.notificationsPush.groupDirectMessages = state.groupDirectMessages;
-
-    if (!R.equals(notificationsPush, userState.notificationsPush)) {
+    if (!R.equals(state, userState.notificationsPush)) {
       try {
-        const nextUserState = await f.patch('users', userState.id, {notificationsPush});
+        const nextUserState = await f.patch('users', userState.id, {notificationsPush: state});
         setUserState(nextUserState);
       } catch (err) {
         setError('There was an error updating your notifications. Please try again later.')
@@ -226,16 +193,6 @@ export default function AppSettings(props) {
       }
     }
   }
-
-  async function getCurrentDeviceToken() {
-    const isEmulator = await DeviceInfo.isEmulator();
-    if (isEmulator) {
-      return 'testToken';
-    }
-    const {data} = await Notifications.getDevicePushTokenAsync();
-    return data;
-  }
-
 }
 
 
