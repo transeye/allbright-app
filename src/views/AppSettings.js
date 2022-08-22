@@ -204,14 +204,8 @@ export default function AppSettings(props) {
   async function saveState() {
     if (!state || Object.keys(state).length === 0) {return;}
 
-    const currentDeviceToken = await getCurrentDeviceToken();
+    const notificationsPush = R.clone(userState.notificationsPush);
 
-    const pushTokens = R.clone(userState.pushTokens);
-    const pushTokenInfo = pushTokens.find((token) => token.data === currentDeviceToken);
-
-    if (!pushTokenInfo) {
-      return;
-    }
 
     if (!userState.notificationsPush) {
       userState.notificationsPush = {};
@@ -222,9 +216,9 @@ export default function AppSettings(props) {
     userState.notificationsPush.directMessages = state.directMessages;
     userState.notificationsPush.groupDirectMessages = state.groupDirectMessages;
 
-    if (!R.equals(pushTokens, userState.pushTokens)) {
+    if (!R.equals(notificationsPush, userState.notificationsPush)) {
       try {
-        const nextUserState = await f.patch('users', userState.id, {pushTokens});
+        const nextUserState = await f.patch('users', userState.id, {notificationsPush});
         setUserState(nextUserState);
       } catch (err) {
         setError('There was an error updating your notifications. Please try again later.')
