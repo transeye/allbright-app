@@ -226,7 +226,7 @@ export default function Event(props) {
     const isStarted = now > Number(event.startTime);
     const isFinished = now > Number(event.endTime);
     const inProgress = isStarted && !isFinished;
-    const countdownStr = `Event live in: ${dayjs.unix(event.startTime)}`;
+    const countdownStr = `Event live in: ${dayjs.unix(event.startTime).toNow()}`;
     const amAttendee = userState?.events?.includes(event.id);
     const forTotal = (total, attendee) => total + 1 + (+attendee.guests || 0);
     const totalAttendees = event.attendees?.reduce(forTotal, 0);
