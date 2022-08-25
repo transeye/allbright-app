@@ -21,7 +21,7 @@ import AsyncAtoms from './components/AsyncAtoms';
 import Notification from './components/Notification';
 import Upgrade from './components/Upgrade';
 import confirmDeviceToken from './utils/confirmDeviceToken';
-// import OfflineMessage from './components/OfflineMessage';
+import OfflineMessage from './components/OfflineMessage';
 
 
 
@@ -65,7 +65,7 @@ export function SubAppCheckBelow() {
 
   return (
     <ThemeProvider theme={currTheme}>
-      {/* <OfflineMessage /> */}
+      <OfflineMessage />
       <Upgrade />
       <StatusBar barStyle={currBar} />
       <AsyncAtoms setIsLoading={setIsLoading} />
