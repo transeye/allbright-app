@@ -43,7 +43,6 @@ export default function AppSettings(props) {
 
   return (
     <S.Container>
-      <BasicHeader {...props} name={'Settings'} />
       {isLoading ? (
         <>
           <U.Space height={40} />
@@ -53,8 +52,6 @@ export default function AppSettings(props) {
         <>
           {state && (
             <S.Section>
-              <T.CL>Push notifications</T.CL>
-              <U.Space height={20} />
               <BinarySetting
                 displayName="Receive all"
                 value={isReceiveAll}
@@ -91,7 +88,7 @@ export default function AppSettings(props) {
             </S.Section>
           )}
           <S.ErrorSection>
-            <T.CM color='red'>{error}</T.CM>
+            <T.CM color="red">{error}</T.CM>
           </S.ErrorSection>
         </>
       )}
@@ -188,7 +185,7 @@ export default function AppSettings(props) {
         const nextUserState = await f.patch('users', userState.id, {notificationsPush: state});
         setUserState(nextUserState);
       } catch (err) {
-        setError('There was an error updating your notifications. Please try again later.')
+        setError('There was an error updating your notifications. Please try again later.');
         Sentry.captureException(err);
       }
     }
@@ -220,14 +217,11 @@ function BinarySetting(props) {
 
 const S = {};
 
-S.Container = styled.View`
-  flex: 1;
-`;
+S.Container = styled.View``;
 
 S.Section = styled.View`
   background: ${p => p.theme.bg.card};
   padding: 10px 15px;
-  margin-top: 20px;
 `;
 
 S.ErrorSection = styled.View`

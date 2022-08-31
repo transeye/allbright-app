@@ -51,11 +51,11 @@ export default function Settings(props) {
         {opts.map(getOption)}
         <S.InnerBottom>
           <S.Row>
-            <T.Link onPress={() => RN.Linking.openURL(LINK_TERMS)}>{"Terms & Conditions"}</T.Link>
+            <T.Link onPress={() => RN.Linking.openURL(LINK_TERMS)}>{'Terms & Conditions'}</T.Link>
             <U.Space width={5} />
-            <T.CS>{"·"}</T.CS>
+            <T.CS>{'·'}</T.CS>
             <U.Space width={5} />
-            <T.Link onPress={() => RN.Linking.openURL(LINK_POLICY)}>{"Privacy Policy"}</T.Link>
+            <T.Link onPress={() => RN.Linking.openURL(LINK_POLICY)}>{'Privacy Policy'}</T.Link>
           </S.Row>
           <U.Space height={5} />
           <T.XS>App version: [{APP_NUM}]</T.XS>
@@ -80,10 +80,9 @@ export default function Settings(props) {
 
     const curr = [
       { name: 'View Profile',       onPress: () => nav.push('Profile', currUser)      },
-      { name: 'Account Details',    onPress: () => nav.push('AccountDetails')         },
+      { name: 'Account settings',   onPress: () => nav.push('AccountSettings')         },
       { name: 'Membership',         onPress: () => nav.push('Membership')             },
       { name: 'Mentorship',         onPress: () => nav.push('MentorMatchingProfile')  },
-      { name: 'Settings',           onPress: () => nav.push('AppSettings')            },
       { name: 'Invite Friends',     onPress: () => { onInviteFriends(); }             },
       { name: 'Contact Us',         onPress: () => nav.push('Contact Us')             },
       { name: 'Log Out',            onPress: () => { onLogout(); }                    },
@@ -104,7 +103,7 @@ export default function Settings(props) {
   const pushTokens = R.clone(currUser.pushTokens);
   const pushTokenInfo = pushTokens?.find((token) => token.data === currentDeviceToken);
 
-  if (!!pushTokenInfo) {
+  if (pushTokenInfo) {
     const index = pushTokens?.indexOf(pushTokenInfo);
     pushTokens?.splice(index,1);
     try {

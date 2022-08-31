@@ -2,30 +2,32 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
+import { Linking } from 'react-native';
 
 import * as U from '../components/Utils';
-import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import { BasicHeader } from '../components/Header';
 import Button, { TinyButton } from '../components/Button';
 import * as Atoms from '../atoms';
+import AppSettings from './AppSettings';
 
 
 
-export default function AccountDetails(props) {
+export default function AccountSettings(props) {
 
   const nav = Navi.useNavigation();
   const userState = Recoil.useRecoilValue(Atoms.userState);
 
   return (
     <S.Container>
-      <BasicHeader {...props} name={'Account Details'}>
+      <BasicHeader {...props} name={'Account settings'}>
         <S.ButtonContainer>
-        <S.TinyButton onPress={() => nav.push('AccountDetails.Edit')} name={'Edit'} />
+          <S.TinyButton onPress={() => nav.push('AccountDetails.Edit')} name={'Edit'} />
         </S.ButtonContainer>
       </BasicHeader>
+      <S.SectionTitle>Personal details</S.SectionTitle>
       <S.Section>
-      <T.XS>Email address</T.XS>
+        <T.XS>Email address</T.XS>
         <T.CL opacity={1}>{userState.email}</T.CL>
         <U.Space height={20} />
         <T.XS>First Name</T.XS>
@@ -46,6 +48,13 @@ export default function AccountDetails(props) {
           </Button>
         </S.Section>
       ) : null}
+
+      <S.Section />
+
+      <S.SectionTitle>Push notifications</S.SectionTitle>
+      <S.Section>
+        <AppSettings />
+      </S.Section>
     </S.Container>
   );
 
@@ -56,14 +65,18 @@ export default function AccountDetails(props) {
 
 const S = {};
 
-S.Container = styled.View`
+S.Container = styled.ScrollView`
   flex: 1;
+`;
+
+S.SectionTitle = styled(T.CMB)`
+  padding: 10px 15px;
+  margin-top: 20px;
 `;
 
 S.Section = styled.View`
   background: ${p => p.theme.bg.card};
   padding: 10px 15px;
-  margin-top: 20px;
 `;
 
 

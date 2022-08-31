@@ -45,7 +45,7 @@ import MentorMatchingProfile from './MentorMatching.Profile';
 import MentorProfile from './MentorMatching.MentorProfile';
 import MentorRequest from './MentorMatching.OutgoingRequest';
 import MenteeRequest from './MentorMatching.IncomingRequest';
-import AccountDetails from './AccountDetails';
+import AccountSettings from './AccountSettings';
 import AccountDetailsEdit from './AccountDetails.Edit';
 import Feed from './Feed';
 import Groups from './Groups';
@@ -162,7 +162,8 @@ export function PostAuthStack(props) {
       <Stack.Screen name="Contact Us"                    component={Support}                     options={{headerShown: false}} />
       <Stack.Screen name="Membership"                    component={Membership}                  options={{headerShown: false}} />
       <Stack.Screen name="Membership.Cancel"             component={MembershipCancel}            options={{headerShown: false}} />
-      <Stack.Screen name="AccountDetails"                component={AccountDetails}              options={{headerShown: false}} />
+      <Stack.Screen name="AccountSettings"               component={AccountSettings}              options={{headerShown: false}} />
+      <Stack.Screen name="AccountDetails.Edit"           component={AccountDetailsEdit}          options={{headerShown: false}} />
       <Stack.Screen name="Activity"                      component={Activity}                    options={{headerShown: false}} />
       <Stack.Screen name="Event"                         component={Event}                       options={{headerShown: false}} />
       <Stack.Screen name="Courses.Collection"            component={CoursesCollection}           options={{headerShown: false}} />
@@ -180,7 +181,6 @@ export function PostAuthStack(props) {
       <Stack.Screen name="Report"                        component={Report}                      options={{headerShown: false}} />
       {/* <Stack.Screen name="SisterMatching"                component={SisterMatching}              options={{headerShown: false}} /> */}
       <Stack.Screen name="Edit.Article"                  component={EditArticle}                 options={{headerShown: false}} />
-      <Stack.Screen name="AppSettings"                   component={AppSettings}                 options={{headerShown: false}} />
       <Stack.Screen name="MentorMatching"                component={MentorMatching}              options={{headerShown: false}} />
       <Stack.Screen name="MentorMatching.Onboarding"     component={MentorMatchingOnboarding}    options={{headerShown: false}} />
       <Stack.Screen name="MentorMatching.Feedback"       component={MentorMatchingFeedback}      options={{headerShown: false}} />
