@@ -2,6 +2,7 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { StreamChat } from 'stream-chat';
+import { getPermissionsAsync, setBadgeCountAsync, setNotificationHandler, scheduleNotificationAsync } from 'expo-notifications';
 
 import config from '../../config';
 import * as H from '../utils/hooks';
@@ -14,7 +15,7 @@ export function Notifications(props) {
   const userState = Recoil.useRecoilValue(A.userState);
   const [ notifications, setNotifications ] = Recoil.useRecoilState(A.notifications);
   const { store } = H.useStreamFeed('notification', userState.id);
-  React.useEffect(() => {setNotifications(store)}, [store])
+  React.useEffect(() => {setNotifications(store);}, [store]);
 
   return (
     <S.Container>
@@ -32,8 +33,13 @@ export function Notifications(props) {
 
 export function Messages(props) {
 
-  const [ count, setCount ] = React.useState();
+  const [ notifications ] = Recoil.useRecoilState(A.notifications);
+  const [ count, setCount ] = React.useState(0);
   React.useEffect(onAttach, []);
+
+  React.useEffect(() => {
+    setHomeBadge();
+  }, [count, notifications]);
 
   return (
     <S.Container>
@@ -61,6 +67,15 @@ export function Messages(props) {
       if (evt.type === 'notification.mark_read') return setCount(evt.total_unread_count);
       if (evt.type === 'health.check' && evt.me) return setCount(evt.me.total_unread_count);
     }
+  }
+
+  async function setHomeBadge() {
+    const settings = await getPermissionsAsync();
+    if (settings?.ios?.allowsBadge) {
+      const total = (count ?? 0) + (notifications?.unread ?? 0);
+      await setBadgeCountAsync(total);
+    }
+
   }
 }
 
