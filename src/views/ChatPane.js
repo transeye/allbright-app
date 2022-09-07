@@ -228,7 +228,7 @@ function ChatInput(props) {
 
     const members = (Object.values(props.channel.state.members)).map(member => {return member.user;});
     const offlineRecipients = members.filter(member => !member?.online && (member.id !== props.userState.id));
-    const URL_PATH = `${config.BASE_PATH}/api/push-notification.messages`;
+    const URL_PATH = `${config.BASE_PATH}/api/notification.messages`;
     const body = {message: text, recipients: offlineRecipients, channel: props.channel.data, sender: props.userState};
     await axios.post(URL_PATH, body);
   }

@@ -10,7 +10,7 @@ import { BasicHeader } from '../components/Header';
 import Button, { TinyButton } from '../components/Button';
 import * as Atoms from '../atoms';
 import AppSettings from './AppSettings';
-
+import EmailNotificationSettings from './EmailNotificationSettings';
 
 
 export default function AccountSettings(props) {
@@ -50,6 +50,11 @@ export default function AccountSettings(props) {
       ) : null}
 
       <S.Section />
+
+      <S.SectionTitle>Email settings</S.SectionTitle>
+      <S.Section>
+        <EmailNotificationSettings />
+      </S.Section>
 
       <S.SectionTitle>Push notifications</S.SectionTitle>
       <S.Section>

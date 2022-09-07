@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { ActivityIndicator, Switch } from 'react-native';
-import DeviceInfo from 'react-native-device-info';
 import * as Sentry from '@sentry/react-native';
 import * as Notifications from 'expo-notifications';
 import * as R from 'ramda';
@@ -13,31 +12,21 @@ import * as f from '../utils/firebase';
 import * as H from '../utils/hooks';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
-import { BasicHeader } from '../components/Header';
+
 import confirmDeviceToken from '../utils/confirmDeviceToken';
 
-
-
-export default function AppSettings(props) {
+export default function AppSettings() {
   const [userState, setUserState] = Recoil.useRecoilState(Atoms.userState);
 
-  const [state, setState] = useState();
-  const [isLoading, setIsLoading] = useState(true);
+  const [state, setState] = React.useState();
+  const [isLoading, setIsLoading] = React.useState(true);
   const [ currentPermissions, setCurrentPermissions ] = React.useState();
   const [ error, setError ] = React.useState('');
   const appState = H.useAppState();
 
-  React.useEffect(() => {
-    getNotificationStatus();
-  }, [appState]);
-
-  React.useEffect(() => {
-    initialise();
-  }, []);
-
-  React.useEffect(() => {
-    saveState();
-  }, [state]);
+  React.useEffect(() => { getNotificationStatus(); }, [appState]);
+  React.useEffect(() => { initialise(); }, []);
+  React.useEffect(() => { saveState(); }, [state]);
 
   const isReceiveAll = state?.receiveAll;
 
