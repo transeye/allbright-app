@@ -1,11 +1,12 @@
 export default {
+
   'Personal Development': [
     'Resilience',
     'Purpose',
     'Creativity',
-    'Perspective'
+    'Perspective',
   ],
-  
+
   'Career Progression': [
     'Upskilling',
     'Networking',
@@ -14,38 +15,39 @@ export default {
     'Vision',
   ],
 
-  
   'Leadership': [
     'HERstory',
     'Brand You',
     'Working Environment',
-    'Development'
+    'Development',
   ],
-  
+
   'Entrepreneurship': [
     'Funding',
     'Branding',
     'Mindset',
     'Scaling',
     'Practical Skills',
-    'Getting Started'
+    'Getting Started',
   ],
-  
+
   'Wellbeing': [
     'Financial Wellbeing',
     'Mental Wellbeing',
     'Physical Wellbeing',
     'Work- Life Balance',
-    'Motherhood'
+    'Motherhood',
   ],
-  
+
   'Diversity, Equity & Inclusion': [
     'Conscious Inclusion',
     'Recruitment',
     'Culture',
-    'Allyship & Advocacy'
+    'Allyship & Advocacy',
   ],
-  
-  'Web3': []
 
-}
+  'Tech': [
+    'Web3',
+  ],
+
+};
