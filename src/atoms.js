@@ -66,7 +66,15 @@ export const bookmarks = Recoil.atom({
   })],
 });
 
-
+export const startedCourses = Recoil.atom({
+  key: 'startedCourses',
+  default: [],
+  effects_UNSTABLE: [ args => args.onSet(async newValue => {
+    if (!newValue) return await AsyncStorage.removeItem(c.STARTED_COURSES);
+    const txtValue = JSON.stringify(newValue);
+    await AsyncStorage.setItem(c.STARTED_COURSES, txtValue);
+  })],
+});
 
 export const onActivityWithId = R.memoizeWith(R.identity, id => Recoil.atom({
   key: `activity:${id}`,

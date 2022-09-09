@@ -5,13 +5,15 @@ import { StyleSheet } from 'react-native';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import analytics from '@react-native-firebase/analytics';
+import * as Sentry from '@sentry/react-native';
 
+import * as firebase from '../utils/firebase';
+import * as u from '../utils';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
 import * as theme from '../components/Theme';
-
 
 
 export default function CourseCard(props) {
@@ -75,12 +77,19 @@ export default function CourseCard(props) {
     });
 
     const hasAlreadyMark = marks?.find(elm => elm.sys.id === props.sys.id);
-    if (!hasAlreadyMark) return setMarks(marks?.concat(props));
-    const without = marks?.filter(elm => elm.sys.id !== props.sys.id);
-    setMarks(without);
+    const newMarks = hasAlreadyMark ? marks?.filter(elm => elm.sys.id !== props.sys.id) : marks?.concat(props);
+    setMarks(newMarks);
+    const savedCoursesIds = newMarks.map(course => course.sys.id);
+    const payload = u.clean({
+      savedCourses: savedCoursesIds,
+    });
+    try {
+      await firebase.patch('users', userState.id, payload);
+    } catch(err) {
+      Sentry.captureException(err);
+    }    
   }
 }
-
 
 
 const SS = StyleSheet.create({

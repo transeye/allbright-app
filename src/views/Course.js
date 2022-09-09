@@ -46,6 +46,7 @@ export default function Course(props) {
   const videoRef = React.useRef(null);
   const nav = Nav.useNavigation();
   const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
+  const [ startedCourses, setStartedCourses ] = Recoil.useRecoilState(A.startedCourses);
   const [ course, setCourse ] = React.useState(params.sys?.id ? params : undefined);
   const [ rawData, setRawData ] = React.useState();
   const [ info, setInfo ] = React.useState(params);
@@ -53,13 +54,15 @@ export default function Course(props) {
   const [ videoUrl, setVideoUrl ] = React.useState();
   React.useEffect(() => { onGetCourse(); }, [params.courseSlug]);
   React.useEffect(() => { getGetInfo(); }, [course?.sys?.id]);
-  React.useEffect(() => { getVideoRaw(); }, [currLesson]);
-  React.useEffect(() => { setAudio() }, []);
+  React.useEffect(() => { getVideoRaw(); updateStartedCourses(currLesson); }, [currLesson]);
+  React.useEffect(() => { setAudio(); }, []);
   const title = currLesson?.activityTitle ?? info?.activityTitle;
   const maxLetter = DeviceInfo.hasNotch() ? 30 : 25;
   const worksheet = rawData?.lesson?.courseWorksheet?.url;
   const lessonTxt = currLesson?.activityIntroduction?.json?.content?.map(onOnlyText)?.join('\n\n')?.trim();
 
+  const thisCourse = startedCourses?.filter(course => course.id === params.sys.id)[0];
+  const myCompletedLessons = thisCourse?.completedLessons;
 
   return (
     <S.Container>
@@ -193,21 +196,67 @@ export default function Course(props) {
 
   function getActivity(elm) {
 
+    const isCompleted = myCompletedLessons?.some(lesson => lesson === elm.sys.id);
+    const isCurrent = currLesson.sys.id === elm.sys.id;
+
     const subProps = {
       key: elm.sys.id,
       onPress: () => setCurrLesson(elm),
+      isCurrent,
     };
 
     return (
       <S.Activity {...subProps}>
-        <I.Play />
+        {isCompleted ? <I.Tick /> : <I.Play />}
         <U.Space width={5} />
-        <T.CMB>{elm.activityTitle}</T.CMB>
+        <T.CMB style={isCompleted && {opacity: 0.6}}>{elm.activityTitle}</T.CMB>
         <T.CM style={{marginLeft: 'auto'}}>
           {dayjs.duration(elm.runtime, 'seconds').format('mm:ss')}
         </T.CM>
       </S.Activity>
     );
+  }
+  
+
+  async function updateStartedCourses(elm) {
+
+    let startedCoursesUpdate = [];
+    startedCourses.forEach(e => {
+      if (e.id !== params.sys.id) startedCoursesUpdate.push(e);
+    });
+    const currentLessonId = elm.sys.id;
+    const currentCourse = startedCourses.find(e => e.id === params?.sys.id);
+    const hasCourse = !!currentCourse;
+    const hasLesson = currentCourse?.completedLessons.includes(currentLessonId);
+    
+    if (hasLesson) return setCurrLesson(elm);
+
+    if (!hasCourse) {
+      startedCoursesUpdate.push({id: params.sys.id, completedLessons : [currentLessonId]});
+      const payload = utils.clean({
+        courses: startedCoursesUpdate,
+      });
+      try {
+        await f.patch('users', userState.id, payload);
+      } catch(err) {
+        Sentry.captureException(err);
+      }
+      setStartedCourses(startedCoursesUpdate);
+    }
+
+    if (hasCourse && !hasLesson) {
+      const updatedLessons = currentCourse?.completedLessons.concat([currentLessonId]);
+      startedCoursesUpdate.push({id : currentCourse.id, completedLessons : updatedLessons});
+      const payload = utils.clean({
+        courses: startedCoursesUpdate,
+      });
+      try {
+        await f.patch('users', userState.id, payload);
+      } catch(err) {
+        Sentry.captureException(err);
+      }
+      setStartedCourses(startedCoursesUpdate);
+    }
   }
 }
 
@@ -223,7 +272,6 @@ const setAudio = async () => {
 }
 
 const Top = createMaterialTopTabNavigator();
-
 
 
 export function SubTabCourse(props) {
@@ -376,6 +424,9 @@ S.Activity = styled.TouchableOpacity`
   flex-direction: row;
   align-items: center;
   padding: 10px;
+  ${p => p.isCurrent && `
+    background: ${p.theme.colours.pillTeal};
+  `}
 `;
 
 S.VideoContainer = styled.View`

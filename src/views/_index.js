@@ -349,8 +349,8 @@ export function Academy() {
   return (
     <Top.Navigator {...getSubProps()}>
       <Top.Screen name="All Courses" component={Courses} />
-      <Top.Screen name="My Courses"  component={MyCourses} />
       <Top.Screen name="Collections" component={Collections} />
+      <Top.Screen name="My Learning"  component={MyCourses} />
     </Top.Navigator>
   );
 
@@ -359,8 +359,8 @@ export function Academy() {
 
     const TABS = [
       'All Courses',
-      'My Courses',
       'Collections',
+      'My Learning',
     ];
 
     return {
@@ -439,7 +439,7 @@ export const linkingConfig = {
             'All Courses': {
               path: 'academy/*',
             },
-            'My Courses': {
+            'My Learning': {
               path: 'academy/saved',
             },
           },
