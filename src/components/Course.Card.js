@@ -21,7 +21,7 @@ export default function CourseCard(props) {
   const userState = Recoil.useRecoilValue(A.userState);
   const [ marks, setMarks ] = Recoil.useRecoilState(A.bookmarks);
   const isMarked = marks?.find(elm => elm.sys.id === props.sys.id);
-  const currTag = (props?.courseTags || [])[0];
+  const currTag = (props?.contentfulMetadata?.tags || [])[0];
   const showLock = !userState.isPaid && !props.isFree;
 
   return (

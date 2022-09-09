@@ -104,7 +104,8 @@ export default function Courses(props) {
     }
     try {
       const {data} = await API.post('content?courses=true', {noAuth: true});
-      setCourses(data);
+      const taggedData = data.map(getContentTags);
+      setCourses(taggedData);
       setIsLoading(false);
 
       const writeCache = JSON.stringify(data);
@@ -112,6 +113,13 @@ export default function Courses(props) {
     } catch (err) {
       Sentry.captureException(err);
     }
+  }
+
+  function getContentTags(lesson) {
+    let newLesson = lesson;
+    const lessonTags = lesson.contentfulMetadata.tags.map(tag => tag.name.split(': ')[1]);
+    lesson.contentfulMetadata.tags = lessonTags;
+    return newLesson;
   }
 
   function getCourse(elm) {
@@ -125,7 +133,7 @@ export default function Courses(props) {
     if (!courses) return;
     let unsearchedCourses = courses;
     if (showAccessCourses) unsearchedCourses = unsearchedCourses.filter(lesson => lesson.isFree);
-    if (selectedTags.length > 0 ) unsearchedCourses = unsearchedCourses.filter(lesson => lesson.courseTags?.some(tag => selectedTags.includes(tag)));
+    if (selectedTags.length > 0 ) unsearchedCourses = unsearchedCourses.filter(lesson => lesson.contentfulMetadata?.tags.some(tag => selectedTags.includes(tag)));
     if (!searchText || searchText.length < 3) setFilteredCourses(unsearchedCourses);
     else {
       setIsLoading(true);
