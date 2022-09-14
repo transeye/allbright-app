@@ -1,18 +1,15 @@
 import React from 'react';
 import styled from 'styled-components/native';
-import RN, { RefreshControl } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { RefreshControl } from 'react-native';
 
-import * as c from '../constants';
 import * as f from '../utils/firebase';
-import * as T from '../components/Typography';
 import EventCard from '../components/Event.Card';
 
 
 
-export default function OnDemand(props) {
+export default function OnDemand() {
 
-  const [ isRefresh, setIsRefresh ] = React.useState(false);
+  const [ isRefresh ] = React.useState(false);
   const [ events, setEvents ] = React.useState();
   React.useEffect(() => { onGetEvents(); }, []);
 
@@ -48,7 +45,7 @@ export default function OnDemand(props) {
 
 const S = {};
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
+S.ScrollView = styled.ScrollView.attrs(() => ({
   showsVerticalScrollIndicator: false,
 }))`
   padding-top: 10px;

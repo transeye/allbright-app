@@ -44,7 +44,7 @@ export default function Courses(props) {
     list: CONTENT_TAGS,
     value: selectedTags,
     onSelect: setSelectedTags,
-  }
+  };
 
   return (
     <S.Container>
@@ -83,7 +83,7 @@ export default function Courses(props) {
     const onMore = () => setCurrOff(prev => (prev + 5));
 
     if (shownLessons?.length === 0) return <S.NoMatches>Unfortunately, there are no courses matching your search! Please update your search criteria and try again.</S.NoMatches>;
-    
+
     return (
       <React.Fragment>
         {currPage?.map(getCourse)}
@@ -94,25 +94,26 @@ export default function Courses(props) {
 
 
   async function onGetCourses() {
-
-    setIsLoading(true)
+    setIsLoading(true);
     const maybeCache = await AsyncStorage.getItem(c.CACHE_COURSES);
-    if (maybeCache && Array.isArray(JSON.parse(maybeCache))) { 
-      setCourses(JSON.parse(maybeCache)); 
-      setIsLoading(false); 
-      setSelectedTags([])
+
+    if (maybeCache && Array.isArray(JSON.parse(maybeCache))) {
+      setCourses(JSON.parse(maybeCache));
+      setSelectedTags([]);
     }
+
     try {
       const {data} = await API.post('content?courses=true', {noAuth: true});
       const taggedData = data.map(getContentTags);
       setCourses(taggedData);
-      setIsLoading(false);
 
       const writeCache = JSON.stringify(data);
       await AsyncStorage.setItem(c.CACHE_COURSES, writeCache);
     } catch (err) {
       Sentry.captureException(err);
     }
+
+    setIsLoading(false);
   }
 
   function getContentTags(lesson) {

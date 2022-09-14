@@ -14,8 +14,6 @@ import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import advancedFormat from 'dayjs/plugin/advancedFormat';
-import { StreamChat } from 'stream-chat';
-import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
@@ -226,7 +224,7 @@ export default function Event(props) {
     const isStarted = now > Number(event.startTime);
     const isFinished = now > Number(event.endTime);
     const inProgress = isStarted && !isFinished;
-    const countdownStr = `Event live in: ${dayjs.unix(event.startTime).toNow()}`;
+    const countdownStr = !isFinished ? `Event live in: ${dayjs.unix(event.startTime).toNow()}` : '';
     const amAttendee = userState?.events?.includes(event.id);
     const forTotal = (total, attendee) => total + 1 + (+attendee.guests || 0);
     const totalAttendees = event.attendees?.reduce(forTotal, 0);
@@ -325,8 +323,8 @@ export default function Event(props) {
       body: JSON.stringify(ids),
     })).json();
 
-    const users = usersRaw?.filter(e => e)?.map(toScoreProfile)?.sort(byRank);
-    setUsers(users);
+    const usersNew = usersRaw?.filter(e => e)?.map(toScoreProfile)?.sort(byRank);
+    setUsers(usersNew);
   }
 
 
