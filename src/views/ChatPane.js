@@ -46,12 +46,17 @@ export default function ChatPane(props) {
 
   const chosenProps = props.route.params;
   const userState = Recoil.useRecoilValue(Atoms.userState);
-  const { channel, messages, isTyping, onlineStatus } = H.useWatchChannel(props.route.params);
+  const { channel, messages, isTyping, onlineStatus, onRefresh } = H.useWatchChannel(props.route.params);
+  const appState = H.useAppState();
   const others = chosenProps.members.filter(e => e.id !== userState.id);
   const withDivider = React.useMemo(decorateMessages, [messages]);
   const [ channelInfo, setChannelInfo ] = React.useState(channel);
   const isOwner = channelInfo?.state?.membership?.role === 'owner';
+
   React.useEffect(() => setChannelInfo(channel), [channel]);
+  React.useEffect(() => {
+    if (appState === 'active' && channelInfo?.disconnected) onRefresh();
+  }, [appState]);
 
   return (
     <S.BlurWrapper>
@@ -66,16 +71,18 @@ export default function ChatPane(props) {
           <ChannelInfo/>
         </S.InfoContainerTouchable>
       </S.HeaderContainer>
-      <S.AvoidingContainer>
-        <FlatList
-          data={withDivider}
-          renderItem={getMessageItem}
-          keyExtractor={e => e.id ?? e.time}
-          contentContainerStyle={{paddingHorizontal: 15}}
-          inverted={true}
-        />
-        <ChatInput channel={channelInfo} others={others} userState={userState} />
-      </S.AvoidingContainer>
+      { !channelInfo || !!channelInfo?.disconnected ? <S.ActivityIndicator /> :
+        <S.AvoidingContainer>
+          <FlatList
+            data={withDivider}
+            renderItem={getMessageItem}
+            keyExtractor={e => e.id ?? e.time}
+            contentContainerStyle={{paddingHorizontal: 15}}
+            inverted={true}
+          />
+          <ChatInput channel={channelInfo} others={others} userState={userState} />
+        </S.AvoidingContainer>
+      }
     </S.BlurWrapper>
   );
 
@@ -118,12 +125,12 @@ export default function ChatPane(props) {
   function decorateMessages() {
 
     if (!messages) { return; }
-    const reversedList = [...messages].reverse()
+    const reversedList = [...messages].reverse();
     return reversedList.map(addFollowUp).reduce(byTimeDivider, []);
 
 
     function addFollowUp(elm, index) {
-        return { ...elm, isFollowUp: reversedList[index + 1]?.user?.id === elm?.user?.id }
+        return { ...elm, isFollowUp: reversedList[index + 1]?.user?.id === elm?.user?.id };
     }
 
     function byTimeDivider(acc, elm, idx, self) {
@@ -241,6 +248,10 @@ S.BlurWrapper = styled(BlurView).attrs(p => ({
   intensity: p.theme.isDark ? 70 : 50,
 }))`
   flex: 1;
+`;
+
+S.ActivityIndicator = styled.ActivityIndicator`
+  margin-top: 25px;
 `;
 
 S.AvoidingContainer = styled.KeyboardAvoidingView.attrs(() => ({

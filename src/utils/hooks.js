@@ -123,6 +123,7 @@ export function useWatchChannel(opts) {
   const [ onlineStatus, setOnlineStatus ] = React.useState();
   const [ messages, setMessages ] = React.useState(opts?.messages?.map(toChatPaneFormat) ?? []);
   const [ channel, setChannel ] = React.useState();
+
   React.useEffect(() => { onInitChannel(); }, []);
   React.useEffect(onAttach, [channel]);
 
@@ -132,6 +133,7 @@ export function useWatchChannel(opts) {
     onlineStatus,
     channel,
     messages,
+    onRefresh: onInitChannel,
   };
 
 
