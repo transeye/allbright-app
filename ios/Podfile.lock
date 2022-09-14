@@ -444,7 +444,7 @@ PODS:
     - React-Core
   - RNCMaskedView (0.1.10):
     - React
-  - RNDeviceInfo (8.0.6):
+  - RNDeviceInfo (10.1.2):
     - React-Core
   - RNFastImage (8.3.4):
     - React-Core
@@ -828,7 +828,7 @@ SPEC CHECKSUMS:
   ReactCommon: 73d79c7039f473b76db6ff7c6b159c478acbbb3b
   RNCAsyncStorage: fe58eec522885718d6b297b7b658bf87d7ca557b
   RNCMaskedView: 5a8ec07677aa885546a0d98da336457e2bea557f
-  RNDeviceInfo: a91ad51aaf8dc7079f56614045cf6f0a923237bb
+  RNDeviceInfo: 4a2d995e05823cf364e8791bfa450d8f2f461c42
   RNFastImage: d4870d58f5936111c56218dbd7fcfc18e65b58ff
   RNFBAnalytics: f7216b73a72ba21fab0778e86c8257024f89cb3a
   RNFBApp: dda844e7084b590eb3d9bec1b2115cabbe4bc40e
