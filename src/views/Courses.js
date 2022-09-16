@@ -118,7 +118,7 @@ export default function Courses(props) {
 
   function getContentTags(lesson) {
     let newLesson = lesson;
-    const lessonTags = lesson.contentfulMetadata.tags.map(tag => tag.name.split(': ')[1]);
+    const lessonTags = lesson.contentfulMetadata.tags.map(tag => tag.name.split(': ')?.[1]);
     lesson.contentfulMetadata.tags = lessonTags;
     return newLesson;
   }
