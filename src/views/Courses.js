@@ -165,7 +165,7 @@ S.Container = styled.View`
   flex: 1;
 `;
 
-S.ScrollView = styled.ScrollView.attrs(p => ({
+S.ScrollView = styled.ScrollView.attrs(() => ({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: [{
     paddingTop: 10,
