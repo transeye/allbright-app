@@ -741,7 +741,7 @@
 				INFOPLIST_FILE = TestyTest/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.1;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 11.2.3;
+				MARKETING_VERSION = 11.2.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -770,7 +770,7 @@
 				INFOPLIST_FILE = TestyTest/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.1;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 11.2.3;
+				MARKETING_VERSION = 11.2.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
