@@ -30,7 +30,7 @@ export default function CourseCard(props) {
     <S.Container onPress={onPress}>
       <S.TagContainer>
         <T.C color={'rgb(228, 230, 235)'}>
-          {currTag}
+          {currTag?.name ?? currTag}
         </T.C>
       </S.TagContainer>
       <S.VideoContainer>

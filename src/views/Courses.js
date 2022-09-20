@@ -67,7 +67,7 @@ export default function Courses(props) {
             <T.C>Only show courses available with my membership</T.C>
           </S.TickBoxWrapper>
         }
-        {getInnerContent()}
+        { isLoading ? <S.ActivityIndicator /> : getInnerContent() }
       </S.ScrollView>
     </S.Container>
   );
@@ -76,7 +76,6 @@ export default function Courses(props) {
   function getInnerContent() {
 
     const currWin = [0, currOff];
-    if (isLoading) return <S.ActivityIndicator />;
     const hasLimitedAccess = showAccessCourses && !userState.isPaid;
     const shownLessons = hasLimitedAccess ? filteredCourses.filter(e => e.isFree) : filteredCourses;
     const currPage = shownLessons?.slice(...currWin);
