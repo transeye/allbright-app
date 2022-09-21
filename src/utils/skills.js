@@ -9,6 +9,7 @@ module.exports = {
     'Financial Management & Planning',
     'Financial Modelling',
     'Financial Systems',
+    'Philanthropy',
     'Profit and Loss',
     'Tax Filing, Planning, Reporting',
     'Risk Analysis & Management',
@@ -78,6 +79,7 @@ module.exports = {
   ],
   hospitality: [
     'Events Planning & Management',
+    'Volunteering',
   ],
   wellness: [
     'Work Life Balance',
