@@ -197,6 +197,7 @@ S.ScrollView = styled.ScrollView.attrs(p => ({
 
 S.SearchContainer = styled.View`
   position: relative;
+  padding-top: 10px;
   padding-bottom: 10px;
 `;
 
@@ -219,7 +220,7 @@ S.TickBox = styled.TouchableOpacity`
 S.SearchInput = styled.TextInput.attrs(p => ({
   selectionColor: p.theme.txt.primo,
   autoCorrect: false,
-  placeholder: 'Search Events...',
+  placeholder: 'Search events...',
 }))`
   height: 40px;
   margin-top: 10px;

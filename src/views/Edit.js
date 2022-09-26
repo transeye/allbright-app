@@ -280,18 +280,18 @@ const SS = StyleSheet.create({
 const S = {};
 
 S.Container = styled.ScrollView`
-  padding: 16px;
 `;
 
 S.SearchContainer = styled.View`
   position: relative;
+  padding-top: 10px;
   padding-bottom: 10px;
 `;
 
 S.SearchInput = styled.TextInput.attrs(p => ({
   selectionColor: p.theme.txt.primo,
   autoCorrect: false,
-  placeholder: 'Search Articles...',
+  placeholder: 'Search articles...',
 }))`
   height: 40px;
   margin-top: 10px;

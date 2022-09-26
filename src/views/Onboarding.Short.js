@@ -21,6 +21,7 @@ import * as c from '../constants';
 import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
+import * as theme from '../components/Theme';
 import * as T from '../components/Typography';
 import Button from '../components/Button';
 import * as Imgs from '../assets/example/_index.js';
@@ -290,11 +291,11 @@ export function ContentTags(props) {
 
     const isSelect = currContentTags.includes(elm);
     const subProps = { key: elm, onPress, isSelect };
-    const color = isSelect ? 'rgb(255, 255, 255)' : '';
+    const color = isSelect ? theme.colours.charcoal : '';
 
     return (
       <S.ContentTagOption {...subProps}>
-        <T.CMX>
+      <T.CMX color={color}>
           {elm}
         </T.CMX>
       </S.ContentTagOption>

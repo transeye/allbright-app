@@ -354,6 +354,7 @@ S.Scroll = styled.ScrollView.attrs(p => ({
 
 S.SearchContainer = styled.View`
   position: relative;
+  padding-top: 10px;
 `;
 
 S.SearchInput = styled.TextInput.attrs(p => ({

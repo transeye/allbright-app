@@ -182,7 +182,7 @@ S.SearchContainer = styled.View`
 S.SearchInput = styled.TextInput.attrs(p => ({
   selectionColor: p.theme.txt.primo,
   autoCorrect: false,
-  placeholder: 'Search Courses...',
+  placeholder: 'Search courses...',
 }))`
   height: 40px;
   margin-top: 10px;
