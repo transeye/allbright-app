@@ -3,8 +3,6 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import RN, { StyleSheet, Dimensions, ActivityIndicator, ActionSheetIOS } from 'react-native';
 import * as Notifications from 'expo-notifications';
-import updateLocalePlugin from 'dayjs/plugin/updateLocale';
-import relativeTimePlugin from 'dayjs/plugin/relativeTime';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
@@ -14,6 +12,8 @@ import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
 import timezone from 'dayjs/plugin/timezone';
 import advancedFormat from 'dayjs/plugin/advancedFormat';
+import updateLocalePlugin from 'dayjs/plugin/updateLocale';
+import relativeTimePlugin from 'dayjs/plugin/relativeTime';
 import analytics from '@react-native-firebase/analytics';
 
 import config from '../../config';
@@ -48,19 +48,22 @@ dayjs.extend(relativeTimePlugin);
  *  - https://day.js.org/docs/en/customization/relative-time
  */
 const relativeTime = {
+  future: 'in %s',
   past: '%s',
   s:    '%ds',
   m:    '%dM',
   mm:   '0H %dM',
   h:    '1H %dM',
-  hh:   '%d HOURS',
-  d:    '1 DAY',
-  dd:   '%d DAYS',
-  M:    '%d DAYS',
+  hh:   '%d hours',
+  d:    '1 day',
+  dd:   '%d days',
+  w:    '%d week',
+  ww:   '%d weeks',
+  M:    '%d days',
   MM:   '%dm',
+  y:    'a year',
+  yy:   '%d years',
 };
-
-
 
 const NOTCH = DeviceInfo.hasNotch();
 const IMAGE_HEIGHT = NOTCH ? 210 : 170;
@@ -224,7 +227,6 @@ export default function Event(props) {
     const isStarted = now > Number(event.startTime);
     const isFinished = now > Number(event.endTime);
     const inProgress = isStarted && !isFinished;
-    const countdownStr = !isFinished ? `Event live in: ${dayjs.unix(event.startTime).toNow()}` : '';
     const amAttendee = userState?.events?.includes(event.id);
     const forTotal = (total, attendee) => total + 1 + (+attendee.guests || 0);
     const totalAttendees = event.attendees?.reduce(forTotal, 0);
@@ -233,6 +235,7 @@ export default function Event(props) {
     if (amAttendee && inProgress) {return <Button name="Event live: join now" isSecondary onPress={onLaunchEvent} />;}
 
     if (amAttendee && !isStarted) {
+      const countdownStr = !isFinished ? `Event live in: ${dayjs.unix(event.startTime).toNow()}` : '';
 
       return (
         <React.Fragment>
@@ -273,6 +276,7 @@ export default function Event(props) {
     if (isFull) {return <Button name="Event full" isSecondary onPress={() => {}} />;}
 
     if (isCostAndNeedsPayment) {
+      const countdownStr = !isFinished ? `Event live in: ${dayjs.unix(event.startTime).toNow()}` : '';
 
       return <Button name={amAttendee ? countdownStr : 'Buy tickets on web'} onPress={onLaunchWebEvent} />;
     }
