@@ -71,30 +71,30 @@ export default function Subscribe(props) {
     <S.Container>
       <S.BasicHeader {...props} name={'Subscribe'} />
       <S.InnerContainer>
-        <T.H2 style={{textAlign: 'center'}}>
+        <T.H3 style={{textAlign: 'center'}}>
           Join AllBright Digital today
-        </T.H2>
+        </T.H3>
         {COPY_TEXT.map(getCopyLine)}
         <S.RowOptions>
           <S.HighValue onPress={() => setCurrSel('HIGH')} isSel={currSel === 'HIGH'}>
             <S.HighValueTitle isSel={currSel === 'HIGH'}>
-              <T.C color={currSel === 'HIGH' ? '#FFF' : '#414143'}>Best Value</T.C>
+              <T.CM colour={currSel === 'HIGH' ? '#FFF' : '#414143'}>Best Value</T.CM>
             </S.HighValueTitle>
             <S.HighValueInner>
-              <T.C>12 months</T.C>
+              <T.CM>12 months</T.CM>
               <U.Space height={5} />
-              <T.H2>{PRICE.H.a}</T.H2>
+              <T.H3>{PRICE.H.a}</T.H3>
               <U.Space height={5} />
-              <T.C>{PRICE.H.b}</T.C>
+              <T.CM>{PRICE.H.b}</T.CM>
             </S.HighValueInner>
           </S.HighValue>
           <U.Space width={10} />
           <S.LowValue onPress={() => setCurrSel('LOW')} isSel={currSel === 'LOW'}>
-            <T.C>3 months</T.C>
+            <T.CM>3 months</T.CM>
             <U.Space height={5} />
-            <T.H2>{PRICE.L.a}</T.H2>
+            <T.H3>{PRICE.L.a}</T.H3>
             <U.Space height={5} />
-            <T.C>{PRICE.L.b}</T.C>
+            <T.CM>{PRICE.L.b}</T.CM>
           </S.LowValue>
         </S.RowOptions>
         <T.CS onPress={onTerms} style={{textAlign: 'center'}}>

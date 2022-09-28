@@ -124,7 +124,7 @@ export function SectionPending(props) {
   return (
     <React.Fragment>
       <SC.RowContainer>
-        <T.H4>{ fromMe ? `Sent connections (${total})` : `Received connections (${total})`}</T.H4>
+        <T.H5>{ fromMe ? `Sent connections (${total})` : `Received connections (${total})`}</T.H5>
         <TinyButton onPress={onSeeAll}>
           See all
         </TinyButton>
@@ -199,7 +199,7 @@ export function SectionAccept(props) {
   return (
     <React.Fragment>
       <SC.RowContainer>
-        <T.H4>My connections ({total})</T.H4>
+        <T.H5>My connections ({total})</T.H5>
         <TinyButton onPress={onSeeAll}>
           See all
         </TinyButton>
@@ -249,13 +249,13 @@ export function SectionAccept(props) {
           {...elm.user}
         />
         <U.Space height={10} />
-        <T.H4 style={SS.center}>
+        <T.H5 style={SS.center}>
           {elm.user?.displayName}
-        </T.H4>
+        </T.H5>
         <U.Space height={10} />
-        <T.C style={SS.center} opacity={0.7}>
+        <T.CM style={SS.center} opacity={0.7}>
           {elm.user?.jobIndustry}
-        </T.C>
+        </T.CM>
         <U.Space height={15} />
         <SA.ConnectButton id={elm.user?.id} />
       </SA.Container>
@@ -275,7 +275,7 @@ export function SectionRecommended(props) {
   return (
     <React.Fragment>
       <SC.RowContainer>
-          <T.H4>Recommended connections ({users.length})</T.H4>
+          <T.H5>Recommended connections ({users.length})</T.H5>
         <TinyButton onPress={onSeeMore}>
             See More
         </TinyButton>
@@ -315,13 +315,13 @@ export function SectionRecommended(props) {
           {...elm.user}
         />
         <U.Space height={10} />
-        <T.H4 style={SS.center}>
+        <T.H5 style={SS.center}>
           {elm.user?.displayName}
-        </T.H4>
+        </T.H5>
         <U.Space height={10} />
-        <T.C style={SS.center} opacity={0.7}>
+        <T.CM style={SS.center} opacity={0.7}>
           {elm.user?.jobIndustry}
-        </T.C>
+        </T.CM>
         <U.Space height={15} />
         <SA.ConnectButton id={elm.user?.id} />
       </SA.Container>

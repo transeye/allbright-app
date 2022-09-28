@@ -53,9 +53,9 @@ export default function Header(props) {
 
   function getCurrentName() {
 
-    if (myTabName === 'Connect') { return <T.H2>Connect</T.H2>; }
-    if (myTabName === 'Academy') { return <T.H2>Academy</T.H2>; }
-    if (myTabName === 'Events') { return <T.H2>Events</T.H2>; }
+    if (myTabName === 'Connect') { return <T.H3>Connect</T.H3>; }
+    if (myTabName === 'Academy') { return <T.H3>Academy</T.H3>; }
+    if (myTabName === 'Events') { return <T.H3>Events</T.H3>; }
     if (myTabName === 'Edit') { return <I.EditLogo />; }
     return <I.Logo width={136} />;
   }
@@ -82,9 +82,9 @@ export function BasicHeader(props) {
             <I.ShortArrow />
           </S.BackWrapper>
         </S.Absolute>
-        <T.H3>
+        <T.H4>
           {name}
-        </T.H3>
+        </T.H4>
         {props.children}
       </S.BasicContainer>
     </S.Container>

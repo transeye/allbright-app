@@ -22,7 +22,7 @@ export default function Mentorship(props) {
     <S.Container>
       <FastImage style={SS.img} source={Imgs.EH} />
       <S.PaddingContainer>
-        <T.CL>
+        <T.CL opacity={0.5}>
           Mentor Matching is one of the most impactful ways to
           build critical leadership qualities. Take the next step in
           your career and start shaping your future.

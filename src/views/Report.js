@@ -65,10 +65,10 @@ export default function Report(props) {
       <BasicHeader name={'Report'} />
       <S.AvoidingContainer>
         <S.ScrollView>
-          <T.H3>
+          <T.H4>
             Thank you for keeping the
             AllBright community safe
-          </T.H3>
+          </T.H4>
           <U.Space height={20} />
           <S.OptionContainer>
             {OPTS.map(getOption)}

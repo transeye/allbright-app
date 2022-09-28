@@ -69,7 +69,7 @@ export default function Collections(props) {
       <S.Collection {...subProps}>
         <FastImage style={SS.img} source={{uri: elm.courseCardImage?.url}} />
         <S.InfoContainer>
-          <T.H3>{elm.courseName}</T.H3>
+          <T.H4>{elm.courseName}</T.H4>
           <U.Space height={5} />
           <T.CS opacity={0.7}>
             {elm.coursesCollection.total} courses

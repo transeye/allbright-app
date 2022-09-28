@@ -81,9 +81,9 @@ export default function ToDoCheckList() {
                 <I.Cross fill={theme.colours.charcoal} />
               </S.CloseWrapper>
               <U.Space height={NOTCH ? 60 : 30} />
-              <T.H1B color={'white'}>
+              <T.H2 colour={'white'}>
                 To do list:
-              </T.H1B>
+              </T.H2>
               <U.Space height={NOTCH ? 20 : 10} />
               {SECTIONS.map(getSection)}
             </S.InnerContainer>
@@ -92,10 +92,10 @@ export default function ToDoCheckList() {
       )}
       {isNotComplete && (
         <S.Container onPress={() => setIsOpen(true)}>
-          <T.H4 color={'white'}>
+          <T.H5 colour={'white'}>
             Your AllBright to do list
-          </T.H4>
-          <T.CS color={'white'}>
+          </T.H5>
+          <T.CS colour={'white'}>
             {dones.length}/4 Complete
           </T.CS>
         </S.Container>
@@ -111,11 +111,11 @@ export default function ToDoCheckList() {
     return (
       <S.SectionContainer key={idx} onPress={onPressType(elm.tick)}>
         <U.Column>
-          <T.H4 color={'white'}>{elm.title}</T.H4>
-          {elm.sub && <T.CL color={'white'} opacity={0.9}>{elm.sub}</T.CL>}
+          <T.H5 colour={'white'}>{elm.title}</T.H5>
+          {elm.sub && <T.CL colour={'white'} opacity={0.9}>{elm.sub}</T.CL>}
         </U.Column>
         <S.TickWrapper isDone={isDone}>
-          {isDone && <I.Tick color={theme.colours.turquoise} />}
+          {isDone && <I.Tick colour={theme.colours.turquoise} />}
         </S.TickWrapper>
       </S.SectionContainer>
     );

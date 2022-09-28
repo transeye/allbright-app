@@ -38,7 +38,7 @@ export default function SisterMatching(props) {
   return (
     <S.ScrollView>
       <S.InnerContainer>
-        <T.CL>
+        <T.CL opacity={0.5}>
           Your new business partner, mentor or industry ally could be
           here. Make sure your profile is up to date so we can match
           you with members of our global sisterhood.
@@ -53,28 +53,28 @@ export default function SisterMatching(props) {
         <S.Line height={2} />
       </S.InnerContainer>
       <S.SubHeaderContainer>
-        <T.H4>Members near you</T.H4>
+        <T.H5>Members near you</T.H5>
         <T.CM opacity={0.7}>Members around your area</T.CM>
       </S.SubHeaderContainer>
       <S.SideScroll>
         {sisters?.slice(0, 10).map(getSister)}
       </S.SideScroll>
       <S.SubHeaderContainer>
-        <T.H4>Develop my business toolkit</T.H4>
+        <T.H5>Develop my business toolkit</T.H5>
         <T.CM opacity={0.7}>Members that share this goal with you</T.CM>
       </S.SubHeaderContainer>
       <S.SideScroll>
         {sisters?.slice(10, 20).map(getSister)}
       </S.SideScroll>
       <S.SubHeaderContainer>
-        <T.H4>Explore opportunities to pivot</T.H4>
+        <T.H5>Explore opportunities to pivot</T.H5>
         <T.CM opacity={0.7}>Members that share this goal with you</T.CM>
       </S.SubHeaderContainer>
       <S.SideScroll>
         {sisters?.slice(20, 30).map(getSister)}
       </S.SideScroll>
       <S.BottomContainer>
-        <T.H4>Looking for more suggestions?</T.H4>
+        <T.H5>Looking for more suggestions?</T.H5>
         <T.CM opacity={0.7} textAlign={'center'}>
           Try adding your job industry or you job
           title to your profile.

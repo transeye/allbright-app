@@ -72,14 +72,14 @@ export default function MembershipCancel(props) {
       <S.Container>
         <BasicHeader name={'Cancel Membership'} />
         <S.InnerContainer onPress={Keyboard.dismiss} activeOpacity={1}>
-          <T.B1>Club Member</T.B1>
+          <T.H4>Club Member</T.H4>
           <U.Space height={10} />
           <T.CM>
             Looks like you have a Club Membership, in order
             to cancel get in touch with our club team at:
           </T.CM>
           <U.Space height={20} />
-          <T.CMB>membership@allbright.co</T.CMB>
+          <T.CM weight={'bold'}>membership@allbright.co</T.CM>
         </S.InnerContainer>
       </S.Container>
     );

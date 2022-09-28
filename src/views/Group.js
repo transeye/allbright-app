@@ -41,7 +41,7 @@ export default function Group(props) {
       <S.ScrollView refreshControl={<RefreshControl refreshing={isLoading} onRefresh={onRefresh} />}>
         <S.InnerInfo>
           <S.Image source={{uri: group?.imageSrc ?? group?.headerImageUrl}} />
-          <T.H3>{group?.name}</T.H3>
+          <T.H4>{group?.name}</T.H4>
           <U.Space height={10} />
           <T.CM>{group?.description}</T.CM>
           <U.Space height={20} />
@@ -104,7 +104,7 @@ export default function Group(props) {
           />
           <U.Space width={10} />
           <Button onPress={onViewMembers} style={{flex: 1}}>
-            <T.C color={'white'}>View members</T.C>
+            <T.CM colour={'white'}>View members</T.CM>
             <U.Space width={5} />
             <I.Connect color={'white'} />
           </Button>

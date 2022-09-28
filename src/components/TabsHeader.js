@@ -25,7 +25,7 @@ export default function TabsHeader(props) {
     return (
       <S.InnerContainer {...subProps}>
         <S.InnerWrapper isActive={isActive}>
-          {isActive ? <T.H4>{elm}</T.H4> : <T.CL>{elm}</T.CL>}
+          {isActive ? <T.H5>{elm}</T.H5> : <T.CL opacity={0.5}>{elm}</T.CL>}
           {isActive && <S.Line />}
         </S.InnerWrapper>
       </S.InnerContainer>

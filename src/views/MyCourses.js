@@ -57,7 +57,7 @@ export default function MyCourses() {
     return (
       <>
         <S.SectionTitle>
-          <T.H2>{props.title}</T.H2>
+          <T.H3>{props.title}</T.H3>
         </S.SectionTitle>
         <U.Space height={5} />
         {props.hasLessons ? 

@@ -24,7 +24,7 @@ export default function RadioInput(props) {
           isSelected={props.selectedOption === elm.name}
         >
           <S.Text centre={centreText}>
-            <T.H3 weight={'normal'}>{elm.title}</T.H3>
+            <T.H4 weight={'normal'}>{elm.title}</T.H4>
           </S.Text>
           {elm.subHeading ? 
           <><Space height={20} />

@@ -12,15 +12,15 @@ export default function CurrentStory() {
   return (
     <S.Container>
       <Button>
-        <T.C>HELLO</T.C>
+        <T.CM>HELLO</T.CM>
       </Button>
       <U.Space height={20} />
       <Button isSecondary={true}>
-        <T.C>HELLO</T.C>
+        <T.CM>HELLO</T.CM>
       </Button>
       <U.Space height={20} />
       <Button isWhite={true}>
-        <T.C>HELLO</T.C>
+        <T.CM>HELLO</T.CM>
       </Button>
     </S.Container>
   );

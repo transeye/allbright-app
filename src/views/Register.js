@@ -56,7 +56,7 @@ export default function Register() {
         <SubMode onClose={() => setIsLocOpen(false)}>
           <React.Fragment>
             <SM.InnerTop>
-              <T.B1>Country</T.B1>
+              <T.H4>Country</T.H4>
               <SM.TouchClose onPress={() => setIsLocOpen(false)}>
                 <I.Cross width={32} height={32} />
               </SM.TouchClose>
@@ -70,7 +70,7 @@ export default function Register() {
         <S.ScrollView>
           {__DEV__ && <Button name={'RANDOM'} onPress={onSetRandom} />}
           <U.Space height={10} />
-          <T.H3>Account set-up</T.H3>
+          <T.H4>Account set-up</T.H4>
           <U.Space height={10} />
           <T.CM>We just need a few details to set up your account</T.CM>
           <U.Space height={20} />

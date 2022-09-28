@@ -78,9 +78,9 @@ export default function Login(props) {
             Forgot password?
           </TinyButton>
           <S.InnerBottom>
-            <T.XS textAlign={'center'}>
+            <T.CXS opacity={0.5} textAlign={'center'}>
               App version: {APP_NUM}
-            </T.XS>
+            </T.CXS>
           </S.InnerBottom>
         </S.InnerContainer>
         <S.SubContainer>

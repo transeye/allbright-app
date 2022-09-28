@@ -26,7 +26,7 @@ export default function WhatsYourMind(props) {
       )}
       <ImageInitials size={'mid'} isMe />
       <U.Space width={10} />
-      <T.CL>What's on your mind?</T.CL>
+      <T.CL opacity={0.5}>What's on your mind?</T.CL>
       <S.IconWrapper>
         <I.Plus color={theme.colours.turquoise}/>
       </S.IconWrapper>

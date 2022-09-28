@@ -57,10 +57,10 @@ export default function MyMenteeProfile(props) {
           {!isMentee ? 
             <>
               <U.Space height={40} />
-              <T.H4>
+              <T.H5>
                 Would you like to create a Mentee profile so that you can 
                 request mentorship from AllBright’s pool of mentors?
-              </T.H4>
+              </T.H5>
               <U.Space height={20} />
               <Toggle title='Mentee visibility' isTrue={isMentee} setIsTrue={setIsMentee}/>
               <U.Space height={10} />
@@ -83,7 +83,7 @@ export default function MyMenteeProfile(props) {
               <U.Space height={10} />
               <U.Line height={1} />
               <U.Space height={10} />
-              <T.H4>My Interests</T.H4>
+              <T.H5>My Interests</T.H5>
               <U.Space height={5} />
               <T.CM>What 3 areas are you interested in developing with your mentor?</T.CM>
               <U.Space height={10} />
@@ -136,7 +136,7 @@ export default function MyMenteeProfile(props) {
     return (
       <S.Section>
         <U.Space height={30} />
-        <T.CL>
+        <T.CL opacity={0.5}>
           Mentor Matching is one of the most impactful ways to build critical leadership qualities. 
           Take the next step in your career and start shaping your future.
         </T.CL>
@@ -179,7 +179,7 @@ export default function MyMenteeProfile(props) {
     return (
       <>
       <S.StepWrap onPress={() => setIsDroppedDown(!isDroppedDown)}>
-        <T.H3>{props.children}</T.H3>
+        <T.H4>{props.children}</T.H4>
         <S.DropdownArrow isDroppedDown={isDroppedDown}>
           <I.ArrowDown size='22'/>
         </S.DropdownArrow>
@@ -210,7 +210,7 @@ export default function MyMenteeProfile(props) {
 
     return (
       <S.NotMatchedSection>
-        <T.H4>You haven't matched with a mentor yet!</T.H4>
+        <T.H5>You haven't matched with a mentor yet!</T.H5>
         <U.Space height={10} />
         <Button onPress={() => nav.navigate('MentorMatching')}>Find your mentor</Button>
       </S.NotMatchedSection>
@@ -222,7 +222,7 @@ export default function MyMenteeProfile(props) {
     return (
       <S.PillWrap>
         {props.skills?.map(skill => <S.Pill key={skill} onPress={() => removeSkill(skill, props.type)}>
-          <T.CL opacity={1}>{skill} </T.CL><I.Close size="9"/>
+          <T.CL>{skill} </T.CL><I.Close size="9"/>
         </S.Pill>)}
       </S.PillWrap>
     );

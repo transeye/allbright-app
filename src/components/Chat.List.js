@@ -48,7 +48,7 @@ export default function ChatList(props) {
       </S.ImageWrapper>
       <S.InnerContainer>
         <S.InnerTop>
-          <T.B4>{props?.data?.name || others.reduce(getOthersName, []).join(', ')}</T.B4>
+          <T.CL weight={'bold'} opacity={1}>{props?.data?.name || others.reduce(getOthersName, []).join(', ')}</T.CL>
           <T.CM>{dayjs(message._created_at ?? message.created_at).calendar(null, TIME_OPTS)}</T.CM>
         </S.InnerTop>
         <S.InnerBottom>
@@ -102,7 +102,7 @@ export default function ChatList(props) {
 
     return (
       <S.Count count={count}>
-        <T.CS color={'white'} weight={'bold'}>
+        <T.CS colour={'white'} weight={'bold'}>
           {count}
         </T.CS>
       </S.Count>

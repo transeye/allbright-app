@@ -44,7 +44,7 @@ export default function ConnectButton(props) {
 
     return (
       <S.Button isLoading={isLoading} onPress={onAskConnect} {...props}>
-        <T.C color={'rgb(255, 255, 255)'}>{state === 'REMOVED' ? 'Reconnect' : 'Connect'}</T.C>
+        <T.CM colour={'rgb(255, 255, 255)'}>{state === 'REMOVED' ? 'Reconnect' : 'Connect'}</T.CM>
         <S.IconWrapper>
           <I.Profile fill={'rgb(255, 255, 255)'} />
         </S.IconWrapper>
@@ -191,7 +191,7 @@ export default function ConnectButton(props) {
 
     return (
       <S.Message isLoading={isLoading} onPress={onGoChatPane} {...props}>
-        <T.C>Message</T.C>
+        <T.CM>Message</T.CM>
       </S.Message>
     );
   }

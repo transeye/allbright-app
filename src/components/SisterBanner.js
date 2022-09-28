@@ -21,7 +21,7 @@ export default function SisterBanner(props) {
   return (
     <S.Container>
       <S.PaddingContainer>
-        <T.CL>
+        <T.CL opacity={0.5}>
           Your new business partner, mentor
           or industry ally could be here.
         </T.CL>

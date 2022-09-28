@@ -29,7 +29,7 @@ export default function List(props) {
     <S.Container onPress={onPressInfo}>
       <ImageInitials size={'big'} {...props} />
       <S.InfoContainer onPress={onPressInfo}>
-        <T.H4>{name}</T.H4>
+        <T.H5>{name}</T.H5>
         {!!desc && <T.CS>{u.trimStr(desc, 25)}</T.CS>}
       </S.InfoContainer>
       <S.ActionContainer>

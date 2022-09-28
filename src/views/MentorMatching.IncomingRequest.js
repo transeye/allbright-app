@@ -83,13 +83,13 @@ export default function MenteeRequest(props) {
           <>
             <T.H1C>{u.trimStr(menteeState?.name, 18)}</T.H1C>
             <U.Space height={20} />
-            <T.C>{currInfo?.intro}</T.C>  
+            <T.CM>{currInfo?.intro}</T.CM>  
           </>
         }
         {menteeState?.skills && 
           <>
             <U.Space height={40} />
-            <T.H3>My interests</T.H3>
+            <T.H4>My interests</T.H4>
             <Pills skills={menteeState?.skills}/>
           </>
         }
@@ -166,7 +166,7 @@ export default function MenteeRequest(props) {
 
     return (
       <S.PillWrap>
-        {props.skills.map(skill => <S.Pill key={skill}><T.CSB>{skill}</T.CSB></S.Pill>)}
+        {props.skills.map(skill => <S.Pill key={skill}><T.CS weight={'bold'}>{skill}</T.CS ></S.Pill>)}
       </S.PillWrap>
     );
   }

@@ -29,7 +29,7 @@ export default function MyEvents(props) {
       {!R.isEmpty(future) && (
         <React.Fragment>
           <S.SectionContainer>
-            <T.H4>Upcoming Events</T.H4>
+            <T.H5>Upcoming Events</T.H5>
           </S.SectionContainer>
           {future?.slice(0, 30)?.map(e => (
             <EventCard key={e.id} {...e} />
@@ -40,7 +40,7 @@ export default function MyEvents(props) {
         <React.Fragment>
           <S.Separator />
           <S.SectionContainer>
-            <T.H4>Past Events</T.H4>
+            <T.H5>Past Events</T.H5>
           </S.SectionContainer>
           {past?.slice(0, 30)?.map(e => (
             <EventCard key={e.id} {...e} />

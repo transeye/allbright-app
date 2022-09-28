@@ -9,7 +9,7 @@ export default function Toggle(props) {
 
   return (
     <S.Container>
-      {props.title && <><T.H4>{props.title}</T.H4><U.Space width={10}/></>}
+      {props.title && <><T.H5>{props.title}</T.H5><U.Space width={10}/></>}
       <S.ToggleHolder onPress={() => props.setIsTrue(!props.isTrue)} isTrue={props.isTrue}>
         <S.Toggle/>
       </S.ToggleHolder>

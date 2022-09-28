@@ -80,9 +80,9 @@ export function Comment(props) {
     <S.InnerContainer>
       <ImageInitials onPress={onProfile} size={'mid'} {...actor} />
       <S.InnerInfo>
-        <T.CMB onPress={onProfile}>
+        <T.CM weight={'bold'} onPress={onProfile}>
           {actor.name}
-        </T.CMB>
+        </T.CM>
         <T.CM>{props.data.text}</T.CM>
         <S.SubInnerInfo>
           <T.CS>{time}</T.CS>
@@ -137,9 +137,9 @@ export function Reply(props) {
     <SR.Container>
       <ImageInitials {...props.user.data} size={'sml'} />
       <SR.InnerInfo>
-        <T.CMB onPress={onProfile}>
+        <T.CM weight={'bold'} onPress={onProfile}>
           {props.user.data.name}
-        </T.CMB>
+        </T.CM>
         <T.CM>{props.data.text}</T.CM>
       </SR.InnerInfo>
     </SR.Container>
@@ -210,7 +210,7 @@ SR.InnerInfo = styled.View`
 
 const TT = {};
 
-TT.C = styled(T.C)`
+TT.C = styled(T.CM)`
   margin-left: 20px;
   color: ${p => p.theme.txt.placeholder};
 `;

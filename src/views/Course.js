@@ -72,7 +72,7 @@ export default function Course(props) {
       </S.VideoContainer>
       <S.ScrollView showsVerticalScrollIndicator={false}>
         <S.InnerPadding>
-          <T.H3>{title}</T.H3>
+          <T.H4>{title}</T.H4>
           <U.Space height={10} />
           <T.CL opacity={0.7}>{lessonTxt ?? info?.lessonIntroductionText}</T.CL>
           {/* <Markdown style={SS}>{info.lessonIntroductionText}</Markdown> */}
@@ -83,7 +83,7 @@ export default function Course(props) {
             <S.Button onPress={async () => await Linking.openURL(worksheet)}>
               <I.Download fill={'white'} />
               <U.Space width={10} />
-              <T.C color={'white'}>Download course worksheet</T.C>
+              <T.CM colour={'white'}>Download course worksheet</T.CM>
             </S.Button>
           )}
         </S.InnerPadding>
@@ -117,7 +117,7 @@ export default function Course(props) {
     return (
       <S.UpgradeContainer>
         <Button onPress={() => nav.navigate('Subscribe')}>
-          <T.C color={'white'}>Upgrade to unlock</T.C>
+          <T.CM colour={'white'}>Upgrade to unlock</T.CM>
           <U.Space width={5} />
           <II.Lock fill={'white'} />
         </Button>
@@ -209,7 +209,7 @@ export default function Course(props) {
       <S.Activity {...subProps}>
         {isCompleted ? <I.Tick /> : <I.Play />}
         <U.Space width={5} />
-        <T.CMB style={isCompleted && {opacity: 0.6}}>{elm.activityTitle}</T.CMB>
+        <T.CM weight={'bold'} style={isCompleted && {opacity: 0.6}}>{elm.activityTitle}</T.CM>
         <T.CM style={{marginLeft: 'auto'}}>
           {dayjs.duration(elm.runtime, 'seconds').format('mm:ss')}
         </T.CM>
@@ -312,7 +312,7 @@ export function Introduction(props) {
   return (
     <S.InnerContainer>
       <U.Space height={10} />
-      <T.CL opacity={1}>
+      <T.CL>
         {props?.lesson?.lessonIntroductionText}
       </T.CL>
     </S.InnerContainer>
@@ -332,12 +332,12 @@ export function AuthorBio(props) {
       <U.Row style={{height: 80}}>
         <ImageInitials size={'xxl'} inits={inits} />
         <S.InnerInfo>
-          <T.H3 numberOfLines={2}>{authorName}</T.H3>
-          <T.CL>Author Bio</T.CL>
+          <T.H4 numberOfLines={2}>{authorName}</T.H4>
+          <T.CL opacity={0.5}>Author Bio</T.CL>
         </S.InnerInfo>
       </U.Row>
       <U.Space height={10} />
-      <T.CL opacity={1}>{paragraphs?.map(onOnlyText)}</T.CL>
+      <T.CL>{paragraphs?.map(onOnlyText)}</T.CL>
       {/* <Markdown style={SS}>{paragraphs?.map(onOnlyText) ?? ''}</Markdown> */}
       <U.Space height={10} />
     </S.InnerContainer>

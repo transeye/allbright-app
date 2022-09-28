@@ -42,7 +42,7 @@ export default function EventAttendees(props) {
       <SC.Container onPress={onPress} key={elm.id}>
         <ImageInitials size={'big'} {...elm} />
         <SC.InfoContainer>
-          <T.H4>{name}</T.H4>
+          <T.H5>{name}</T.H5>
           {!!desc && <T.CS>{u.trimStr(desc, 25)}</T.CS>}
         </SC.InfoContainer>
       </SC.Container>

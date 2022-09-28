@@ -30,8 +30,8 @@ export default function MentorCard(props) {
       <S.Content onPress={() => nav.push('MentorProfile', {mentorId: mentorState.id, mentorship})}>
         <ImageInitials {...mentorState} size="big"/>
         <S.TextWrap>
-          <T.H2>{mentorState?.name}</T.H2>
-          {mentorState.jobIndustry ? <T.CL>{mentorState?.jobIndustry}</T.CL> : null}
+          <T.H3>{mentorState?.name}</T.H3>
+          {mentorState.jobIndustry ? <T.CL opacity={0.5}>{mentorState?.jobIndustry}</T.CL> : null}
           <Pills/>
         </S.TextWrap>
       </S.Content>
@@ -65,8 +65,8 @@ export default function MentorCard(props) {
 
     return (
       <S.PillWrap>
-        {isMentor && mentorState.mentorSkills?.map(skill => <S.Pill key={skill}><T.CSB>{skill}</T.CSB></S.Pill>)}
-        {!isMentor && mentorState.menteeSkills?.map(skill => <S.Pill key={skill}><T.CSB>{skill}</T.CSB></S.Pill>)}
+        {isMentor && mentorState.mentorSkills?.map(skill => <S.Pill key={skill}><T.CS weight={'bold'}>{skill}</T.CS ></S.Pill>)}
+        {!isMentor && mentorState.menteeSkills?.map(skill => <S.Pill key={skill}><T.CS weight={'bold'}>{skill}</T.CS ></S.Pill>)}
       </S.PillWrap>
     );
   }

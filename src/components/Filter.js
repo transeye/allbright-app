@@ -19,7 +19,7 @@ export default function Filter(props) {
   return (
     <>
       <S.Button background={theme[currTheme].colours.pillTeal} onPress={() => setIsOpen(true)} window={window}>
-        Filter
+        <T.CM>Filter</T.CM>
         <S.IconWrapper>
           {props.value?.length !== 0 && <S.Circle />}
           <I.Filter color={theme.colours.charcoal}/>
@@ -136,7 +136,7 @@ export default function Filter(props) {
 
       return (
         <S.Pill {...pillProps}>
-          <T.CMB color={isSelected ? theme.colours.charcoal : ''}>{option}</T.CMB>
+          <T.CM weight={'bold'} colour={isSelected ? theme.colours.charcoal : ''}>{option}</T.CM>
         </S.Pill>
       );
     }
@@ -230,7 +230,7 @@ S.CategorySection = styled.View`
   padding: 0 0 15px 0;
 `;
 
-S.CategoryTitle = styled(T.H3)`
+S.CategoryTitle = styled(T.H4)`
   font-weight: 500;
   margin: 15px 0 15px 5px;
 `;

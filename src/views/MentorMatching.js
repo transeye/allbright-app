@@ -1,12 +1,8 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import { ActivityIndicator } from 'react-native';
-import axios from 'axios';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
-import analytics from '@react-native-firebase/analytics';
-import config from '../../config';
-import * as Sentry from '@sentry/react-native';
 
 import * as A from '../atoms';
 import * as I from '../components/Icons';
@@ -21,20 +17,19 @@ import Modal from '../components/Modal';
 
 export default function MentorMatching(props) {
 
-  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);  
-  const [ mentorships, setMentorships ] = Recoil.useRecoilState(A.mentorshipList);  
-  const [ mentors, setMentors ] = React.useState([]);  
+  const [ userState, setUserState ] = Recoil.useRecoilState(A.userState);
+  const [ mentorships, setMentorships ] = Recoil.useRecoilState(A.mentorshipList);
+  const [ mentors, setMentors ] = React.useState([]);
   const getMentors = React.useCallback(arrangeMentors, [mentors, mentorships, userState?.id]);
   const { active, pending, recommended } = getMentors();
   const nav = Navi.useNavigation();
-  const [ isLoading, setIsLoading ] = React.useState(false);
   const [ showModal, setShowModal ] = React.useState(false);
   const [ searchText, setSearchText ] = React.useState(props.route.params?.search);
   const [ selectedSkills, setSelectedSkills ] = React.useState([]);
 
   const remainingCount = active?.length ? 0 : Math.max(3 - pending?.length, 0);
-  const requests = remainingCount === 1 ? `request` : `requests`;
-  
+  const requests = remainingCount === 1 ? 'request' : 'requests';
+
   const isBoarded = (userState.isMentor || userState.isMentee) && userState.isPaid;
 
   const filterProps = {
@@ -56,27 +51,27 @@ export default function MentorMatching(props) {
     const allMentors = mentorData ? mentorData : mentors;
     const initialMentors = {active: [], pending: [], recommended: []};
     if (allMentors.length === 0 || Object.keys(mentorships).length === 0) return initialMentors;
-    
+
     const sortedMentors = allMentors.reduce(toSections, initialMentors);
-    
+
     if (sortedMentors.recommended.length === 0) {
       refreshUser();
     }
-    
+
     return sortedMentors;
-      
+
     function toSections (mentors, mentor) {
 
       if (mentor.id === userState.id) return mentors;
-      
+
       const isMyActiveMentor = mentorships.active?.some(m => m.mentor === mentor.id);
       if (isMyActiveMentor) return {...mentors, active: mentors.active.concat(mentor)};
-      
+
       const isMyPendingMentor = [...mentorships.pending, ...mentorships.rejected]?.some(m => m.mentor === mentor.id);
       if (isMyPendingMentor) return {...mentors, pending: mentors.pending.concat(mentor)};
-      
+
       const isMyRecommendedMentor = userState.recommendedMentors?.includes(mentor.id);
-      if (isMyRecommendedMentor && mentors.recommended.length<3 ) return {...mentors, recommended: mentors.recommended.concat(mentor)};
+      if (isMyRecommendedMentor && mentors.recommended.length < 3 ) return {...mentors, recommended: mentors.recommended.concat(mentor)};
 
       return {...mentors};
     }
@@ -89,33 +84,33 @@ export default function MentorMatching(props) {
 
 
   if (!isBoarded) return <Redirect/>;
-  
+
   return (
     <>
     <Filter {...filterProps}/>
       <S.ScrollView>
       {showModal ? <Modal
-        title='What does this mean?'
-        cancelLabel='OK'
+        title="What does this mean?"
+        cancelLabel="OK"
         onCancelClick={() => setShowModal(false)}
-        > 
+        >
           <S.InfoBlock>
-            <T.CM>To ensure everyone has the chance to find their perfect mentor, we have 
-            limited the number of Mentor requests you can make at any one time to <T.CMB>3</T.CMB>.</T.CM>
+            <T.CM>To ensure everyone has the chance to find their perfect mentor, we have
+            limited the number of Mentor requests you can make at any one time to <T.CM weight={'bold'}>3</T.CM>.</T.CM>
           </S.InfoBlock>
-          
+
           <S.InfoBlock>
-            <T.CM>Each request will last for 10 days. If your chosen Mentor doesn't reply in 
-              that timeframe (they may be too busy or have accepted another Mentee before yours 
+            <T.CM>Each request will last for 10 days. If your chosen Mentor doesn't reply in
+              that timeframe (they may be too busy or have accepted another Mentee before yours
               came through), then your request will be 'reset' and you will be able to request another Mentor.</T.CM>
           </S.InfoBlock>
         </Modal> : null
       }
         <S.Container>
           <U.Space height={30} />
-          <T.H2>Find the perfect mentor</T.H2>
+          <T.H3>Find the perfect mentor</T.H3>
           <U.Space height={10} />
-          <T.CL>
+          <T.CL opacity={0.5}>
             You can request up to three mentors. The first person to accept 
             your request will become your mentor, and you can begin your 
             three-session programme.
@@ -137,8 +132,8 @@ export default function MentorMatching(props) {
           {userState.isMentee ? 
             <RemainingRequests/>
           :
-          <S.Section backgroundColour textAlign='center' onPress={() => nav.push('MentorMatchingProfile', {screen: 'Mentee'})}>
-            To request a mentor, please sign up as a mentee by clicking <T.CMB>here</T.CMB>
+          <S.Section backgroundColour textAlign="center" onPress={() => nav.push('MentorMatchingProfile', {screen: 'Mentee'})}>
+            To request a mentor, please sign up as a mentee by clicking <T.CM weight={'bold'}>here</T.CM>
             <S.Line/>
           </S.Section>
           }
@@ -154,9 +149,9 @@ export default function MentorMatching(props) {
     return (
       <S.Container>
         <U.Space height={30} />
-        <T.H2>Mentor Matching</T.H2>
+        <T.H3>Mentor Matching</T.H3>
         <U.Space height={20} />
-        <T.CL>
+        <T.CL opacity={0.5}>
           Mentor Matching is one of the most impactful ways to build critical leadership qualities. 
           Take the next step in your career and start shaping your future.
         </T.CL>
@@ -199,7 +194,7 @@ export default function MentorMatching(props) {
 
     return (
       <S.Section backgroundColour textDecoration={'underline'} textAlign='center' onPress={() => setShowModal(true)}>
-        You have <T.CMB>{remainingCount}</T.CMB> mentor {requests} remaining
+        You have <T.CM weight={'bold'}>{remainingCount}</T.CM> mentor {requests} remaining
         <S.Line/>
       </S.Section>
     );
@@ -212,7 +207,7 @@ export default function MentorMatching(props) {
     if (searchText?.length > 2) mentorsCopy = mentorsCopy.filter(mentor => mentor.name.includes(searchText));
     if (selectedSkills?.length > 0) mentorsCopy = mentorsCopy.filter(mentor => mentor.mentorSkills?.some(skill => selectedSkills.includes(skill)));
 
-    if (mentorsCopy.length === 0) return <T.CMB>Unfortunately there are no mentors available matching your filter criteria! Please select different skills and try again.</T.CMB>;
+    if (mentorsCopy.length === 0) return <T.CM weight={'bold'}>Unfortunately there are no mentors available matching your filter criteria! Please select different skills and try again.</T.CM>;
 
     return (
       <>
@@ -239,7 +234,7 @@ export default function MentorMatching(props) {
           <S.Section textAlign='center'>
             <T.CM textAlign='center'>Sorry! You don't have any recommended Mentor Matches yet. </T.CM>
             <T.CM textAlign='center'>If you've just registered, this is processing in the background. Please check back in a few minutes time, 
-            or <T.CMB onPress={() => nav.navigate('Contact Us')}> contact us</T.CMB> if nothing is showing.</T.CM>
+            or <T.CM weight={'bold'} onPress={() => nav.navigate('Contact Us')}> contact us</T.CM> if nothing is showing.</T.CM>
           </S.Section>
           }
         </>
@@ -259,7 +254,7 @@ export default function MentorMatching(props) {
     return (
       <>
         <S.TitleWrap onPress={() => setIsDroppedDown(!isDroppedDown)}>
-          <T.H3>{props.title} ({props.mentors?.length})</T.H3>
+          <T.H4>{props.title} ({props.mentors?.length})</T.H4>
           <U.Space width={7} />
           <S.DropdownArrow isDroppedDown={isDroppedDown}>
             <I.ArrowDown size='18'/>

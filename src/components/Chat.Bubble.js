@@ -23,14 +23,14 @@ export default function Bubble(props) {
     <S.Container {...props}>
       {isNamedMessage && (
         <S.TouchContainer onPress={() => props.onClick(props.user)}>
-          <T.XS color={calculateHSL(props.user.id)} opacity={1}>{props.user.name}</T.XS>
+          <T.CXS colour={calculateHSL(props.user.id)} opacity={1}>{props.user.name}</T.CXS>
         </S.TouchContainer>
       )}
-      <T.CM color={props.isMe ? 'white' : (p) => p.theme.colours.charcoal}>{props.message || props.text}</T.CM>
+      <T.CM colour={props.isMe ? 'white' : (p) => p.theme.colours.charcoal}>{props.message || props.text}</T.CM>
       <U.Space height={5} />
-      <T.XS color={props.isMe ? 'white' : (p) => p.theme.colours.charcoal} opacity={0.5}>
+      <T.CXS colour={props.isMe ? 'white' : (p) => p.theme.colours.charcoal} opacity={0.5}>
         {dayjs.unix(props.createdAt).format('HH:mm')}
-      </T.XS>
+      </T.CXS>
     </S.Container>
   );
 }

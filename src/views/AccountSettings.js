@@ -27,17 +27,17 @@ export default function AccountSettings(props) {
       </BasicHeader>
       <S.SectionTitle>Personal details</S.SectionTitle>
       <S.Section>
-        <T.XS>Email address</T.XS>
-        <T.CL opacity={1}>{userState.email}</T.CL>
+        <T.CXS opacity={0.5}>Email address</T.CXS>
+        <T.CL>{userState.email}</T.CL>
         <U.Space height={20} />
-        <T.XS>First Name</T.XS>
-        <T.CL opacity={1}>{userState.firstName}</T.CL>
+        <T.CXS opacity={0.5}>First Name</T.CXS>
+        <T.CL>{userState.firstName}</T.CL>
         <U.Space height={20} />
-        <T.XS>Last Name</T.XS>
-        <T.CL opacity={1}>{userState.lastName}</T.CL>
+        <T.CXS opacity={0.5}>Last Name</T.CXS>
+        <T.CL>{userState.lastName}</T.CL>
         <U.Space height={20} />
-        <T.XS>Phone number</T.XS>
-        <T.CL opacity={1}>{userState.phoneNumber ?? '-'}</T.CL>
+        <T.CXS opacity={0.5}>Phone number</T.CXS>
+        <T.CL>{userState.phoneNumber ?? '-'}</T.CL>
         <U.Space height={20} />
       </S.Section>
 
@@ -74,7 +74,7 @@ S.Container = styled.ScrollView`
   flex: 1;
 `;
 
-S.SectionTitle = styled(T.CMB)`
+S.SectionTitle = styled(T.CM)`
   padding: 10px 15px;
   margin-top: 20px;
 `;

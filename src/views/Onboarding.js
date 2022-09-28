@@ -43,16 +43,16 @@ export function Welcome(props) {
         <Progress steps={0} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B color={'rgb(228, 230, 235)'}>
+        <T.H2 colour={'rgb(228, 230, 235)'}>
           Welcome to AllBright.
-        </T.H1B>
+        </T.H2>
         <U.Space height={10} />
-        <T.CXL color={'rgb(228, 230, 235)'}>
+        <T.CXL colour={'rgb(228, 230, 235)'}>
           Welcome Jane! You’ve just made the
           AllBright Sisterhood stronger.
         </T.CXL>
         <U.Space height={10} />
-        <T.CXL color={'rgb(228, 230, 235)'}>
+        <T.CXL colour={'rgb(228, 230, 235)'}>
           Let’s complete your profile to help
           you get the most out your experience.
         </T.CXL>
@@ -87,11 +87,11 @@ export function Goals(props) {
         <Progress steps={1} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B color={'rgb(228, 230, 235)'}>
+        <T.H2 colour={'rgb(228, 230, 235)'}>
           Welcome are your goals?
-        </T.H1B>
+        </T.H2>
         <U.Space height={10} />
-        <T.CXL color={'rgb(228, 230, 235)'}>
+        <T.CXL colour={'rgb(228, 230, 235)'}>
           Help us personalise your experience
           based on your goals.
         </T.CXL>
@@ -129,11 +129,11 @@ export function Location(props) {
         <Progress steps={2} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B color={'rgb(228, 230, 235)'}>
+        <T.H2 colour={'rgb(228, 230, 235)'}>
           Where are you based?
-        </T.H1B>
+        </T.H2>
         <U.Space height={10} />
-        <T.CXL color={'rgb(228, 230, 235)'}>
+        <T.CXL colour={'rgb(228, 230, 235)'}>
           Set your location to help us
           find you tailored content and
           people to connect you with.
@@ -169,11 +169,11 @@ export function UserBio(props) {
         <Progress steps={3} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B color={'rgb(228, 230, 235)'}>
+        <T.H2 colour={'rgb(228, 230, 235)'}>
           Tell us about yourself
-        </T.H1B>
+        </T.H2>
         <U.Space height={10} />
-        <T.CXL color={'rgb(228, 230, 235)'}>
+        <T.CXL colour={'rgb(228, 230, 235)'}>
           Your bio will appear to other
           users on your public profile.
         </T.CXL>
@@ -208,11 +208,11 @@ export function Industry(props) {
         <Progress steps={4} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B color={'rgb(228, 230, 235)'}>
+        <T.H2 colour={'rgb(228, 230, 235)'}>
           Tell us about your work
-        </T.H1B>
+        </T.H2>
         <U.Space height={10} />
-        <T.CXL color={'rgb(228, 230, 235)'}>
+        <T.CXL colour={'rgb(228, 230, 235)'}>
           Some copy here to ask users to input
           their industry and possibly job level
           if we want to include that too.
@@ -248,9 +248,9 @@ export function Picture(props) {
         <Progress steps={5} />
       </S.HeaderContainer>
       <S.InnerContainer>
-        <T.H1B color={'rgb(228, 230, 235)'}>
+        <T.H2 colour={'rgb(228, 230, 235)'}>
           Choose your profile picture
-        </T.H1B>
+        </T.H2>
       </S.InnerContainer>
       <S.SubContainer>
         <Button isWhite={true}>

@@ -64,7 +64,7 @@ export default function Courses(props) {
             <S.TickBox showAccessCourses={showAccessCourses}>
               {showAccessCourses && <I.Tick color={'white'} height={'27px'} width={'27px'}/>}
             </S.TickBox>
-            <T.C>Only show courses available with my membership</T.C>
+            <T.CM>Only show courses available with my membership</T.CM>
           </S.TickBoxWrapper>
         }
         { isLoading ? <S.ActivityIndicator /> : getInnerContent() }
@@ -236,6 +236,6 @@ S.TickBoxWrapper = styled.TouchableOpacity`
   padding: 0 5px;
 `;
 
-S.NoMatches = styled(T.CMB)`
+S.NoMatches = styled(T.CM)`
   padding: 10px 20px;
 `;

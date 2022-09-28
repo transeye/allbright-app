@@ -118,21 +118,21 @@ export default function Event(props) {
       <S.ScrollView>
         {!event.recordedEventVideoUrl && getMaybeCoverComp()}
         <S.InnerContainer>
-          <T.H3>{event.title}</T.H3>
+          <T.H4>{event.title}</T.H4>
           <U.Space height={NOTCH ? 20 : 15} />
-          <T.C>TIME & DATE</T.C>
+          <T.CM>TIME & DATE</T.CM>
           <U.Space height={NOTCH ? 5 : 3} />
           <T.CM>{getParseTime()}</T.CM>
           <U.Space height={NOTCH ? 20 : 15} />
           <U.Row>
             <S.SafeArea>
-              <T.C>LOCATION</T.C>
+              <T.CM>LOCATION</T.CM>
               <U.Space height={NOTCH ? 5 : 3} />
-              <T.CMB>{event.location}</T.CMB>
+              <T.CM weight={'bold'}>{event.location}</T.CM>
             </S.SafeArea>
             {showGuestSelect && (
               <>
-                <T.C>Guests:</T.C>
+                <T.CM>Guests:</T.CM>
                 <U.Space width={20} />
                 <Select
                   value={guestsCount}
@@ -144,12 +144,12 @@ export default function Event(props) {
             )}
           </U.Row>
           <U.Space height={20} />
-          <T.CL opacity={1}>
+          <T.CL>
             {event.description}
           </T.CL>
         </S.InnerContainer>
         <S.RowContainer>
-          <T.H4>Attendees ({event?.attendees?.length})</T.H4>
+          <T.H5>Attendees ({event?.attendees?.length})</T.H5>
           <TinyButton onPress={onSeeAttendees}>See all</TinyButton>
         </S.RowContainer>
         <S.SideScroll>
@@ -435,7 +435,7 @@ function RsvpSubView(props) {
       </S.SubModeClose>
       */}
       <S.InnerSubMode>
-        <T.H2>You've RSVP'd to this event.</T.H2>
+        <T.H3>You've RSVP'd to this event.</T.H3>
         <U.Space height={NOTCH ? 20 : 10} />
         <T.CM style={{textAlign: 'center'}}>
           We’ll send you a reminder 1 hour before the

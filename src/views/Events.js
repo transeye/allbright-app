@@ -255,6 +255,6 @@ S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
   margin-top: 20px;
 `;
 
-S.NoMatches = styled(T.CMB)`
+S.NoMatches = styled(T.CM)`
   padding: 10px 20px;
 `

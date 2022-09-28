@@ -191,7 +191,7 @@ export function Welcome(props) {
         />
         <U.Space height={NOTCH ? 50 : 30} />
         <Animated.View style={{opacity: nameAnim, transform: [{translateY: nameY}]}}>
-          <T.H1>Hi {userState.firstName}!</T.H1>
+          <T.H1 weight={'bold'}>Hi {userState.firstName}!</T.H1>
         </Animated.View>
         <U.Space height={20} />
         <Animated.View style={{opacity: textAnim, transform: [{translateY: textY}]}}>
@@ -248,7 +248,7 @@ export function ContentTags(props) {
         </S.IconTouch>
       </S.HeaderContainer>
       <S.BasicContainer>
-        <T.H1B>What are your interests?</T.H1B>
+        <T.H2>What are your interests?</T.H2>
         <U.Space height={10} />
         <T.CXL>
           Help us personalise your experience
@@ -295,7 +295,7 @@ export function ContentTags(props) {
 
     return (
       <S.ContentTagOption {...subProps}>
-      <T.CMX color={color}>
+      <T.CMX colour={color}>
           {elm}
         </T.CMX>
       </S.ContentTagOption>
@@ -323,7 +323,7 @@ export function Photo(props) {
         </S.IconTouch>
       </S.HeaderContainer>
       <S.BasicContainer>
-        <T.H1B>Choose a profile picture</T.H1B>
+        <T.H2>Choose a profile picture</T.H2>
         <U.Space height={20} />
         <T.CXL>
           Help other members see who you are,

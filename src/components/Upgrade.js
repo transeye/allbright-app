@@ -32,18 +32,18 @@ export default function Upgrade() {
       <S.Container>
         <Background />
         <S.InnerContainer>
-          <T.H1C color={'white'}>
+          <T.H1C colour={'white'}>
             New version available
           </T.H1C>
           <U.Space height={30} />
-          <T.H3 color={'white'} textAlign={'center'}>
+          <T.H4 colour={'white'} textAlign={'center'}>
             This version of the app is out of date.
-          </T.H3>
+          </T.H4>
           <U.Space height={20} />
-          <T.H3 color={'white'} textAlign={'center'}>
+          <T.H4 colour={'white'} textAlign={'center'}>
             Please update now so you can continue to
             make the most of AllBright experience.
-          </T.H3>
+          </T.H4>
           <S.Button
             isSecondary
             name={'Update'}

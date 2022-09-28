@@ -50,11 +50,11 @@ export default function MentorRequest(props) {
           </S.ImageWrapper>
         </S.InfoContainer>
         <U.Space height={140} />
-        <T.H4>Mentor request</T.H4>
+        <T.H5>Mentor request</T.H5>
         <U.Space height={10} />
         <T.CS>You’ve chosen a potential match! You only get 3 mentorship requests at once, so let them know why you want them to be your mentor and why they should choose you.</T.CS>
         <U.Space height={20} />
-        <T.H4>Introduce yourself</T.H4>
+        <T.H5>Introduce yourself</T.H5>
         <S.TextArea
           multiline={true}
           onChangeText={txt => setMessage(txt)}

@@ -19,12 +19,12 @@ export default function Sister(props) {
     }}>
       <ImageInitials size={'pxl'} {...props} />
       <U.Space height={10} />
-      <T.H4 numberOfLines={1} textAlign={'center'}>
+      <T.H5 numberOfLines={1} textAlign={'center'}>
         {props.displayName ?? props.name}
-      </T.H4>
-      <T.C numberOfLines={3} opacity={0.7} textAlign={'center'}>
+      </T.H5>
+      <T.CM numberOfLines={3} opacity={0.7} textAlign={'center'}>
         {getSomeJob()}
-      </T.C>
+      </T.CM>
       <U.Space height={25} />
       <S.ConnectButton id={props.id} isShort />
     </S.Container>

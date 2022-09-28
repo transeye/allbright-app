@@ -19,7 +19,7 @@ export default function Select(props) {
           <SubMode onClose={() => setIsOpen(false)}>
             <React.Fragment>
               <S.InnerTop>
-                <T.B1>{props.title}</T.B1>
+                <T.H4>{props.title}</T.H4>
                 <S.TouchClose onPress={() => setIsOpen(false)}>
                   <I.Cross size={32} />
                 </S.TouchClose>

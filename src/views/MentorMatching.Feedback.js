@@ -147,7 +147,7 @@ export default function MentorMatchingFeedback(props) {
 
     return (
       <S.TextWrap>
-        <T.H2>How were your mentorship sessions?</T.H2>
+        <T.H3>How were your mentorship sessions?</T.H3>
         <U.Space height={15} />
         <RadioInput radioOptions={radioOptions} selectedOption={sessions} onSelect={e => setSessions(e)}/>
         <T.CM>
@@ -166,8 +166,8 @@ export default function MentorMatchingFeedback(props) {
     return (
       <>
         <S.TextWrap>
-          {status ==='cancelled' ? <T.H2>What are your main reasons for ending your mentorship early?</T.H2> :
-          <T.H2>What are your key takeaways?</T.H2>}
+          {status ==='cancelled' ? <T.H3>What are your main reasons for ending your mentorship early?</T.H3> :
+          <T.H3>What are your key takeaways?</T.H3>}
           <U.Space height={15} />
           <S.TextArea
             multiline={true}
@@ -193,7 +193,7 @@ export default function MentorMatchingFeedback(props) {
     return (
       <>
         <S.TextWrap>
-          <T.H2>How could your experience have been improved?</T.H2>
+          <T.H3>How could your experience have been improved?</T.H3>
           <U.Space height={15} />
           <S.TextArea
             multiline={true}
@@ -229,7 +229,7 @@ export default function MentorMatchingFeedback(props) {
 
     return (
       <S.TextWrap>
-        <T.H2>What feedback do you have for AllBright on your experience?</T.H2>
+        <T.H3>What feedback do you have for AllBright on your experience?</T.H3>
         <U.Space height={15} />
         <CheckboxInput checkboxOptions={checkboxOptions} selectedOptions={feedback} onSelect={e => onSelect(e)}/>
         <T.CM>
@@ -254,7 +254,7 @@ export default function MentorMatchingFeedback(props) {
 
     return (
       <S.TextWrap>
-        <T.H2>Would you be interested in doing it again?</T.H2>
+        <T.H3>Would you be interested in doing it again?</T.H3>
         <U.Space height={15} />
         <RadioInput radioOptions={radioOptions} selectedOption={interest} onSelect={e => setInterest(e)}/>
         <T.CM>
@@ -274,7 +274,7 @@ export default function MentorMatchingFeedback(props) {
   
     return (
       <S.TextWrap>
-        <T.H2>Any additional comments?</T.H2>
+        <T.H3>Any additional comments?</T.H3>
         <U.Space height={15} />
         <S.TextArea
           multiline={true}

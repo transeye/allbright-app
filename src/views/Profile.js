@@ -71,9 +71,9 @@ export default function Profile(props) {
           </S.ImageWrapper>
         </S.InfoContainer>
         <U.Space height={120} />
-        <T.H2 style={{textAlign: 'center'}}>
+        <T.H3 style={{textAlign: 'center'}}>
           {currInfo?.name}
-        </T.H2>
+        </T.H3>
         <U.Space height={10} />
         {isMe || (
           <S.ActionContainer>
@@ -97,7 +97,7 @@ export default function Profile(props) {
     if (elm.key === 'contentTags') {
       acc.push(
         <S.Section key={elm.key}>
-          <T.XS>{elm.txt}</T.XS>
+          <T.CXS opacity={0.5}>{elm.txt}</T.CXS>
           <SO.Container>{currInfo[elm.key].map(getOption)}</SO.Container>
         </S.Section>,
       );
@@ -109,7 +109,7 @@ export default function Profile(props) {
 
       acc.push(
         <S.Section key={elm.key}>
-          <T.XS>{elm.txt}</T.XS>
+          <T.CXS opacity={0.5}>{elm.txt}</T.CXS>
           <T.CL {...subProps}>{currInfo[elm.key].trim()}</T.CL>
         </S.Section>,
       );
@@ -123,7 +123,7 @@ export default function Profile(props) {
 
     return (
       <SO.Option key={elm}>
-        <T.CMX color={theme.colours.charcoal}>
+        <T.CMX colour={theme.colours.charcoal}>
           {elm}
         </T.CMX>
       </SO.Option>

@@ -26,9 +26,9 @@ export default function CurrentStory() {
 
   return (
     <S.Container>
-      <T.H3>Deep Link</T.H3>
+      <T.H4>Deep Link</T.H4>
       <S.TextArea value={JSON.stringify(deepLink, null, 2)} />
-      <T.H3>Init Link</T.H3>
+      <T.H4>Init Link</T.H4>
       <S.TextArea value={JSON.stringify(initLink, null, 2)} />
     </S.Container>
   );

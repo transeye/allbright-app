@@ -55,7 +55,7 @@ export default function MentorshipSessions(props) {
       </S.InfoBlock>
       </Modal> : null
     }
-      <T.H3>Sessions</T.H3>
+      <T.H4>Sessions</T.H4>
       <U.Space height={5} />
       <S.SessionsWrap>
         {sessions.map((s, i) => <Session key={s.title} title={s.title} description={s.description} number={i + 1} session={session}/>)}

@@ -35,9 +35,9 @@ export default function NFT(props) {
             <FastImage style={SS.img} source={Imgs.NFT4} />
             <FastImage style={SS.img} source={Imgs.NFT3} />
           </S.Row>
-          {claiming && <T.H3>Thank you for minting one of our AllBright Sisters!</T.H3>}
+          {claiming && <T.H4>Thank you for minting one of our AllBright Sisters!</T.H4>}
           <U.Space height={10} />
-          <T.CMB>Unfortunately MetaMask is not currently supported in our mobile app.</T.CMB>
+          <T.CM weight={'bold'}>Unfortunately MetaMask is not currently supported in our mobile app.</T.CM>
           <U.Space height={10} />
           {claiming ?
           <T.CM>Please reopen this page on a laptop or computer to claim your complimentary membership!</T.CM> :

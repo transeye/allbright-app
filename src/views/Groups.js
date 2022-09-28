@@ -37,16 +37,16 @@ export default function Groups(props) {
       {hasGroups && (
         <React.Fragment>
           <U.Space height={15} />
-          <T.H4 style={{marginLeft: 15}}>
+          <T.H5 style={{marginLeft: 15}}>
             My Groups ({userState?.groups?.length})
-          </T.H4>
+          </T.H5>
           <S.MyGroupsContainer>
             {groups && userState?.groups?.map(getMyGroup)}
           </S.MyGroupsContainer>
         </React.Fragment>
       )}
       <S.GroupsContainer>
-        {hasGroups && <T.H4 style={{marginLeft: 15}}>All Groups</T.H4>}
+        {hasGroups && <T.H5 style={{marginLeft: 15}}>All Groups</T.H5>}
         <U.Space height={10} />
         {groups?.map(getGroup)}
       </S.GroupsContainer>
@@ -96,7 +96,7 @@ export default function Groups(props) {
           <S.Image source={{uri: elm.headerImageUrl}} />
         </S.ImageWrapper>
         <S.GroupInfo>
-          <T.CMB>{elm.name}</T.CMB>
+          <T.CM weight={'bold'}>{elm.name}</T.CM>
           {/* <T.CS opacity={0.7}>{num} Members</T.CS> */}
           <T.CS numberOfLines={2} opacity={0.7}>{elm.description}</T.CS>
           {elm.isPrivate && <S.PrivateBtn isSecondary={true} name={'PRIVATE'} />}
@@ -131,7 +131,7 @@ export default function Groups(props) {
           <S.Image size={SIZE} source={{uri: elm?.headerImageUrl}} />
         </S.ImageWrapper>
         <U.Space height={5} />
-        <T.CSB>{elm?.name}</T.CSB>
+        <T.CS weight={'bold'}>{elm?.name}</T.CS >
       </S.MyGroupContainer>
     );
 

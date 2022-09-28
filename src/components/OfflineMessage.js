@@ -20,10 +20,10 @@ export default function OfflineMessage() {
 
   return (
     <S.Container>
-      <T.C>
+      <T.CM>
         <I.Info />
         {'  '}Important notice
-      </T.C>
+      </T.CM>
       <T.CM>Your device is not connected to the internet. Any changes you make in the app will not be saved.</T.CM>
     </S.Container>
   );

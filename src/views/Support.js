@@ -55,7 +55,7 @@ export default function Support(props) {
         <SubMode onClose={() => setIsTypeOpen(false)}>
           <React.Fragment>
             <SM.InnerTop>
-              <T.B1>Request</T.B1>
+              <T.H4>Request</T.H4>
               <SM.TouchClose onPress={() => setIsTypeOpen(false)}>
                 <I.Cross width={32} height={32} />
               </SM.TouchClose>

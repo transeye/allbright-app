@@ -90,7 +90,7 @@ export default function ChatPane(props) {
 
     return (
     <>
-      <T.B4>{channelInfo?.data?.name || chosenProps.name || others?.reduce(getOthersName, []).join(', ')}</T.B4>
+      <T.CL weight={'bold'} opacity={1}>{channelInfo?.data?.name || chosenProps.name || others?.reduce(getOthersName, []).join(', ')}</T.CL>
       <T.CS opacity={0.7}>
         {isTyping ? 'typing...' : onlineStatus}
       </T.CS>
@@ -113,7 +113,7 @@ export default function ChatPane(props) {
     if (elm._type === 'divider'){
       return (
         <S.TimeDividerContainer>
-          <T.XS>{elm.time.toUpperCase()}</T.XS>
+          <T.CXS opacity={0.5}>{elm.time.toUpperCase()}</T.CXS>
         </S.TimeDividerContainer>
       );
     }
@@ -199,7 +199,7 @@ function ChatInput(props) {
       <S.Input {...getInputProps()} />
       {hasText && (
         <S.Post onPress={onPressSubmit}>
-          <T.CMB>Send</T.CMB>
+          <T.CM weight={'bold'}>Send</T.CM>
         </S.Post>
       )}
     </S.InputContainer>

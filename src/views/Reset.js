@@ -38,7 +38,7 @@ export default function ResetPassword(props) {
         <BasicHeader {...props} name={'Reset Password'} />
         <S.InnerContainer>
           <U.Space height={30} />
-          <T.H3>Reset your password</T.H3>
+          <T.H4>Reset your password</T.H4>
           <U.Space height={10} />
           <T.CM>
             Enter your email address and we'll send you

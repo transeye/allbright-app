@@ -39,7 +39,7 @@ export default function EmailNotificationSettings() {
           </S.Section>
           )}
         <S.ErrorSection>
-          <T.CM color="red">{error}</T.CM>
+          <T.CM colour="red">{error}</T.CM>
         </S.ErrorSection>
       </>
     )}
@@ -123,7 +123,7 @@ S.BinarySettingContainer = styled.View`
   justify-content: space-between;
 `;
 
-S.BinarySettingLabel = styled(T.C)`
+S.BinarySettingLabel = styled(T.CM)`
   flex-basis: 80%;
 `;
 

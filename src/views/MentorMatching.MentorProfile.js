@@ -51,15 +51,15 @@ export default function MentorProfile(props) {
         <U.Space height={140} />
         {currInfo?.mentorBio?.length > 0 && 
           <>
-            <T.H2>Why choose me?</T.H2>
+            <T.H3>Why choose me?</T.H3>
             <U.Space height={10} />
-            <T.C>{currInfo?.mentorBio}</T.C>  
+            <T.CM>{currInfo?.mentorBio}</T.CM>  
           </>
         }
         {currInfo?.mentorSkills?.length > 0 && 
           <>
             <U.Space height={30} />
-            <T.H2>My expertise</T.H2>
+            <T.H3>My expertise</T.H3>
             <U.Space height={5} />
             <T.CS fontStyle={'italic'}>
               These are the skills I'm looking to share.
@@ -71,7 +71,7 @@ export default function MentorProfile(props) {
         {currInfo?.menteeSkills?.length > 0 && 
           <>
             <U.Space height={30} />
-            <T.H2>My interests</T.H2>
+            <T.H3>My interests</T.H3>
             <U.Space height={5} />
             <T.CS fontStyle={'italic'}>
               These are the ares I'd like to grow.
@@ -83,24 +83,24 @@ export default function MentorProfile(props) {
         {currInfo?.linkedin?.length > 0 && 
           <>
             <U.Space height={30} />
-            <T.H2>LinkedIn</T.H2>
+            <T.H3>LinkedIn</T.H3>
             <U.Space height={10} />
-            <T.C onPress={() => RN.Linking.openURL(currInfo?.linkedin)}>{currInfo?.linkedin}</T.C>  
+            <T.CM onPress={() => RN.Linking.openURL(currInfo?.linkedin)}>{currInfo?.linkedin}</T.CM>  
           </>
         }
         {currInfo?.jobIndustry && 
           <>
             <U.Space height={30} />
-            <T.H2>Industry</T.H2>
+            <T.H3>Industry</T.H3>
             <U.Space height={10} />
-            <T.C>{currInfo?.jobIndustry}</T.C>  
+            <T.CM>{currInfo?.jobIndustry}</T.CM>  
           </>
         }
         <>
           <U.Space height={30} />
-          <T.H2>Country</T.H2>
+          <T.H3>Country</T.H3>
           <U.Space height={10} />
-          <T.C>{currInfo?.country}</T.C>  
+          <T.CM>{currInfo?.country}</T.CM>  
         </>
         <U.Space height={40} />
         <MentorshipButton disabled={isLoading} isProfile mentorship={mentorship} mentorId={params.mentorId}/>
@@ -112,7 +112,7 @@ export default function MentorProfile(props) {
 
     return (
       <S.PillWrap>
-        {props?.skills?.map(skill => <S.Pill key={skill}><T.CSB>{skill}</T.CSB></S.Pill>)}
+        {props?.skills?.map(skill => <S.Pill key={skill}><T.CS weight={'bold'}>{skill}</T.CS ></S.Pill>)}
       </S.PillWrap>
     );
   }

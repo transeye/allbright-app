@@ -46,7 +46,7 @@ export default function Settings(props) {
         <S.ImageWrapper>
           <ImageInitials size={imgSize} isMe={true} />
           <U.Space height={20} />
-          <T.H2>{currUser.name}</T.H2>
+          <T.H3>{currUser.name}</T.H3>
         </S.ImageWrapper>
         {opts.map(getOption)}
         <S.InnerBottom>
@@ -58,7 +58,7 @@ export default function Settings(props) {
             <T.Link onPress={() => RN.Linking.openURL(LINK_POLICY)}>{'Privacy Policy'}</T.Link>
           </S.Row>
           <U.Space height={5} />
-          <T.XS>App version: [{APP_NUM}]</T.XS>
+          <T.CXS opacity={0.5}>App version: [{APP_NUM}]</T.CXS>
         </S.InnerBottom>
       </S.ScrollView>
     </S.Container>
@@ -69,7 +69,7 @@ export default function Settings(props) {
 
     return (
       <S.Option key={elm.name} onPress={elm.onPress}>
-        <T.C>{elm.name}</T.C>
+        <T.CM>{elm.name}</T.CM>
         <I.ShortArrow transform={[{rotate: '180deg'}]} />
       </S.Option>
     );

@@ -37,7 +37,7 @@ export default function Input(props) {
 
 
     return (
-      <T.CL>
+      <T.CL opacity={0.5}>
         {props.holder}
       </T.CL>
     );
@@ -65,7 +65,7 @@ export function Tick(props) {
       <ST.TickWrapper>
         {props.isTrue && <I.Tick />}
       </ST.TickWrapper>
-      <T.C>{props.children}</T.C>
+      <T.CM>{props.children}</T.CM>
     </ST.Container>
   );
 }

@@ -29,13 +29,13 @@ export default function CourseCard(props) {
   return (
     <S.Container onPress={onPress}>
       <S.TagContainer>
-        <T.C color={'rgb(228, 230, 235)'}>
+        <T.CM colour={'rgb(228, 230, 235)'}>
           {currTag?.name ?? currTag}
-        </T.C>
+        </T.CM>
       </S.TagContainer>
       <S.VideoContainer>
         <I.Video size={17} fill={'white'} />
-        <T.C color={'white'}>{nums}</T.C>
+        <T.CM colour={'white'}>{nums}</T.CM>
       </S.VideoContainer>
       <S.AbsoluteTopLeft>
         {showLock && (
@@ -49,7 +49,7 @@ export default function CourseCard(props) {
       </S.AbsoluteTopLeft>
       <FastImage style={SS.img} source={{uri: props.coverImage?.url}} />
       <S.InfoContainer>
-        <T.H3>{props.lessonName}</T.H3>
+        <T.H4>{props.lessonName}</T.H4>
         <U.Space height={5} />
         <T.CS numberOfLines={3}>
           {props.lessonIntroductionText}

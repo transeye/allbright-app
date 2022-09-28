@@ -67,9 +67,9 @@ export default function CreatePost(props) {
             <S.CloseWrapper onPress={props.onClose}>
               <I.Cross width={30} height={30} />
             </S.CloseWrapper>
-            <T.H3>Create post</T.H3>
+            <T.H4>Create post</T.H4>
             <S.Button isLoading={isLoading} onPress={onPost}>
-              <TT.H4>Post</TT.H4>
+              <TT.H5>Post</TT.H5>
             </S.Button>
           </U.ThreeColumns>
         </S.HeaderContainer>
@@ -77,7 +77,7 @@ export default function CreatePost(props) {
           <S.PreviewTop>
             <ImageInitials size={'big'} isMe={true} />
             <S.PreviewInfo>
-              <T.CMB>{userState.name}</T.CMB>
+              <T.CM weight={'bold'}>{userState.name}</T.CM>
               <T.CS>{props.postingTo ?? 'Posting to Feed'}</T.CS>
             </S.PreviewInfo>
           </S.PreviewTop>
@@ -106,8 +106,8 @@ export default function CreatePost(props) {
           {showCameraOpts && (
             <S.CameraContainer>
               <U.SpaceBetween>
-                <T.H3>Choose photos</T.H3>
-                <T.H4 onPress={onSee}>See All</T.H4>
+                <T.H4>Choose photos</T.H4>
+                <T.H5 onPress={onSee}>See All</T.H5>
               </U.SpaceBetween>
               <U.Space height={10} />
               {getMaybePreview()}
@@ -263,7 +263,7 @@ export default function CreatePost(props) {
 
     return (
       <SS.Permission>
-        <T.H3>No permission</T.H3>
+        <T.H4>No permission</T.H4>
         <U.Space height={10} />
         <Button onPress={onPress} style={{width: 150, height: 40}}>
           Access Library
@@ -475,7 +475,7 @@ S.Button = styled(Button)`
 
 const TT = {};
 
-TT.H4 = styled(T.H4)`
+TT.H5 = styled(T.H5)`
   color: rgb(255, 255, 255);
 `;
 

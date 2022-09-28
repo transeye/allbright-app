@@ -27,17 +27,17 @@ export default function Pending(props) {
       </S.Close>
       <ImageInitials size={'pxl'} {...props.user} />
       <U.Space height={10} />
-      <T.H4 numberOfLines={1} textAlign={'center'}>
+      <T.H5 numberOfLines={1} textAlign={'center'}>
         {props.user?.displayName ?? props.user?.name}
-      </T.H4>
+      </T.H5>
       <U.Space height={5} />
-      <T.C numberOfLines={1} textAlign={'center'} opacity={0.7}>
+      <T.CM numberOfLines={1} textAlign={'center'} opacity={0.7}>
         {props.user?.jobTitle}
-      </T.C>
+      </T.CM>
       <U.Space height={5} />
-      <T.C numberOfLines={1} textAlign={'center'} opacity={0.7}>
+      <T.CM numberOfLines={1} textAlign={'center'} opacity={0.7}>
         {props.user?.jobCompany?.toUpperCase()}
-      </T.C>
+      </T.CM>
       <S.ConnectButton id={props.user.id} />
     </S.Container>
   );

@@ -88,7 +88,7 @@ export default function RichText(props) {
     function toEntity(elm, idx) {
 
       const myKey = props.id + '_' + currKey + '_' + idx;
-      if (elm.type === 'plain') {return <T.CMX key={myKey} color={p => p.theme.txt.primo}>{elm.text}</T.CMX>;}
+      if (elm.type === 'plain') {return <T.CMX key={myKey} colour={p => p.theme.txt.primo}>{elm.text}</T.CMX>;}
       if (elm.type === 'link') {return <T.CMX key={myKey} onPress={onPress} style={{color: 'rgb(46, 137, 255)'}}>{elm.text}</T.CMX>;}
 
       function onPress() {

@@ -57,10 +57,10 @@ export default function MyMentorProfile(props) {
           {!isMentor ? 
             <>  
               <U.Space height={40} />
-              <T.H4>
+              <T.H5>
                 Would you like to be visible in AllBright’s pool of mentors, 
                 so members can send you a request to become their mentor?
-              </T.H4>
+              </T.H5>
               <U.Space height={20} />
               <Toggle title='Mentor visibility' isTrue={isMentor} setIsTrue={setIsMentor}/>
               <U.Space height={10} />
@@ -84,7 +84,7 @@ export default function MyMentorProfile(props) {
               <U.Space height={10} />
               <U.Line height={1} />
               <U.Space height={10} />
-              <T.H4>About you</T.H4>
+              <T.H5>About you</T.H5>
               <U.Space height={5} />
               <T.CM>
                 Tell your future mentee what makes you a great mentor. Include 
@@ -98,7 +98,7 @@ export default function MyMentorProfile(props) {
                 value={mentorBio}
               />
               <U.Space height={20} />
-              <T.H4>My Expertise</T.H4>
+              <T.H5>My Expertise</T.H5>
               <U.Space height={5} />
               <T.CM>This is what you’d be happy to mentor someone in</T.CM>
               <U.Space height={10} />
@@ -152,7 +152,7 @@ export default function MyMentorProfile(props) {
     return (
       <S.Section>
         <U.Space height={30} />
-        <T.CL>
+        <T.CL opacity={0.5}>
           Mentor Matching is one of the most impactful ways to build critical leadership qualities. 
           Take the next step in your career and start shaping your future.
         </T.CL>
@@ -195,7 +195,7 @@ export default function MyMentorProfile(props) {
     return (
       <>
       <S.StepWrap onPress={() => setIsDroppedDown(!isDroppedDown)}>
-        <T.H3>{props.children}</T.H3>
+        <T.H4>{props.children}</T.H4>
         <S.DropdownArrow isDroppedDown={isDroppedDown}>
           <I.ArrowDown size='22'/>
         </S.DropdownArrow>
@@ -227,7 +227,7 @@ export default function MyMentorProfile(props) {
     return (
       <S.PillWrap>
         {props.skills?.map(skill => <S.Pill key={skill} onPress={() => removeSkill(skill, props.type)}>
-                                      <T.CL opacity={1}>{skill} </T.CL><I.Close size="9"/>
+                                      <T.CL>{skill} </T.CL><I.Close size="9"/>
                                     </S.Pill>)}
       </S.PillWrap>
     );

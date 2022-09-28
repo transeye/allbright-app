@@ -53,7 +53,7 @@ export default function ChatPaneInfo(props) {
     <BasicHeader name={'Group Information'}/>
       {!isOwner && isAB &&
       <S.InfoContainer>
-        <T.CL>You can only edit Group information for Group messages which you created.</T.CL>
+        <T.CL opacity={0.5}>You can only edit Group information for Group messages which you created.</T.CL>
       </S.InfoContainer>
       }
       <GroupInformation/>
@@ -90,7 +90,7 @@ export default function ChatPaneInfo(props) {
               </S.Button>
             </S.NameButtons>
           </> }
-          { !isEditingName && <T.H2 onPress={() => setIsEditingName(true)}>{channel?.data?.name || others.reduce(getOthersName, []).join(', ')}</T.H2> }
+          { !isEditingName && <T.H3 onPress={() => setIsEditingName(true)}>{channel?.data?.name || others.reduce(getOthersName, []).join(', ')}</T.H3> }
           { canEdit && !isEditingName &&
             <S.IconWrapper onPress={() => setIsEditingName(true)}>
               <I.Pen color={'#414143'} onPress={() => setIsEditingName(true)}/>
@@ -166,7 +166,7 @@ export default function ChatPaneInfo(props) {
         <S.Name>
           <ImageInitials size={'big'} {...user}/>
           <S.UserInfoContainer>
-            <T.H4>{user.name}</T.H4>
+            <T.H5>{user.name}</T.H5>
             {!!desc && <T.CS>{u.trimStr(desc, 25)}</T.CS>}
           </S.UserInfoContainer>
           { canEdit && (
@@ -207,7 +207,7 @@ export default function ChatPaneInfo(props) {
         <Modal animationType={'slide'} onClose={() => setShowRemoveMemberModal({})}>
           <BasicHeader title={''}/>
           <S.Content>
-            <T.CL>It is not possible to remove this user from the chat.</T.CL>
+            <T.CL opacity={0.5}>It is not possible to remove this user from the chat.</T.CL>
           </S.Content>
       </Modal>
       );
@@ -217,7 +217,7 @@ export default function ChatPaneInfo(props) {
       <Modal animationType={'slide'} onClose={() => setShowRemoveMemberModal({})}>
         <BasicHeader title={''}/>
         <S.Content>
-          <T.CL>Are you sure you want to remove this user from the chat?</T.CL>
+          <T.CL opacity={0.5}>Are you sure you want to remove this user from the chat?</T.CL>
           <U.Space height={20} />
           <T.CS>This action cannot be undone and you cannot recreate a DM with these members again</T.CS>
           <U.Space height={20} />
@@ -399,7 +399,7 @@ S.IconWrapper = styled.View`
   width: 30px;
 `;
 
-S.MembersTitle = styled(T.H3)`
+S.MembersTitle = styled(T.H4)`
 `;
 
 S.ProfileWrapper = styled.TouchableOpacity`

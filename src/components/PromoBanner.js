@@ -54,11 +54,11 @@ export default function PromoBanner(props) {
 
     if (banner.image) return (
       <S.TextWrap>
-        {banner.description && <><T.H4>{banner.description}</T.H4><U.Space height={5}/></>}
+        {banner.description && <><T.H5>{banner.description}</T.H5><U.Space height={5}/></>}
         <U.Space height={5} />
-        <T.H1CSerif>{banner.title}</T.H1CSerif>
+        <T.H2Rox>{banner.title}</T.H2Rox>
         <U.Space height={10} />
-        <T.B4>{banner.copy}</T.B4>
+        <T.CL weight={'bold'} opacity={1}>{banner.copy}</T.CL>
         <U.Space height={20} />
       </S.TextWrap>
     );

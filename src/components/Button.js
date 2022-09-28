@@ -22,11 +22,11 @@ export default function Button(props) {
     const arrayChildren = React.Children.toArray(props.children);
     if (!R.isEmpty(arrayChildren) && R.all(React.isValidElement, arrayChildren)) return props.children;
 
-    const fontColour = props.isWhite || props.isSecondary ? '' : (props.background ? getFontColour(props.background) : 'white');
+    const fontColour = props.isWhite || props.isSecondary ? theme.colours.charcoal : (props.background ? getFontColour(props.background) : 'white');
     return (
-      <TT.C color={fontColour}>
+      <T.CM colour={fontColour}>
         {props.name || props.children}
-      </TT.C>
+      </T.CM>
     );
   }
 }
@@ -41,9 +41,9 @@ export function TinyButton(props) {
   };
 
   return (
-    <SS.Container {...subProps}>
+    <S.TinyContainer {...subProps}>
       {getChildren()}
-    </SS.Container>
+    </S.TinyContainer>
   );
 
 
@@ -53,11 +53,11 @@ export function TinyButton(props) {
 
     if (React.isValidElement(props.children)) return props.children;
 
-    const fontColour = props.isCta ? 'white' : (props.background ? getFontColour(props.background) : '');
+    const fontColour = props.isCta ? 'white' : (props.background ? getFontColour(props.background) : theme.colours.charcoal);
     return (
-      <TT.C color={fontColour}>
+      <T.CM colour={fontColour}>
         {props.name || props.children}
-      </TT.C>
+      </T.CM>
     );
   }
 }
@@ -94,22 +94,9 @@ S.ActivityIndicator = styled.ActivityIndicator.attrs(p => ({
   size: 'small',
   color: p.theme.bg.card,
 }))`
-
 `;
 
-
-
-const TT = {};
-
-TT.C = styled(T.C)`
-  line-height: 18px;
-`;
-
-
-
-const SS = {};
-
-SS.Container = styled.TouchableOpacity`
+S.TinyContainer = styled.TouchableOpacity`
   border-radius: 24px;
   background: ${p => p.isCta ? p.theme.colours.teal : p.theme.bg.overlay};
   align-items: center;

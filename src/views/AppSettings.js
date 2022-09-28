@@ -77,7 +77,7 @@ export default function AppSettings() {
             </S.Section>
           )}
           <S.ErrorSection>
-            <T.CM color="red">{error}</T.CM>
+            <T.CM colour="red">{error}</T.CM>
           </S.ErrorSection>
         </>
       )}
@@ -188,7 +188,7 @@ function BinarySetting(props) {
 
   return (
     <S.BinarySettingContainer>
-      <T.C color={disabled && '#999796'}>{displayName}</T.C>
+      <T.CM opacity={disabled ? '0.5' : '1'}>{displayName}</T.CM>
 
       <Switch
         trackColor={{ false: '#F8F4F1', true: '#F8F4F1' }}

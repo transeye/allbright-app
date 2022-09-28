@@ -49,25 +49,25 @@ export default function EditArticle(props) {
       <PromoBanner page="article" />
         <S.Info>
           <SA.Row>
-            <T.C>{topic}</T.C>
+            <T.CM>{topic}</T.CM>
             <U.Space width={20} />
-            <T.C weight={500}>{datePublished}</T.C>
+            <T.CM weight={500}>{datePublished}</T.CM>
             <SA.Save onPress={toggleSave}>
               <I.Bookmark fill={isSaved ? theme.colours.teal : 'rgb(242, 231, 223)'} />
               <U.Space width={5} />
-              <T.C weight={500}>{isSaved ? 'Saved' : 'Save'}</T.C>
+              <T.CM weight={500}>{isSaved ? 'Saved' : 'Save'}</T.CM>
             </SA.Save>
           </SA.Row>
           <SA.Title>
-            <T.H2>{article?.title}</T.H2>
+            <T.H3>{article?.title}</T.H3>
           </SA.Title>
           {article?.author && (
             <SA.Row>
               <FastImage style={SS.author} source={{uri: article?.author?.imageSrc}} />
               <SA.Author>
-                <T.CL opacity={1} numberOfLines={1}>{article?.author?.name}</T.CL>
+                <T.CL numberOfLines={1}>{article?.author?.name}</T.CL>
                 <U.Space height={6} />
-                <T.C weight={500}>{article?.author?.jobTitle}</T.C>
+                <T.CM weight={500}>{article?.author?.jobTitle}</T.CM>
               </SA.Author>
               <SA.Button isSecondary={isFollowing} onPress={toggleFollow}>
                 {isFollowing ? 'Following' : 'Follow'}
@@ -134,7 +134,7 @@ export default function EditArticle(props) {
 
       return (
         <SA.Block key={content.subheading}>
-          <T.H3>{content.subheading.trim()}</T.H3>
+          <T.H4>{content.subheading.trim()}</T.H4>
         </SA.Block>
       );
     }
@@ -159,7 +159,7 @@ export default function EditArticle(props) {
           case 'hyperlink':
             const {uri} = elm.data;
             const {value} = elm.content[0];
-            return <T.B4 onPress={() => Linking.openURL(uri)} key={uri}>{value}</T.B4>;
+            return <T.CL weight={'bold'} opacity={1} onPress={() => Linking.openURL(uri)} key={uri}>{value}</T.CL>;
           default: return null;
         }
       }
@@ -209,7 +209,7 @@ export default function EditArticle(props) {
     return (
       <>
         <SA.Block>
-          <T.H3>Disclaimer</T.H3>
+          <T.H4>Disclaimer</T.H4>
         </SA.Block>
         <SA.Paragraph>
           <T.CL opacity={0.8}>
@@ -233,7 +233,7 @@ export default function EditArticle(props) {
 
     return (
       <SA.Block>
-        <T.H2 style={{marginLeft: 16}}>Trending</T.H2>
+        <T.H3 style={{marginLeft: 16}}>Trending</T.H3>
         <ST.Container horizontal showsHorizontalScrollIndicator={false}>
           {params.trending.map(e => <Card key={e.id} {...e} img="card" />)}
         </ST.Container>
@@ -255,17 +255,17 @@ export default function EditArticle(props) {
           <FastImage style={SS[props.img]} source={{uri: props.heroImage.image.url}} />
           <ST.Info>
             <SA.Row>
-              <T.C>{topic}</T.C>
+              <T.CM>{topic}</T.CM>
               <U.Space width={20} />
-              <T.C weight={500}>{datePublished}</T.C>
+              <T.CM weight={500}>{datePublished}</T.CM>
             </SA.Row>
             <U.Space height={10} />
             <T.CXL numberOfLines={3}>{props.title}</T.CXL>
             <U.Space height={10} />
             <SA.Row>
-              <T.C weight={500}>{byAuthor}</T.C>
+              <T.CM weight={500}>{byAuthor}</T.CM>
               <U.Space width={20} />
-              <T.C weight={500}>{minsToRead}</T.C>
+              <T.CM weight={500}>{minsToRead}</T.CM>
             </SA.Row>
           </ST.Info>
         </ST.Card>

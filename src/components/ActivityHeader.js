@@ -31,7 +31,7 @@ export default function ActivityHeader(props) {
         <ImageInitials size={'mid'} {...maybeActor} />
         <S.InfoContainer>
           <S.SubInfoContainer>
-            <T.H4>{maybeActor?.name}</T.H4>
+            <T.H5>{maybeActor?.name}</T.H5>
             {maybeActor?.isAmbassador && (
               <S.IconContainer>
                 <Icons.Ambassador />

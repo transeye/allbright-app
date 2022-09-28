@@ -24,9 +24,9 @@ export default function Privacy() {
           <S.SuperContainer>
             <S.HeaderContainer>
               <S.Container>
-                <T.H2>
+                <T.H3>
                   Updates to App Analytics
-                </T.H2>
+                </T.H3>
               </S.Container>
             </S.HeaderContainer>
 

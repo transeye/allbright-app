@@ -54,10 +54,10 @@ export default function DeleteAccount(props) {
         {membershipInfo?.provider === 'stripe' && (
           <>
             <U.Space height={10} />
-            <T.CMB>
+            <T.CM weight={'bold'}>
               Deleting your account will also cancel your current paid subscription. You will not be charged on your
               next scheduled payment date.
-            </T.CMB>
+            </T.CM>
             <U.Space height={10} />
           </>
         )}
@@ -65,12 +65,12 @@ export default function DeleteAccount(props) {
         {membershipInfo?.provider === 'ios' && (
           <>
             <U.Space height={10} />
-            <T.CMB>Deleting your account will NOT cancel your current paid subscription through Apple.</T.CMB>
+            <T.CM weight={'bold'}>Deleting your account will NOT cancel your current paid subscription through Apple.</T.CM>
             <U.Space height={10} />
-            <T.CMB>
+            <T.CM weight={'bold'}>
               For more information on how to cancel your subscription visit{' '}
               <T.Link onPress={() => Linking.openURL('https://support.apple.com/en-gb/HT202039')}>this link</T.Link>
-            </T.CMB>
+            </T.CM>
             <U.Space height={10} />
           </>
         )}
@@ -154,7 +154,7 @@ function Dialog(props) {
         <S.ModalContentContainer>
           {props.title ? (
             <S.ModalContent>
-              <T.H3>{props.title}</T.H3>
+              <T.H4>{props.title}</T.H4>
             </S.ModalContent>
           ) : null}
 

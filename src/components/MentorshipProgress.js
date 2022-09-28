@@ -30,7 +30,7 @@ export default function MentorshipProgress(props) {
             a bit about your experience is the best way to show yourself off to potential mentees.</T.CM>
         </S.InfoBlock>
         <S.InfoBlock>
-          <T.CMB>What happens when you get a match?</T.CMB>
+          <T.CM weight={'bold'}>What happens when you get a match?</T.CM>
           <T.CM>When someone requests a mentorship with you, you’ll receive a notification via your AllBright account and 
             email. You’ll then have 10 days to decide if they’re a suitable match for you.</T.CM>
           <U.Space height={10} />
@@ -41,9 +41,9 @@ export default function MentorshipProgress(props) {
       }
 
       <S.StepWrap onPress={() => setIsDroppedDown(!isDroppedDown)}>
-        <T.H4>To-do list{' '}
-          <T.H4 weight={'normal'}>{props.steps.filter(step => step.checked).length}/{props.steps.length} complete</T.H4>
-        </T.H4>
+        <T.H5>To-do list{' '}
+          <T.H5 weight={'normal'}>{props.steps.filter(step => step.checked).length}/{props.steps.length} complete</T.H5>
+        </T.H5>
         <S.DropdownArrow isDroppedDown={isDroppedDown}>
           <S.ArrowDown size='22'/>
         </S.DropdownArrow>
@@ -62,7 +62,7 @@ export default function MentorshipProgress(props) {
         <S.Line/>
         <S.ProgressStep onPress={() => onPress(step.title)}>
             <S.TitleWrap>
-              <T.H4>{step.title}</T.H4>
+              <T.H5>{step.title}</T.H5>
               {step.description && !step.checked ? <T.CS>{step.description}</T.CS> : null}
             </S.TitleWrap>
             {step.checked ? <S.TickRound size={'35'}/> 

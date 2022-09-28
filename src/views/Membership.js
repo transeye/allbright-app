@@ -45,33 +45,33 @@ export default function Membership(props) {
     return (
       <>
         <S.Section>
-          <T.XS>Membership status</T.XS>
+          <T.CXS opacity={0.5}>Membership status</T.CXS>
           <U.Row>
             <S.Color isCancel={isCancel} isPaid={isPaid} />
             <U.Space width={10} />
-            <T.CL opacity={1}>{isCancel ? 'Cancelled' : isPaid ? 'Active' : 'No Subscription'}</T.CL>
+            <T.CL>{isCancel ? 'Cancelled' : isPaid ? 'Active' : 'No Subscription'}</T.CL>
           </U.Row>
           {isPaid && (
             <React.Fragment>
               <U.Space height={20} />
-              <T.XS>Membership type</T.XS>
-              <T.CL opacity={1}>{currPayInfo?.type}</T.CL>
+              <T.CXS opacity={0.5}>Membership type</T.CXS>
+              <T.CL>{currPayInfo?.type}</T.CL>
               <U.Space height={20} />
-              <T.XS>Membership start date</T.XS>
-              <T.CL opacity={1}>{dayjs.unix(currPayInfo?.start).format('ddd D MMM YYYY')}</T.CL>
+              <T.CXS opacity={0.5}>Membership start date</T.CXS>
+              <T.CL>{dayjs.unix(currPayInfo?.start).format('ddd D MMM YYYY')}</T.CL>
               <U.Space height={20} />
-              <T.XS>Payment plan</T.XS>
-              <T.CL opacity={1}>{currPayInfo?.plan}</T.CL>
+              <T.CXS opacity={0.5}>Payment plan</T.CXS>
+              <T.CL>{currPayInfo?.plan}</T.CL>
               <U.Space height={20} />
-              <T.XS>{isCancel ? 'Membership end date' : 'Next payment date'}</T.XS>
-              <T.CL opacity={1}>{dayjs.unix(currPayInfo?.next).format('ddd D MMM YYYY')}</T.CL>
+              <T.CXS opacity={0.5}>{isCancel ? 'Membership end date' : 'Next payment date'}</T.CXS>
+              <T.CL>{dayjs.unix(currPayInfo?.next).format('ddd D MMM YYYY')}</T.CL>
             </React.Fragment>
           )}
         </S.Section>
         {getInnerContent()}
         {!userState?.isNFT && (
           <S.TouchSection onPress={onNFT}>
-            <T.C>I own an AllBright NFT</T.C>
+            <T.CM>I own an AllBright NFT</T.CM>
             <I.ShortArrow transform={[{rotate: '180deg'}]} />
           </S.TouchSection>
         )}
@@ -91,7 +91,7 @@ export default function Membership(props) {
 
       return (
         <S.TouchSection onPress={onSubscribe}>
-          <T.C>Join AllBright Plus</T.C>
+          <T.CM>Join AllBright Plus</T.CM>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );
@@ -101,7 +101,7 @@ export default function Membership(props) {
 
       return (
         <S.TouchSection onPress={onAppleManage}>
-          <T.C>Manage subscription</T.C>
+          <T.CM>Manage subscription</T.CM>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );
@@ -110,7 +110,7 @@ export default function Membership(props) {
     if (currPayInfo.provider === 'stripe')
       return (
         <S.TouchSection onPress={onCancel}>
-          <T.C>Cancel membership</T.C>
+          <T.CM>Cancel membership</T.CM>
           <I.ShortArrow transform={[{ rotate: '180deg' }]} />
         </S.TouchSection>
       );

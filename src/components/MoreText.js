@@ -44,7 +44,7 @@ export default function MoreText(props) {
 
     return (
       <S.TouchContainer onPress={onPress}>
-        <T.CMB>Show more</T.CMB>
+        <T.CM weight={'bold'}>Show more</T.CM>
       </S.TouchContainer>
     );
   }

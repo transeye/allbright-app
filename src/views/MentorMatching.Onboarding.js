@@ -61,7 +61,7 @@ export default function MentorMatchingOnboarding() {
       <>
         <FastImage style={SS.img} source={MMImage} />
         <S.TextWrap>
-          <T.H2 textAlign='center'>Welcome to Mentor Matching</T.H2>
+          <T.H3 textAlign='center'>Welcome to Mentor Matching</T.H3>
           <U.Space height={15} />
           <T.CM textAlign='center'>Start your mentorship journey by creating your profile.</T.CM>
           <U.Space height={10} />
@@ -141,7 +141,7 @@ export default function MentorMatchingOnboarding() {
 
     return (
       <S.TextWrap>
-        <T.H2>What are you most interested in?</T.H2>
+        <T.H3>What are you most interested in?</T.H3>
         <U.Space height={15} />
         <RadioInput radioOptions={radioOptions} selectedOption={mentorshipIntent} onSelect={e => setMentorshipIntent(e)}/>
         <NavButtons backButton data={mentorshipIntent ? {mentorshipIntent} : ''}/>
@@ -166,11 +166,11 @@ export default function MentorMatchingOnboarding() {
           isTypesOpen={isExpertiseOpen} 
           setIsTypesOpen={() => setIsExpertiseOpen(!isExpertiseOpen)}/>
         <S.TextWrap>
-          <T.H2>What could you teach as a mentor?</T.H2>
+          <T.H3>What could you teach as a mentor?</T.H3>
           <U.Space height={15} />
           <T.CM>Pick three key areas of expertise you could help your mentee with.</T.CM>
           <U.Space height={15} />
-          <T.B4>The more skills you list, the better the match!</T.B4>
+          <T.CL weight={'bold'} opacity={1}>The more skills you list, the better the match!</T.CL>
           <U.Space height={15} />
           <S.PillsContainer>
             {expertise.map(getPills)}
@@ -190,7 +190,7 @@ export default function MentorMatchingOnboarding() {
     function getPills(option) {
       return (
         <S.Pill onPress={() => removeOption(option, setExpertise)} key={option}>
-          <T.CL opacity={1}>{option}</T.CL>
+          <T.CL>{option}</T.CL>
           <U.Space width={10}/>
           <I.Close/>
         </S.Pill>
@@ -223,11 +223,11 @@ export default function MentorMatchingOnboarding() {
           isTypesOpen={isDevelopmentOpen} 
           setIsTypesOpen={() => setIsDevelopmentOpen(!isDevelopmentOpen)}/>
         <S.TextWrap>
-          <T.H2>What would you like to learn as a mentee?</T.H2>
+          <T.H3>What would you like to learn as a mentee?</T.H3>
           <U.Space height={15} />
           <T.CM>Pick three key areas of expertise you’d like to develop.</T.CM>
           <U.Space height={15} />
-          <T.B4>The more skills you list, the better the match!</T.B4>
+          <T.CL weight={'bold'} opacity={1}>The more skills you list, the better the match!</T.CL>
           <U.Space height={15} />
           <S.PillsContainer>
             {development.map(getPills)}
@@ -247,7 +247,7 @@ export default function MentorMatchingOnboarding() {
     function getPills(option) {
       return (
         <S.Pill onPress={() => removeOption(option, setDevelopment)} key={option}>
-        <T.CL opacity={1}>{option}</T.CL>
+        <T.CL>{option}</T.CL>
           <U.Space width={10}/>
           <I.Close/>
         </S.Pill>

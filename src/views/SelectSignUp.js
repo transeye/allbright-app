@@ -28,7 +28,7 @@ export default function SelectSignUp() {
         <S.SignUpOption
           onPress={() => setSignUpType('DIGITAL_PLUS')}
           isSelected={signUpType === 'DIGITAL_PLUS'}>
-          <T.H3>AllBright Digital+ (from £8.33/mo)</T.H3>
+          <T.H4>AllBright Digital+ (from £8.33/mo)</T.H4>
           <Space height={20} />
           <T.CM>
             Connect with other members, access events online and IRL as well as
@@ -39,7 +39,7 @@ export default function SelectSignUp() {
         <S.SignUpOption
           onPress={() => setSignUpType('DIGITAL_FREE')}
           isSelected={signUpType === 'DIGITAL_FREE'}>
-          <T.H3>AllBright Digital (free)</T.H3>
+          <T.H4>AllBright Digital (free)</T.H4>
           <Space height={20} />
           <T.CM>
             Our free, lighter version of AllBright Digital+ provides weekly
@@ -53,9 +53,9 @@ export default function SelectSignUp() {
 
         <S.LoginLink>
           <T.CM>Already have an account?</T.CM>
-          <T.CMB>
+          <T.CM weight={'bold'}>
             <Navi.Link to="/Login">Log in</Navi.Link>
-          </T.CMB>
+          </T.CM>
         </S.LoginLink>
       </S.ScrollView>
     </S.Container>

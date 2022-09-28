@@ -38,13 +38,13 @@ export default function EventCard(elm) {
         <FastImage style={SS.img} source={{uri: elm.cardImage}} />
       </S.ImageContainer>
       <S.InfoContainer>
-        <T.C color={p => p.theme.isDark ? p.theme.colours.turquoise : p.theme.colours.teal}>
+        <T.CM colour={p => p.theme.isDark ? p.theme.colours.turquoise : p.theme.colours.teal}>
           {dayjs.unix(+elm.startTime).format('ddd D MMM | h:mmA z')}
-        </T.C>
+        </T.CM>
         <U.Space height={5} />
-        <T.CMB numberOfLines={3}>
+        <T.CM weight={'bold'} numberOfLines={3}>
           {elm.title}
-        </T.CMB>
+        </T.CM>
         <S.SubInfo>
           <I.Location />
           <T.CS>
@@ -58,7 +58,7 @@ export default function EventCard(elm) {
         </S.SubInfo>
         {isFull && (
           <S.TopRight>
-            <T.XS opacity={1} color={'white'}>SOLD OUT</T.XS>
+            <T.CXS colour={'white'}>SOLD OUT</T.CXS>
           </S.TopRight>
         )}
         {elm.showLock && (

@@ -211,7 +211,7 @@ export default function Profile() {
 
     return (
       <S.ContentTagOption key={elm} onPress={onRemoveCurr}>
-        <T.CMX color={theme.colours.charcoal}>
+        <T.CMX colour={theme.colours.charcoal}>
           {elm}
         </T.CMX>
       </S.ContentTagOption>

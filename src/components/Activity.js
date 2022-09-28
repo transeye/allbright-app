@@ -49,11 +49,11 @@ export default function Activity(props) {
         <S.ActionContainer isShort={props.isShort}>
           <S.IconWrapper onPress={onPressLike}>
             <I.Heart isActive={hasMe} style={SS.mrg} />
-            {count.like && <T.CMB>{count.like}</T.CMB>}
+            {count.like && <T.CM weight={'bold'}>{count.like}</T.CM>}
           </S.IconWrapper>
           <S.IconWrapper onPress={onPressActivity}>
             <I.Write style={SS.mrg} />
-            {count.comm && <T.CMB>{count.comm}</T.CMB>}
+            {count.comm && <T.CM weight={'bold'}>{count.comm}</T.CM>}
           </S.IconWrapper>
         </S.ActionContainer>
         {props.isShort || (

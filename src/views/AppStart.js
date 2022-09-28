@@ -93,9 +93,9 @@ export default function AppStart(props) {
       <S.BlurWrapper>
         <U.Space height={NOTCH ? 15 : 50} />
         <Animated.View style={{opacity: nameAnim, transform: [{translateY: animY}]}}>
-          <T.H1B textAlign={'center'}>
+          <T.H2 textAlign={'center'}>
             Welcome to AllBright.
-          </T.H1B>
+          </T.H2>
           <U.Space height={10} />
           <T.CXL textAlign={'center'}>
             A professional community for
@@ -113,9 +113,9 @@ export default function AppStart(props) {
                 isSecondary={true}
                 onPress={() => nav.push('Login')}
               >
-                <T.C color={'rgb(228, 230, 235)'}>
+                <T.CM colour={'rgb(228, 230, 235)'}>
                   Log in
-                </T.C>
+                </T.CM>
               </Button>
             </Animated.View>
           </S.SubContainer>

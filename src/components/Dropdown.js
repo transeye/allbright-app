@@ -36,7 +36,7 @@ export function DropdownSelect(props) {
                 <S.Line />
               </S.CloseArea>
               <S.InnerTop>
-                <T.B1>{props.title}</T.B1>
+                <T.H4>{props.title}</T.H4>
                 <S.TouchClose onPress={() => props.setIsTypesOpen(false)}>
                   <I.Cross width={32} height={32} />
                 </S.TouchClose>

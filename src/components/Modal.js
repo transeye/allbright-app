@@ -19,9 +19,9 @@ export default function ModalContainer(props) {
             <S.HeaderContainer>
               <S.Close onPress={props.onCancelClick}/>
               <S.Container>
-                <T.H2>
+                <T.H3>
                   {props.title}
-                </T.H2>
+                </T.H3>
               </S.Container>
             </S.HeaderContainer>
             <S.InnerContainer>

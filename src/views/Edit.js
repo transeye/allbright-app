@@ -74,7 +74,7 @@ export function All(props) {
 
     if (filteredArticles?.length > 0) return filteredArticles?.map(e => <EditHorizontal key={e.sys.id} {...e} trending={articles.trending} img="sub" />);
 
-    return <T.H3>Unfortunately, there are no articles matching your search. Please update your search criteria and try again.</T.H3>;
+    return <T.H4>Unfortunately, there are no articles matching your search. Please update your search criteria and try again.</T.H4>;
   }
 
   function AllContent() {
@@ -84,14 +84,14 @@ export function All(props) {
         <EditVertical {...articles.feature} trending={articles.trending} img="feature" />
         {articles.subFeatures.map(e => <EditHorizontal key={e.sys.id} {...e} trending={articles.trending} img="sub" />)}
         <S.Carousel>
-          <T.H2 style={{marginLeft: 16}}>Trending</T.H2>
+          <T.H3 style={{marginLeft: 16}}>Trending</T.H3>
           <S.SubContainer horizontal showsHorizontalScrollIndicator={false}>
             {articles.trending.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="carousel" />)}
           </S.SubContainer>
         </S.Carousel>
         {articles.sponsored.length > 0 && (
           <S.Carousel>
-            <T.H2 style={{marginLeft: 16}}>From our Partners</T.H2>
+            <T.H3 style={{marginLeft: 16}}>From our Partners</T.H3>
             <S.SubContainer horizontal showsHorizontalScrollIndicator={false}>
               {articles.sponsored.map(e => <EditVertical key={e.sys.id} {...e} trending={articles.trending}  img="carousel" />)}
             </S.SubContainer>
@@ -170,7 +170,7 @@ export function User(props) {
               {articles.rest.map(e => <EditVertical key={e.sys.id} {...e} img="more" />)}
             </>
           ) : (
-            <T.H2>You have no {page} {content}</T.H2>
+            <T.H3>You have no {page} {content}</T.H3>
           ) 
         : <S.ActivityIndicator />
         }
@@ -249,20 +249,20 @@ function ArticleInfo(props) {
     <S.Info>
       <S.Row>
         <S.Shorten>
-          <T.C numberOfLines={1}>{topic}</T.C>
+          <T.CM numberOfLines={1}>{topic}</T.CM>
         </S.Shorten>
         <U.Space width={20} />
-        <T.C weight={500}>{datePublished}</T.C>
+        <T.CM weight={500}>{datePublished}</T.CM>
       </S.Row>
       <U.Space height={10} />
       <T.CXL numberOfLines={3}>{props.title}</T.CXL>
       <U.Space height={10} />
       <S.Row>
         <S.Shorten>
-        <T.C weight={500} numberOfLines={1}>{byAuthor}</T.C>
+        <T.CM weight={500} numberOfLines={1}>{byAuthor}</T.CM>
         </S.Shorten>
         <U.Space width={20} />
-        <T.C weight={500}>{minsToRead}</T.C>
+        <T.CM weight={500}>{minsToRead}</T.CM>
       </S.Row>
     </S.Info>
   );
