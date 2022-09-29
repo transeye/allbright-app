@@ -3,7 +3,7 @@ import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import { Platform, TouchableWithoutFeedback } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
-import RN from 'react-native';
+import {RN, Linking} from 'react-native';
 import * as Navi from '@react-navigation/native';
 import * as Sentry from '@sentry/react-native';
 import analytics from '@react-native-firebase/analytics';
@@ -103,6 +103,7 @@ export default function Support(props) {
   function getType(elm) {
 
     const onPress = () => {
+      if (elm === 'Private Hire Events') Linking.openURL('https://allbright.tripleseat.com/party_request/24934');
       setReqType(elm);
       setIsTypeOpen(false);
     };
