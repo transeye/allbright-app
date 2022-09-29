@@ -1,4 +1,5 @@
 import React from 'react';
+import RN from 'react-native';
 import styled from 'styled-components/native';
 import * as R from 'ramda';
 import * as T from './Typography';
@@ -34,6 +35,7 @@ export default function Button(props) {
 
 
 export function TinyButton(props) {
+  const currScheme = RN.useColorScheme();
 
   const subProps = {
     onPress: props.onPress,
@@ -53,7 +55,8 @@ export function TinyButton(props) {
 
     if (React.isValidElement(props.children)) return props.children;
 
-    const fontColour = props.isCta ? 'white' : (props.background ? getFontColour(props.background) : theme.colours.charcoal);
+    const defaultFont = theme[currScheme].txt.primo;
+    const fontColour = props.isCta ? 'white' : (props.background ? getFontColour(props.background) : defaultFont);
     return (
       <T.CM colour={fontColour}>
         {props.name || props.children}

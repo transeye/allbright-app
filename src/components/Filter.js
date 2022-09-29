@@ -19,7 +19,7 @@ export default function Filter(props) {
   return (
     <>
       <S.Button background={theme[currTheme].colours.pillTeal} onPress={() => setIsOpen(true)} window={window}>
-        <T.CM>Filter</T.CM>
+        <T.CM colour={theme.colours.charcoal}>Filter</T.CM>
         <S.IconWrapper>
           {props.value?.length !== 0 && <S.Circle />}
           <I.Filter color={theme.colours.charcoal}/>

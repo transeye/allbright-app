@@ -13,50 +13,54 @@ import * as A from '../atoms';
 import * as U from '../components/Utils';
 import * as I from '../components/Icons';
 import * as T from '../components/Typography';
-import * as theme from '../components/Theme';
 
 
 export default function CourseCard(props) {
 
   const nav = Navi.useNavigation();
-  const nums = props?.lessonActivitiesCollection?.items?.length;
+  const totalVideos = props?.lessonActivitiesCollection?.items?.length;
   const userState = Recoil.useRecoilValue(A.userState);
   const [ marks, setMarks ] = Recoil.useRecoilState(A.bookmarks);
   const isMarked = marks?.find(elm => elm.sys.id === props.sys.id);
-  const currTag = (props?.contentfulMetadata?.tags || [])[0];
-  const showLock = !userState.isPaid && !props.isFree;
+  const currTag = props.contentfulMetadata?.tags[0]?.length ? props.contentfulMetadata?.tags[0] : '';
 
   return (
     <S.Container onPress={onPress}>
-      <S.TagContainer>
-        <T.CM colour={'rgb(228, 230, 235)'}>
-          {currTag?.name ?? currTag}
-        </T.CM>
-      </S.TagContainer>
-      <S.VideoContainer>
-        <I.Video size={17} fill={'white'} />
-        <T.CM colour={'white'}>{nums}</T.CM>
-      </S.VideoContainer>
-      <S.AbsoluteTopLeft>
-        {showLock && (
-          <S.LockContainer>
-            <I.Lock size={13} fill={'white'} />
-          </S.LockContainer>
-        )}
-        <S.BookmarkContainer onPress={onBookMark} bgColour={isMarked ? 'white' : 'black'}>
-          <I.Bookmark size={13} fill={isMarked ? theme.colours.teal : 'white'} />
-        </S.BookmarkContainer>
-      </S.AbsoluteTopLeft>
-      <FastImage style={SS.img} source={{uri: props.coverImage?.url}} />
-      <S.InfoContainer>
-        <T.H4>{props.lessonName}</T.H4>
-        <U.Space height={5} />
+      <S.VideoOverlay>
+        <S.VideoOverlayBlock/>
+        <S.VideosText weight={'800'} colour={'white'}>
+          {totalVideos}
+          <S.VideoIconWrap>
+            <I.PlayCircle colour={'white'} height={'20px'} width= {'20px'}/>
+          </S.VideoIconWrap>
+        </S.VideosText>
+      </S.VideoOverlay>
+      <S.ImageWrapper>
+        <S.BorderBox/>
+        <FastImage style={SS.img} source={{uri: props.coverImage?.url}} />
+      </S.ImageWrapper>
+      <S.ContentWrapper>
+        <S.Ribbons>
+          {!props.isFree && (userState.isPaid ? <I.PlusUnlocked/> : <I.PlusLocked/>)}
+          <S.BookmarkContainer onPress={onBookMark}>
+            {isMarked ? <I.RibbonFilled/> : <I.RibbonUnfilled/>}
+          </S.BookmarkContainer>
+        </S.Ribbons>
+        <T.CS>{currTag}</T.CS>
+        <T.H5>{props.lessonName}</T.H5>
         <T.CS numberOfLines={3}>
           {props.lessonIntroductionText}
         </T.CS>
-      </S.InfoContainer>
+        <U.Space height={5} />
+        <S.StartWrap>
+          <T.CS >Start course <U.Space width={10} />
+          </T.CS>
+          <S.StartCircle isFree={props.isFree}><I.ArrowRight/></S.StartCircle>
+        </S.StartWrap>
+      </S.ContentWrapper>
     </S.Container>
   );
+
 
   async function onPress() {
 
@@ -85,86 +89,110 @@ export default function CourseCard(props) {
     });
     try {
       await firebase.patch('users', userState.id, payload);
-    } catch(err) {
+    } catch (err) {
       Sentry.captureException(err);
-    }    
+    }
   }
 }
 
 
 const SS = StyleSheet.create({
-  img: { width: '100%', height: 190 },
+  img: {
+    height: '100%',
+    width: '200%',
+    borderColor: '#F2E7DF',
+    position: 'absolute',
+    right: 0,
+  },
 });
-
 
 
 const S = {};
 
 S.Container = styled.TouchableOpacity`
-  background: ${p => p.theme.bg.card};
-  border-color: ${p => p.theme.bg.overlay};
-  border-radius: 4px;
-  border-width: 1px;
-  margin: 0px 15px;
-  margin-bottom: 10px;
+  display: flex;
+  flex-direction: row;
+  margin: 10px 15px;
   position: relative;
+  overflow: hidden;
 `;
 
-S.InfoContainer = styled.View`
-  padding: 20px;
+S.ImageWrapper = styled.View`
+  width: 40%;
+  position: relative;
+  aspect-ratio: 1;
 `;
 
-S.TagContainer = styled.View`
-  background-color: rgba(0, 0, 0, 0.5);
-  border-radius: 4px;
-  padding: 3px 10px;
+S.BorderBox = styled.View`
   position: absolute;
-  right: 12px;
-  top: 12px;
+  height: 100%;
+  width: 100%;
+  border: 10px solid #F2E7DF;
   z-index: 1;
 `;
 
-S.VideoContainer = styled.View`
-  align-items: center;
-  background-color: rgba(0, 0, 0, 0.5);
-  border-radius: 4px;
+S.ContentWrapper = styled.View`
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
-  padding: 2px 4px;
-  position: absolute;
-  right: 12px;
-  top: 162px;
-  width: 40px;
-  z-index: 1;
+  padding: 10px;
+  width: 60%;
 `;
 
-S.AbsoluteTopLeft = styled.View`
-  align-items: center;
+S.VideoOverlay = styled.View`
   display: flex;
-  flex-direction: row;
+  align-items: center;
   justify-content: center;
-  left: 12px;
-  position: absolute;
-  top: 12px;
   z-index: 1;
+  position: absolute;
+  height: 24px;
 `;
 
-S.LockContainer = styled.View`
-  align-items: center;
-  background-color: rgba(0, 0, 0, 0.5);
-  border-radius: 4px;
+S.VideoOverlayBlock = styled.View`
+  height: 100%;
+  width: 100%;
+  background: black;
+  opacity: 0.5;
+  position: absolute;
+  border-bottom-right-radius: 10px;
+`;
+
+S.VideoIconWrap = styled.View`
+  padding: 5px 0 0 8px;
+`;
+
+S.VideosText = styled(T.CS)`
   display: flex;
   flex-direction: row;
-  margin-right: 5px;
-  padding: 4px 5px;
+  align-items: center;
+  padding: 0 0 7px 6px;
+  z-index: 2;
+`;
+
+S.Ribbons = styled.View`
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  position: absolute;
+  top: 0;
+  right: 20px;
+`;
+
+S.StartWrap = styled.View`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+`;
+
+S.StartCircle = styled.View`
+  height: 26px;
+  width: 26px;
+  border-radius: 50;
+  background-color: ${p => p.isFree ? p.theme.colours.academyOrange : p.theme.colours.plusLime};
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 
 S.BookmarkContainer = styled.TouchableOpacity`
-  align-items: center;
-  background-color: ${p => p.bgColour};
-  border-radius: 4px;
-  display: flex;
-  flex-direction: row;
-  padding: 4px 5px;
+  margin: 0 0 0 5px;
 `;

@@ -10,6 +10,7 @@ export const colours = {
   white: '#FFFFFF',
   black: '#000000',
   turquoise: '#06BDB6', // Accents that don't have text over the top
+  academyOrange: '#d68b76', // Accents that don't have text over the top
 };
 
 

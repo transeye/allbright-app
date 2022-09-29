@@ -86,7 +86,7 @@ export default function Courses(props) {
     return (
       <React.Fragment>
         {currPage?.map(getCourse)}
-        {currOff < shownLessons?.length && <S.MoreButton onPress={onMore} name={'SHOW MORE'} />}
+        {currOff < shownLessons?.length && <S.MoreButton onPress={onMore} name={'Show more'} />}
       </React.Fragment>
     );
   }
@@ -116,9 +116,9 @@ export default function Courses(props) {
   }
 
   function getContentTags(lesson) {
-    let newLesson = lesson;
-    const lessonTags = lesson.contentfulMetadata.tags.map(tag => tag.name.split(': ')?.[1]);
-    lesson.contentfulMetadata.tags = lessonTags;
+    let newLesson = {...lesson};
+    const lessonTags = lesson.contentfulMetadata?.tags?.map(tag => tag?.name?.split(': ')?.[1]);
+    newLesson.contentfulMetadata.tags = lessonTags;
     return newLesson;
   }
 
@@ -133,7 +133,7 @@ export default function Courses(props) {
     if (!courses) return;
     let unsearchedCourses = courses;
     if (showAccessCourses) unsearchedCourses = unsearchedCourses.filter(lesson => lesson.isFree);
-    if (selectedTags.length > 0 ) unsearchedCourses = unsearchedCourses.filter(lesson => lesson.contentfulMetadata?.tags.some(tag => selectedTags.includes(tag)));
+    if (selectedTags.length > 0 ) unsearchedCourses = unsearchedCourses.filter(lesson => lesson.contentfulMetadata.tags.some(tag => selectedTags.includes(tag)));
     if (!searchText || searchText.length < 3) setFilteredCourses(unsearchedCourses);
     else {
       setIsLoading(true);
