@@ -1,7 +1,7 @@
 'use strict';
 import { APP_ENV } from '@env';
 
-export let isProd = APP_ENV !== 'dev';
+export let isProd = false;
 
 console.debug('APP_ENV', APP_ENV);
 
@@ -10,8 +10,8 @@ export default {
   /* The AllBright Firebase auth user ID */
   ALLBRIGHT: 'f6effedad55debd98fbdc801cf03a407',
 
-  // BASE_PATH: 'http://localhost:3000',
-  BASE_PATH: isProd ? 'https://www.allbrightcollective.com' : 'https://allbright-web-dev.vercel.app',
+  BASE_PATH: 'http://localhost:3000',
+  // BASE_PATH: isProd ? 'https://www.allbrightcollective.com' : 'https://allbright-web-dev.vercel.app',
 
   UNIVERSAL_LINKING_PREFIXES: [
     'https://www.allbrightcollective.com',

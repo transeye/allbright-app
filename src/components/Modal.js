@@ -16,26 +16,34 @@ export default function ModalContainer(props) {
     <React.Fragment>
         <Modal transparent={true} animationType={'slide'}>
           <S.SuperContainer>
-            <S.HeaderContainer>
+            <S.HeaderContainer backgroundColour={props.colour}>
               <S.Close onPress={props.onCancelClick}/>
               <S.Container>
-                <T.H3>
-                  {props.title}
-                </T.H3>
+                {props.isUpsell && <I.AllBrightPlus width={200} height={50}/>}
+                <T.H2Rox>{props.titleRox}</T.H2Rox>
+                <T.H2>{props.title}</T.H2>
               </S.Container>
             </S.HeaderContainer>
-            <S.InnerContainer>
+            <S.InnerContainer backgroundColour={props.colour}>
               {props.children}
               {props.confirmLabel ?
                 <>
-                  <Button onPress={props.onConfirmClick} >
+                  <Button
+                    onPress={props.onConfirmClick}
+                    disabled={props.buttonDisable}
+                    isLoading={props.isLoading}
+                  >
                     {props.confirmLabel}
                   </Button> 
                   <U.Space height={20} />
                 </> : null
               }
               {props.cancelLabel ?
-                <Button onPress={props.onCancelClick} isSecondary>
+                <Button
+                  onPress={props.onCancelClick}
+                  isSecondary
+                  isLoading={props.isLoading}
+                >
                   {props.cancelLabel}
                 </Button> : null
               }
@@ -49,10 +57,10 @@ export default function ModalContainer(props) {
 const S = {};
 
 S.SuperContainer = styled.View`
-flex: 1;
-width: 100%;
-height: 100%;
-background: rgba(0, 0, 0, 0.2);
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
 `;
 
 S.Close = styled(I.Close)`
@@ -61,33 +69,31 @@ S.Close = styled(I.Close)`
 `;
 
 S.HeaderContainer = styled.View`
-margin-top: ${NOTCH ? 80 : 50}px;
-background: ${p => p.theme.bg.card};
-border-top-left-radius: 10px;
-border-top-right-radius: 10px;
-padding-top: 40px;
+  margin-top: ${NOTCH ? 80 : 50}px;
+  background: ${p => p.theme.bg.overlay};
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  padding-top: 40px;
 `;
 
 S.InnerContainer = styled.ScrollView`
-flex: 1;
-position: relative;
-background: ${p => p.theme.bg.card};
-border-top-left-radius: 10px;
-border-top-right-radius: 10px;
-padding: 0px 15px;
+  flex: 1;
+  position: relative;
+  background: ${p => p.theme.bg.overlay};
+  padding: 0px 15px;
 `;
 
 S.Container = styled.View`
-display: flex;
-flex-direction: column;
-align-items: center;
-padding-top: 10px;
-padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  padding-bottom: 20px;
 `;
 
 
 S.Header = styled.View`
-display: flex;
-flex-direction: row;
-margin-bottom: 25px;
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 25px;
 `;

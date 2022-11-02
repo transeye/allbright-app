@@ -41,6 +41,7 @@ export default function Membership(props) {
 
   function MembershipInfo() {
     const onNFT = () => nav.navigate('NFT', {claimMembership: true});
+    const onClaimGift = () => nav.navigate('Gift');
 
     return (
       <>
@@ -72,6 +73,12 @@ export default function Membership(props) {
         {!userState?.isNFT && (
           <S.TouchSection onPress={onNFT}>
             <T.CM>I own an AllBright NFT</T.CM>
+            <I.ShortArrow transform={[{rotate: '180deg'}]} />
+          </S.TouchSection>
+        )}
+        {!userState?.isClub && (
+          <S.TouchSection onPress={onClaimGift}>
+            <T.CM>Claim a Gift Membership</T.CM>
             <I.ShortArrow transform={[{rotate: '180deg'}]} />
           </S.TouchSection>
         )}

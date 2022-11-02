@@ -21,6 +21,7 @@ import OnShort from './Onboarding.Short';
 import Login from './Login';
 import Subscribe from './Subscribe';
 import NFT from './NFT';
+import Gift from './Gift';
 import Reset from './Reset';
 import EventsInner from './Events';
 import Event from './Event';
@@ -178,8 +179,8 @@ export function PostAuthStack(props) {
       <Stack.Screen name="Event.Attendees"               component={EventAttendees}              options={{headerShown: false}} />
       <Stack.Screen name="Subscribe"                     component={Subscribe}                   options={{headerShown: false}} />
       <Stack.Screen name="NFT"                           component={NFT}                         options={{headerShown: false}} />
+      <Stack.Screen name="Gift"                          component={Gift}                        options={{headerShown: false}} />
       <Stack.Screen name="Report"                        component={Report}                      options={{headerShown: false}} />
-      {/* <Stack.Screen name="SisterMatching"                component={SisterMatching}              options={{headerShown: false}} /> */}
       <Stack.Screen name="Edit.Article"                  component={EditArticle}                 options={{headerShown: false}} />
       <Stack.Screen name="MentorMatching"                component={MentorMatching}              options={{headerShown: false}} />
       <Stack.Screen name="MentorMatching.Onboarding"     component={MentorMatchingOnboarding}    options={{headerShown: false}} />
