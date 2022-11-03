@@ -1,7 +1,7 @@
 'use strict';
 import { APP_ENV } from '@env';
 
-export let isProd = false;
+export let isProd = APP_ENV !== 'dev';
 
 console.debug('APP_ENV', APP_ENV);
 
