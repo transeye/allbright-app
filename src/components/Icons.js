@@ -33,7 +33,7 @@ S.Polygon = styled(Polygon).attrs(p => ({
 export function Academy(props) {
 
   return (
-    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
+    <Svg width="24" height="24" viewBox="0 0 24 24" fill={props.color} {...props}>
       <Path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -178,7 +178,7 @@ export function Download(props) {
 export function Edit(props) {
 
   return (
-    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
+    <Svg width="24" height="24" viewBox="0 0 24 24" fill={props.color} {...props}>
       <Path
         d="M20 22H4C3.73478 22 3.48043 21.8946 3.29289 21.7071C3.10536 21.5196 3 21.2652 3 21V3C3 2.73478 3.10536 2.48043 3.29289 2.29289C3.48043 2.10536 3.73478 2 4 2H20C20.2652 2 20.5196 2.10536 20.7071 2.29289C20.8946 2.48043 21 2.73478 21 3V21C21 21.2652 20.8946 21.5196 20.7071 21.7071C20.5196 21.8946 20.2652 22 20 22ZM19 20V4H5V20H19ZM7 6H11V10H7V6ZM7 12H17V14H7V12ZM7 16H17V18H7V16ZM13 7H17V9H13V7Z"
       />
@@ -191,7 +191,7 @@ export function Edit(props) {
 export function Events(props) {
 
   return (
-    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
+    <Svg width="24" height="24" viewBox="0 0 24 24" fill={props.color} {...props}>
       <Path
         d="M9 11H7V13H9V11ZM13 11H11V13H13V11ZM17 11H15V13H17V11ZM19 4H18V2H16V4H8V2H6V4H5C3.89 4 3.01 4.9 3.01 6L3 20C3 21.1 3.89 22 5 22H19C20.1 22 21 21.1 21 20V6C21 4.9 20.1 4 19 4ZM19 20H5V9H19V20Z"
       />
@@ -376,7 +376,7 @@ export function Tick(props) {
 
 export function TickRound(props) {
 
-  return (  
+  return (
     <Svg width={props.size || "26"} height={props.size || "26"} grow={props.grow} viewBox="0 0 107 105" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
       <Path
         d="M0 52.5C0 23.5051 23.5051 0 52.5 0H54.5C83.4949 0 107 23.5051 107 52.5V52.5C107 81.4949 83.4949 105 54.5 105H52.5C23.5051 105 0 81.4949 0 52.5V52.5Z"
@@ -393,7 +393,7 @@ export function TickRound(props) {
 export function Home(props) {
 
   return (
-    <Svg width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
+    <Svg width="24" height="24" viewBox="0 0 24 24" fill={props.color} {...props}>
       <Path
         d="M12 3.5L2 12.5H5V20.5H11V14.5H13V20.5H19V12.5H22L12 3.5Z"
       />
