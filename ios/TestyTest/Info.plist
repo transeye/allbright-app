@@ -66,7 +66,7 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app uses the photo library for your profile picture and posts on Connect</string>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>This allows AllBright to understand how you discovered us</string>
+	<string>Your data will be used to understand how you found out about our app, so that we can target our app promotion.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Gotham-Book.ttf</string>
