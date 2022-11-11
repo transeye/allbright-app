@@ -54,7 +54,7 @@ export default function LandingHero() {
             <S.BorderBox/>
             <FastImage
               source={{uri: feature.imageUrl}}
-              style={feature.contentType === 'ARTICLE' ? SS.author : SS.img}
+              style={SS.img}
             />
           </S.ImageWrap>
             <S.ContentWrap>
@@ -131,12 +131,11 @@ export default function LandingHero() {
 const SS = StyleSheet.create({
   img: {
     height: '100%',
-    width: '200%',
+    width: '100%',
     borderColor: '#F2E7DF',
     position: 'absolute',
     right: 0,
   },
-  author: {width: '100%', height: '100%', borderRadius: 25, marginRight: 10},
 });
 
 const S =  {};
