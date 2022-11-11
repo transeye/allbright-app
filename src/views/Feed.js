@@ -9,16 +9,15 @@ import WhatsYourMind from '../components/WhatsYourMind';
 import PrivacyModal from '../components/PrivacyModal';
 import { Placeholders } from '../components/ActivityLoading';
 import Activity from '../components/Activity';
+import LandingHero from '../components/LandingHero';
 import ToDoCheckList from '../components/ToDoCheckList';
-import PromoBanner from '../components/PromoBanner';
-
-
 
 export default function Feed() {
 
   const pinActivities = H.usePinActivities();
   const { store, isLoading, onRefresh, onNext } = H.useStreamFeed('public', 'base');
   const activities = getCurrActivities();
+
 
   return (
     <>
@@ -45,13 +44,13 @@ export default function Feed() {
     onRefresh();
   }
 
+
   function renderHeader() {
 
     return (
       <S.Header>
         <ToDoCheckList />
-        <U.Space height={5} />
-        <PromoBanner page="feed" />
+        <LandingHero />
         <WhatsYourMind toFeed={'public:base'} />
         <U.Space height={5} />
       </S.Header>
@@ -70,19 +69,13 @@ export default function Feed() {
 
   function renderItem(elm) {
 
-    // if (idx > 0 && idx % 2 === 0) {
-    //   acc.push(<FeedCarousel key={idx} />);
-    // }
-
     const subProps = { isShort: true, ...elm.item };
     return <Activity {...subProps} />;
   }
 }
 
 
-
 const S = {};
-
 
 S.FlatList = styled.FlatList.attrs(() => ({
   showsVerticalScrollIndicator: false,
@@ -94,5 +87,4 @@ S.FlatList = styled.FlatList.attrs(() => ({
 `;
 
 S.Header = styled.View`
-
 `;

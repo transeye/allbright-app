@@ -80,3 +80,23 @@ export const onActivityWithId = R.memoizeWith(R.identity, id => Recoil.atom({
   key: `activity:${id}`,
   default: undefined,
 }));
+
+export const dynamicContent = Recoil.atom({
+  key: 'dynamicContent',
+  default: [],
+  effects_UNSTABLE: [ args => args.onSet(async newValue => {
+    if (!newValue) return await AsyncStorage.removeItem(c.CACHE_DYNAMIC_CONTENT);
+    const txtValue = JSON.stringify(newValue);
+    await AsyncStorage.setItem(c.CACHE_DYNAMIC_CONTENT, txtValue);
+  })],
+});
+
+export const landingBanner = Recoil.atom({
+  key: 'landingBanner',
+  default: {},
+  effects_UNSTABLE: [ args => args.onSet(async newValue => {
+    if (!newValue) return await AsyncStorage.removeItem(c.CACHE_LANDING_BANNER);
+    const txtValue = JSON.stringify(newValue);
+    await AsyncStorage.setItem(c.CACHE_LANDING_BANNER, txtValue);
+  })],
+});
