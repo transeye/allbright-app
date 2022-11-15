@@ -154,9 +154,9 @@ export default function Settings(props) {
     ].join('\n\n');
 
     const result = await Share.share({message: MESSAGE});
-    if (result.action === Share.dismissedAction) {return console.log('DISMISSED');}
-    if (!result.activityType) {return console.log('SHARED UNKNOWN');}
-    return console.log('SHARED:', result.activityType);
+    if (result.action === Share.dismissedAction) return;
+    if (!result.activityType) return;
+    return;
   }
 }
 

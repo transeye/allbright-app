@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components/native';
 import * as Recoil from 'recoil';
-import {StyleSheet, Dimensions, ActivityIndicator, Linking} from 'react-native';
+import {StyleSheet, Dimensions, ActivityIndicator, Linking, Share} from 'react-native';
 import * as Navi from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import dayjs from 'dayjs';
@@ -52,6 +52,10 @@ export default function EditArticle(props) {
             <T.CM>{topic}</T.CM>
             <U.Space width={20} />
             <T.CM weight={500}>{datePublished}</T.CM>
+            <U.Space width={100} />
+            <S.IconWrapper onPress={() => shareEvent()}>
+              <I.Share />
+            </S.IconWrapper>
             <SA.Save onPress={toggleSave}>
               <I.Bookmark fill={isSaved ? theme.colours.teal : 'rgb(242, 231, 223)'} />
               <U.Space width={5} />
@@ -272,6 +276,19 @@ export default function EditArticle(props) {
       );
     }
   }
+
+
+  async function shareEvent() {
+    const MESSAGE = [
+      'Check out this article from AllBright:',
+      `https://www.allbrightcollective.com/edit/articles/${params.url}`,
+    ].join('\n\n');
+
+    const result = await Share.share({message: MESSAGE});
+    if (result.action === Share.dismissedAction) return;
+    if (!result.activityType) return;
+    return;
+  }
 }
 
 
@@ -299,6 +316,9 @@ S.Article = styled.ScrollView`
 
 S.ActivityIndicator = styled(ActivityIndicator)`
   margin: 20px 0 800px;
+`;
+
+S.IconWrapper = styled.TouchableOpacity`
 `;
 
 

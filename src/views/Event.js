@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { StyleSheet, Dimensions, ActivityIndicator, ActionSheetIOS } from 'react-native';
+import RN, { StyleSheet, Dimensions, ActivityIndicator, ActionSheetIOS, Share} from 'react-native';
 import * as Notifications from 'expo-notifications';
 import DeviceInfo from 'react-native-device-info';
 import * as Navi from '@react-navigation/native';
@@ -118,7 +118,14 @@ export default function Event(props) {
       <S.ScrollView>
         {!event.recordedEventVideoUrl && getMaybeCoverComp()}
         <S.InnerContainer>
-          <T.H4>{event.title}</T.H4>
+          <S.Row>
+            <S.Title>
+              <T.H4>{event.title}</T.H4>
+            </S.Title>
+            <S.IconWrapper onPress={() => shareEvent()}>
+              <I.Share />
+            </S.IconWrapper>
+          </S.Row>
           <U.Space height={NOTCH ? 20 : 15} />
           <T.CM>TIME & DATE</T.CM>
           <U.Space height={NOTCH ? 5 : 3} />
@@ -417,6 +424,20 @@ export default function Event(props) {
       setUserState(nextUserState);
     });
   }
+
+
+  async function shareEvent() {
+
+    const MESSAGE = [
+      'Check out this event on AllBright:',
+      `https://www.allbrightcollective.com/events/${event.id}`,
+    ].join('\n\n');
+
+    const result = await Share.share({message: MESSAGE});
+    if (result.action === Share.dismissedAction) return;
+    if (!result.activityType) return;
+    return;
+  }
 }
 
 
@@ -429,11 +450,6 @@ function RsvpSubView(props) {
 
   return (
     <SubMode onClose={() => props.setIsOpen(false)} flex={NOTCH ? 15 : 20}>
-      {/*
-      <S.SubModeClose onPress={() => props.setIsOpen(false)}>
-        <I.Cross width={25} height={25} />
-      </S.SubModeClose>
-      */}
       <S.InnerSubMode>
         <T.H3>You've RSVP'd to this event.</T.H3>
         <U.Space height={NOTCH ? 20 : 10} />
@@ -465,30 +481,6 @@ function RsvpSubView(props) {
     if (!nextPerm.granted) {return;}
     setHasNotify(true);
 
-    /**
-     *
-      {
-        "status": "granted",
-        "granted": true,
-        "canAskAgain": true,
-        "expires": "never",
-        "ios": {
-          "status": 2,
-          "allowsBadge": true,
-          "allowsAnnouncements": null,
-          "alertStyle": 1,
-          "allowsDisplayInCarPlay": null,
-          "allowsPreviews": 1,
-          "allowsDisplayInNotificationCenter": true,
-          "allowsAlert": true,
-          "allowsCriticalAlerts": null,
-          "providesAppNotificationSettings": false,
-          "allowsDisplayOnLockScreen": true,
-          "allowsSound": true
-        },
-      }
-     *
-     */
     async function onAskPermission() {
 
       const currPerm = await Notifications.getPermissionsAsync();
@@ -644,7 +636,17 @@ S.Button = styled(Button)`
   margin-bottom: ${NOTCH ? 25 : 0}px;
 `;
 
+S.Title = styled.View`
+  width: 90%;
+  margin-right: 10px;
+`;
 
+S.Row = styled.View`
+  flex-direction: row;
+`;
+
+S.IconWrapper = styled.TouchableOpacity`
+`;
 
 const SU = {};
 

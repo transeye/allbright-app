@@ -1,7 +1,7 @@
 import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
-import RN, { StyleSheet, Linking, ActivityIndicator } from 'react-native';
+import RN, { StyleSheet, Linking, ActivityIndicator, Share } from 'react-native';
 import * as Nav from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
@@ -72,7 +72,14 @@ export default function Course(props) {
       </S.VideoContainer>
       <S.ScrollView showsVerticalScrollIndicator={false}>
         <S.InnerPadding>
-          <T.H4>{title}</T.H4>
+          <S.Row>
+            <S.Title>
+              <T.H4>{title}</T.H4>
+            </S.Title>
+            <S.IconWrapper onPress={() => shareEvent()}>
+              <I.Share />
+            </S.IconWrapper>
+          </S.Row>
           <U.Space height={10} />
           <T.CL opacity={0.7}>{lessonTxt ?? info?.lessonIntroductionText}</T.CL>
           {/* <Markdown style={SS}>{info.lessonIntroductionText}</Markdown> */}
@@ -257,6 +264,18 @@ export default function Course(props) {
       }
       setStartedCourses(startedCoursesUpdate);
     }
+  }
+
+  async function shareEvent() {
+    const MESSAGE = [
+      'Check out this course on AllBright:',
+      `https://www.allbrightcollective.com/academy/${params.urlSlug}`,
+    ].join('\n\n');
+
+    const result = await Share.share({message: MESSAGE});
+    if (result.action === Share.dismissedAction) return;
+    if (!result.activityType) return;
+    return;
   }
 }
 
@@ -461,6 +480,18 @@ S.Button = styled(Button)`
   align-items: center;
 `;
 
+
+S.Title = styled.View`
+  width: 90%;
+  margin-right: 10px;
+`;
+
+S.Row = styled.View`
+  flex-direction: row;
+`;
+
+S.IconWrapper = styled.TouchableOpacity`
+`;
 
 const II = {};
 
