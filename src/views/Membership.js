@@ -26,6 +26,7 @@ export default function Membership(props) {
   React.useEffect(() => { onInit(); }, [props]);
   const isPaid = !!currPayInfo?.id;
   const isCancel = currPayInfo?.isCancelled;
+  const membershipType = currPayInfo?.type === 'Digital' ? 'AllBright Plus' : currPayInfo?.type;
 
   return (
     <S.Container>
@@ -56,7 +57,7 @@ export default function Membership(props) {
             <React.Fragment>
               <U.Space height={20} />
               <T.CXS opacity={0.5}>Membership type</T.CXS>
-              <T.CL>{currPayInfo?.type}</T.CL>
+              <T.CL>{membershipType}</T.CL>
               <U.Space height={20} />
               <T.CXS opacity={0.5}>Membership start date</T.CXS>
               <T.CL>{dayjs.unix(currPayInfo?.start).format('ddd D MMM YYYY')}</T.CL>
