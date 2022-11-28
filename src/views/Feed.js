@@ -8,6 +8,7 @@ import * as U from '../components/Utils';
 import WhatsYourMind from '../components/WhatsYourMind';
 import PrivacyModal from '../components/PrivacyModal';
 import { Placeholders } from '../components/ActivityLoading';
+import UpsellBanner from '../components/UpsellBanner';
 import Activity from '../components/Activity';
 import LandingHero from '../components/LandingHero';
 import ToDoCheckList from '../components/ToDoCheckList';
@@ -33,6 +34,7 @@ export default function Feed() {
         renderItem={renderItem}
         keyExtractor={e => e.id}
       />
+      <UpsellBanner />
     </>
   );
 
