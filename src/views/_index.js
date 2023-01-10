@@ -64,7 +64,7 @@ import MyCourses from './MyCourses';
 import Collections from './Collections';
 import Test from './Test';
 import Report from './Report';
-import AppSettings from './AppSettings';
+import AppSettings from './NotificationSettings';
 import DeleteAccount from './DeleteAccount';
 
 

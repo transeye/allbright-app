@@ -2,11 +2,11 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import FastImage from 'react-native-fast-image';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import dayjs from 'dayjs';
 import * as Navi from '@react-navigation/native';
 import analytics from '@react-native-firebase/analytics';
-import axios from "axios";
+import axios from 'axios';
 import config from '../../config';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Sentry from '@sentry/react-native';
@@ -14,10 +14,10 @@ import * as Sentry from '@sentry/react-native';
 import * as c from '../constants';
 import * as f from '../utils/firebase';
 import * as A from '../atoms';
-import * as T from './Typography'
+import * as T from './Typography';
 import * as U from './Utils';
 import * as theme from './Theme';
-import LandingBanner from "./LandingBanner";
+import LandingBanner from './LandingBanner';
 
 export default function LandingHero() {
 
@@ -48,7 +48,7 @@ export default function LandingHero() {
   function getFeatureContent(feature) {
 
     return (
-      <>
+      <View key={feature.id}>
         <S.FeatureWrap onPress={onPress} key={feature.id}>
           <S.ImageWrap>
             <S.BorderBox/>
@@ -64,7 +64,7 @@ export default function LandingHero() {
             </S.ContentWrap>
         </S.FeatureWrap>
         <S.Line />
-      </>
+      </View>
     );
 
 
@@ -81,7 +81,7 @@ export default function LandingHero() {
         if (feature.contentType === 'COURSE') return 'Course';
         if (feature.contentType === 'EVENT') return 'Event';
       }
-  
+
       nav.push(route(), feature);
     }
 
@@ -99,7 +99,7 @@ export default function LandingHero() {
         featureContent = `${feature.contentType} · ${feature.courseLength} clips · ${feature.author}`;
       }
 
-      return <T.H5 colour={theme.colours.teal}>{featureContent}</T.H5>
+      return <T.H5 colour={theme.colours.teal}>{featureContent}</T.H5>;
     }
   }
 

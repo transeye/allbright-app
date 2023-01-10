@@ -2,19 +2,16 @@ import React from 'react';
 import * as Recoil from 'recoil';
 import styled from 'styled-components/native';
 import * as Navi from '@react-navigation/native';
-import { Linking } from 'react-native';
 
-import * as U from '../components/Utils';
-import * as T from '../components/Typography';
-import { BasicHeader } from '../components/Header';
-import Button, { TinyButton } from '../components/Button';
 import * as Atoms from '../atoms';
-import AppSettings from './AppSettings';
-import EmailNotificationSettings from './EmailNotificationSettings';
+import * as T from '../components/Typography';
+import * as U from '../components/Utils';
+import Button, { TinyButton } from '../components/Button';
+import { BasicHeader } from '../components/Header';
+import NotificationSettings from './NotificationSettings';
 
 
 export default function AccountSettings(props) {
-
   const nav = Navi.useNavigation();
   const userState = Recoil.useRecoilValue(Atoms.userState);
 
@@ -51,14 +48,9 @@ export default function AccountSettings(props) {
 
       <S.Section />
 
-      <S.SectionTitle>Email settings</S.SectionTitle>
+      <S.SectionTitle>Notification settings</S.SectionTitle>
       <S.Section>
-        <EmailNotificationSettings />
-      </S.Section>
-
-      <S.SectionTitle>Push notifications</S.SectionTitle>
-      <S.Section>
-        <AppSettings />
+        <NotificationSettings />
       </S.Section>
     </S.Container>
   );
