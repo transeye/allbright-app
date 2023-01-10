@@ -20,26 +20,11 @@ import * as T from '../components/Typography';
 import { BasicHeader } from '../components/Header';
 import ImageInitials from '../components/ImageInitials';
 
-
-
-
 dayjs.extend(relativeTime);
-
-
 
 const NOTCH = DeviceInfo.hasNotch();
 
-
-
-const COLORS = {
-  'like': 'rgba(230, 0, 70, 0.95)',
-  'comm': 'rgba(45, 210, 82, 0.95)',
-  'reply': 'rgba(90, 90, 90, 0.95)',
-};
-
-
-
-export default function Notifications(props) {
+export default function Notifications() {
 
   const opts = { mark_seen: true };
   const userState = Recoil.useRecoilValue(A.userState);
