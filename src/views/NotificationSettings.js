@@ -41,7 +41,33 @@ export default function NotificationSettings() {
         <>
           {notificationsPush && (
             <S.Section>
+              <T.CL weight={'bold'} >Activity notifications</T.CL>
               {notificationTypes.map(getNotification)}
+              <U.Space height={20} />
+              <T.CL weight={'bold'} >Marketing communications</T.CL>
+              <S.BinarySettingContainer>
+                <T.CM>Marketing emails</T.CM>
+                <U.Space width={10} />
+                <Switch
+                  trackColor={{ false: '#F8F4F1', true: '#F8F4F1' }}
+                  thumbColor={notificationsEmail?.marketing ? '#06BDB6' : '#ECDCD0'}
+                  ios_backgroundColor="#FFF"
+                  onValueChange={() => handleEmailNotificationSettingChange('marketing')}
+                  value={notificationsEmail?.marketing}
+                />
+              </S.BinarySettingContainer>
+
+              <S.BinarySettingContainer>
+                <T.CM>Third party emails</T.CM>
+                <U.Space width={10} />
+                <Switch
+                  trackColor={{ false: '#F8F4F1', true: '#F8F4F1' }}
+                  thumbColor={notificationsEmail?.thirdParty ? '#06BDB6' : '#ECDCD0'}
+                  ios_backgroundColor="#FFF"
+                  onValueChange={() => handleEmailNotificationSettingChange('thirdParty')}
+                  value={notificationsEmail?.thirdParty}
+                />
+              </S.BinarySettingContainer>
             </S.Section>
           )}
           <S.ErrorSection>
@@ -64,6 +90,7 @@ export default function NotificationSettings() {
           onPushValueChange={() => handlePushNotificationSettingChange(notification.key)}
         />
         <U.Space height={20} />
+        <U.Line height={1} />
       </View>
     );
   }
@@ -97,6 +124,10 @@ export default function NotificationSettings() {
       notificationTypes.forEach(element => {
         newNotifications[element.key] = userState[setting]?.[element.key] ?? true;
       });
+      if (setting === 'notificationsEmail') {
+        newNotifications.marketing = userState.notificationsEmail?.marketing ?? true;
+        newNotifications.thirdParty = userState.notificationsEmail?.thirdParty ?? true;
+      }
       set(newNotifications);
     }
   }
@@ -214,7 +245,6 @@ function BinarySetting(props) {
   );
 }
 
-
 const S = {};
 
 S.Container = styled.View``;
@@ -230,7 +260,6 @@ S.ErrorSection = styled.View`
 
 
 S.BinarySettingContainer = styled.TouchableOpacity`
-  border-top-width: 1px;
   border-color: ${p => p.theme.bg.overlay};
   padding-top: 20px;
   display: flex;

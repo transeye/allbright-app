@@ -17,7 +17,6 @@ import config from '../../config';
 import countries from '../utils/countries';
 import * as firebase from '../utils/firebase';
 import API from '../utils/API';
-import * as u from '../utils';
 import * as c from '../constants';
 import * as U from '../components/Utils';
 import * as T from '../components/Typography';
@@ -27,7 +26,7 @@ import * as Atoms from '../atoms';
 import { BasicHeader } from '../components/Header';
 import SubMode from '../components/SubMode';
 import Loading from '../components/Loading';
-const LINK_POLICY = `${config.BASE_PATH}/privacy`;
+const LINK_TERMS = `${config.BASE_PATH}/terms-conditions`;
 
 export default function Register() {
 
@@ -42,10 +41,11 @@ export default function Register() {
   const [ email, setEmail ] = React.useState();
   const [ city, setCity ] = React.useState();
   const [ country, setCountry ] = React.useState();
-  const [ phone, setPhone ] = React.useState();
   const [ password, setPassword ] = React.useState();
-  const [ communityRuleAgree, setCommunityRuleAgree ] = React.useState(false);
-  const [ registerMarketing, setRegisterMarketing ] = React.useState(false);
+  const [ termsAgreed, setTermsAgreed ] = React.useState(false);
+  const [ communityRulesAgreed, setCommunityRulesAgreed ] = React.useState(false);
+  const [ marketingAgreed, setMarketingAgreed ] = React.useState(false);
+  const [ thirdPartyAgreed, setThirdPartyAgreed ] = React.useState(false);
   const [ emailWarning, setEmailWarning ] = React.useState('');
 
   return (
@@ -118,13 +118,6 @@ export default function Register() {
               <I.ShortArrow width={20} height={20} transform={[{rotate: '-90deg'}]} />
             </S.InnerView>
           </TouchableWithoutFeedback>
-          <S.Input
-            value={phone}
-            onChangeText={(txt) => setPhone(txt)}
-            hasError={hasErrors.phone}
-            placeholder={'Phone number (optional)'}
-            keyboardType={'phone-pad'}
-          />
           <U.Space height={10} />
           <S.Input
             value={password}
@@ -134,13 +127,21 @@ export default function Register() {
             secureTextEntry={true}
           />
           <U.Space height={10} />
-          <T.CS>
-            By creating an account with AllBright you agree to our Terms of Use and acknowledge that you’ve read and
-            agree to our <T.Link onPress={() => RN.Linking.openURL(LINK_POLICY)}>Privacy Policy</T.Link>.
-          </T.CS>
-          <S.TickContainer onPress={() => setCommunityRuleAgree(!communityRuleAgree)}>
-            <S.TickWrapper hasError={hasErrors.communityRuleAgree}>{communityRuleAgree && <I.Tick />}</S.TickWrapper>
-            <T.CS>I agree to the above and confirm that I identify as female or non-binary</T.CS>
+          <S.TickContainer onPress={() => setTermsAgreed(!termsAgreed)}>
+            <S.TickWrapper hasError={hasErrors.termsAgreed}>{termsAgreed && <I.Tick />}</S.TickWrapper>
+            <T.CS>I agree to the AllBright <T.Link onPress={() => RN.Linking.openURL(LINK_TERMS)}>Terms of Use</T.Link></T.CS>
+          </S.TickContainer>
+          <S.TickContainer onPress={() => setCommunityRulesAgreed(!communityRulesAgreed)}>
+            <S.TickWrapper hasError={hasErrors.communityRulesAgreed}>{communityRulesAgreed && <I.Tick />}</S.TickWrapper>
+            <T.CS>I confirm that I identify as female or non-binary</T.CS>
+          </S.TickContainer>
+          <S.TickContainer onPress={() => setMarketingAgreed(!marketingAgreed)}>
+            <S.TickWrapper hasError={hasErrors.marketingAgreed}>{marketingAgreed && <I.Tick />}</S.TickWrapper>
+            <T.CS>I would like to receive relevant information, newsletters and opportunities updates from AllBright by email</T.CS>
+          </S.TickContainer>
+          <S.TickContainer onPress={() => setThirdPartyAgreed(!thirdPartyAgreed)}>
+            <S.TickWrapper hasError={hasErrors.thirdPartyAgreed}>{thirdPartyAgreed && <I.Tick />}</S.TickWrapper>
+            <T.CS>I would like to receive news and special offers from carefully selected partners of AllBright by email to surprise and delight me</T.CS>
           </S.TickContainer>
         </S.ScrollView>
       </S.KeyboardAvoidingView>
@@ -182,7 +183,7 @@ export default function Register() {
 
     try {
       const displayName = `${firstName?.trim()} ${lastName?.trim()}`;
-      const extras = {displayName, phoneNumber: phone};
+      const extras = {displayName};
       const [authRes, authError] = await firebase.signup(email, password, extras);
       if (authRes.error || authError) {
         return onAuthError(authRes);
@@ -200,14 +201,15 @@ export default function Register() {
       const body = {
         accessToken: authRes.idToken,
         city: city,
-        communityRulesAgreed: communityRuleAgree,
+        termsAgreed,
+        communityRulesAgreed,
+        marketingAgreed,
+        thirdPartyAgreed,
         country: country?.Name,
         email: email.trim(),
         firstName: firstName.trim(),
         lastName: lastName.trim(),
         name: displayName,
-        phoneNumber: phone.trim(),
-        registerForMarketingEmails: registerMarketing,
         registrationSource: 'ios',
         registrationType: signUpType ?? 'FREE',
       };
@@ -263,7 +265,6 @@ export default function Register() {
     const firstRandom = inst.first({gender: 'female'});
     const lastRandom = inst.last({nationality: 'en'});
     const emailRandom = `${firstRandom}.${lastRandom}@example.com`.toLowerCase();
-    const phoneRandom = '+44 ' + inst.phone({country: 'uk', mobile: true});
     const countryRandom = {Code: 'GB', Name: 'United Kingdom'};
     const passwordRandom = 'Correct123';
 
@@ -272,10 +273,9 @@ export default function Register() {
       setLastName(lastRandom);
       setEmail(emailRandom);
       setCountry(countryRandom);
-      setPhone(phoneRandom);
       setPassword(passwordRandom);
-      setCommunityRuleAgree(true);
-      setRegisterMarketing(true);
+      setTermsAgreed(true);
+      setCommunityRulesAgreed(true);
     });
   }
 
@@ -284,7 +284,6 @@ export default function Register() {
 
     const onPress = () => {
       setCountry(elm);
-      setPhone(elm.Prefix + ' ');
       setIsLocOpen(false);
     };
 
@@ -308,7 +307,8 @@ export default function Register() {
     if (!lastName?.trim()) {maybeErrors.lastName = 'Last name is required';}
     if (!email?.trim()) {maybeErrors.email = 'Email is required';}
     if (!password?.trim()) {maybeErrors.password = 'Password is required';}
-    if (!communityRuleAgree) {maybeErrors.communityRuleAgree = 'Community rules are required';}
+    if (!termsAgreed) {maybeErrors.termsAgreed = 'Terms of Use are required';}
+    if (!communityRulesAgreed) {maybeErrors.communityRulesAgreed = 'Community rules are required';}
     if (!country) {maybeErrors.country = 'Country is required';}
     if (R.isEmpty(maybeErrors)) {return;}
     setHasErrors(maybeErrors);

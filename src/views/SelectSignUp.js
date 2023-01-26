@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import styled from 'styled-components/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Navi from '@react-navigation/native';
@@ -13,11 +13,11 @@ export default function SelectSignUp() {
   const nav = Navi.useNavigation();
   const [signUpType, setSignUpType] = React.useState('');
 
-  useEffect(() => {
+  React.useEffect(() => {
     onLoad();
   }, []);
 
-  useEffect(() => {
+  React.useEffect(() => {
     AsyncStorage.setItem(c.SIGNUP_TYPE, signUpType || '');
   }, [signUpType]);
 
