@@ -378,7 +378,7 @@ PODS:
     - React-Core
   - react-native-tracking-transparency (0.1.1):
     - React
-  - react-native-webview (11.17.2):
+  - react-native-webview (11.26.1):
     - React-Core
   - React-RCTActionSheet (0.63.4):
     - React-Core/RCTActionSheetHeaders (= 0.63.4)
@@ -815,7 +815,7 @@ SPEC CHECKSUMS:
   react-native-netinfo: 5b664b2945a8f02102b296f0f812bddd6827ed9c
   react-native-safe-area-context: b6e0e284002381d2ff29fa4fff42b4d8282e3c94
   react-native-tracking-transparency: b2029ff756f1128b1f2c7c7c7f3003bc3c950f9f
-  react-native-webview: 380c1a03ec94b7ed764dac8db1e7c9952d08c93a
+  react-native-webview: 9f111dfbcfc826084d6c507f569e5e03342ee1c1
   React-RCTActionSheet: 89a0ca9f4a06c1f93c26067af074ccdce0f40336
   React-RCTAnimation: 1bde3ecc0c104c55df246eda516e0deb03c4e49b
   React-RCTBlob: a97d378b527740cc667e03ebfa183a75231ab0f0
@@ -861,4 +861,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: f316fb827ba3bf1c98d3e23be1ba748bcfd7569f
 
-COCOAPODS: 1.11.3
+COCOAPODS: 1.12.0

@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>627789850522-85o29cqeq160ik94lrtn7v99ok2bno28.apps.googleusercontent.com</string>
+	<string>520812788006-qq733076p2jdhs7i5eqfre8555gn8lol.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.627789850522-85o29cqeq160ik94lrtn7v99ok2bno28</string>
+	<string>com.googleusercontent.apps.520812788006-qq733076p2jdhs7i5eqfre8555gn8lol</string>
 	<key>API_KEY</key>
-	<string>AIzaSyCJkb_SYwiNp_y6OjSHcAMypZdrK49_Jec</string>
+	<string>AIzaSyDEHOaWyR5X5Jtfa6J47jYXYxbytQe1twM</string>
 	<key>GCM_SENDER_ID</key>
-	<string>627789850522</string>
+	<string>520812788006</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.mightybell.allbright</string>
 	<key>PROJECT_ID</key>
-	<string>allbright-dev</string>
+	<string>allbright-web---ga4</string>
 	<key>STORAGE_BUCKET</key>
-	<string>allbright-dev.appspot.com</string>
+	<string>allbright-web---ga4.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:627789850522:ios:0ed6a2d297a4b799393c23</string>
+	<string>1:520812788006:ios:043f1a25d05c72a613e9e7</string>
 </dict>
 </plist>
