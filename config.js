@@ -59,14 +59,14 @@ export default {
     projectId: 'allbright-496e8',
     storageBucket: 'allbright-496e8.appspot.com',
     messagingSenderId: '812776786652',
-    appId: '1:812776786652:web:3157ebdd6527bbd09e8219',
+    appId: '1:812776786652:ios:d9c8f4ebc5dda0949e8219',
   } : {
     apiKey: 'AIzaSyAZLP-o1Qy5Yjmttu5XQVbA1jtle7CYAkk',
     authDomain: 'allbright-dev.firebaseapp.com',
     projectId: 'allbright-dev',
     storageBucket: 'allbright-dev.appspot.com',
     messagingSenderId: '627789850522',
-    appId: '1:627789850522:web:b23153f835f77b70393c23',
+    appId: '1:627789850522:ios:0ed6a2d297a4b799393c23',
   },
 
   MENTOR_ARTICLES: ['3CIyTTHnXYzEF5OV34gfGf', '7xG3uXWFtrOEYgkCm4QWue'],
